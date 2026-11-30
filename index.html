@@ -316,6 +316,44 @@ textarea,
 }
 </style>
 
+
+<style id="beako-custom-scrollbar">
+/* Beako Manager – visszafogott, lila egyedi görgetősáv */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: #7668e8 #101421;
+}
+body, .demo-view {
+  scrollbar-width: thin;
+  scrollbar-color: #7668e8 #101421;
+}
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #101421;
+  border-left: 1px solid rgba(133,145,190,.12);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #8b7cff 0%, #6254c9 100%);
+  border: 2px solid #101421;
+  border-radius: 10px;
+  min-height: 42px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #b0a5ff 0%, #8274ef 100%);
+}
+::-webkit-scrollbar-corner {
+  background: #101421;
+}
+@media (prefers-reduced-motion: no-preference) {
+  ::-webkit-scrollbar-thumb {
+    transition: background .18s ease;
+  }
+}
+</style>
+
 </head>
 <body>
 <div id="snowfall-back" aria-hidden="true"></div>
