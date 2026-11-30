@@ -275,6 +275,47 @@ textarea,
 @media(prefers-reduced-motion:reduce){.demo-row.special-demo::before,.demo-special-tag,.demo-special-tag .star{animation:none}}
 
 </style>
+
+<style id="demo-card-hover-interaction">
+/* A nagy archívum panel maradjon teljesen statikus hover közben. */
+.demo-library,
+.demo-library:hover,
+.demo-library:focus-within {
+  transform: none !important;
+  transition: none !important;
+  border-color: rgba(220,228,255,.35) !important;
+  box-shadow: 0 18px 55px rgba(0,0,0,.18) !important;
+  background: rgba(22,26,40,.92) !important;
+}
+
+/* A kiemelkedési animációt az egyes demók kapják. */
+.demo-library .demo-row {
+  position: relative;
+  transition: transform .2s ease, box-shadow .2s ease,
+              border-color .2s ease, background-color .2s ease;
+  will-change: transform;
+}
+.demo-library .demo-row:hover,
+.demo-library .demo-row:focus-within {
+  transform: translateY(-4px);
+  border-color: rgba(157,143,255,.85);
+  box-shadow: 0 10px 24px rgba(0,0,0,.28), 0 0 16px rgba(130,108,255,.13);
+  z-index: 2;
+}
+.demo-library .demo-row.special-demo:hover,
+.demo-library .demo-row.special-demo:focus-within {
+  border-color: rgba(255,215,110,.98) !important;
+  box-shadow: 0 12px 28px rgba(0,0,0,.32),
+              0 0 22px rgba(226,177,57,.28),
+              0 0 0 1px rgba(255,215,110,.2);
+}
+@media (prefers-reduced-motion: reduce) {
+  .demo-library .demo-row { transition: none !important; }
+  .demo-library .demo-row:hover,
+  .demo-library .demo-row:focus-within { transform: none !important; }
+}
+</style>
+
 </head>
 <body>
 <div id="snowfall-back" aria-hidden="true"></div>
