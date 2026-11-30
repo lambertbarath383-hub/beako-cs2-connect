@@ -187,6 +187,40 @@ h1{font-size:clamp(30px,4vw,44px);font-weight:850;letter-spacing:-.045em;margin:
 .demo-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.demo-head h2{margin:0;font-size:20px}.demo-tabs{display:flex;gap:8px;flex-wrap:wrap}.demo-tab,.demo-action{border:1px solid #424c75;background:#20283d;color:#eef0ff;padding:9px 13px;font:700 12px inherit;cursor:pointer}.demo-tab.active,.demo-action.primary{background:#7162e8;border-color:#887cff}.demo-list{display:grid;gap:9px}.demo-row{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(100px,.7fr) minmax(100px,.8fr) auto;align-items:center;gap:12px;padding:13px;background:#151a29;border:1px solid #303951}.demo-file{font-size:13px;font-weight:800;overflow-wrap:anywhere}.demo-meta{font-size:11px;color:#aab4cf;margin-top:5px}.demo-actions{display:flex;gap:7px;flex-wrap:wrap}.demo-action:disabled{opacity:.45;cursor:not-allowed}.demo-empty{padding:24px;text-align:center;color:#aab4cf;border:1px dashed #46516d}.demo-detail{margin-top:14px;padding:16px;background:#101624;border:1px solid #424c75}.demo-detail h3{margin:0 0 12px}.demo-table{width:100%;border-collapse:collapse;min-width:650px}.demo-table th,.demo-table td{padding:10px;text-align:left;border-bottom:1px solid #303951;font-size:12px}.demo-table th{color:#aab4cf;font-size:10px;letter-spacing:.08em}.demo-table-wrap{overflow:auto}.demo-error{color:#ffabb3;font-size:12px;margin:10px 0}.demo-server-label{color:#c7cfff;font-size:10px;letter-spacing:.1em;font-weight:900}.demo-detail[hidden]{display:none}
 @media(max-width:720px){.demo-row{grid-template-columns:1fr;gap:8px}.demo-head{align-items:flex-start;flex-direction:column}.demo-library{padding:14px}}
 
+
+
+/* Full-screen demos view with horizontal page transition */
+main.wrap{
+  position:relative;
+  z-index:4;
+  transition:transform .62s cubic-bezier(.22,.75,.22,1), opacity .48s ease;
+  will-change:transform;
+}
+.demo-view{
+  position:fixed;
+  inset:0;
+  z-index:8;
+  overflow-y:auto;
+  padding:clamp(22px,4vw,54px) 18px 48px;
+  background:rgba(9,12,22,.96);
+  transform:translate3d(105%,0,0);
+  opacity:.75;
+  visibility:hidden;
+  transition:transform .62s cubic-bezier(.22,.75,.22,1),opacity .48s ease,visibility 0s linear .62s;
+  will-change:transform;
+}
+.demo-view-inner{width:min(1120px,100%);margin:0 auto;}
+.demo-view-top{display:flex;align-items:center;gap:18px;margin:0 0 24px;}
+.demo-view-top .brand{margin:0;}
+.demo-back{border:1px solid #424c75;background:#20283d;color:#eef0ff;padding:11px 16px;font:700 13px inherit;cursor:pointer;}
+.demo-back:hover{background:#7162e8;border-color:#887cff;}
+.demo-library{margin-top:0;}
+body.demo-open main.wrap{transform:translate3d(-110%,0,0);opacity:0;pointer-events:none;}
+body.demo-open .demo-view{transform:translate3d(0,0,0);opacity:1;visibility:visible;transition-delay:0s;}
+body.demo-open{overflow:hidden;}
+@media(prefers-reduced-motion:reduce){
+  main.wrap,.demo-view{transition:none;}
+}
 </style>
 
 <style id="square-corners-override">
@@ -220,7 +254,7 @@ textarea,
 <div id="snowfall" aria-hidden="true"></div>
 <div id="christmas-lights" aria-hidden="true"></div>
 <main class="wrap">
-  <header class="top"><div><div class="brand">BEAKO MANAGER · CS2</div><h1>Szerverek</h1></div><nav class="header-actions" aria-label="Külső hivatkozások"><a class="skin discord-link" href="https://discord.gg/NK3gEzp8Sq" target="_blank" rel="noopener noreferrer" aria-label="Csatlakozás a Discord szerverhez"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M19.7 5.3A18.3 18.3 0 0 0 15.2 4l-.6 1.2a16.8 16.8 0 0 0-5.2 0L8.8 4a18.2 18.2 0 0 0-4.5 1.3C1.5 9.5.7 13.6 1.1 17.6a18.5 18.5 0 0 0 5.5 2.8l1.2-2a11.9 11.9 0 0 1-1.9-.9l.5-.4a13.2 13.2 0 0 0 11.2 0l.5.4a12 12 0 0 1-1.9.9l1.2 2a18.4 18.4 0 0 0 5.5-2.8c.5-4.6-.8-8.7-3.2-12.3ZM8.7 14.9c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm6.6 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></svg>Discord szerver ↗</a><a class="skin" href="mix.html">Játék · MIX</a><a class="skin" href="#demos">Demos</a><a class="skin" href="https://inventory.cstrike.app/" target="_blank" rel="noopener noreferrer">Skin beállítása ↗</a></nav></header>
+  <header class="top"><div><div class="brand">BEAKO MANAGER · CS2</div><h1>Szerverek</h1></div><nav class="header-actions" aria-label="Külső hivatkozások"><a class="skin discord-link" href="https://discord.gg/NK3gEzp8Sq" target="_blank" rel="noopener noreferrer" aria-label="Csatlakozás a Discord szerverhez"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M19.7 5.3A18.3 18.3 0 0 0 15.2 4l-.6 1.2a16.8 16.8 0 0 0-5.2 0L8.8 4a18.2 18.2 0 0 0-4.5 1.3C1.5 9.5.7 13.6 1.1 17.6a18.5 18.5 0 0 0 5.5 2.8l1.2-2a11.9 11.9 0 0 1-1.9-.9l.5-.4a13.2 13.2 0 0 0 11.2 0l.5.4a12 12 0 0 1-1.9.9l1.2 2a18.4 18.4 0 0 0 5.5-2.8c.5-4.6-.8-8.7-3.2-12.3ZM8.7 14.9c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm6.6 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></svg>Discord szerver ↗</a><a class="skin" href="mix.html">Játék · MIX</a><a class="skin" href="#demos" id="openDemos">Demos</a><a class="skin" href="https://inventory.cstrike.app/" target="_blank" rel="noopener noreferrer">Skin beállítása ↗</a></nav></header>
   <div class="servers">
     <section class="server" id="mainCard" aria-labelledby="mainTitle">
       <div class="server-head"><h2 id="mainTitle">Fő szerver</h2><span class="pill">CS2 · FŐ</span></div>
@@ -238,15 +272,21 @@ textarea,
     </section>
   </div>
 
-<section class="server demo-library" id="demos" aria-labelledby="demoTitle">
+
+
+  <div class="bottom"><div class="error" id="loadError" role="status" aria-live="polite"></div></div>
+</main>
+<section class="demo-view" id="demos" aria-labelledby="demoTitle" aria-hidden="true">
+  <div class="demo-view-inner">
+    <div class="demo-view-top"><button class="demo-back" id="backFromDemos" type="button">← Vissza</button><div class="brand">BEAKO MANAGER · CS2</div></div>
+    <section class="server demo-library">
   <div class="demo-head"><div><div class="brand">BEAKO MATCH ARCHIVE</div><h2 id="demoTitle">Match demos</h2></div><div class="demo-tabs"><button class="demo-tab active" data-demo-server="all" type="button">All servers</button><button class="demo-tab" data-demo-server="main" type="button">Main server</button><button class="demo-tab" data-demo-server="secondary" type="button">Secondary server</button></div></div>
   <div class="demo-list" id="demoList"><div class="demo-empty">Loading demos…</div></div>
   <div class="demo-error" id="demoError" role="status" aria-live="polite"></div>
   <div class="demo-detail" id="demoDetail" hidden></div>
 </section>
-
-  <div class="bottom"><div class="error" id="loadError" role="status" aria-live="polite"></div></div>
-</main>
+  </div>
+</section>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 (() => {
@@ -457,6 +497,24 @@ textarea,
   async function showStats(server,id){detail.hidden=false;detail.innerHTML='<div class="demo-empty">Loading match statistics…</div>';try{const r=await fetch(api(`/api/demos/${server}/${encodeURIComponent(id)}/stats`),{cache:'no-store'});const data=await r.json();if(!r.ok)throw new Error(data.error||'Statistics unavailable');if(!data.available||!data.players?.length){detail.innerHTML='<div class="demo-empty">No statistics file found for this match.</div>';return;}const players=data.players;const teamNames=data.teams||[];detail.innerHTML=`<h3>Match #${esc(id)} · Player statistics</h3><div class="demo-meta">${players.length} players · ${teamNames.map(esc).join(' vs ')}</div><div class="demo-table-wrap"><table class="demo-table"><thead><tr><th>PLAYER</th><th>TEAM</th><th>K</th><th>D</th><th>A</th><th>K/D</th><th>DMG</th><th>HS KILLS</th><th>UTILITY DMG</th></tr></thead><tbody>${players.map(p=>`<tr><td><strong>${esc(p.name)}</strong></td><td>${esc(p.team)}</td><td>${p.kills}</td><td>${p.deaths}</td><td>${p.assists}</td><td>${(p.kills/Math.max(1,p.deaths)).toFixed(2)}</td><td>${p.damage}</td><td>${p.headshotKills}</td><td>${p.utilityDamage}</td></tr>`).join('')}</tbody></table></div>`;}catch(e){detail.innerHTML=`<div class="demo-error">${esc(e.message)}</div>`;}}
   document.querySelectorAll('[data-demo-server]').forEach(btn=>btn.addEventListener('click',()=>{filter=btn.dataset.demoServer;document.querySelectorAll('[data-demo-server]').forEach(x=>x.classList.toggle('active',x===btn));render();}));
   list.addEventListener('click',e=>{const btn=e.target.closest('[data-stats]');if(!btn)return;const [server,id]=btn.dataset.stats.split(':');showStats(server,id);});
+  const openButton=document.getElementById('openDemos');
+  const backButton=document.getElementById('backFromDemos');
+  const demoView=document.getElementById('demos');
+  function openDemos(event){
+    if(event)event.preventDefault();
+    document.body.classList.add('demo-open');
+    demoView?.setAttribute('aria-hidden','false');
+    history.replaceState(null,'','#demos');
+  }
+  function closeDemos(){
+    document.body.classList.remove('demo-open');
+    demoView?.setAttribute('aria-hidden','true');
+    history.replaceState(null,'',window.location.pathname+window.location.search);
+  }
+  openButton?.addEventListener('click',openDemos);
+  backButton?.addEventListener('click',closeDemos);
+  window.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('demo-open'))closeDemos();});
+  if(window.location.hash==='#demos')openDemos();
   load();window.setInterval(load,60000);
 })();
 </script>
