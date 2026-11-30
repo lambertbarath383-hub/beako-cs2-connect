@@ -261,29 +261,26 @@ textarea,
 .demo-team-head h3{min-width:0;overflow-wrap:anywhere}
 @media(max-width:850px){.demo-teams{grid-template-columns:1fr}.demo-table th,.demo-table td{font-size:11px;padding:9px 8px}.demo-table th{font-size:10px}}
 @media(max-width:480px){.demo-modal-card{width:calc(100vw - 16px)}.demo-table th,.demo-table td{font-size:9px;padding:7px 4px}.demo-table th{font-size:8px}.demo-table th:first-child,.demo-table td:first-child{width:29%}}
-/* Clickable player names and per-round performance overlay */
-.demo-player-name{appearance:none;border:0;background:transparent;color:#f4f6ff;font-family:inherit;font-size:inherit;font-weight:800;text-align:left;padding:0;cursor:pointer;text-decoration:underline;text-decoration-color:rgba(160,150,255,.35);text-underline-offset:3px}
-.demo-player-name:hover{color:#b9aaff;text-decoration-color:#b9aaff}
-.player-round-modal[hidden]{display:none}
-.player-round-modal{position:fixed;inset:0;z-index:45;display:grid;place-items:center;padding:20px;background:rgba(2,4,10,.88);backdrop-filter:blur(10px);opacity:0;transition:opacity .2s ease}
-.player-round-modal.open{opacity:1}
-.player-round-card{width:min(1120px,calc(100vw - 32px));max-height:90vh;overflow:auto;background:linear-gradient(145deg,#151d30,#0c1220);border:1px solid #68749a;box-shadow:0 28px 100px #000c;padding:clamp(18px,2.5vw,30px);transform:translateY(12px);transition:transform .2s ease}
-.player-round-modal.open .player-round-card{transform:translateY(0)}
-.player-round-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding-bottom:16px;border-bottom:1px solid #303951}
-.player-round-head h2{margin:5px 0;font-size:clamp(21px,3vw,30px)}
-.player-round-subtitle{color:#aab4cf;font-size:12px}
-.player-round-legend{display:flex;gap:18px;flex-wrap:wrap;padding:16px 0;color:#cbd3e8;font-size:12px;font-weight:800}
-.player-round-legend .kill{color:#e8c66c}.player-round-legend .death{color:#e77b83}.player-round-legend .assist{color:#82c7ef}
-.round-chart-scroll{width:100%;overflow-x:auto;padding-bottom:8px}
-.round-chart{display:grid;grid-template-columns:repeat(var(--round-count,24),minmax(28px,1fr));gap:5px;min-width:760px;align-items:end;border-bottom:2px solid #65708b;padding:12px 0 0}
-.round-column{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-height:145px;gap:5px}
-.round-events{display:flex;flex-direction:column-reverse;align-items:center;justify-content:flex-start;gap:2px;min-height:105px;width:100%}
-.round-event{font-size:15px;line-height:1;font-weight:900;text-shadow:0 1px 5px #0008}
-.round-event.kill{color:#e8c66c}.round-event.death{color:#e77b83}.round-event.assist{color:#82c7ef}
-.round-number{width:100%;text-align:center;padding:8px 0 10px;color:#c7cfe3;font-size:10px;font-weight:800;border-top:1px solid #46516d}
-.round-count{font-size:9px;color:#9eabc6;white-space:nowrap}
-.player-round-note{margin-top:12px;color:#8f9db8;font-size:11px;line-height:1.5}
-@media(max-width:600px){.player-round-modal{padding:7px}.player-round-card{width:calc(100vw - 14px);max-height:96vh;padding:14px}.round-chart{min-width:700px}.player-round-head h2{font-size:21px}}
+
+/* Inline round performance inside match statistics */
+.demo-player-name{appearance:none;border:0;background:transparent;color:#f4f6ff;font:inherit;font-weight:800;text-align:left;padding:0;cursor:pointer;text-decoration:underline;text-decoration-color:rgba(160,150,255,.35);text-underline-offset:3px}
+.demo-player-name:hover,.demo-player-name.active{color:#b9aaff;text-decoration-color:#b9aaff}
+.round-performance{margin-top:18px;padding:18px;background:linear-gradient(145deg,#172238,#101827);border:1px solid #48577a}
+.round-performance-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.round-performance-head h3{margin:0 0 4px;font-size:17px}
+.round-performance-sub{color:#aab4cf;font-size:11px}
+.round-performance-legend{display:flex;gap:14px;flex-wrap:wrap;color:#b9c5df;font-size:11px;font-weight:800;margin:10px 0}
+.round-performance-legend .t{color:#e8c66c}.round-performance-legend .ct{color:#82c7ef}.round-performance-legend .dead{color:#e77b83}
+.round-performance-chart{display:grid;grid-template-columns:repeat(var(--round-count,24),minmax(0,1fr));gap:3px;align-items:end;min-height:145px;border-bottom:2px solid #65708b;padding:12px 0 0}
+.round-performance-round{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-width:0;min-height:125px;gap:5px}
+.round-performance-icons{display:flex;flex-direction:column-reverse;align-items:center;justify-content:flex-start;gap:2px;min-height:92px;width:100%}
+.round-performance-icon{font-size:15px;line-height:1;text-shadow:0 1px 5px #0008}
+.round-performance-icon.t{color:#e8c66c}.round-performance-icon.ct{color:#82c7ef}.round-performance-icon.dead{color:#e77b83}
+.round-performance-label{width:100%;text-align:center;padding:7px 0 8px;color:#c7cfe3;font-size:9px;font-weight:800;border-top:1px solid #46516d}
+.round-performance-loading,.round-performance-error{padding:18px;text-align:center;color:#aab4cf;font-size:12px}
+.round-performance-error{color:#ffabb3}
+@media(max-width:650px){.round-performance{padding:12px}.round-performance-chart{grid-template-columns:repeat(var(--round-count,24),minmax(20px,1fr));overflow-x:auto}.round-performance-round{min-width:20px}}
+
 </style>
 
 </head>
@@ -330,17 +327,6 @@ textarea,
     <header class="demo-modal-head"><div class="demo-modal-title"><div class="brand">BEAKO MATCH ARCHIVE</div><h2 id="demoStatsTitle">Match statistics</h2><div class="demo-modal-subtitle" id="demoStatsSubtitle"></div></div><div class="demo-modal-actions"><a class="demo-download" id="demoStatsDownload" href="#" download>↓ Download demo</a><button class="demo-close" id="closeStats" type="button" aria-label="Close statistics">×</button></div></header>
     <div class="demo-mapline"><div><div class="demo-mapcaption">PLAYED MAP</div><div class="demo-mapname" id="demoStatsMap">MAP UNKNOWN</div></div><div class="demo-mapcaption" id="demoStatsServer"></div></div>
     <div id="demoStatsContent"><div class="demo-empty">Loading match statistics…</div></div>
-  </section>
-</div>
-<div class="player-round-modal" id="playerRoundModal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="playerRoundTitle">
-  <section class="player-round-card">
-    <header class="player-round-head">
-      <div><div class="brand">BEAKO MATCH ARCHIVE · ROUND PERFORMANCE</div><h2 id="playerRoundTitle">Player performance</h2><div class="player-round-subtitle" id="playerRoundSubtitle"></div></div>
-      <button class="demo-close" id="closePlayerRounds" type="button" aria-label="Close player performance">×</button>
-    </header>
-    <div class="player-round-legend"><span class="kill">☠ Kills</span><span class="death">✕ Deaths</span><span class="assist">✦ Assists</span></div>
-    <div class="round-chart-scroll"><div class="round-chart" id="playerRoundChart"><div class="demo-empty">Loading round events…</div></div></div>
-    <div class="player-round-note" id="playerRoundNote"></div>
   </section>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -552,57 +538,6 @@ textarea,
   function render(){const rows=(filter==='all'?[...datasets.main,...datasets.secondary]:datasets[filter]||[]).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));if(!rows.length){list.innerHTML='<div class="demo-empty">No demos found.</div>';return;}list.innerHTML=rows.map(d=>`<article class="demo-row"><div><div class="demo-server-label">${d.server==='secondary'?'SECONDARY SERVER':'MAIN SERVER'}</div><div class="demo-file">${esc(d.filename)}</div><div class="demo-meta">${esc(d.teams||'Teams unavailable')}</div></div><div><strong>${esc((d.map||'').replace(/^de_/,'').replace(/_/g,' ').toUpperCase()||'MAP UNKNOWN')}</strong><div class="demo-meta">${esc(date(d.date||d.modifiedAt))}</div></div><div><strong>${esc(size(d.size))}</strong><div class="demo-meta">${d.hasStats?'Statistics available':'No stats file'}</div></div><div class="demo-actions"><button class="demo-action" data-stats="${esc(d.server)}:${esc(d.id)}" ${d.hasStats?'':'disabled'}>View stats</button><a class="demo-action primary" href="${esc(api('/api/demos/download?server='+encodeURIComponent(d.server)+'&file='+encodeURIComponent(d.filename)))}">Download</a></div></article>`).join('');}
   async function load(){error.textContent='';list.innerHTML='<div class="demo-empty">Loading demos…</div>';try{if(!DEMO_API_BASE)throw new Error('The demo API address is not configured yet.');const r=await fetch(api('/api/demos'),{cache:'no-store'});if(!r.ok)throw new Error(`Demo API error: HTTP ${r.status}`);const data=await r.json();datasets={main:data.main||[],secondary:data.secondary||[]};const problems=[data.errors?.main&&`Main server: ${data.errors.main}`,data.errors?.secondary&&`Secondary server: ${data.errors.secondary}`].filter(Boolean);error.textContent=problems.join(' · ');render();}catch(e){list.innerHTML='<div class="demo-empty">Demo archive is temporarily unavailable.</div>';error.textContent=e.message;}}
   function playerTable(players){return `<div class="demo-table-wrap"><table class="demo-table"><thead><tr><th>PLAYER</th><th>K</th><th>D</th><th>A</th><th>K/D</th><th>DMG</th><th>HS KILLS</th><th>UTILITY DMG</th></tr></thead><tbody>${players.map(p=>`<tr><td><button type="button" class="demo-player-name" data-player-name="${esc(p.name||'Unknown')}">${esc(p.name||'Unknown')}</button></td><td>${Number(p.kills)||0}</td><td>${Number(p.deaths)||0}</td><td>${Number(p.assists)||0}</td><td>${((Number(p.kills)||0)/Math.max(1,Number(p.deaths)||0)).toFixed(2)}</td><td>${Number(p.damage)||0}</td><td>${Number(p.headshotKills)||0}</td><td>${Number(p.utilityDamage)||0}</td></tr>`).join('')}</tbody></table></div>`;}
-  const playerRoundModal=document.getElementById('playerRoundModal');
-  const playerRoundChart=document.getElementById('playerRoundChart');
-  const closePlayerRoundModal=()=>{
-    playerRoundModal.classList.remove('open');
-    playerRoundModal.setAttribute('aria-hidden','true');
-    setTimeout(()=>{playerRoundModal.hidden=true;},210);
-  };
-  function renderRoundChart(player){
-    const rounds=Array.isArray(player.rounds)?player.rounds:[];
-    const maxRound=Math.max(1,rounds.length);
-    playerRoundChart.style.setProperty('--round-count',maxRound);
-    playerRoundChart.innerHTML=rounds.map(item=>{
-      const events=[
-        ...Array(Math.min(12,Number(item.kills)||0)).fill('<span class="round-event kill" title="Kill">☠</span>'),
-        ...Array(Math.min(12,Number(item.deaths)||0)).fill('<span class="round-event death" title="Death">✕</span>'),
-        ...Array(Math.min(12,Number(item.assists)||0)).fill('<span class="round-event assist" title="Assist">✦</span>')
-      ].join('');
-      const total=(Number(item.kills)||0)+(Number(item.deaths)||0)+(Number(item.assists)||0);
-      return `<div class="round-column"><div class="round-events">${events}</div><div class="round-count">${total?`${item.kills||0}/${item.deaths||0}/${item.assists||0}`:'—'}</div><div class="round-number">R${item.round}</div></div>`;
-    }).join('');
-  }
-  async function showPlayerRounds(server,id,name,team){
-    document.getElementById('playerRoundTitle').textContent=name;
-    document.getElementById('playerRoundSubtitle').textContent=`${team} · Match #${id} · ${document.getElementById('demoStatsMap').textContent}`;
-    playerRoundChart.innerHTML='<div class="demo-empty">Loading round events from demo…</div>';
-    document.getElementById('playerRoundNote').textContent='The first request downloads and processes the demo. Later requests use cached results.';
-    playerRoundModal.hidden=false;
-    requestAnimationFrame(()=>playerRoundModal.classList.add('open'));
-    playerRoundModal.setAttribute('aria-hidden','false');
-    try{
-      const response=await fetch(api(`/api/demos/${server}/${encodeURIComponent(id)}/player-rounds?name=${encodeURIComponent(name)}`),{cache:'no-store'});
-      const data=await response.json();
-      if(!response.ok)throw new Error(data.error||'Round performance is unavailable.');
-      renderRoundChart(data.player);
-      const totals=(data.player.rounds||[]).reduce((sum,r)=>({kills:sum.kills+(Number(r.kills)||0),deaths:sum.deaths+(Number(r.deaths)||0),assists:sum.assists+(Number(r.assists)||0)}),{kills:0,deaths:0,assists:0});
-      document.getElementById('playerRoundNote').textContent=`${data.player.rounds.length} rounds · ${totals.kills} kills · ${totals.deaths} deaths · ${totals.assists} assists. Values are extracted from player_death events in the original demo.`;
-    }catch(error){
-      playerRoundChart.innerHTML=`<div class="demo-error">${esc(error.message)}</div>`;
-      document.getElementById('playerRoundNote').textContent='If this is the first attempt, check that the server has demoparser2 installed and can download the demo file.';
-    }
-  }
-  document.getElementById('closePlayerRounds')?.addEventListener('click',closePlayerRoundModal);
-  playerRoundModal?.addEventListener('click',event=>{if(event.target===playerRoundModal)closePlayerRoundModal();});
-  statsContent.addEventListener('click',event=>{
-    const button=event.target.closest('[data-player-name]');
-    if(!button)return;
-    const team=button.closest('.demo-team-card')?.querySelector('.demo-team-head h3')?.textContent||'';
-    const matchId=(document.getElementById('demoStatsTitle').textContent.match(/Match #(\d+)/)||[])[1];
-    const server=document.getElementById('demoStatsServer').textContent.toLowerCase().includes('secondary')?'secondary':'main';
-    if(matchId)showPlayerRounds(server,matchId,button.dataset.playerName,team);
-  });
   function closeStats(){statsModal.classList.remove('open');statsModal.setAttribute('aria-hidden','true');setTimeout(()=>{statsModal.hidden=true;},210);}
   async function showStats(server,id){
     const selected=[...(datasets[server]||[])].find(d=>String(d.id)===String(id));
@@ -625,7 +560,39 @@ textarea,
       for(const player of players){const team=String(player.team||'Unknown team');if(!grouped.has(team))grouped.set(team,[]);grouped.get(team).push(player);}
       const ordered=[...grouped.entries()].sort((a,b)=>{const ai=teamNames.indexOf(a[0]),bi=teamNames.indexOf(b[0]);return (ai<0?999:ai)-(bi<0?999:bi);});
       document.getElementById('demoStatsSubtitle').textContent=`${players.length} players · ${teamNames.length?teamNames.map(esc).join(' vs '):'Team statistics'}`;
-      statsContent.innerHTML=`<div class="demo-teams">${ordered.map(([team,teamPlayers],i)=>`<section class="demo-team-card"><header class="demo-team-head"><h3>${esc(team)}</h3><span class="demo-team-count">TEAM ${i+1} · ${teamPlayers.length} PLAYERS</span></header>${playerTable(teamPlayers)}</section>`).join('')}</div>`;
+      statsContent.innerHTML=`<div class="demo-teams">${ordered.map(([team,teamPlayers],i)=>`<section class="demo-team-card"><header class="demo-team-head"><h3>${esc(team)}</h3><span class="demo-team-count">TEAM ${i+1} · ${teamPlayers.length} PLAYERS</span></header>${playerTable(teamPlayers)}</section>`).join('')}</div><section class="round-performance" id="roundPerformance"><div class="round-performance-head"><div><h3 id="roundPerformanceTitle">Round-by-round performance</h3><div class="round-performance-sub" id="roundPerformanceSub">Select a player to view their rounds</div></div></div><div class="round-performance-legend"><span class="t">☠ T kill</span><span class="ct">☠ CT kill</span><span class="dead">☠ Died this round</span></div><div id="roundPerformanceChart" class="round-performance-loading">Loading round events…</div></section>`;
+      const allPlayers=ordered.flatMap(([team,teamPlayers])=>teamPlayers.map(player=>({...player,_team:team})));
+      const initialPlayer=allPlayers[Math.floor(Math.random()*allPlayers.length)];
+      const renderPlayer=async(player)=>{
+        statsContent.querySelectorAll('.demo-player-name').forEach(button=>button.classList.toggle('active',button.dataset.playerName===player.name));
+        byId('roundPerformanceTitle').textContent=player.name;
+        byId('roundPerformanceSub').textContent=`${player._team} · ${mapName} · Match #${id}`;
+        const chart=byId('roundPerformanceChart');
+        chart.className='round-performance-loading';chart.textContent='Loading round events…';
+        try{
+          const response=await fetch(api(`/api/demos/${server}/${encodeURIComponent(id)}/player-rounds?name=${encodeURIComponent(player.name)}`),{cache:'no-store'});
+          const raw=await response.text();
+          let data;try{data=JSON.parse(raw);}catch{throw new Error(`Demo API HTTP ${response.status}: ${raw.slice(0,180)}`);}
+          if(!response.ok)throw new Error(data.error||`Demo API HTTP ${response.status}`);
+          const rounds=data.player?.rounds||[];
+          if(!rounds.length)throw new Error('No round events were returned for this player.');
+          chart.className='round-performance-chart';chart.style.setProperty('--round-count',rounds.length);
+          chart.innerHTML=rounds.map(round=>{
+            const kills=Math.min(12,Number(round.kills)||0);
+            const dead=!!round.dead || (Number(round.deaths)||0)>0;
+            const side=String(round.side||'').toUpperCase();
+            const sideClass=side==='T'||side==='2'||side.includes('TERROR')?'t':'ct';
+            const killIcons=Array.from({length:kills},()=>`<span class="round-performance-icon ${sideClass}" title="${sideClass==='t'?'T':'CT'} kill">☠</span>`).join('');
+            const deathIcon=dead?'<span class="round-performance-icon dead" title="Died this round">☠</span>':'';
+            return `<div class="round-performance-round"><div class="round-performance-icons">${killIcons}${deathIcon}</div><div class="round-performance-label">${round.round}</div></div>`;
+          }).join('');
+        }catch(error){chart.className='round-performance-error';chart.textContent=error.message;}
+      };
+      statsContent.querySelectorAll('.demo-player-name').forEach(button=>button.addEventListener('click',()=>{
+        const player=allPlayers.find(item=>item.name===button.dataset.playerName);
+        if(player)renderPlayer(player);
+      }));
+      if(initialPlayer)renderPlayer(initialPlayer);
     }catch(e){statsContent.innerHTML=`<div class="demo-error">${esc(e.message)}</div>`;}
   }
   document.getElementById('closeStats')?.addEventListener('click',closeStats);
@@ -648,7 +615,7 @@ textarea,
   }
   openButton?.addEventListener('click',openDemos);
   backButton?.addEventListener('click',closeDemos);
-  window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!playerRoundModal.hidden){closePlayerRoundModal();return;}if(e.key==='Escape'&&!statsModal.hidden){closeStats();return;}if(e.key==='Escape'&&document.body.classList.contains('demo-open'))closeDemos();});
+  window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!statsModal.hidden){closeStats();return;}if(e.key==='Escape'&&document.body.classList.contains('demo-open'))closeDemos();});
   if(window.location.hash==='#demos')openDemos();
   load();window.setInterval(load,60000);
 })();
