@@ -414,6 +414,61 @@ input, textarea, [contenteditable="true"] {
 }
 </style>
 
+
+<style id="beako-bronze-and-35kill-flames">
+/* Harmadik legtöbb kill: bronz */
+.demo-table tbody tr.demo-player-bronze {
+  background: linear-gradient(90deg, rgba(174,105,55,.23), rgba(174,105,55,.06)) !important;
+  outline: 1px solid rgba(220,151,98,.68);
+  outline-offset: -1px;
+  animation: beakoBronzePulse 2.9s ease-in-out infinite;
+}
+.demo-table tbody tr.demo-player-bronze td:first-child {
+  color: #e9b18a !important;
+  font-weight: 850;
+}
+.demo-table tbody tr.demo-player-bronze td:nth-child(2) {
+  color: #e8a878 !important;
+  font-weight: 900;
+}
+@keyframes beakoBronzePulse {
+  0%,100% { box-shadow: inset 0 0 0 rgba(207,126,76,0); }
+  50% { box-shadow: inset 0 0 17px rgba(207,126,76,.15); }
+}
+
+/* Több mint 35 kill: kiemelt, vörös lángoló hatás.
+   Ez a stílus felülírja az arany/ezüst/bronz színt, ha a játékos 36+ killel zár. */
+.demo-table tbody tr.demo-player-fire {
+  background: linear-gradient(90deg, rgba(135,18,24,.42), rgba(231,49,32,.16), rgba(92,12,22,.35)) !important;
+  outline: 1px solid rgba(255,87,65,.9);
+  outline-offset: -1px;
+  animation: beakoFirePulse 1.15s ease-in-out infinite;
+}
+.demo-table tbody tr.demo-player-fire td:first-child,
+.demo-table tbody tr.demo-player-fire td:nth-child(2) {
+  color: #ffaaa0 !important;
+  font-weight: 950;
+  text-shadow: 0 0 7px rgba(255,54,38,.78), 0 0 15px rgba(255,35,20,.42);
+}
+.demo-table tbody tr.demo-player-fire td {
+  border-color: rgba(255,93,75,.3) !important;
+}
+@keyframes beakoFirePulse {
+  0%,100% {
+    box-shadow: inset 0 0 9px rgba(255,35,20,.12), 0 0 0 rgba(255,35,20,0);
+    filter: saturate(1);
+  }
+  50% {
+    box-shadow: inset 0 0 25px rgba(255,48,25,.25), 0 0 13px rgba(255,45,28,.25);
+    filter: saturate(1.35);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .demo-table tbody tr.demo-player-bronze,
+  .demo-table tbody tr.demo-player-fire { animation: none !important; }
+}
+</style>
+
 </head>
 <body>
 <div id="snowfall-back" aria-hidden="true"></div>
@@ -694,8 +749,11 @@ input, textarea, [contenteditable="true"] {
       const podium=new Map();
       for(const player of players){
         const kills=Number(player.kills)||0;
-        if(killValues.length && kills===killValues[0]) podium.set(player,'demo-player-gold');
+        // The 35+ kill flame effect takes priority over podium colors.
+        if(kills>35) podium.set(player,'demo-player-fire');
+        else if(killValues.length && kills===killValues[0]) podium.set(player,'demo-player-gold');
         else if(killValues.length>1 && kills===killValues[1]) podium.set(player,'demo-player-silver');
+        else if(killValues.length>2 && kills===killValues[2]) podium.set(player,'demo-player-bronze');
       }
       const grouped=new Map();
       for(const player of players){const team=String(player.team||'Unknown team');if(!grouped.has(team))grouped.set(team,[]);grouped.get(team).push(player);}
