@@ -182,6 +182,11 @@ h1{font-size:clamp(30px,4vw,44px);font-weight:850;letter-spacing:-.045em;margin:
 @media(max-width:760px){#christmas-lights{height:82px}.christmas-bulb{width:7px;height:10px}}
 @media(prefers-reduced-motion:reduce){.christmas-bulb{animation:none;opacity:.9}}
 
+
+.demo-library{margin-top:24px;padding:20px;background:rgba(22,26,40,.92);border:1px solid rgba(220,228,255,.35);box-shadow:0 18px 55px rgba(0,0,0,.18)}
+.demo-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.demo-head h2{margin:0;font-size:20px}.demo-tabs{display:flex;gap:8px;flex-wrap:wrap}.demo-tab,.demo-action{border:1px solid #424c75;background:#20283d;color:#eef0ff;padding:9px 13px;font:700 12px inherit;cursor:pointer}.demo-tab.active,.demo-action.primary{background:#7162e8;border-color:#887cff}.demo-list{display:grid;gap:9px}.demo-row{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(100px,.7fr) minmax(100px,.8fr) auto;align-items:center;gap:12px;padding:13px;background:#151a29;border:1px solid #303951}.demo-file{font-size:13px;font-weight:800;overflow-wrap:anywhere}.demo-meta{font-size:11px;color:#aab4cf;margin-top:5px}.demo-actions{display:flex;gap:7px;flex-wrap:wrap}.demo-action:disabled{opacity:.45;cursor:not-allowed}.demo-empty{padding:24px;text-align:center;color:#aab4cf;border:1px dashed #46516d}.demo-detail{margin-top:14px;padding:16px;background:#101624;border:1px solid #424c75}.demo-detail h3{margin:0 0 12px}.demo-table{width:100%;border-collapse:collapse;min-width:650px}.demo-table th,.demo-table td{padding:10px;text-align:left;border-bottom:1px solid #303951;font-size:12px}.demo-table th{color:#aab4cf;font-size:10px;letter-spacing:.08em}.demo-table-wrap{overflow:auto}.demo-error{color:#ffabb3;font-size:12px;margin:10px 0}.demo-server-label{color:#c7cfff;font-size:10px;letter-spacing:.1em;font-weight:900}.demo-detail[hidden]{display:none}
+@media(max-width:720px){.demo-row{grid-template-columns:1fr;gap:8px}.demo-head{align-items:flex-start;flex-direction:column}.demo-library{padding:14px}}
+
 </style>
 
 <style id="square-corners-override">
@@ -215,7 +220,7 @@ textarea,
 <div id="snowfall" aria-hidden="true"></div>
 <div id="christmas-lights" aria-hidden="true"></div>
 <main class="wrap">
-  <header class="top"><div><div class="brand">BEAKO MANAGER · CS2</div><h1>Szerverek</h1></div><nav class="header-actions" aria-label="Külső hivatkozások"><a class="skin discord-link" href="https://discord.gg/NK3gEzp8Sq" target="_blank" rel="noopener noreferrer" aria-label="Csatlakozás a Discord szerverhez"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M19.7 5.3A18.3 18.3 0 0 0 15.2 4l-.6 1.2a16.8 16.8 0 0 0-5.2 0L8.8 4a18.2 18.2 0 0 0-4.5 1.3C1.5 9.5.7 13.6 1.1 17.6a18.5 18.5 0 0 0 5.5 2.8l1.2-2a11.9 11.9 0 0 1-1.9-.9l.5-.4a13.2 13.2 0 0 0 11.2 0l.5.4a12 12 0 0 1-1.9.9l1.2 2a18.4 18.4 0 0 0 5.5-2.8c.5-4.6-.8-8.7-3.2-12.3ZM8.7 14.9c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm6.6 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></svg>Discord szerver ↗</a><a class="skin" href="mix.html">Játék · MIX</a><a class="skin" href="https://inventory.cstrike.app/" target="_blank" rel="noopener noreferrer">Skin beállítása ↗</a></nav></header>
+  <header class="top"><div><div class="brand">BEAKO MANAGER · CS2</div><h1>Szerverek</h1></div><nav class="header-actions" aria-label="Külső hivatkozások"><a class="skin discord-link" href="https://discord.gg/NK3gEzp8Sq" target="_blank" rel="noopener noreferrer" aria-label="Csatlakozás a Discord szerverhez"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M19.7 5.3A18.3 18.3 0 0 0 15.2 4l-.6 1.2a16.8 16.8 0 0 0-5.2 0L8.8 4a18.2 18.2 0 0 0-4.5 1.3C1.5 9.5.7 13.6 1.1 17.6a18.5 18.5 0 0 0 5.5 2.8l1.2-2a11.9 11.9 0 0 1-1.9-.9l.5-.4a13.2 13.2 0 0 0 11.2 0l.5.4a12 12 0 0 1-1.9.9l1.2 2a18.4 18.4 0 0 0 5.5-2.8c.5-4.6-.8-8.7-3.2-12.3ZM8.7 14.9c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm6.6 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></svg>Discord szerver ↗</a><a class="skin" href="mix.html">Játék · MIX</a><a class="skin" href="#demos">Demos</a><a class="skin" href="https://inventory.cstrike.app/" target="_blank" rel="noopener noreferrer">Skin beállítása ↗</a></nav></header>
   <div class="servers">
     <section class="server" id="mainCard" aria-labelledby="mainTitle">
       <div class="server-head"><h2 id="mainTitle">Fő szerver</h2><span class="pill">CS2 · FŐ</span></div>
@@ -232,6 +237,14 @@ textarea,
       <div class="actions"><a class="btn join" id="secondaryConnect" href="steam://connect/212.73.137.40:27381">Csatlakozás</a><button class="btn copy" id="secondaryCopy" type="button">Csatlakozási parancs másolása</button></div>
     </section>
   </div>
+
+<section class="server demo-library" id="demos" aria-labelledby="demoTitle">
+  <div class="demo-head"><div><div class="brand">BEAKO MATCH ARCHIVE</div><h2 id="demoTitle">Match demos</h2></div><div class="demo-tabs"><button class="demo-tab active" data-demo-server="all" type="button">All servers</button><button class="demo-tab" data-demo-server="main" type="button">Main server</button><button class="demo-tab" data-demo-server="secondary" type="button">Secondary server</button></div></div>
+  <div class="demo-list" id="demoList"><div class="demo-empty">Loading demos…</div></div>
+  <div class="demo-error" id="demoError" role="status" aria-live="polite"></div>
+  <div class="demo-detail" id="demoDetail" hidden></div>
+</section>
+
   <div class="bottom"><div class="error" id="loadError" role="status" aria-live="polite"></div></div>
 </main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -425,5 +438,28 @@ textarea,
   }
 })();
 </script>
+
+<script>
+(() => {
+  'use strict';
+  // Set this to the public HTTPS address of the bot's RANKING_WEB_PORT API.
+  // Example format: https://api.example.com (do not put a Discord/Steam token here).
+  const DEMO_API_BASE = window.BEAKO_DEMO_API_BASE || 'https://connect.szamarszervers.eu/mix';
+  const list=document.getElementById('demoList'), detail=document.getElementById('demoDetail'), error=document.getElementById('demoError');
+  if(!list||!detail)return;
+  let datasets={main:[],secondary:[]},filter='all';
+  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const date=v=>{if(!v)return 'Date unavailable';const d=new Date(v);return Number.isNaN(d.getTime())?String(v):d.toLocaleString('hu-HU');};
+  const size=v=>{const n=Number(v)||0;if(!n)return '—';const units=['B','KiB','MiB','GiB'];let x=n,i=0;while(x>=1024&&i<units.length-1){x/=1024;i++;}return `${x.toFixed(i?1:0)} ${units[i]}`;};
+  const api=(path)=>`${DEMO_API_BASE.replace(/\/$/,'')}${path}`;
+  function render(){const rows=(filter==='all'?[...datasets.main,...datasets.secondary]:datasets[filter]||[]).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));if(!rows.length){list.innerHTML='<div class="demo-empty">No demos found.</div>';return;}list.innerHTML=rows.map(d=>`<article class="demo-row"><div><div class="demo-server-label">${d.server==='secondary'?'SECONDARY SERVER':'MAIN SERVER'}</div><div class="demo-file">${esc(d.filename)}</div><div class="demo-meta">${esc(d.teams||'Teams unavailable')}</div></div><div><strong>${esc((d.map||'').replace(/^de_/,'').replace(/_/g,' ').toUpperCase()||'MAP UNKNOWN')}</strong><div class="demo-meta">${esc(date(d.date||d.modifiedAt))}</div></div><div><strong>${esc(size(d.size))}</strong><div class="demo-meta">${d.hasStats?'Statistics available':'No stats file'}</div></div><div class="demo-actions"><button class="demo-action" data-stats="${esc(d.server)}:${esc(d.id)}" ${d.hasStats?'':'disabled'}>View stats</button><a class="demo-action primary" href="${esc(api('/api/demos/download?server='+encodeURIComponent(d.server)+'&file='+encodeURIComponent(d.filename)))}">Download</a></div></article>`).join('');}
+  async function load(){error.textContent='';list.innerHTML='<div class="demo-empty">Loading demos…</div>';try{if(!DEMO_API_BASE)throw new Error('The demo API address is not configured yet.');const r=await fetch(api('/api/demos'),{cache:'no-store'});if(!r.ok)throw new Error(`Demo API error: HTTP ${r.status}`);const data=await r.json();datasets={main:data.main||[],secondary:data.secondary||[]};const problems=[data.errors?.main&&`Main server: ${data.errors.main}`,data.errors?.secondary&&`Secondary server: ${data.errors.secondary}`].filter(Boolean);error.textContent=problems.join(' · ');render();}catch(e){list.innerHTML='<div class="demo-empty">Demo archive is temporarily unavailable.</div>';error.textContent=e.message;}}
+  async function showStats(server,id){detail.hidden=false;detail.innerHTML='<div class="demo-empty">Loading match statistics…</div>';try{const r=await fetch(api(`/api/demos/${server}/${encodeURIComponent(id)}/stats`),{cache:'no-store'});const data=await r.json();if(!r.ok)throw new Error(data.error||'Statistics unavailable');if(!data.available||!data.players?.length){detail.innerHTML='<div class="demo-empty">No statistics file found for this match.</div>';return;}const players=data.players;const teamNames=data.teams||[];detail.innerHTML=`<h3>Match #${esc(id)} · Player statistics</h3><div class="demo-meta">${players.length} players · ${teamNames.map(esc).join(' vs ')}</div><div class="demo-table-wrap"><table class="demo-table"><thead><tr><th>PLAYER</th><th>TEAM</th><th>K</th><th>D</th><th>A</th><th>K/D</th><th>DMG</th><th>HS KILLS</th><th>UTILITY DMG</th></tr></thead><tbody>${players.map(p=>`<tr><td><strong>${esc(p.name)}</strong></td><td>${esc(p.team)}</td><td>${p.kills}</td><td>${p.deaths}</td><td>${p.assists}</td><td>${(p.kills/Math.max(1,p.deaths)).toFixed(2)}</td><td>${p.damage}</td><td>${p.headshotKills}</td><td>${p.utilityDamage}</td></tr>`).join('')}</tbody></table></div>`;}catch(e){detail.innerHTML=`<div class="demo-error">${esc(e.message)}</div>`;}}
+  document.querySelectorAll('[data-demo-server]').forEach(btn=>btn.addEventListener('click',()=>{filter=btn.dataset.demoServer;document.querySelectorAll('[data-demo-server]').forEach(x=>x.classList.toggle('active',x===btn));render();}));
+  list.addEventListener('click',e=>{const btn=e.target.closest('[data-stats]');if(!btn)return;const [server,id]=btn.dataset.stats.split(':');showStats(server,id);});
+  load();window.setInterval(load,60000);
+})();
+</script>
+
 </body>
 </html>
