@@ -1,0 +1,21 @@
+{
+  "updatedAt": "2026-12-06T16:38:39.677Z",
+  "main": {
+    "online": true,
+    "busy": false,
+    "players": 0,
+    "maxPlayers": 16,
+    "map": "de_mirage",
+    "updatedAt": "2026-12-06T16:38:39.677Z",
+    "playerEventAt": "2026-12-06T16:21:42.369Z"
+  },
+  "secondary": {
+    "online": true,
+    "busy": false,
+    "players": 10,
+    "maxPlayers": 16,
+    "map": "de_mirage",
+    "updatedAt": "2026-12-06T16:38:39.675Z",
+    "playerEventAt": "2026-12-06T16:30:47.082Z"
+  }
+}
