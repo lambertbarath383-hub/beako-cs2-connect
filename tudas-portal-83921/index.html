@@ -408,18 +408,19 @@ window.khCloudSave=async(progress)=>{
 };
 async function khActivateSession(session){
  const user=session?.user||null;
+ let displayName=user?khProfileName(user.email):"Tanuló";
  if(user){
   try{
    const {data:profile,error}=await khClient.from("profiles").select("*").eq("id",user.id).maybeSingle();
    if(!error&&profile){
     if(profile.progress){data={...data,...profile.progress};localStorage.setItem("kh-progress",JSON.stringify(data))}
-    khDisplayName=profile.display_name||khProfileName(user.email);
-   }else khDisplayName=khProfileName(user.email);
-  }catch(e){khDisplayName=khProfileName(user.email)}
+    displayName=profile.display_name||displayName;
+   }
+  }catch(e){console.warn("A profiladatok betöltése nem sikerült:",e)}
  }
  khShowUser(user);
  if(user){
-  setDisplayName(khDisplayName);
+  setDisplayName(displayName);
   document.getElementById("profileEmailView").textContent=user.email||"";
   document.getElementById("profileAccountEmail").textContent=user.email||"";
   renderStats();
