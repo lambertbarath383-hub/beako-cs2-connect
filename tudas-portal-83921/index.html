@@ -4,31 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101827">
-<title>Alaptudás</title>
+<title>Betöltés</title>
 <style>
 *{box-sizing:border-box}
-html,body{margin:0;min-height:100%;width:100%;background:#101827;color:#edf4fc;font-family:Inter,"Segoe UI",Arial,sans-serif}
-body{min-height:100vh;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#1b3852 0%,#142438 37%,#101827 75%)}
-main{display:flex;flex-direction:column;align-items:center;text-align:center;padding:28px}
-.mark{width:76px;height:76px;border-radius:24px;display:grid;place-items:center;margin-bottom:32px;background:linear-gradient(145deg,#69c6dc,#747de0);box-shadow:0 12px 50px #5daee733;font-size:36px}
-.loader{width:58px;height:58px;border-radius:50%;border:4px solid #ffffff20;border-top-color:#8dd9e7;border-right-color:#8d9ff0;animation:spin 1.15s linear infinite;box-shadow:0 0 28px #72c8df22}
-h1{font-size:clamp(23px,4vw,30px);letter-spacing:.04em;margin:28px 0 8px;font-weight:700}
-p{margin:0;color:#9eafc3;font-size:14px;letter-spacing:.02em}
-.dots{display:flex;gap:7px;margin-top:27px}
-.dots span{width:5px;height:5px;border-radius:50%;background:#82cbdc;animation:pulse 1.3s ease-in-out infinite}
-.dots span:nth-child(2){animation-delay:.18s}.dots span:nth-child(3){animation-delay:.36s}
+html,body{margin:0;width:100%;min-height:100%;background:#101827}
+body{min-height:100vh;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at center,#1b2b40 0%,#101827 72%);font-family:Arial,sans-serif}
+main{display:flex;flex-direction:column;align-items:center;gap:22px}
+.loader{width:54px;height:54px;border:4px solid #ffffff20;border-top-color:#8dd9e7;border-right-color:#8d9ff0;border-radius:50%;animation:spin 1s linear infinite}
+p{margin:0;color:#aab8ca;font-size:14px;letter-spacing:.04em}
 @keyframes spin{to{transform:rotate(360deg)}}
-@keyframes pulse{0%,80%,100%{opacity:.25;transform:scale(.75)}40%{opacity:1;transform:scale(1.15)}}
-@media(prefers-reduced-motion:reduce){.loader,.dots span{animation:none}}
+@media(prefers-reduced-motion:reduce){.loader{animation:none}}
 </style>
 </head>
 <body>
 <main aria-live="polite" aria-label="Betöltés">
-<div class="mark" aria-hidden="true">🌍</div>
 <div class="loader" role="progressbar" aria-label="Betöltés folyamatban"></div>
-<h1>ALAPTUDÁS</h1>
-<p>Az oldal jelenleg pihenő üzemmódban van.</p>
-<div class="dots" aria-hidden="true"><span></span><span></span><span></span></div>
+<p>Betöltés...</p>
 </main>
 </body>
 </html>
