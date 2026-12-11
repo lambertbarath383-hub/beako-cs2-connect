@@ -87,6 +87,53 @@ button{font:inherit;cursor:pointer}
 @media(max-width:1100px){.shell{width:calc(100% - 40px)}.top{grid-template-columns:1fr auto;gap:12px}.mainnav{grid-column:1/-1;grid-row:2;justify-content:flex-start}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:760px){.shell{width:calc(100% - 28px);padding-top:16px}.top{grid-template-columns:1fr;gap:12px}.mainnav{grid-column:auto;grid-row:auto;overflow-x:auto}.profilechip{justify-self:start;flex-wrap:wrap}.hero{grid-template-columns:1fr}.profile-layout{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.profile-form{grid-template-columns:1fr}.profile-metrics{gap:8px}.metric{padding:12px}.welcome,.stats,.section,.quizbox,.profile-side,.profile-main{padding:20px}}
 @media(max-width:430px){.shell{width:calc(100% - 20px)}.grid{grid-template-columns:1fr 1fr;gap:9px}.category{padding:13px;min-height:145px}.answers{grid-template-columns:1fr}.profilechip{gap:6px}.profilechip .level{font-size:11px;padding:5px 7px}.profile-metrics{grid-template-columns:1fr 1fr}.sectionhead{align-items:flex-start;flex-direction:column}}
+
+/* Learning paths and persistent practice */
+.mode-panel{margin-top:20px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:26px;box-shadow:var(--shadow)}
+.breadcrumb{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:var(--muted);font-size:13px;margin-bottom:16px}
+.breadcrumb button{border:0;background:none;color:#315f50;font-weight:700;padding:0}
+.mode-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:20px}
+.mode-card{position:relative;text-align:left;background:#fff;border:1px solid var(--line);border-radius:9px;padding:19px;min-height:190px;color:var(--text);display:flex;flex-direction:column;gap:9px;transition:.15s}
+.mode-card:hover{border-color:#86a58e;background:#fbfdfb}
+.mode-card strong{font-size:16px}
+.mode-card p{margin:0;color:var(--muted);font-size:13px}
+.mode-icon{font-size:27px}
+.mode-meta{margin-top:auto;color:#47735e;font-size:12px;font-weight:700}
+.mode-card.gold,.category.gold{border:2px solid #c99b32;box-shadow:0 0 0 2px #f4e3b2,0 0 18px #d5ae4b55;animation:goldGlow 2.6s ease-in-out infinite}
+@keyframes goldGlow{0%,100%{box-shadow:0 0 0 2px #f4e3b2,0 0 9px #d5ae4b33}50%{box-shadow:0 0 0 3px #f0d47c,0 0 20px #d5ae4b88}}
+.gold-star{position:absolute;right:13px;top:11px;color:#b78619;font-size:22px;text-shadow:0 1px 5px #f4d77e}
+.learning-status{display:flex;gap:12px;flex-wrap:wrap;margin:15px 0;color:var(--muted);font-size:13px}
+.learning-status span{background:#f4f6f3;border:1px solid var(--line);padding:7px 10px;border-radius:7px}
+.lesson-table-wrap{overflow:auto;border:1px solid var(--line);border-radius:8px}
+.lesson-table{width:100%;border-collapse:collapse;min-width:660px}
+.lesson-table th,.lesson-table td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.lesson-table th{background:#f4f7f3;color:#40554a;font-size:12px;position:sticky;top:0}
+.lesson-table td{font-size:13px}
+.lesson-table tr:last-child td{border-bottom:0}
+.lesson-tools{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0}
+.practice-question{font-size:clamp(22px,2.4vw,31px);line-height:1.3;margin:25px 0 18px}
+.practice-answer-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.practice-answer{background:#f7f9f6;border:1px solid #d9e1da;color:var(--text);text-align:left;padding:15px;border-radius:7px;font:inherit;cursor:pointer}
+.practice-answer:hover:not(:disabled){border-color:#789d82;background:#edf4ee}
+.practice-answer:disabled{opacity:.9}
+.practice-answer.correct{border-color:#75a789;background:#e5f1e8}
+.practice-answer.wrong{border-color:#d18b8b;background:#faeded}
+.life{font-size:19px;letter-spacing:3px;color:#b54c4c}
+.type-answer{width:min(100%,560px);padding:14px;border:1px solid #cbd6ce;border-radius:7px;font:inherit}
+.visual-clue{display:flex;align-items:center;gap:20px;padding:18px;background:#f5f8f4;border:1px solid var(--line);border-radius:9px;margin:12px 0}
+.visual-clue .visual-emoji{font-size:58px;line-height:1}
+.drag-options{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
+.drag-option{padding:12px 16px;border:1px solid #cbd6ce;border-radius:7px;background:#f8faf7;cursor:grab;user-select:none}
+.drag-option:active{cursor:grabbing}
+.drop-zone{min-height:70px;border:2px dashed #9bb4a0;border-radius:8px;background:#f7faf6;padding:14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:var(--muted)}
+.drop-zone.over{background:#eaf3eb;border-color:#47735e}
+.drop-zone .drag-option{background:#e7f0e8}
+.practice-feedback{min-height:32px;margin:14px 0;color:var(--muted)}
+.practice-head{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.timer{font-size:21px;font-weight:800;color:#315f50;font-variant-numeric:tabular-nums}
+.mode-complete{padding:22px;background:#fff9e9;border:1px solid #e6cf8c;border-radius:9px;text-align:center}
+@media(max-width:1000px){.mode-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.mode-grid,.practice-answer-grid{grid-template-columns:1fr}.mode-panel{padding:18px}.visual-clue{align-items:flex-start}.practice-head{align-items:flex-start}}
 </style>
 </head>
 <body>
@@ -109,6 +156,29 @@ button{font:inherit;cursor:pointer}
 <section class="section hide" id="categories">
  <div class="sectionhead"><div><h3>Fedezd fel a tudásterületeket</h3><p>Válassz egy témát, és indulhat a gyakorlás.</p></div><span class="toast" id="saveNote">Haladás automatikusan mentve</span></div>
  <div class="grid" id="categoryGrid"></div>
+</section>
+
+<section class="mode-panel hide" id="modeHub">
+ <div class="breadcrumb"><button id="backToSubjects">Tanulási területek</button><span>›</span><strong id="hubSubjectName">Téma</strong></div>
+ <div class="sectionhead"><div><h3 id="hubTitle">Válassz gyakorlási módot</h3><p id="hubDescription">Négyféle módszerrel gyakorolhatod ugyanazt az anyagot.</p></div><span class="toast" id="hubProgress"></span></div>
+ <div class="mode-grid">
+  <button class="mode-card" data-mode="choice"><span class="mode-icon">🔘</span><strong>1. Feleletválasztós</strong><p>Négy lehetőség közül válaszd ki az egyetlen helyes választ.</p><span class="mode-meta" id="meta-choice">Gyakorlás indítása →</span></button>
+  <button class="mode-card" data-mode="typing"><span class="mode-icon">⌨️</span><strong>2. Felidézés és gépelés</strong><p>Más megfogalmazású feladatok és vizuális támpontok. Írd be a választ emlékezetből.</p><span class="mode-meta" id="meta-typing">Gyakorlás indítása →</span></button>
+  <button class="mode-card" data-mode="drag"><span class="mode-icon">↔️</span><strong>3. Húzd a helyére</strong><p>Húzd a helyes választ a mezőbe, majd ellenőrizd a megoldást.</p><span class="mode-meta" id="meta-drag">Gyakorlás indítása →</span></button>
+  <button class="mode-card" data-mode="sprint"><span class="mode-icon">⏱️</span><strong>4. Egyperces kihívás</strong><p>60 másodperc alatt válaszolj minél több kérdésre. A cél a saját rekordod megdöntése.</p><span class="mode-meta" id="meta-sprint">Gyakorlás indítása →</span></button>
+ </div>
+ <div class="lesson-tools"><div><h3 style="margin:0">Tananyag és válaszok</h3><p style="margin:3px 0 0;color:var(--muted);font-size:13px">Bármikor átnézheted az összes elérhető kérdést, a helyes választ és a magyarázatot.</p></div><button class="secondary" id="toggleStudy">Tananyag megnyitása ↓</button></div>
+ <div class="hide" id="studyContent"><div class="lesson-table-wrap"><table class="lesson-table"><thead><tr><th>#</th><th>Kérdés</th><th>Helyes válasz</th><th>Magyarázat</th></tr></thead><tbody id="studyRows"></tbody></table></div></div>
+</section>
+<section class="mode-panel hide" id="practicePanel">
+ <div class="breadcrumb"><button id="backToModes">‹ Gyakorlási módok</button><span>›</span><strong id="practiceModeName">Gyakorlás</strong></div>
+ <div class="practice-head"><div><strong id="practiceSubject"></strong><div class="learning-status"><span id="practiceCount">1 / 5 kérdés</span><span class="life" id="practiceLives">♥ ♥ ♥</span><span id="practiceScore">0 helyes</span></div></div><div class="timer hide" id="sprintTimer">01:00</div></div>
+ <div class="progress"><span id="practiceProgress"></span></div>
+ <div id="practiceQuestion" class="practice-question"></div>
+ <div id="practiceVisual" class="hide"></div>
+ <div id="practiceAnswers"></div>
+ <div id="practiceFeedback" class="practice-feedback" aria-live="polite"></div>
+ <div class="quizactions"><button class="back" id="leavePractice">Kilépés, mentés</button><button class="primary hide" id="checkPractice">Ellenőrzés</button><button class="primary hide" id="continuePractice">Következő →</button></div>
 </section>
 <section class="section hide" id="profileView"><div class="sectionhead"><div><h3>Személyes profil</h3><p>A saját fiókod, eredményeid és tanulási előzményeid egy helyen.</p></div><span class="toast" id="profileSaveNote">Felhőprofil</span></div><div class="profile-layout"><aside class="profile-side"><div class="avatar-large" id="profileAvatar">T</div><h2 id="profileDisplayName">Tanuló</h2><p id="profileEmailView">E-mail-cím</p><div class="level" id="profileLevel">SZINT 1 · Kezdő felfedező</div><div class="progress" style="margin:15px 0 7px"><span id="profileProgress"></span></div><small id="profileNextLevel" style="color:var(--muted)">0 / 100 XP a következő szintig</small></aside><div class="profile-main"><h3>Profiladatok</h3><div class="profile-form"><label>Megjelenített név<input id="displayNameInput" maxlength="32" placeholder="Hogyan szólítsunk?"></label><button class="primary" id="saveProfileBtn">Profil mentése</button><span class="toast" id="profileMessage">A nevedet bármikor megváltoztathatod.</span></div><div class="profile-metrics"><div class="metric"><strong id="profileXp">0</strong><small>Összes XP</small></div><div class="metric"><strong id="profileAnswered">0</strong><small>Megválaszolt kérdés</small></div><div class="metric"><strong id="profileAccuracy">0%</strong><small>Pontosság</small></div></div><h3>Fiók</h3><p id="profileAccountEmail" style="color:var(--muted)"></p><button class="secondary" id="profileLogout">Kijelentkezés</button></div></div></section>
 <section class="quizbox hide" id="quiz">
@@ -207,6 +277,43 @@ $("saveProfileBtn").onclick=async()=>{const name=$("displayNameInput").value.tri
 $("profileLogout").onclick=()=>document.getElementById("authLogout").click();
 renderCategories();renderStats();
 </script>
+
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+let selectedCategory=null,selectedMode=null,runState=null,sprintInterval=null,dragChoice=null;
+const modeNames={choice:"Feleletválasztós",typing:"Felidézés és gépelés",drag:"Húzd a helyére",sprint:"Egyperces kihívás"};
+function learning(){data.learning??={};return data.learning}
+function stateKey(){return selectedCategory.id+"_"+selectedMode}
+function freshState(){return {index:0,lives:3,correct:0,wrong:0,completed:false,failed:false,started:true,order:activeQuestions().map((_,i)=>i),sprintBest:0}}
+function activeQuestions(){return selectedCategory.questions}
+function getState(){const all=learning();all[selectedCategory.id]??={};all[selectedCategory.id][selectedMode]??=freshState();return all[selectedCategory.id][selectedMode]}
+function updateHub(){const all=learning()[selectedCategory.id]||{};let completed=Object.values(all).filter(x=>x.completed).length;$("hubProgress").textContent=completed+" / 4 gyakorlási mód teljesítve";document.querySelectorAll(".mode-card").forEach(card=>{const mode=card.dataset.mode,s=all[mode],meta=$("meta-"+mode);card.classList.toggle("gold",!!(s&&s.completed));let star=card.querySelector(".gold-star");if(s&&s.completed&&!star){star=document.createElement("span");star.className="gold-star";star.textContent="★";card.appendChild(star)}if(s&&s.completed)meta.textContent="★ Arany fokozat megszerezve";else if(s&&s.failed)meta.textContent="3 hiba · Újrakezdés elérhető";else if(s&&s.started)meta.textContent="Folytatás a "+(s.index+1)+". kérdéstől →";else meta.textContent="Gyakorlás indítása →"})}
+function renderCategoriesNew(){$("categoryGrid").innerHTML=bank.map(c=>{const modes=learning()[c.id]||{},gold=Object.values(modes).some(s=>s.completed);return '<button class="category '+(gold?'gold':'')+'" data-id="'+c.id+'"><span class="emoji">'+c.icon+'</span>'+(gold?'<span class="gold-star">★</span>':'')+'<strong>'+c.name+'</strong><small>'+c.desc+'</small><span class="tag">'+c.questions.length+' kérdés · 4 gyakorlási mód →</span></button>'}).join('');document.querySelectorAll(".category").forEach(b=>b.onclick=()=>openHub(b.dataset.id))}
+function openHub(id){selectedCategory=bank.find(c=>c.id===id);$("modeHub").classList.remove("hide");$("practicePanel").classList.add("hide");$("categories").classList.add("hide");$("hubSubjectName").textContent=selectedCategory.icon+" "+selectedCategory.name;$("hubTitle").textContent=selectedCategory.name+" · Válassz gyakorlási módot";$("studyContent").classList.add("hide");$("toggleStudy").textContent="Tananyag megnyitása ↓";$("studyRows").innerHTML=selectedCategory.questions.map((q,i)=>'<tr><td>'+(i+1)+'</td><td>'+q[0]+'</td><td><strong>'+q[1][q[2]]+'</strong></td><td>'+q[3]+'</td></tr>').join("");updateHub();window.scrollTo({top:0,behavior:"smooth"})}
+function showOnly(panel){["homeHero","categories","profileView","quiz","modeHub","practicePanel"].forEach(id=>$(id).classList.toggle("hide",id!==panel));document.querySelectorAll(".navbtn").forEach(b=>b.classList.toggle("active",b.dataset.view==="learn"));window.scrollTo({top:0,behavior:"smooth"})}
+function openMode(mode){selectedMode=mode;let s=getState();if(s.completed){$("practicePanel").classList.remove("hide");showOnly("practicePanel");renderComplete("Ezt a gyakorlási módot már arany fokozattal teljesítetted. A jelvényed megmarad.");return}if(s.failed){s=freshState();learning()[selectedCategory.id][mode]=s;save()}runState=s;showOnly("practicePanel");$("practiceModeName").textContent=modeNames[mode];$("practiceSubject").textContent=selectedCategory.icon+" "+selectedCategory.name;$("sprintTimer").classList.toggle("hide",mode!=="sprint");if(mode==="sprint"&&!s.sprintStartedAt){s.sprintStartedAt=Date.now();s.sprintEndsAt=Date.now()+60000}renderPractice();if(mode==="sprint")startSprintTimer();save()}
+function renderPractice(){if(!runState)return;const q=activeQuestions()[runState.order[runState.index]];if(!q){completeMode();return}$("practiceCount").textContent=(runState.index+1)+" / "+activeQuestions().length+" kérdés";$("practiceLives").textContent="♥ ".repeat(runState.lives)+"♡ ".repeat(3-runState.lives);$("practiceScore").textContent=runState.correct+" helyes · "+runState.wrong+" hiba";$("practiceProgress").style.width=(runState.index/activeQuestions().length*100)+"%";$("practiceQuestion").textContent=selectedMode==="typing"?"Fogalmazd meg a választ emlékezetből: "+q[0]:q[0];$("practiceFeedback").textContent="";$("practiceAnswers").innerHTML="";$("practiceVisual").classList.add("hide");$("checkPractice").classList.add("hide");$("continuePractice").classList.add("hide");if(selectedMode==="choice"||selectedMode==="sprint"){const opts=q[1].map((a,i)=>({a,i})).sort(()=>Math.random()-.5);$("practiceAnswers").innerHTML='<div class="practice-answer-grid">'+opts.map(o=>'<button class="practice-answer" data-answer="'+o.i+'">'+o.a+'</button>').join("")+'</div>';document.querySelectorAll("[data-answer]").forEach(b=>b.onclick=()=>submitPractice(Number(b.dataset.answer)===q[2],q[3],b))}else if(selectedMode==="typing"){const visual=$("practiceVisual");visual.classList.remove("hide");visual.innerHTML='<div class="visual-clue"><span class="visual-emoji">'+selectedCategory.icon+'</span><div><strong>Gondolkodj, majd válaszolj!</strong><div style="color:var(--muted);font-size:13px">A megfogalmazás helyett most a saját tudásodra támaszkodj.</div></div></div>'; $("practiceAnswers").innerHTML='<input class="type-answer" id="typedAnswer" placeholder="Írd be a válaszodat..." autocomplete="off"><button class="primary" id="submitTyped" style="margin-left:8px">Válasz ellenőrzése</button>';$("submitTyped").onclick=()=>{const v=$("typedAnswer").value.trim();if(!v){$("practiceFeedback").textContent="Előbb írd be a válaszodat.";return}const target=normalize(q[1][q[2]]),answer=normalize(v);submitPractice(answer===target||target.includes(answer)&&answer.length>3,q[3])};$("typedAnswer").addEventListener("keydown",e=>{if(e.key==="Enter")$("submitTyped").click()})}else if(selectedMode==="drag"){const opts=q[1].map((a,i)=>({a,i})).sort(()=>Math.random()-.5);$("practiceAnswers").innerHTML='<p style="color:var(--muted)">Húzd a helyes választ az ellenőrző mezőbe:</p><div class="drag-options">'+opts.map(o=>'<div class="drag-option" draggable="true" data-drag="'+o.i+'">'+o.a+'</div>').join("")+'</div><div class="drop-zone" id="dropZone">Húzd ide a választ</div>';$("checkPractice").classList.remove("hide");document.querySelectorAll("[data-drag]").forEach(el=>{el.addEventListener("dragstart",e=>{dragChoice=Number(el.dataset.drag);e.dataTransfer.setData("text/plain",String(dragChoice))})});const zone=$("dropZone");zone.addEventListener("dragover",e=>{e.preventDefault();zone.classList.add("over")});zone.addEventListener("dragleave",()=>zone.classList.remove("over"));zone.addEventListener("drop",e=>{e.preventDefault();zone.classList.remove("over");dragChoice=Number(e.dataTransfer.getData("text/plain"));zone.innerHTML="";const chosen=document.createElement("span");chosen.className="drag-option";chosen.textContent=q[1][dragChoice];zone.appendChild(chosen);zone.dataset.selected=String(dragChoice)})}}
+function normalize(s){return String(s||"").toLocaleLowerCase("hu").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim()}
+function submitPractice(ok,explanation,button){if(!runState||runState.awaiting) return;runState.awaiting=true;if(button){document.querySelectorAll(".practice-answer").forEach(b=>{b.disabled=true;if(Number(b.dataset.answer)===activeQuestions()[runState.order[runState.index]][2])b.classList.add("correct");else if(b===button&&!ok)b.classList.add("wrong")})}if(ok){runState.correct++;$("practiceFeedback").textContent="✓ Helyes! "+explanation}else{runState.wrong++;runState.lives--;$("practiceFeedback").textContent="✕ Nem jó. "+explanation} $("practiceLives").textContent="♥ ".repeat(runState.lives)+"♡ ".repeat(3-runState.lives);$("practiceScore").textContent=runState.correct+" helyes · "+runState.wrong+" hiba";if(runState.lives<=0){runState.failed=true;runState.started=false;save();stopSprintTimer();renderComplete("Elfogyott a három próbálkozás. Ez a gyakorlási mód most elölről indulhat.");return}if(selectedMode==="drag")$("checkPractice").classList.add("hide");$("continuePractice").classList.remove("hide");$("continuePractice").textContent=runState.index===activeQuestions().length-1&&selectedMode!=="sprint"?"Eredmény megtekintése":"Következő →";save()}
+function nextPractice(){if(!runState)return;if(selectedMode==="sprint"){runState.index=(runState.index+1)%activeQuestions().length;runState.awaiting=false;renderPractice();return}if(runState.index<activeQuestions().length-1){runState.index++;runState.awaiting=false;renderPractice()}else completeMode()}
+function completeMode(){if(!runState)return;runState.completed=true;runState.started=false;runState.awaiting=false;runState.completedAt=Date.now();data.xp+=Math.max(20,runState.correct*5);save();stopSprintTimer();renderComplete("Gratulálok! Hibátlanul végigértél. Megszerezted az arany fokozatot! ★")}
+function renderComplete(message){$("practiceProgress").style.width="100%";$("practiceQuestion").innerHTML='<div class="mode-complete"><div style="font-size:42px;color:#b78619">★</div><h2 style="margin:5px 0">Arany fokozat</h2><p>'+message+'</p></div>';$("practiceVisual").classList.add("hide");$("practiceAnswers").innerHTML="";$("practiceFeedback").textContent="";$("checkPractice").classList.add("hide");$("continuePractice").classList.add("hide");$("practiceCount").textContent="Teljesítve";$("practiceLives").textContent="★ ★ ★";updateHub();renderCategoriesNew()}
+function startSprintTimer(){stopSprintTimer();const tick=()=>{const left=Math.max(0,Math.ceil((runState.sprintEndsAt-Date.now())/1000));$("sprintTimer").textContent="00:"+String(left).padStart(2,"0");if(left<=0){stopSprintTimer();runState.completed=true;runState.started=false;runState.sprintBest=Math.max(runState.sprintBest||0,runState.correct);save();renderComplete("Lejárt az egy perc! "+runState.correct+" helyes válasz. Legjobb eredmény: "+runState.sprintBest+".");}};tick();sprintInterval=setInterval(tick,250)}
+function stopSprintTimer(){if(sprintInterval){clearInterval(sprintInterval);sprintInterval=null}}
+$("backToSubjects").onclick=()=>{showOnly("categories");renderCategoriesNew()};
+$("backToModes").onclick=()=>{stopSprintTimer();showOnly("modeHub");updateHub()};
+$("leavePractice").onclick=()=>{if(runState){runState.started=true;runState.awaiting=false;save()}stopSprintTimer();showOnly("modeHub");updateHub()};
+$("checkPractice").onclick=()=>{const zone=$("dropZone"),q=activeQuestions()[runState.order[runState.index]];if(!zone.dataset.selected){$("practiceFeedback").textContent="Előbb húzz egy választ az ellenőrző mezőbe.";return}submitPractice(Number(zone.dataset.selected)===q[2],q[3])};
+$("continuePractice").onclick=nextPractice;
+$("toggleStudy").onclick=()=>{const open=$("studyContent").classList.toggle("hide")===false;$("toggleStudy").textContent=open?"Tananyag bezárása ↑":"Tananyag megnyitása ↓"};
+document.querySelectorAll(".mode-card").forEach(card=>card.addEventListener("click",()=>openMode(card.dataset.mode)));
+const originalShowView=showView;
+showView=function(view){if(view==="learn"){showOnly("categories");renderCategoriesNew();return}if(view==="home"||view==="profile"){stopSprintTimer();if(runState&&runState.started){save()}["modeHub","practicePanel"].forEach(id=>$(id).classList.add("hide"));originalShowView(view);return}originalShowView(view)};
+renderCategoriesNew();
+})();
+</script>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const KH_SUPABASE_URL = "https://mxajfjsrdprmvtgzrsgh.supabase.co";
