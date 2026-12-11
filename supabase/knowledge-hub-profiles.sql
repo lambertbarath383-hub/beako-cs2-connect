@@ -53,3 +53,8 @@ drop trigger if exists on_knowledge_hub_user_created on auth.users;
 create trigger on_knowledge_hub_user_created
   after insert on auth.users
   for each row execute procedure public.handle_new_knowledge_hub_user();
+
+
+-- Explicit Data API privileges for the authenticated client.
+grant usage on schema public to authenticated;
+grant select, insert, update on table public.profiles to authenticated;
