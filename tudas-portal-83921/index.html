@@ -183,6 +183,69 @@ body.auth-locked .top{grid-template-columns:1fr;margin-bottom:28px}
 
 :root{--bg:#171b22;--panel:#222832;--panel2:#2b3340;--line:#3a4655;--text:#e8edf4;--muted:#aab5c4;--accent:#7fa8d8;--mint:#293c54;--gold:#e4b85c;--red:#d47d7d;--shadow:0 3px 14px rgba(0,0,0,.16)}body{background:#171b22;color:#e8edf4}.logo{background:#789bc4;color:#14202d}.profilechip,.profile-side,.profile-main,.welcome,.stats,.section,.quizbox,.mode-panel{background:#222832;color:#e8edf4}.category,.mode-card,.practice-answer,.answer,.metric,.learning-status span,.level,.secondary,.back{background:#2b3340;color:#e8edf4}.primary{background:#789bc4;border-color:#789bc4;color:#101a25}.primary:hover{background:#91b3da}.progress span{background:#789bc4}.avatar-mini,.avatar-large{background:#34465e;color:#a9c8ec}.navbtn:hover,.navbtn.active{background:#2b3543;border-color:#53657c;color:#e6edf7}.eyebrow,.tag,.mode-meta,.breadcrumb button{color:#91b7e5}.category:hover,.mode-card:hover,.practice-answer:hover:not(:disabled),.answer:hover:not(:disabled){background:#354153;border-color:#789bc4}.metric strong,.statrow strong{color:#b4ccec}.login-card{background:linear-gradient(145deg,#242d39,#1c232d)!important;border-color:#3a4655!important}.login-card:before{background:linear-gradient(#9bbbe3,#597da8)}.login-eyebrow{color:#a9c8ec}.login-form input,.profile-form input,.authrow input,.type-answer{background:#171d26;color:#e8edf4;border-color:#465466}.login-message{background:#1b2430;border-color:#3c4a5d;color:#b8c8dc}.lesson-table th{background:#303a49;color:#e8edf4}.lesson-table td{color:#d8e1ed}.autosave-note{color:#aab5c4;font-size:12px}.lesson-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}.lesson-card{position:relative;overflow:hidden;text-align:left;border:1px solid #3c4858;border-radius:12px;background:#242d39;color:#e8edf4;padding:0;display:flex;flex-direction:column;min-width:0;transition:transform .16s,border-color .16s}.lesson-card:hover{transform:translateY(-2px);border-color:#86a9d5}.lesson-card img{display:block;width:100%;height:145px;object-fit:cover;filter:saturate(.78) brightness(.78)}.lesson-card-body{padding:15px;display:flex;flex-direction:column;gap:7px;min-height:145px}.lesson-card h4{margin:0;font-size:16px}.lesson-card p{margin:0;color:#aab5c4;font-size:12px}.lesson-card .lesson-meta{margin-top:auto;color:#a9c8ec;font-size:12px;font-weight:700}.lesson-card.is-gold{border-color:#b99142;box-shadow:inset 0 0 0 1px rgba(228,184,92,.3)}.lesson-card .lesson-star{position:absolute;top:10px;right:10px;background:rgba(22,27,34,.86);color:#f0c66b;border-radius:20px;padding:5px 9px;font-weight:800}@media(max-width:900px){.lesson-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.lesson-grid{grid-template-columns:1fr}.lesson-card img{height:170px}}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+</head>
+<body class="auth-locked">
+<div class="shell">
+<header class="top">
+ <div class="brand"><div class="logo">K</div><div><h1>KNOWLEDGE HUB</h1><small>Játssz. Tanulj. Fejlődj.</small></div></div>
+ <nav class="mainnav"><button class="navbtn active" data-view="home">Áttekintés</button><button class="navbtn" data-view="learn">Tanulás</button><button class="navbtn" data-view="profile">Profilom</button></nav><button class="profilechip" id="openProfile"><span class="avatar-mini" id="avatarMini">T</span><span id="headerName">Tanuló</span><span class="level">SZINT <b id="level">1</b></span><span class="level"><b id="xp">0</b> XP</span></button>
+</header>
+<main>
+<section class="section login-card" id="accountPanel"><div class="login-brandmark">K</div><div class="login-copy"><span class="login-eyebrow">KNOWLEDGE HUB Fiók</span><h2 id="accountTitle">Jelentkezz be a folytatáshoz</h2><p id="accountDescription">Lépj be az e-mail-címeddel, és folytasd ott, ahol legutóbb abbahagytad. A haladásod a saját fiókodhoz kapcsolódik.</p></div><div id="authLoggedOut" class="login-form"><label for="authEmail">E-mail-cím</label><input id="authEmail" type="email" placeholder="pelda@email.com" autocomplete="email"><button class="primary" id="authSend"><span>Belépési link küldése</span><span aria-hidden="true">→</span></button><p class="login-hint">E-mailben küldünk egy biztonságos belépési hivatkozást. Jelszóra nincs szükség.</p><div id="authMessage" class="login-message" role="status" aria-live="polite">A tanulási felület csak bejelentkezés után érhető el.</div></div><div id="authLoggedIn" class="login-success hide"><div class="login-success-icon">✓</div><div><strong id="profileName">Bejelentkezve</strong><p id="profileEmail"></p></div></div></section>
+<section class="hero hide" id="homeHero">
+ <div class="welcome"><div class="eyebrow">A kíváncsiságod a szupererőd</div><h2>Minden nap tanulhatsz valami újat.</h2><p>Fedezz fel tudományokat, teszteld magad rövid játékokkal, és építs valódi tudást kérdésről kérdésre.</p><button class="primary" id="randomBtn">▶ Véletlenszerű kihívás</button></div>
+ <div class="stats">
+  <div class="statrow"><span>Összesített fejlődés</span><strong id="percent">0%</strong></div><div class="progress"><span id="progressBar"></span></div>
+  <div class="statrow"><span>Megválaszolt kérdések</span><strong id="answered">0</strong></div>
+  <div class="statrow"><span>Helyes válaszok</span><strong id="correctCount">0</strong></div>
+  <div class="statrow"><span>Mai tanulás</span><strong id="today">0 kérdés</strong></div>
+ </div>
+</section>
+<section class="section hide" id="categories">
+ <div class="sectionhead"><div><h3>Fedezd fel a tudásterületeket</h3><p>Válassz egy témát, és indulhat a gyakorlás.</p></div><span class="toast" id="saveNote">Haladás automatikusan mentve</span></div>
+ <div class="grid" id="categoryGrid"></div>
+</section>
+
+<section class="mode-panel hide" id="lessonPanel"><div class="breadcrumb"><button id="backFromLessons">‹ Tudásterületek</button><span>›</span><strong id="lessonSubjectName">Tananyagok</strong></div><div class="sectionhead"><div><h3 id="lessonHeading">Válassz egy tananyagot</h3><p>A kisebb egységeket külön is megtanulhatod, mindegyikhez saját aranycsillag tartozik.</p></div><span class="toast" id="lessonProgress"></span></div><div class="lesson-grid" id="lessonGrid"></div></section>
+<section class="mode-panel hide" id="modeHub">
+ <div class="breadcrumb"><button id="backToSubjects">‹ Tananyagok</button><span>›</span><strong id="hubSubjectName">Téma</strong></div>
+ <div class="sectionhead"><div><h3 id="hubTitle">Válassz gyakorlási módot</h3><p id="hubDescription">Négyféle módszerrel gyakorolhatod ugyanazt az anyagot.</p></div><span class="toast" id="hubProgress"></span></div>
+ <div class="mode-grid">
+  <button class="mode-card" data-mode="choice"><span class="mode-icon">🔘</span><strong>1. Feleletválasztós</strong><p>Négy lehetőség közül válaszd ki az egyetlen helyes választ.</p><span class="mode-meta" id="meta-choice">Gyakorlás indítása →</span></button>
+  <button class="mode-card" data-mode="typing"><span class="mode-icon">⌨️</span><strong>2. Gépelős felidézés</strong><p>Vizuális támpont mellett idézd fel és gépeld be a helyes választ.</p><span class="mode-meta" id="meta-typing">Gyakorlás indítása →</span></button>
+  <button class="mode-card" data-mode="drag"><span class="mode-icon">↔️</span><strong>3. Húzd a helyére</strong><p>Húzd a helyes választ a mezőbe, majd ellenőrizd a megoldást.</p><span class="mode-meta" id="meta-drag">Gyakorlás indítása →</span></button>
+  <button class="mode-card" data-mode="sprint"><span class="mode-icon">⏱️</span><strong>4. Egyperces kihívás</strong><p>60 másodperc alatt válaszolj minél több kérdésre. A cél a saját rekordod megdöntése.</p><span class="mode-meta" id="meta-sprint">Gyakorlás indítása →</span></button>
+ </div>
+ <div class="lesson-tools"><div><h3 style="margin:0">Tananyag és válaszok</h3><p style="margin:3px 0 0;color:var(--muted);font-size:13px">A teljes tananyag külön oldalon érhető el.</p></div><button class="secondary" id="openStudy">Tananyag áttekintése →</button></div>
+</section>
+<section class="mode-panel hide" id="studyPanel">
+ <div class="breadcrumb"><button id="backFromStudy">‹ Vissza a témához</button><span>›</span><strong>Tananyag áttekintése</strong></div>
+ <div class="sectionhead"><div><h3 id="studyTitle">Tananyag</h3><p>A kérdések, helyes válaszok és rövid magyarázatok egy helyen.</p></div></div>
+ <div class="lesson-table-wrap"><table class="lesson-table"><thead><tr><th>#</th><th>Kérdés</th><th>Helyes válasz</th><th>Magyarázat</th></tr></thead><tbody id="studyRows"></tbody></table></div>
+</section>
+<section class="mode-panel hide" id="practicePanel">
+ <div class="breadcrumb"><button id="backToModes">‹ Gyakorlási módok</button><span>›</span><strong id="practiceModeName">Gyakorlás</strong></div>
+ <div class="practice-head"><div><strong id="practiceSubject"></strong><div class="learning-status"><span id="practiceCount">1 / 5 kérdés</span><span class="life" id="practiceLives">♥ ♥ ♥</span><span id="practiceScore">0 helyes</span></div></div><div class="timer hide" id="sprintTimer">01:00</div></div>
+ <div class="progress"><span id="practiceProgress"></span></div>
+ <div id="practiceQuestion" class="practice-question"></div>
+ <div id="practiceVisual" class="hide"></div>
+ <div id="practiceAnswers"></div>
+ <div id="practiceFeedback" class="practice-feedback" aria-live="polite"></div>
+ <div class="quizactions"><span class="autosave-note">Haladás automatikusan mentve</span><button class="primary hide" id="checkPractice">Ellenőrzés</button><button class="primary hide" id="continuePractice">Következő →</button></div>
+</section>
+<section class="section hide" id="profileView"><div class="sectionhead"><div><h3>Személyes profil</h3><p>A saját fiókod, eredményeid és tanulási előzményeid egy helyen.</p></div><span class="toast" id="profileSaveNote">Felhőprofil</span></div><div class="profile-layout"><aside class="profile-side"><div class="avatar-large" id="profileAvatar">T</div><h2 id="profileDisplayName">Tanuló</h2><p id="profileEmailView">E-mail-cím</p><div class="level" id="profileLevel">SZINT 1 · Kezdő felfedező</div><div class="progress" style="margin:15px 0 7px"><span id="profileProgress"></span></div><small id="profileNextLevel" style="color:var(--muted)">0 / 100 XP a következő szintig</small></aside><div class="profile-main"><h3>Profiladatok</h3><div class="profile-form"><label>Megjelenített név<input id="displayNameInput" maxlength="32" placeholder="Hogyan szólítsunk?"></label><span class="toast" id="profileMessage">A nevedet bármikor megváltoztathatod.</span></div><div class="profile-metrics"><div class="metric"><strong id="profileXp">0</strong><small>Összes XP</small></div><div class="metric"><strong id="profileAnswered">0</strong><small>Megválaszolt kérdés</small></div><div class="metric"><strong id="profileAccuracy">0%</strong><small>Pontosság</small></div></div><h3>Fiók</h3><p id="profileAccountEmail" style="color:var(--muted)"></p></div></div></section>
+<section class="quizbox hide" id="quiz">
+ <div class="quiztop"><span id="quizCategory">Tudáspróba</span><span id="questionCount">1 / 5</span></div>
+ <div class="progress"><span id="quizProgress"></span></div>
+ <h2 class="question" id="question">Kérdés</h2>
+ <div class="answers" id="answers"></div>
+ <div class="feedback" id="feedback" aria-live="polite"></div>
+ <div class="quizactions"><button class="back" id="backBtn">← Vissza</button><button class="primary hide" id="nextBtn">Következő →</button></div>
+</section>
+</main>
+<div class="footer">KNOWLEDGE HUB · A tudás nem verseny, hanem felfedezés.</div>
+</div>
 <script>
 const bank = [
 {id:'geo',name:'Földrajz',icon:'🌍',desc:'Országok, fővárosok, kontinensek',questions:[
@@ -274,68 +337,6 @@ let profileSaveTimer=null;async function autoSaveProfile(){const name=$("display
 
 renderCategories();renderStats();
 </script>
-</head>
-<body class="auth-locked">
-<div class="shell">
-<header class="top">
- <div class="brand"><div class="logo">K</div><div><h1>KNOWLEDGE HUB</h1><small>Játssz. Tanulj. Fejlődj.</small></div></div>
- <nav class="mainnav"><button class="navbtn active" data-view="home">Áttekintés</button><button class="navbtn" data-view="learn">Tanulás</button><button class="navbtn" data-view="profile">Profilom</button></nav><button class="profilechip" id="openProfile"><span class="avatar-mini" id="avatarMini">T</span><span id="headerName">Tanuló</span><span class="level">SZINT <b id="level">1</b></span><span class="level"><b id="xp">0</b> XP</span></button>
-</header>
-<main>
-<section class="section login-card" id="accountPanel"><div class="login-brandmark">K</div><div class="login-copy"><span class="login-eyebrow">KNOWLEDGE HUB Fiók</span><h2 id="accountTitle">Jelentkezz be a folytatáshoz</h2><p id="accountDescription">Lépj be az e-mail-címeddel, és folytasd ott, ahol legutóbb abbahagytad. A haladásod a saját fiókodhoz kapcsolódik.</p></div><div id="authLoggedOut" class="login-form"><label for="authEmail">E-mail-cím</label><input id="authEmail" type="email" placeholder="pelda@email.com" autocomplete="email"><button class="primary" id="authSend"><span>Belépési link küldése</span><span aria-hidden="true">→</span></button><p class="login-hint">E-mailben küldünk egy biztonságos belépési hivatkozást. Jelszóra nincs szükség.</p><div id="authMessage" class="login-message" role="status" aria-live="polite">A tanulási felület csak bejelentkezés után érhető el.</div></div><div id="authLoggedIn" class="login-success hide"><div class="login-success-icon">✓</div><div><strong id="profileName">Bejelentkezve</strong><p id="profileEmail"></p></div></div></section>
-<section class="hero hide" id="homeHero">
- <div class="welcome"><div class="eyebrow">A kíváncsiságod a szupererőd</div><h2>Minden nap tanulhatsz valami újat.</h2><p>Fedezz fel tudományokat, teszteld magad rövid játékokkal, és építs valódi tudást kérdésről kérdésre.</p><button class="primary" id="randomBtn">▶ Véletlenszerű kihívás</button></div>
- <div class="stats">
-  <div class="statrow"><span>Összesített fejlődés</span><strong id="percent">0%</strong></div><div class="progress"><span id="progressBar"></span></div>
-  <div class="statrow"><span>Megválaszolt kérdések</span><strong id="answered">0</strong></div>
-  <div class="statrow"><span>Helyes válaszok</span><strong id="correctCount">0</strong></div>
-  <div class="statrow"><span>Mai tanulás</span><strong id="today">0 kérdés</strong></div>
- </div>
-</section>
-<section class="section hide" id="categories">
- <div class="sectionhead"><div><h3>Fedezd fel a tudásterületeket</h3><p>Válassz egy témát, és indulhat a gyakorlás.</p></div><span class="toast" id="saveNote">Haladás automatikusan mentve</span></div>
- <div class="grid" id="categoryGrid"></div>
-</section>
-
-<section class="mode-panel hide" id="lessonPanel"><div class="breadcrumb"><button id="backFromLessons">‹ Tudásterületek</button><span>›</span><strong id="lessonSubjectName">Tananyagok</strong></div><div class="sectionhead"><div><h3 id="lessonHeading">Válassz egy tananyagot</h3><p>A kisebb egységeket külön is megtanulhatod, mindegyikhez saját aranycsillag tartozik.</p></div><span class="toast" id="lessonProgress"></span></div><div class="lesson-grid" id="lessonGrid"></div></section>
-<section class="mode-panel hide" id="modeHub">
- <div class="breadcrumb"><button id="backToSubjects">‹ Tananyagok</button><span>›</span><strong id="hubSubjectName">Téma</strong></div>
- <div class="sectionhead"><div><h3 id="hubTitle">Válassz gyakorlási módot</h3><p id="hubDescription">Négyféle módszerrel gyakorolhatod ugyanazt az anyagot.</p></div><span class="toast" id="hubProgress"></span></div>
- <div class="mode-grid">
-  <button class="mode-card" data-mode="choice"><span class="mode-icon">🔘</span><strong>1. Feleletválasztós</strong><p>Négy lehetőség közül válaszd ki az egyetlen helyes választ.</p><span class="mode-meta" id="meta-choice">Gyakorlás indítása →</span></button>
-  <button class="mode-card" data-mode="typing"><span class="mode-icon">⌨️</span><strong>2. Gépelős felidézés</strong><p>Vizuális támpont mellett idézd fel és gépeld be a helyes választ.</p><span class="mode-meta" id="meta-typing">Gyakorlás indítása →</span></button>
-  <button class="mode-card" data-mode="drag"><span class="mode-icon">↔️</span><strong>3. Húzd a helyére</strong><p>Húzd a helyes választ a mezőbe, majd ellenőrizd a megoldást.</p><span class="mode-meta" id="meta-drag">Gyakorlás indítása →</span></button>
-  <button class="mode-card" data-mode="sprint"><span class="mode-icon">⏱️</span><strong>4. Egyperces kihívás</strong><p>60 másodperc alatt válaszolj minél több kérdésre. A cél a saját rekordod megdöntése.</p><span class="mode-meta" id="meta-sprint">Gyakorlás indítása →</span></button>
- </div>
- <div class="lesson-tools"><div><h3 style="margin:0">Tananyag és válaszok</h3><p style="margin:3px 0 0;color:var(--muted);font-size:13px">A teljes tananyag külön oldalon érhető el.</p></div><button class="secondary" id="openStudy">Tananyag áttekintése →</button></div>
-</section>
-<section class="mode-panel hide" id="studyPanel">
- <div class="breadcrumb"><button id="backFromStudy">‹ Vissza a témához</button><span>›</span><strong>Tananyag áttekintése</strong></div>
- <div class="sectionhead"><div><h3 id="studyTitle">Tananyag</h3><p>A kérdések, helyes válaszok és rövid magyarázatok egy helyen.</p></div></div>
- <div class="lesson-table-wrap"><table class="lesson-table"><thead><tr><th>#</th><th>Kérdés</th><th>Helyes válasz</th><th>Magyarázat</th></tr></thead><tbody id="studyRows"></tbody></table></div>
-</section>
-<section class="mode-panel hide" id="practicePanel">
- <div class="breadcrumb"><button id="backToModes">‹ Gyakorlási módok</button><span>›</span><strong id="practiceModeName">Gyakorlás</strong></div>
- <div class="practice-head"><div><strong id="practiceSubject"></strong><div class="learning-status"><span id="practiceCount">1 / 5 kérdés</span><span class="life" id="practiceLives">♥ ♥ ♥</span><span id="practiceScore">0 helyes</span></div></div><div class="timer hide" id="sprintTimer">01:00</div></div>
- <div class="progress"><span id="practiceProgress"></span></div>
- <div id="practiceQuestion" class="practice-question"></div>
- <div id="practiceVisual" class="hide"></div>
- <div id="practiceAnswers"></div>
- <div id="practiceFeedback" class="practice-feedback" aria-live="polite"></div>
- <div class="quizactions"><span class="autosave-note">Haladás automatikusan mentve</span><button class="primary hide" id="checkPractice">Ellenőrzés</button><button class="primary hide" id="continuePractice">Következő →</button></div>
-</section>
-<section class="section hide" id="profileView"><div class="sectionhead"><div><h3>Személyes profil</h3><p>A saját fiókod, eredményeid és tanulási előzményeid egy helyen.</p></div><span class="toast" id="profileSaveNote">Felhőprofil</span></div><div class="profile-layout"><aside class="profile-side"><div class="avatar-large" id="profileAvatar">T</div><h2 id="profileDisplayName">Tanuló</h2><p id="profileEmailView">E-mail-cím</p><div class="level" id="profileLevel">SZINT 1 · Kezdő felfedező</div><div class="progress" style="margin:15px 0 7px"><span id="profileProgress"></span></div><small id="profileNextLevel" style="color:var(--muted)">0 / 100 XP a következő szintig</small></aside><div class="profile-main"><h3>Profiladatok</h3><div class="profile-form"><label>Megjelenített név<input id="displayNameInput" maxlength="32" placeholder="Hogyan szólítsunk?"></label><span class="toast" id="profileMessage">A nevedet bármikor megváltoztathatod.</span></div><div class="profile-metrics"><div class="metric"><strong id="profileXp">0</strong><small>Összes XP</small></div><div class="metric"><strong id="profileAnswered">0</strong><small>Megválaszolt kérdés</small></div><div class="metric"><strong id="profileAccuracy">0%</strong><small>Pontosság</small></div></div><h3>Fiók</h3><p id="profileAccountEmail" style="color:var(--muted)"></p></div></div></section>
-<section class="quizbox hide" id="quiz">
- <div class="quiztop"><span id="quizCategory">Tudáspróba</span><span id="questionCount">1 / 5</span></div>
- <div class="progress"><span id="quizProgress"></span></div>
- <h2 class="question" id="question">Kérdés</h2>
- <div class="answers" id="answers"></div>
- <div class="feedback" id="feedback" aria-live="polite"></div>
- <div class="quizactions"><button class="back" id="backBtn">← Vissza</button><button class="primary hide" id="nextBtn">Következő →</button></div>
-</section>
-</main>
-<div class="footer">KNOWLEDGE HUB · A tudás nem verseny, hanem felfedezés.</div>
-</div>
 <script>
 (function(){
 const $=id=>document.getElementById(id);
