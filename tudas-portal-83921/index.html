@@ -385,6 +385,21 @@ function renderLessons(){
  }
  renderHistoryCards(selectedCategory.lessons);
 }
+function openHub(id){
+ if(!khUser){showView("home");return}
+ selectedCategory=bank.find(c=>c.id===id)||null;
+ selectedLesson=null;
+ selectedEra=null;
+ selectedMode=null;
+ runState=null;
+ if(!selectedCategory)return;
+ $("lessonSubjectName").textContent=selectedCategory.icon+" "+selectedCategory.name;
+ $("lessonHeading").textContent=selectedCategory.name+" · Válassz tananyagot";
+ $("lessonProgress").textContent=(selectedCategory.lessons||[]).length+" tananyag";
+ $("backFromLessons").textContent="‹ Tudásterületek";
+ renderLessons();
+ showOnly("lessonPanel");
+}
 function openEra(id){
  if(!selectedCategory||selectedCategory.id!=="history")return;
  const era=selectedCategory.lessons.find(e=>e.id===id);
