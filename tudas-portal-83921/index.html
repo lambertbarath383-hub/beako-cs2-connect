@@ -362,7 +362,7 @@ function renderCategoriesNew(){
  grid.innerHTML=bank.map(c=>{
   const lessons=Array.isArray(c.lessons)?c.lessons:[];
   const total=c.id==="history"
-   ?(Array.isArray(c.questions)?c.questions.length:lessons.reduce((n,era)=>n+(era.lessons||[]).reduce((a,l)=>a+(Array.isArray(l.questions)?l.questions.length:0),0),0))
+   ?lessons.reduce((n,era)=>n+(era.lessons||[]).reduce((a,l)=>a+(Array.isArray(l.questions)?l.questions.length:0),0),0)
    :lessons.reduce((n,l)=>n+(Array.isArray(l.questions)?l.questions.length:0),0);
   const gold=lessons.filter(item=>{
    const children=Array.isArray(item.lessons)?item.lessons:[item];
@@ -378,7 +378,8 @@ function renderHistoryCards(items){
   const modes=(learning()[selectedCategory.id]||{})[item.id]||{};
   const gold=Object.values(modes).some(x=>x&&x.completed);
   const count=Array.isArray(item.sections)?item.sections.length:0;
-  return '<button type="button" class="lesson-card '+(gold?'is-gold':'')+'" data-lesson="'+item.id+'" aria-label="'+item.name+' tananyag megnyitása"><img src="'+(item.image||'')+'" alt="'+item.name+'" loading="lazy" decoding="async" onerror="this.hidden=true;this.parentElement.classList.add(\'image-missing\')">'+(gold?'<span class="lesson-star">★ Arany</span>':'')+'<div class="lesson-card-body"><h4>'+item.name+'</h4><p>'+item.desc+'</p><span class="lesson-meta">'+count+' fejezet · Tananyag megnyitása →</span></div></button>';
+  const questionCount=Array.isArray(item.questions)?item.questions.length:0;
+  return '<button type="button" class="lesson-card '+(gold?'is-gold':'')+'" data-lesson="'+item.id+'" aria-label="'+item.name+' tananyag megnyitása"><img src="'+(item.image||'')+'" alt="'+item.name+'" loading="lazy" decoding="async" onerror="this.hidden=true;this.parentElement.classList.add(\'image-missing\')">'+(gold?'<span class="lesson-star">★ Arany</span>':'')+'<div class="lesson-card-body"><h4>'+item.name+'</h4><p>'+item.desc+'</p><span class="lesson-meta">'+count+' fejezet · '+questionCount+' saját kérdés · Tananyag megnyitása →</span></div></button>';
  }).join('');
 }
 function renderLessons(){
@@ -438,11 +439,7 @@ if(lessonGrid&&!lessonGrid.dataset.navigationBound){
 function openLesson(id){const source=selectedEra&&Array.isArray(selectedEra.lessons)?selectedEra.lessons:selectedCategory?.lessons;selectedLesson=source?.find(l=>l.id===id);if(!selectedLesson)return;
  selectedLesson.sections=Array.isArray(selectedLesson.sections)?selectedLesson.sections:[];
  selectedLesson.questions=Array.isArray(selectedLesson.questions)?selectedLesson.questions:[];
- // Keep every lesson usable while its dedicated question bank is being completed.
- if(!selectedLesson.questions.length&&selectedCategory.id==="history"&&Array.isArray(selectedCategory.questions)){
-  selectedLesson.questions=selectedCategory.questions.slice();
- }
- // Non-history lesson templates carry questions but may not yet have prose sections.
+ // Each history lesson uses only its own dedicated question bank.\n // Non-history lesson templates carry questions but may not yet have prose sections.
  if(!selectedLesson.sections.length&&selectedLesson.questions.length){
   selectedLesson.sections=selectedLesson.questions.map((q,i)=>({heading:"Alapfogalom "+(i+1)+": "+q[0],body:q[3]+" Gondold végig, hogyan kapcsolódik ez a kérdés a(z) "+selectedLesson.name+" témájához. A válaszlehetőségek közül próbáld először önállóan felidézni a helyes választ, majd ellenőrizd a magyarázatot."}));
  }
