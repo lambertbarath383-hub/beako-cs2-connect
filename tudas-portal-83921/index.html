@@ -7,25 +7,25 @@
 <meta name="robots" content="noindex,nofollow">
 <title>KNOWLEDGE HUB | Tudásjáték</title>
 <style>
-:root{--bg:#e5ebe6;--panel:#eaf0eb;--panel2:#e1e9e2;--line:#cbd7ce;--text:#202b27;--muted:#627168;--accent:#315f50;--mint:#dcebe3;--gold:#8a6728;--red:#a94444;--shadow:0 2px 8px rgba(27,48,37,.045)}
+:root{--bg:#151d1a;--panel:#202b26;--panel2:#26342d;--line:#3a4a40;--text:#e2ebe4;--muted:#a5b3a9;--accent:#78a88a;--mint:#294437;--gold:#d4ad58;--red:#d47d7d;--shadow:0 2px 8px rgba(27,48,37,.045)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 "Segoe UI",Arial,sans-serif;min-height:100vh}
 button{font:inherit;cursor:pointer}
 .shell{width:min(1240px,calc(100% - 48px));max-width:none;margin:0 auto;padding:20px 0 42px}
 .top{display:grid;grid-template-columns:minmax(220px,1fr) auto auto;align-items:center;gap:28px;margin-bottom:26px;padding:0 0 18px;border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:12px;min-width:0}
-.logo{width:42px;height:42px;border-radius:8px;background:#315f50;display:grid;place-items:center;color:#fff;font-size:22px;font-weight:800}
-.brand h1{font-size:19px;letter-spacing:1.2px;margin:0;color:#263a31}
+.logo{width:42px;height:42px;border-radius:8px;background:#78a88a;display:grid;place-items:center;color:#202b26;font-size:22px;font-weight:800}
+.brand h1{font-size:19px;letter-spacing:1.2px;margin:0;color:#e2ebe4}
 .brand small{color:var(--muted);display:block;font-size:12px}
 .mainnav{display:flex;align-items:center;gap:5px}
 .navbtn{border:1px solid transparent;background:transparent;color:var(--muted);padding:10px 16px;border-radius:7px;font-weight:650}
-.navbtn:hover,.navbtn.active{background:#e7eee8;border-color:#d4dfd6;color:#244b3d}
-.profilechip{display:flex;align-items:center;gap:9px;border:1px solid var(--line);background:#fff;color:var(--text);border-radius:8px;padding:6px 10px;font-weight:650;white-space:nowrap;max-width:100%}
-.avatar-mini,.avatar-large{display:grid;place-items:center;border-radius:50%;background:#dcebe3;color:#315f50;font-weight:800;flex-shrink:0}
+.navbtn:hover,.navbtn.active{background:#e7eee8;border-color:#d4dfd6;color:#a3c9ad}
+.profilechip{display:flex;align-items:center;gap:9px;border:1px solid var(--line);background:#202b26;color:var(--text);border-radius:8px;padding:6px 10px;font-weight:650;white-space:nowrap;max-width:100%}
+.avatar-mini,.avatar-large{display:grid;place-items:center;border-radius:50%;background:#294437;color:#78a88a;font-weight:800;flex-shrink:0}
 .avatar-mini{width:32px;height:32px}
 .avatar-large{width:84px;height:84px;font-size:29px;margin:0 auto}
-.level{background:#f4f6f3;border:1px solid var(--line);border-radius:7px;padding:6px 10px;font-size:12px;color:#42534a;white-space:nowrap}
-.level b{color:#315f50}
+.level{background:#29362f;border:1px solid var(--line);border-radius:7px;padding:6px 10px;font-size:12px;color:#42534a;white-space:nowrap}
+.level b{color:#78a88a}
 .profile-layout{display:grid;grid-template-columns:minmax(270px,330px) minmax(0,1fr);gap:22px;align-items:start}
 .profile-side,.profile-main{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:26px;box-shadow:var(--shadow);min-width:0}
 .profile-side{text-align:center}
@@ -34,106 +34,127 @@ button{font:inherit;cursor:pointer}
 .profile-side .level{display:inline-block;max-width:100%;white-space:normal}
 .profile-form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 14px;align-items:end}
 .profile-form label{color:var(--muted);font-size:13px;min-width:0}
-.profile-form input{display:block;width:100%;margin-top:6px;background:#fff;border:1px solid #cbd6ce;border-radius:7px;padding:11px 12px;color:var(--text);font:inherit}
+.profile-form input{display:block;width:100%;margin-top:6px;background:#202b26;border:1px solid #526258;border-radius:7px;padding:11px 12px;color:var(--text);font:inherit}
 .profile-form input:focus,.authrow input:focus{outline:2px solid #b8d2c2;outline-offset:1px}
 .profile-form .toast{grid-column:1/-1}
 .profile-main h3{margin:0 0 12px;font-size:18px}
 .profile-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:24px 0}
-.metric{background:#f7f9f6;border:1px solid var(--line);border-radius:8px;padding:18px;min-width:0}
-.metric strong{display:block;font-size:27px;color:#315f50;overflow-wrap:anywhere}
+.metric{background:#26342d;border:1px solid var(--line);border-radius:8px;padding:18px;min-width:0}
+.metric strong{display:block;font-size:27px;color:#78a88a;overflow-wrap:anywhere}
 .metric small{color:var(--muted)}
 .hero{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,.8fr);gap:20px;margin-bottom:22px}
 .welcome,.stats,.section,.quizbox{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:23px;box-shadow:var(--shadow);min-width:0}
-.eyebrow{color:#47735e;font-size:11px;font-weight:750;letter-spacing:1.4px;text-transform:uppercase}
-.welcome h2{font-size:clamp(29px,3vw,42px);line-height:1.15;margin:10px 0;color:#25382e}
+.eyebrow{color:#8db99a;font-size:11px;font-weight:750;letter-spacing:1.4px;text-transform:uppercase}
+.welcome h2{font-size:clamp(29px,3vw,42px);line-height:1.15;margin:10px 0;color:#e2ebe4}
 .welcome p{color:var(--muted);max-width:650px;margin:0 0 20px}
 .primary,.secondary,.answer,.back{border-radius:7px;padding:11px 16px;font-weight:650;transition:background .15s,border-color .15s}
-.primary{background:#315f50;border:1px solid #315f50;color:#fff}
-.primary:hover{background:#244b3d}
-.secondary,.back{background:#f4f6f3;color:#33463c;border:1px solid #d5ded6}
-.secondary:hover,.back:hover{background:#e9efea}
+.primary{background:#78a88a;border:1px solid #78a88a;color:#202b26}
+.primary:hover{background:#a3c9ad}
+.secondary,.back{background:#29362f;color:#dce7de;border:1px solid #435449}
+.secondary:hover,.back:hover{background:#303f36}
 .stats{display:flex;flex-direction:column;justify-content:center;gap:16px}
 .statrow{display:flex;justify-content:space-between;align-items:center;gap:14px;color:var(--muted);font-size:13px}
 .statrow strong{color:var(--text);font-size:19px;white-space:nowrap}
-.progress{height:9px;border-radius:10px;background:#e8ede8;overflow:hidden}
-.progress span{height:100%;display:block;background:#6c9a7e;border-radius:10px;width:0;transition:width .3s}
+.progress{height:9px;border-radius:10px;background:#34443a;overflow:hidden}
+.progress span{height:100%;display:block;background:#78a88a;border-radius:10px;width:0;transition:width .3s}
 .section{margin-top:20px}
 .sectionhead{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:20px}
-.section h3{margin:0;font-size:21px;color:#263a31}
+.section h3{margin:0;font-size:21px;color:#e2ebe4}
 .sectionhead p{margin:3px 0 0;color:var(--muted);font-size:13px}
 .grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
-.category{background:#edf2ed;border:1px solid var(--line);border-radius:9px;padding:19px;text-align:left;color:var(--text);min-height:158px;display:flex;flex-direction:column;gap:8px;transition:border-color .15s,background .15s;min-width:0}
-.category:hover{border-color:#91ad99;background:#e4ece5}
+.category{background:#26342d;border:1px solid var(--line);border-radius:9px;padding:19px;text-align:left;color:var(--text);min-height:158px;display:flex;flex-direction:column;gap:8px;transition:border-color .15s,background .15s;min-width:0}
+.category:hover{border-color:#91ad99;background:#304238}
 .emoji{font-size:25px}
 .category strong{font-size:15px}
 .category small{color:var(--muted);font-size:12px}
-.tag{margin-top:auto;color:#47735e;font-size:11px;font-weight:700}
+.tag{margin-top:auto;color:#8db99a;font-size:11px;font-weight:700}
 .quizbox{display:none;margin-top:20px}
 .quiztop{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--muted);font-size:13px}
 .question{font-size:clamp(22px,2.4vw,30px);line-height:1.3;margin:24px 0}
 .answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.answer{background:#f7f9f6;border:1px solid #d9e1da;color:var(--text);text-align:left;padding:15px;min-width:0}
-.answer:hover:not(:disabled){border-color:#789d82;background:#edf4ee}
+.answer{background:#26342d;border:1px solid #435449;color:var(--text);text-align:left;padding:15px;min-width:0}
+.answer:hover:not(:disabled){border-color:#789d82;background:#34483a}
 .answer:disabled{cursor:default;opacity:.9}
-.answer.correct{border-color:#75a789;background:#e5f1e8}
-.answer.wrong{border-color:#d18b8b;background:#faeded}
+.answer.correct{border-color:#75a789;background:#294c37}
+.answer.wrong{border-color:#d18b8b;background:#4a3030}
 .feedback{min-height:28px;margin:14px 0;color:var(--muted)}
 .quizactions{display:flex;justify-content:space-between;gap:10px;align-items:center}
 .hide{display:none!important}
-.footer{text-align:center;color:#7a877f;font-size:12px;margin-top:26px}
+.footer{text-align:center;color:#8e9c92;font-size:12px;margin-top:26px}
 .toast{color:var(--gold);font-size:12px}
 .authrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.authrow input{min-width:220px;flex:1;background:#fff;border:1px solid #cbd6ce;border-radius:7px;padding:12px;color:var(--text)}
+.authrow input{min-width:220px;flex:1;background:#202b26;border:1px solid #526258;border-radius:7px;padding:12px;color:var(--text)}
 @media(max-width:1100px){.shell{width:calc(100% - 40px)}.top{grid-template-columns:1fr auto;gap:12px}.mainnav{grid-column:1/-1;grid-row:2;justify-content:flex-start}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:760px){.shell{width:calc(100% - 28px);padding-top:16px}.top{grid-template-columns:1fr;gap:12px}.mainnav{grid-column:auto;grid-row:auto;overflow-x:auto}.profilechip{justify-self:start;flex-wrap:wrap}.hero{grid-template-columns:1fr}.profile-layout{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.profile-form{grid-template-columns:1fr}.profile-metrics{gap:8px}.metric{padding:12px}.welcome,.stats,.section,.quizbox,.profile-side,.profile-main{padding:20px}}
 @media(max-width:430px){.shell{width:calc(100% - 20px)}.grid{grid-template-columns:1fr 1fr;gap:9px}.category{padding:13px;min-height:145px}.answers{grid-template-columns:1fr}.profilechip{gap:6px}.profilechip .level{font-size:11px;padding:5px 7px}.profile-metrics{grid-template-columns:1fr 1fr}.sectionhead{align-items:flex-start;flex-direction:column}}
 
 /* Learning paths and persistent practice */
-.mode-panel{width:min(1080px,100%);margin:18px auto 0;background:#eaf0eb;border:1px solid var(--line);border-radius:10px;padding:22px;box-shadow:var(--shadow)}
+.mode-panel{width:min(1080px,100%);margin:18px auto 0;background:#202b26;border:1px solid var(--line);border-radius:10px;padding:22px;box-shadow:var(--shadow)}
 .breadcrumb{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:var(--muted);font-size:13px;margin-bottom:16px}
-.breadcrumb button{border:0;background:none;color:#315f50;font-weight:700;padding:0}
+.breadcrumb button{border:0;background:none;color:#78a88a;font-weight:700;padding:0}
 .mode-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
-.mode-card{position:relative;text-align:left;background:#edf2ed;border:1px solid var(--line);border-radius:9px;padding:19px;min-height:190px;color:var(--text);display:flex;flex-direction:column;gap:9px;transition:.15s}
-.mode-card:hover{border-color:#86a58e;background:#e4ece5}
+.mode-card{position:relative;text-align:left;background:#26342d;border:1px solid var(--line);border-radius:9px;padding:19px;min-height:190px;color:var(--text);display:flex;flex-direction:column;gap:9px;transition:.15s}
+.mode-card:hover{border-color:#86a58e;background:#304238}
 .mode-card strong{font-size:16px}
 .mode-card p{margin:0;color:var(--muted);font-size:13px}
 .mode-icon{font-size:27px}
-.mode-meta{margin-top:auto;color:#47735e;font-size:12px;font-weight:700}
-.mode-card.gold,.category.gold{border:2px solid #c99b32;box-shadow:0 0 0 2px #f4e3b2,0 0 18px #d5ae4b55;animation:goldGlow 2.6s ease-in-out infinite}
-@keyframes goldGlow{0%,100%{box-shadow:0 0 0 2px #f4e3b2,0 0 9px #d5ae4b33}50%{box-shadow:0 0 0 3px #f0d47c,0 0 20px #d5ae4b88}}
-.gold-star{position:absolute;right:13px;top:11px;color:#b78619;font-size:22px;text-shadow:0 1px 5px #f4d77e}
+.mode-meta{margin-top:auto;color:#8db99a;font-size:12px;font-weight:700}
+.mode-card.gold,.category.gold{border:2px solid #c99b32;box-shadow:0 0 0 2px #68552c,0 0 18px #d5ae4b33;animation:goldGlow 2.6s ease-in-out infinite}
+@keyframes goldGlow{0%,100%{box-shadow:0 0 0 2px #68552c,0 0 9px #d5ae4b33}50%{box-shadow:0 0 0 3px #d5ae4b,0 0 20px #d5ae4b66}}
+.gold-star{position:absolute;right:13px;top:11px;color:#e1bd62;font-size:22px;text-shadow:0 1px 5px #f4d77e}
 .learning-status{display:flex;flex-direction:column;align-items:flex-start;gap:7px;margin:12px 0;color:var(--muted);font-size:13px}
-.learning-status span{display:block;min-width:170px;background:#e1e9e2;border:1px solid var(--line);padding:7px 10px;border-radius:7px}
+.learning-status span{display:block;min-width:170px;background:#26342d;border:1px solid var(--line);padding:7px 10px;border-radius:7px}
 .lesson-table-wrap{overflow:auto;border:1px solid var(--line);border-radius:8px}
 .lesson-table{width:100%;border-collapse:collapse;min-width:660px}
 .lesson-table th,.lesson-table td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
-.lesson-table th{background:#dfe8e0;color:#40554a;font-size:12px;position:sticky;top:0}
+.lesson-table th{background:#dfe8e0;color:#d4e0d6;font-size:12px;position:sticky;top:0}
 .lesson-table td{font-size:13px}
 .lesson-table tr:last-child td{border-bottom:0}
 .lesson-tools{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0}
 .practice-question{font-size:clamp(22px,2.4vw,31px);line-height:1.3;margin:25px 0 18px}
 .practice-answer-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.practice-answer{background:#e9efea;border:1px solid #d9e1da;color:var(--text);text-align:left;padding:15px;border-radius:7px;font:inherit;cursor:pointer}
-.practice-answer:hover:not(:disabled){border-color:#789d82;background:#edf4ee}
+.practice-answer{background:#303f36;border:1px solid #435449;color:var(--text);text-align:left;padding:15px;border-radius:7px;font:inherit;cursor:pointer}
+.practice-answer:hover:not(:disabled){border-color:#789d82;background:#34483a}
 .practice-answer:disabled{opacity:.9}
-.practice-answer.correct{border-color:#75a789;background:#e5f1e8}
-.practice-answer.wrong{border-color:#d18b8b;background:#faeded}
+.practice-answer.correct{border-color:#75a789;background:#294c37}
+.practice-answer.wrong{border-color:#d18b8b;background:#4a3030}
 .life{font-size:19px;letter-spacing:3px;color:#b54c4c}
-.type-answer{width:min(100%,560px);padding:14px;border:1px solid #cbd6ce;border-radius:7px;font:inherit}
-.visual-clue{display:flex;align-items:center;gap:20px;padding:18px;background:#f5f8f4;border:1px solid var(--line);border-radius:9px;margin:12px 0}
+.type-answer{width:min(100%,560px);padding:14px;border:1px solid #526258;border-radius:7px;font:inherit}
+.visual-clue{display:flex;align-items:center;gap:20px;padding:18px;background:#26342d;border:1px solid var(--line);border-radius:9px;margin:12px 0}
 .visual-clue .visual-emoji{font-size:58px;line-height:1}
 .drag-options{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
-.drag-option{padding:12px 16px;border:1px solid #cbd6ce;border-radius:7px;background:#f8faf7;cursor:grab;user-select:none}
+.drag-option{padding:12px 16px;border:1px solid #526258;border-radius:7px;background:#2a3930;cursor:grab;user-select:none}
 .drag-option:active{cursor:grabbing}
-.drop-zone{min-height:70px;border:2px dashed #9bb4a0;border-radius:8px;background:#f7faf6;padding:14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:var(--muted)}
-.drop-zone.over{background:#eaf3eb;border-color:#47735e}
-.drop-zone .drag-option{background:#e7f0e8}
+.drop-zone{min-height:70px;border:2px dashed #9bb4a0;border-radius:8px;background:#26342d;padding:14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:var(--muted)}
+.drop-zone.over{background:#304238;border-color:#8db99a}
+.drop-zone .drag-option{background:#34483a}
 .practice-feedback{min-height:32px;margin:14px 0;color:var(--muted)}
 .practice-head{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
-.timer{font-size:21px;font-weight:800;color:#315f50;font-variant-numeric:tabular-nums}
-.mode-complete{padding:22px;background:#fff9e9;border:1px solid #e6cf8c;border-radius:9px;text-align:center}
+.timer{font-size:21px;font-weight:800;color:#78a88a;font-variant-numeric:tabular-nums}
+.mode-complete{padding:22px;background:#202b269e9;border:1px solid #8e7741;border-radius:9px;text-align:center}
 @media(max-width:1000px){.mode-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.mode-grid,.practice-answer-grid{grid-template-columns:1fr}.mode-panel{padding:18px}.visual-clue{align-items:flex-start}.practice-head{align-items:flex-start}}
+
+/* Deep, low-glare dark theme overrides */
+body{background:#151d1a;color:#e2ebe4}
+.profilechip,.metric,.answer,.secondary,.back,.authrow input,.profile-form input,.type-answer,
+.category,.mode-panel,.mode-card,.practice-answer,.visual-clue,.drag-option,.drop-zone,
+.lesson-table th,.learning-status span,.level,.mode-complete,.welcome,.stats,.section,.quizbox,
+.profile-side,.profile-main{background-color:#202b26;color:#e2ebe4}
+.category,.mode-card,.practice-answer,.answer{background:#26342d;color:#e2ebe4}
+.category:hover,.mode-card:hover,.practice-answer:hover:not(:disabled),.answer:hover:not(:disabled){background:#304238}
+.navbtn{color:#a5b3a9}
+.navbtn:hover,.navbtn.active{background:#293b31;border-color:#43594a;color:#dce9df}
+.brand h1,.section h3,.welcome h2,.statrow strong,.category strong,.mode-card strong,.profile-side h2{color:#e2ebe4}
+.sectionhead p,.welcome p,.category small,.mode-card p,.profile-side p,.metric small,.statrow,.breadcrumb{color:#a5b3a9}
+.primary{background:#477b5c;border-color:#477b5c;color:#fff}
+.primary:hover{background:#568d6b}
+.secondary,.back{border-color:#435449;color:#dce7de}
+.progress{background:#34443a}
+.lesson-table td{color:#dce7de}
+.lesson-table th{background:#29382f;color:#d4e0d6}
+.mode-complete{background:#3b3524;border-color:#8e7741}
+#accountPanel{background:#202b26}
 </style>
 </head>
 <body>
@@ -294,9 +315,9 @@ function activeQuestions(){return selectedCategory.questions}
 function getState(){const all=learning();all[selectedCategory.id]??={};all[selectedCategory.id][selectedMode]??=freshState();return all[selectedCategory.id][selectedMode]}
 function updateHub(){const all=learning()[selectedCategory.id]||{};let completed=Object.values(all).filter(x=>x.completed).length;$("hubProgress").textContent=completed+" / 4 gyakorlási mód arany fokozattal";document.querySelectorAll(".mode-card").forEach(card=>{const mode=card.dataset.mode,s=all[mode],meta=$("meta-"+mode);card.classList.toggle("gold",!!(s&&s.completed));let star=card.querySelector(".gold-star");if(s&&s.completed&&!star){star=document.createElement("span");star.className="gold-star";star.textContent="★";card.appendChild(star)}if(s){const best=s.bestScore||s.sprintBest||0;const progress=s.failed?0:(s.correct||0);meta.textContent="Haladás: "+progress+" · Legjobb: "+best+(s.failed?" · Újrakezdés →":s.started?" · Folytatás →":" · Indítás →")}else meta.textContent="Haladás: 0 · Legjobb: 0 · Indítás →"})}
 function renderCategoriesNew(){$("categoryGrid").innerHTML=bank.map(c=>{const modes=learning()[c.id]||{},gold=Object.values(modes).some(s=>s.completed);return '<button class="category '+(gold?'gold':'')+'" data-id="'+c.id+'"><span class="emoji">'+c.icon+'</span>'+(gold?'<span class="gold-star">★</span>':'')+'<strong>'+c.name+'</strong><small>'+c.desc+'</small><span class="tag">'+c.questions.length+' kérdés · 4 gyakorlási mód →</span></button>'}).join('');document.querySelectorAll(".category").forEach(b=>b.onclick=()=>openHub(b.dataset.id))}
-function openHub(id){selectedCategory=bank.find(c=>c.id===id);$("modeHub").classList.remove("hide");$("practicePanel").classList.add("hide");$("categories").classList.add("hide");$("hubSubjectName").textContent=selectedCategory.icon+" "+selectedCategory.name;$("hubTitle").textContent=selectedCategory.name+" · Válassz gyakorlási módot";$("studyRows").innerHTML=selectedCategory.questions.map((q,i)=>'<tr><td>'+(i+1)+'</td><td>'+q[0]+'</td><td><strong>'+q[1][q[2]]+'</strong></td><td>'+q[3]+'</td></tr>').join("");$("studyTitle").textContent=selectedCategory.icon+" "+selectedCategory.name+" · Tananyag";updateHub();window.scrollTo({top:0,behavior:"smooth"})}
-function showOnly(panel){["homeHero","categories","profileView","quiz","modeHub","studyPanel","practicePanel"].forEach(id=>$(id).classList.toggle("hide",id!==panel));document.querySelectorAll(".navbtn").forEach(b=>b.classList.toggle("active",b.dataset.view==="learn"));window.scrollTo({top:0,behavior:"smooth"})}
-function openMode(mode){selectedMode=mode;let s=getState();if(s.failed){s=freshState(s.bestScore||s.sprintBest||0);s.completed=!!getState().completed;learning()[selectedCategory.id][mode]=s;save()}if(s.awaiting){s.index=mode==="sprint"?(s.index+1)%activeQuestions().length:s.index+1;s.awaiting=false;if(mode!=="sprint"&&s.index>=activeQuestions().length){s.index=0;s.round=(s.round||0)+1;s.order=activeQuestions().map((_,i)=>i).sort(()=>Math.random()-.5)}}runState=s;showOnly("practicePanel");$("practiceModeName").textContent=modeNames[mode];$("practiceSubject").textContent=selectedCategory.icon+" "+selectedCategory.name;$("sprintTimer").classList.toggle("hide",mode!=="sprint");if(mode==="sprint"){if(s.sprintRemainingMs==null)s.sprintRemainingMs=60000;s.sprintEndsAt=Date.now()+s.sprintRemainingMs}renderPractice();if(mode==="sprint")startSprintTimer();save()}
+function openHub(id){if(!khUser){showView("home");return}selectedCategory=bank.find(c=>c.id===id);$("modeHub").classList.remove("hide");$("practicePanel").classList.add("hide");$("categories").classList.add("hide");$("hubSubjectName").textContent=selectedCategory.icon+" "+selectedCategory.name;$("hubTitle").textContent=selectedCategory.name+" · Válassz gyakorlási módot";$("studyRows").innerHTML=selectedCategory.questions.map((q,i)=>'<tr><td>'+(i+1)+'</td><td>'+q[0]+'</td><td><strong>'+q[1][q[2]]+'</strong></td><td>'+q[3]+'</td></tr>').join("");$("studyTitle").textContent=selectedCategory.icon+" "+selectedCategory.name+" · Tananyag";updateHub();window.scrollTo({top:0,behavior:"smooth"})}
+function showOnly(panel){if(["categories","modeHub","studyPanel","practicePanel"].includes(panel)&&!khUser){showView("home");return}["homeHero","categories","profileView","quiz","modeHub","studyPanel","practicePanel"].forEach(id=>$(id).classList.toggle("hide",id!==panel));document.querySelectorAll(".navbtn").forEach(b=>b.classList.toggle("active",b.dataset.view==="learn"));window.scrollTo({top:0,behavior:"smooth"})}
+function openMode(mode){if(!khUser){showView("home");return}selectedMode=mode;let s=getState();if(s.failed){s=freshState(s.bestScore||s.sprintBest||0);s.completed=!!getState().completed;learning()[selectedCategory.id][mode]=s;save()}if(s.awaiting){s.index=mode==="sprint"?(s.index+1)%activeQuestions().length:s.index+1;s.awaiting=false;if(mode!=="sprint"&&s.index>=activeQuestions().length){s.index=0;s.round=(s.round||0)+1;s.order=activeQuestions().map((_,i)=>i).sort(()=>Math.random()-.5)}}runState=s;showOnly("practicePanel");$("practiceModeName").textContent=modeNames[mode];$("practiceSubject").textContent=selectedCategory.icon+" "+selectedCategory.name;$("sprintTimer").classList.toggle("hide",mode!=="sprint");if(mode==="sprint"){if(s.sprintRemainingMs==null)s.sprintRemainingMs=60000;s.sprintEndsAt=Date.now()+s.sprintRemainingMs}renderPractice();if(mode==="sprint")startSprintTimer();save()}
 function renderPractice(){if(!runState)return;const q=activeQuestions()[runState.order[runState.index]];if(!q){completeMode();return}$("practiceCount").textContent="Kör "+((runState.round||0)+1)+" · "+(runState.index+1)+" / "+activeQuestions().length+" kérdés";$("practiceLives").textContent="♥ ".repeat(runState.lives)+"♡ ".repeat(3-runState.lives);$("practiceScore").textContent="Haladás: "+runState.correct+" · Legjobb: "+(runState.bestScore||runState.sprintBest||0);$("practiceProgress").style.width=(runState.index/activeQuestions().length*100)+"%";$("practiceQuestion").textContent=selectedMode==="typing"?"Fogalmazd meg a választ emlékezetből: "+q[0]:q[0];$("practiceFeedback").textContent="";$("practiceAnswers").innerHTML="";$("practiceVisual").classList.add("hide");$("checkPractice").classList.add("hide");$("continuePractice").classList.add("hide");if(selectedMode==="choice"||selectedMode==="sprint"){const opts=q[1].map((a,i)=>({a,i})).sort(()=>Math.random()-.5);$("practiceAnswers").innerHTML='<div class="practice-answer-grid">'+opts.map(o=>'<button class="practice-answer" data-answer="'+o.i+'">'+o.a+'</button>').join("")+'</div>';document.querySelectorAll("[data-answer]").forEach(b=>b.onclick=()=>submitPractice(Number(b.dataset.answer)===q[2],q[3],b))}else if(selectedMode==="typing"){const visual=$("practiceVisual");visual.classList.remove("hide");visual.innerHTML='<div class="visual-clue"><span class="visual-emoji">'+selectedCategory.icon+'</span><div><strong>Gondolkodj, majd válaszolj!</strong><div style="color:var(--muted);font-size:13px">A megfogalmazás helyett most a saját tudásodra támaszkodj.</div></div></div>'; $("practiceAnswers").innerHTML='<input class="type-answer" id="typedAnswer" placeholder="Írd be a válaszodat..." autocomplete="off"><button class="primary" id="submitTyped" style="margin-left:8px">Válasz ellenőrzése</button>';$("submitTyped").onclick=()=>{const v=$("typedAnswer").value.trim();if(!v){$("practiceFeedback").textContent="Előbb írd be a válaszodat.";return}const target=normalize(q[1][q[2]]),answer=normalize(v);submitPractice(answer===target||target.includes(answer)&&answer.length>3,q[3])};$("typedAnswer").addEventListener("keydown",e=>{if(e.key==="Enter")$("submitTyped").click()})}else if(selectedMode==="drag"){const opts=q[1].map((a,i)=>({a,i})).sort(()=>Math.random()-.5);$("practiceAnswers").innerHTML='<p style="color:var(--muted)">Húzd a helyes választ az ellenőrző mezőbe:</p><div class="drag-options">'+opts.map(o=>'<div class="drag-option" draggable="true" data-drag="'+o.i+'">'+o.a+'</div>').join("")+'</div><div class="drop-zone" id="dropZone">Húzd ide a választ</div>';$("checkPractice").classList.remove("hide");document.querySelectorAll("[data-drag]").forEach(el=>{el.addEventListener("dragstart",e=>{dragChoice=Number(el.dataset.drag);e.dataTransfer.setData("text/plain",String(dragChoice))})});const zone=$("dropZone");zone.addEventListener("dragover",e=>{e.preventDefault();zone.classList.add("over")});zone.addEventListener("dragleave",()=>zone.classList.remove("over"));zone.addEventListener("drop",e=>{e.preventDefault();zone.classList.remove("over");dragChoice=Number(e.dataTransfer.getData("text/plain"));zone.innerHTML="";const chosen=document.createElement("span");chosen.className="drag-option";chosen.textContent=q[1][dragChoice];zone.appendChild(chosen);zone.dataset.selected=String(dragChoice)})}}
 function normalize(s){return String(s||"").toLocaleLowerCase("hu").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim()}
 function submitPractice(ok,explanation,button){if(!runState||runState.awaiting) return;runState.awaiting=true;if(button){document.querySelectorAll(".practice-answer").forEach(b=>{b.disabled=true;if(Number(b.dataset.answer)===activeQuestions()[runState.order[runState.index]][2])b.classList.add("correct");else if(b===button&&!ok)b.classList.add("wrong")})}if(ok){runState.correct++;$("practiceFeedback").textContent="✓ Helyes! "+explanation}else{runState.wrong++;runState.lives--;$("practiceFeedback").textContent="✕ Nem jó. "+explanation} $("practiceLives").textContent="♥ ".repeat(runState.lives)+"♡ ".repeat(3-runState.lives);$("practiceScore").textContent="Haladás: "+runState.correct+" · Legjobb: "+(runState.bestScore||0);runState.bestScore=Math.max(runState.bestScore||0,runState.correct);if(runState.lives<=0){runState.failed=true;runState.started=false;runState.correct=0;runState.index=0;save();stopSprintTimer();renderFailed("Elfogyott mindhárom próbálkozásod. A haladás nullázódott, de a legjobb rekordod megmaradt: "+(runState.bestScore||0)+". Újrakezdéskor ezt továbbra is látni fogod.");return}if(selectedMode==="drag")$("checkPractice").classList.add("hide");$("continuePractice").classList.remove("hide");$("continuePractice").textContent=runState.index===activeQuestions().length-1&&selectedMode!=="sprint"?"Eredmény megtekintése":"Következő →";save()}
@@ -315,7 +336,7 @@ $("continuePractice").onclick=nextPractice;
 $("openStudy").onclick=()=>{showOnly("studyPanel");$("studyTitle").textContent=selectedCategory.icon+" "+selectedCategory.name+" · Tananyag"};$("backFromStudy").onclick=()=>{showOnly("modeHub");updateHub()};
 document.querySelectorAll(".mode-card").forEach(card=>card.addEventListener("click",()=>openMode(card.dataset.mode)));
 const originalShowView=showView;
-showView=function(view){if(view==="learn"){stopSprintTimer();if(runState&&runState.started){if(selectedMode==="sprint"&&sprintInterval){runState.sprintRemainingMs=Math.max(0,runState.sprintEndsAt-Date.now());runState.sprintEndsAt=null}save()}selectedCategory=null;selectedMode=null;runState=null;showOnly("categories");renderCategoriesNew();return}if(view==="home"||view==="profile"){stopSprintTimer();if(runState&&runState.started){if(selectedMode==="sprint"&&sprintInterval){runState.sprintRemainingMs=Math.max(0,runState.sprintEndsAt-Date.now());runState.sprintEndsAt=null}save()}["modeHub","studyPanel","practicePanel"].forEach(id=>$(id).classList.add("hide"));originalShowView(view);return}originalShowView(view)};
+showView=function(view){if((view==="learn"||view==="quiz"||view==="profile")&&!khUser){originalShowView("home");return}if(view==="learn"){stopSprintTimer();if(runState&&runState.started){if(selectedMode==="sprint"&&sprintInterval){runState.sprintRemainingMs=Math.max(0,runState.sprintEndsAt-Date.now());runState.sprintEndsAt=null}save()}selectedCategory=null;selectedMode=null;runState=null;showOnly("categories");renderCategoriesNew();return}if(view==="home"||view==="profile"){stopSprintTimer();if(runState&&runState.started){if(selectedMode==="sprint"&&sprintInterval){runState.sprintRemainingMs=Math.max(0,runState.sprintEndsAt-Date.now());runState.sprintEndsAt=null}save()}["modeHub","studyPanel","practicePanel"].forEach(id=>$(id).classList.add("hide"));originalShowView(view);return}originalShowView(view)};
 renderCategoriesNew();
 })();
 </script>
@@ -329,7 +350,7 @@ const khMsg = document.getElementById("authMessage");
 function khProfileName(email){const part=(email||"tanulo").split("@")[0].replace(/[._-]+/g," ").trim();return part.split(" ").map(x=>x.charAt(0).toUpperCase()+x.slice(1)).join(" ")||"Tanuló"}
 if(window.supabase && KH_SUPABASE_URL.startsWith("https://") && !KH_SUPABASE_URL.includes("YOUR_") && !KH_SUPABASE_ANON_KEY.includes("YOUR_")){
  khClient=window.supabase.createClient(KH_SUPABASE_URL,KH_SUPABASE_ANON_KEY);
- const showUser=(user)=>{khUser=user;document.getElementById("authLoggedOut").classList.toggle("hide",!!user);document.getElementById("authLoggedIn").classList.toggle("hide",!user);document.getElementById("accountTitle").textContent=user?"Saját fiókod":"Bejelentkezés szükséges";document.getElementById("accountDescription").textContent=user?"A fiókod aktív. A profilodban módosíthatod a nevedet és követheted a fejlődésedet.":"A KNOWLEDGE HUB használatához jelentkezz be az e-mail-címeddel. Vendég módban a tanulási tartalom nem érhető el.";document.getElementById("accountPanel").classList.toggle("hide",!!user);document.querySelector(".mainnav").classList.toggle("hide",!user);document.getElementById("openProfile").classList.toggle("hide",!user);/* account status is shown by the signed-in profile chip */if(!user){document.getElementById("quiz").classList.add("hide");document.getElementById("quiz").style.display="none";document.getElementById("profileView").classList.add("hide");}};
+ const showUser=(user)=>{khUser=user;document.getElementById("authLoggedOut").classList.toggle("hide",!!user);document.getElementById("authLoggedIn").classList.toggle("hide",!user);document.getElementById("accountTitle").textContent=user?"Bejelentkezve":"Bejelentkezés szükséges";document.getElementById("accountDescription").textContent=user?"Aktív e-mailes fiókkal használod a Knowledge Hubot.":"A tanulási tartalomhoz e-mailes bejelentkezés szükséges.";document.getElementById("accountPanel").classList.remove("hide");document.querySelector(".mainnav").classList.toggle("hide",!user);document.getElementById("openProfile").classList.toggle("hide",!user);/* account status is shown by the signed-in profile chip */if(!user){document.getElementById("quiz").classList.add("hide");document.getElementById("quiz").style.display="none";document.getElementById("profileView").classList.add("hide");}};
  window.khCloudSave=async(progress)=>{if(!khUser)return;const {error}=await khClient.from("profiles").update({xp:progress.xp||0,answered:progress.answered||0,correct:progress.correct||0,progress:progress,updated_at:new Date().toISOString()}).eq("id",khUser.id);if(error)document.getElementById("saveNote").textContent="Mentési hiba";else document.getElementById("saveNote").textContent="Felhőbe mentve"};
  async function khActivateSession(session){const user=session?.user||null;if(user){const {data:profile,error}=await khClient.from("profiles").select("*").eq("id",user.id).maybeSingle();if(!error&&profile){if(profile.progress){data={...data,...profile.progress};localStorage.setItem("kh-progress",JSON.stringify(data))}khDisplayName=profile.display_name||khProfileName(user.email)}else khDisplayName=khProfileName(user.email)}showUser(user);if(user){setDisplayName(khDisplayName);$("profileEmailView").textContent=user.email||"";$("profileAccountEmail").textContent=user.email||"";renderStats();showView("home");if(window.khCloudSave)window.khCloudSave(data)}}
  khClient.auth.getSession().then(({data:{session}})=>khActivateSession(session));
