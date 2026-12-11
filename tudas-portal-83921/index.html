@@ -7,11 +7,11 @@
 <meta name="robots" content="noindex,nofollow">
 <title>KNOWLEDGE HUB | Tudásjáték</title>
 <style>
-:root{--bg:#f3f5f2;--panel:#fff;--panel2:#f7f9f6;--line:#dce3dc;--text:#202b27;--muted:#66746d;--accent:#315f50;--mint:#dcebe3;--gold:#8a6728;--red:#a94444;--shadow:0 2px 9px rgba(27,48,37,.055)}
+:root{--bg:#e5ebe6;--panel:#eaf0eb;--panel2:#e1e9e2;--line:#cbd7ce;--text:#202b27;--muted:#627168;--accent:#315f50;--mint:#dcebe3;--gold:#8a6728;--red:#a94444;--shadow:0 2px 8px rgba(27,48,37,.045)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 "Segoe UI",Arial,sans-serif;min-height:100vh}
 button{font:inherit;cursor:pointer}
-.shell{width:min(1500px,calc(100% - 64px));max-width:none;margin:0 auto;padding:24px 0 56px}
+.shell{width:min(1240px,calc(100% - 48px));max-width:none;margin:0 auto;padding:20px 0 42px}
 .top{display:grid;grid-template-columns:minmax(220px,1fr) auto auto;align-items:center;gap:28px;margin-bottom:26px;padding:0 0 18px;border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:12px;min-width:0}
 .logo{width:42px;height:42px;border-radius:8px;background:#315f50;display:grid;place-items:center;color:#fff;font-size:22px;font-weight:800}
@@ -43,7 +43,7 @@ button{font:inherit;cursor:pointer}
 .metric strong{display:block;font-size:27px;color:#315f50;overflow-wrap:anywhere}
 .metric small{color:var(--muted)}
 .hero{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,.8fr);gap:20px;margin-bottom:22px}
-.welcome,.stats,.section,.quizbox{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:28px;box-shadow:var(--shadow);min-width:0}
+.welcome,.stats,.section,.quizbox{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:23px;box-shadow:var(--shadow);min-width:0}
 .eyebrow{color:#47735e;font-size:11px;font-weight:750;letter-spacing:1.4px;text-transform:uppercase}
 .welcome h2{font-size:clamp(29px,3vw,42px);line-height:1.15;margin:10px 0;color:#25382e}
 .welcome p{color:var(--muted);max-width:650px;margin:0 0 20px}
@@ -62,8 +62,8 @@ button{font:inherit;cursor:pointer}
 .section h3{margin:0;font-size:21px;color:#263a31}
 .sectionhead p{margin:3px 0 0;color:var(--muted);font-size:13px}
 .grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
-.category{background:#fff;border:1px solid var(--line);border-radius:9px;padding:19px;text-align:left;color:var(--text);min-height:158px;display:flex;flex-direction:column;gap:8px;transition:border-color .15s,background .15s;min-width:0}
-.category:hover{border-color:#91ad99;background:#fbfdfb}
+.category{background:#edf2ed;border:1px solid var(--line);border-radius:9px;padding:19px;text-align:left;color:var(--text);min-height:158px;display:flex;flex-direction:column;gap:8px;transition:border-color .15s,background .15s;min-width:0}
+.category:hover{border-color:#91ad99;background:#e4ece5}
 .emoji{font-size:25px}
 .category strong{font-size:15px}
 .category small{color:var(--muted);font-size:12px}
@@ -89,12 +89,12 @@ button{font:inherit;cursor:pointer}
 @media(max-width:430px){.shell{width:calc(100% - 20px)}.grid{grid-template-columns:1fr 1fr;gap:9px}.category{padding:13px;min-height:145px}.answers{grid-template-columns:1fr}.profilechip{gap:6px}.profilechip .level{font-size:11px;padding:5px 7px}.profile-metrics{grid-template-columns:1fr 1fr}.sectionhead{align-items:flex-start;flex-direction:column}}
 
 /* Learning paths and persistent practice */
-.mode-panel{margin-top:20px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:26px;box-shadow:var(--shadow)}
+.mode-panel{width:min(1080px,100%);margin:18px auto 0;background:#eaf0eb;border:1px solid var(--line);border-radius:10px;padding:22px;box-shadow:var(--shadow)}
 .breadcrumb{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:var(--muted);font-size:13px;margin-bottom:16px}
 .breadcrumb button{border:0;background:none;color:#315f50;font-weight:700;padding:0}
-.mode-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:20px}
-.mode-card{position:relative;text-align:left;background:#fff;border:1px solid var(--line);border-radius:9px;padding:19px;min-height:190px;color:var(--text);display:flex;flex-direction:column;gap:9px;transition:.15s}
-.mode-card:hover{border-color:#86a58e;background:#fbfdfb}
+.mode-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+.mode-card{position:relative;text-align:left;background:#edf2ed;border:1px solid var(--line);border-radius:9px;padding:19px;min-height:190px;color:var(--text);display:flex;flex-direction:column;gap:9px;transition:.15s}
+.mode-card:hover{border-color:#86a58e;background:#e4ece5}
 .mode-card strong{font-size:16px}
 .mode-card p{margin:0;color:var(--muted);font-size:13px}
 .mode-icon{font-size:27px}
@@ -102,18 +102,18 @@ button{font:inherit;cursor:pointer}
 .mode-card.gold,.category.gold{border:2px solid #c99b32;box-shadow:0 0 0 2px #f4e3b2,0 0 18px #d5ae4b55;animation:goldGlow 2.6s ease-in-out infinite}
 @keyframes goldGlow{0%,100%{box-shadow:0 0 0 2px #f4e3b2,0 0 9px #d5ae4b33}50%{box-shadow:0 0 0 3px #f0d47c,0 0 20px #d5ae4b88}}
 .gold-star{position:absolute;right:13px;top:11px;color:#b78619;font-size:22px;text-shadow:0 1px 5px #f4d77e}
-.learning-status{display:flex;gap:12px;flex-wrap:wrap;margin:15px 0;color:var(--muted);font-size:13px}
-.learning-status span{background:#f4f6f3;border:1px solid var(--line);padding:7px 10px;border-radius:7px}
+.learning-status{display:flex;flex-direction:column;align-items:flex-start;gap:7px;margin:12px 0;color:var(--muted);font-size:13px}
+.learning-status span{display:block;min-width:170px;background:#e1e9e2;border:1px solid var(--line);padding:7px 10px;border-radius:7px}
 .lesson-table-wrap{overflow:auto;border:1px solid var(--line);border-radius:8px}
 .lesson-table{width:100%;border-collapse:collapse;min-width:660px}
 .lesson-table th,.lesson-table td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
-.lesson-table th{background:#f4f7f3;color:#40554a;font-size:12px;position:sticky;top:0}
+.lesson-table th{background:#dfe8e0;color:#40554a;font-size:12px;position:sticky;top:0}
 .lesson-table td{font-size:13px}
 .lesson-table tr:last-child td{border-bottom:0}
 .lesson-tools{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0}
 .practice-question{font-size:clamp(22px,2.4vw,31px);line-height:1.3;margin:25px 0 18px}
 .practice-answer-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.practice-answer{background:#f7f9f6;border:1px solid #d9e1da;color:var(--text);text-align:left;padding:15px;border-radius:7px;font:inherit;cursor:pointer}
+.practice-answer{background:#e9efea;border:1px solid #d9e1da;color:var(--text);text-align:left;padding:15px;border-radius:7px;font:inherit;cursor:pointer}
 .practice-answer:hover:not(:disabled){border-color:#789d82;background:#edf4ee}
 .practice-answer:disabled{opacity:.9}
 .practice-answer.correct{border-color:#75a789;background:#e5f1e8}
@@ -167,8 +167,12 @@ button{font:inherit;cursor:pointer}
   <button class="mode-card" data-mode="drag"><span class="mode-icon">↔️</span><strong>3. Húzd a helyére</strong><p>Húzd a helyes választ a mezőbe, majd ellenőrizd a megoldást.</p><span class="mode-meta" id="meta-drag">Gyakorlás indítása →</span></button>
   <button class="mode-card" data-mode="sprint"><span class="mode-icon">⏱️</span><strong>4. Egyperces kihívás</strong><p>60 másodperc alatt válaszolj minél több kérdésre. A cél a saját rekordod megdöntése.</p><span class="mode-meta" id="meta-sprint">Gyakorlás indítása →</span></button>
  </div>
- <div class="lesson-tools"><div><h3 style="margin:0">Tananyag és válaszok</h3><p style="margin:3px 0 0;color:var(--muted);font-size:13px">Bármikor átnézheted az összes elérhető kérdést, a helyes választ és a magyarázatot.</p></div><button class="secondary" id="toggleStudy">Tananyag megnyitása ↓</button></div>
- <div class="hide" id="studyContent"><div class="lesson-table-wrap"><table class="lesson-table"><thead><tr><th>#</th><th>Kérdés</th><th>Helyes válasz</th><th>Magyarázat</th></tr></thead><tbody id="studyRows"></tbody></table></div></div>
+ <div class="lesson-tools"><div><h3 style="margin:0">Tananyag és válaszok</h3><p style="margin:3px 0 0;color:var(--muted);font-size:13px">A teljes tananyag külön oldalon érhető el.</p></div><button class="secondary" id="openStudy">Tananyag áttekintése →</button></div>
+</section>
+<section class="mode-panel hide" id="studyPanel">
+ <div class="breadcrumb"><button id="backFromStudy">‹ Vissza a témához</button><span>›</span><strong>Tananyag áttekintése</strong></div>
+ <div class="sectionhead"><div><h3 id="studyTitle">Tananyag</h3><p>A kérdések, helyes válaszok és rövid magyarázatok egy helyen.</p></div></div>
+ <div class="lesson-table-wrap"><table class="lesson-table"><thead><tr><th>#</th><th>Kérdés</th><th>Helyes válasz</th><th>Magyarázat</th></tr></thead><tbody id="studyRows"></tbody></table></div>
 </section>
 <section class="mode-panel hide" id="practicePanel">
  <div class="breadcrumb"><button id="backToModes">‹ Gyakorlási módok</button><span>›</span><strong id="practiceModeName">Gyakorlás</strong></div>
@@ -290,8 +294,8 @@ function activeQuestions(){return selectedCategory.questions}
 function getState(){const all=learning();all[selectedCategory.id]??={};all[selectedCategory.id][selectedMode]??=freshState();return all[selectedCategory.id][selectedMode]}
 function updateHub(){const all=learning()[selectedCategory.id]||{};let completed=Object.values(all).filter(x=>x.completed).length;$("hubProgress").textContent=completed+" / 4 gyakorlási mód arany fokozattal";document.querySelectorAll(".mode-card").forEach(card=>{const mode=card.dataset.mode,s=all[mode],meta=$("meta-"+mode);card.classList.toggle("gold",!!(s&&s.completed));let star=card.querySelector(".gold-star");if(s&&s.completed&&!star){star=document.createElement("span");star.className="gold-star";star.textContent="★";card.appendChild(star)}if(s){const best=s.bestScore||s.sprintBest||0;const progress=s.failed?0:(s.correct||0);meta.textContent="Haladás: "+progress+" · Legjobb: "+best+(s.failed?" · Újrakezdés →":s.started?" · Folytatás →":" · Indítás →")}else meta.textContent="Haladás: 0 · Legjobb: 0 · Indítás →"})}
 function renderCategoriesNew(){$("categoryGrid").innerHTML=bank.map(c=>{const modes=learning()[c.id]||{},gold=Object.values(modes).some(s=>s.completed);return '<button class="category '+(gold?'gold':'')+'" data-id="'+c.id+'"><span class="emoji">'+c.icon+'</span>'+(gold?'<span class="gold-star">★</span>':'')+'<strong>'+c.name+'</strong><small>'+c.desc+'</small><span class="tag">'+c.questions.length+' kérdés · 4 gyakorlási mód →</span></button>'}).join('');document.querySelectorAll(".category").forEach(b=>b.onclick=()=>openHub(b.dataset.id))}
-function openHub(id){selectedCategory=bank.find(c=>c.id===id);$("modeHub").classList.remove("hide");$("practicePanel").classList.add("hide");$("categories").classList.add("hide");$("hubSubjectName").textContent=selectedCategory.icon+" "+selectedCategory.name;$("hubTitle").textContent=selectedCategory.name+" · Válassz gyakorlási módot";$("studyContent").classList.add("hide");$("toggleStudy").textContent="Tananyag megnyitása ↓";$("studyRows").innerHTML=selectedCategory.questions.map((q,i)=>'<tr><td>'+(i+1)+'</td><td>'+q[0]+'</td><td><strong>'+q[1][q[2]]+'</strong></td><td>'+q[3]+'</td></tr>').join("");updateHub();window.scrollTo({top:0,behavior:"smooth"})}
-function showOnly(panel){["homeHero","categories","profileView","quiz","modeHub","practicePanel"].forEach(id=>$(id).classList.toggle("hide",id!==panel));document.querySelectorAll(".navbtn").forEach(b=>b.classList.toggle("active",b.dataset.view==="learn"));window.scrollTo({top:0,behavior:"smooth"})}
+function openHub(id){selectedCategory=bank.find(c=>c.id===id);$("modeHub").classList.remove("hide");$("practicePanel").classList.add("hide");$("categories").classList.add("hide");$("hubSubjectName").textContent=selectedCategory.icon+" "+selectedCategory.name;$("hubTitle").textContent=selectedCategory.name+" · Válassz gyakorlási módot";$("studyRows").innerHTML=selectedCategory.questions.map((q,i)=>'<tr><td>'+(i+1)+'</td><td>'+q[0]+'</td><td><strong>'+q[1][q[2]]+'</strong></td><td>'+q[3]+'</td></tr>').join("");$("studyTitle").textContent=selectedCategory.icon+" "+selectedCategory.name+" · Tananyag";updateHub();window.scrollTo({top:0,behavior:"smooth"})}
+function showOnly(panel){["homeHero","categories","profileView","quiz","modeHub","studyPanel","practicePanel"].forEach(id=>$(id).classList.toggle("hide",id!==panel));document.querySelectorAll(".navbtn").forEach(b=>b.classList.toggle("active",b.dataset.view==="learn"));window.scrollTo({top:0,behavior:"smooth"})}
 function openMode(mode){selectedMode=mode;let s=getState();if(s.failed){s=freshState(s.bestScore||s.sprintBest||0);s.completed=!!getState().completed;learning()[selectedCategory.id][mode]=s;save()}if(s.awaiting){s.index=mode==="sprint"?(s.index+1)%activeQuestions().length:s.index+1;s.awaiting=false;if(mode!=="sprint"&&s.index>=activeQuestions().length){s.index=0;s.round=(s.round||0)+1;s.order=activeQuestions().map((_,i)=>i).sort(()=>Math.random()-.5)}}runState=s;showOnly("practicePanel");$("practiceModeName").textContent=modeNames[mode];$("practiceSubject").textContent=selectedCategory.icon+" "+selectedCategory.name;$("sprintTimer").classList.toggle("hide",mode!=="sprint");if(mode==="sprint"){if(s.sprintRemainingMs==null)s.sprintRemainingMs=60000;s.sprintEndsAt=Date.now()+s.sprintRemainingMs}renderPractice();if(mode==="sprint")startSprintTimer();save()}
 function renderPractice(){if(!runState)return;const q=activeQuestions()[runState.order[runState.index]];if(!q){completeMode();return}$("practiceCount").textContent="Kör "+((runState.round||0)+1)+" · "+(runState.index+1)+" / "+activeQuestions().length+" kérdés";$("practiceLives").textContent="♥ ".repeat(runState.lives)+"♡ ".repeat(3-runState.lives);$("practiceScore").textContent="Haladás: "+runState.correct+" · Legjobb: "+(runState.bestScore||runState.sprintBest||0);$("practiceProgress").style.width=(runState.index/activeQuestions().length*100)+"%";$("practiceQuestion").textContent=selectedMode==="typing"?"Fogalmazd meg a választ emlékezetből: "+q[0]:q[0];$("practiceFeedback").textContent="";$("practiceAnswers").innerHTML="";$("practiceVisual").classList.add("hide");$("checkPractice").classList.add("hide");$("continuePractice").classList.add("hide");if(selectedMode==="choice"||selectedMode==="sprint"){const opts=q[1].map((a,i)=>({a,i})).sort(()=>Math.random()-.5);$("practiceAnswers").innerHTML='<div class="practice-answer-grid">'+opts.map(o=>'<button class="practice-answer" data-answer="'+o.i+'">'+o.a+'</button>').join("")+'</div>';document.querySelectorAll("[data-answer]").forEach(b=>b.onclick=()=>submitPractice(Number(b.dataset.answer)===q[2],q[3],b))}else if(selectedMode==="typing"){const visual=$("practiceVisual");visual.classList.remove("hide");visual.innerHTML='<div class="visual-clue"><span class="visual-emoji">'+selectedCategory.icon+'</span><div><strong>Gondolkodj, majd válaszolj!</strong><div style="color:var(--muted);font-size:13px">A megfogalmazás helyett most a saját tudásodra támaszkodj.</div></div></div>'; $("practiceAnswers").innerHTML='<input class="type-answer" id="typedAnswer" placeholder="Írd be a válaszodat..." autocomplete="off"><button class="primary" id="submitTyped" style="margin-left:8px">Válasz ellenőrzése</button>';$("submitTyped").onclick=()=>{const v=$("typedAnswer").value.trim();if(!v){$("practiceFeedback").textContent="Előbb írd be a válaszodat.";return}const target=normalize(q[1][q[2]]),answer=normalize(v);submitPractice(answer===target||target.includes(answer)&&answer.length>3,q[3])};$("typedAnswer").addEventListener("keydown",e=>{if(e.key==="Enter")$("submitTyped").click()})}else if(selectedMode==="drag"){const opts=q[1].map((a,i)=>({a,i})).sort(()=>Math.random()-.5);$("practiceAnswers").innerHTML='<p style="color:var(--muted)">Húzd a helyes választ az ellenőrző mezőbe:</p><div class="drag-options">'+opts.map(o=>'<div class="drag-option" draggable="true" data-drag="'+o.i+'">'+o.a+'</div>').join("")+'</div><div class="drop-zone" id="dropZone">Húzd ide a választ</div>';$("checkPractice").classList.remove("hide");document.querySelectorAll("[data-drag]").forEach(el=>{el.addEventListener("dragstart",e=>{dragChoice=Number(el.dataset.drag);e.dataTransfer.setData("text/plain",String(dragChoice))})});const zone=$("dropZone");zone.addEventListener("dragover",e=>{e.preventDefault();zone.classList.add("over")});zone.addEventListener("dragleave",()=>zone.classList.remove("over"));zone.addEventListener("drop",e=>{e.preventDefault();zone.classList.remove("over");dragChoice=Number(e.dataTransfer.getData("text/plain"));zone.innerHTML="";const chosen=document.createElement("span");chosen.className="drag-option";chosen.textContent=q[1][dragChoice];zone.appendChild(chosen);zone.dataset.selected=String(dragChoice)})}}
 function normalize(s){return String(s||"").toLocaleLowerCase("hu").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim()}
@@ -308,15 +312,14 @@ $("backToModes").onclick=()=>{if(selectedMode==="sprint"&&sprintInterval){runSta
 $("leavePractice").onclick=()=>{if(runState){if(selectedMode==="sprint"&&sprintInterval){runState.sprintRemainingMs=Math.max(0,runState.sprintEndsAt-Date.now());runState.sprintEndsAt=null}runState.started=true;runState.awaiting=false;save()}stopSprintTimer();showOnly("modeHub");updateHub()};
 $("checkPractice").onclick=()=>{const zone=$("dropZone"),q=activeQuestions()[runState.order[runState.index]];if(!zone.dataset.selected){$("practiceFeedback").textContent="Előbb húzz egy választ az ellenőrző mezőbe.";return}submitPractice(Number(zone.dataset.selected)===q[2],q[3])};
 $("continuePractice").onclick=nextPractice;
-$("toggleStudy").onclick=()=>{const open=$("studyContent").classList.toggle("hide")===false;$("toggleStudy").textContent=open?"Tananyag bezárása ↑":"Tananyag megnyitása ↓"};
+$("openStudy").onclick=()=>{showOnly("studyPanel");$("studyTitle").textContent=selectedCategory.icon+" "+selectedCategory.name+" · Tananyag"};$("backFromStudy").onclick=()=>{showOnly("modeHub");updateHub()};
 document.querySelectorAll(".mode-card").forEach(card=>card.addEventListener("click",()=>openMode(card.dataset.mode)));
 const originalShowView=showView;
-showView=function(view){if(view==="learn"){showOnly("categories");renderCategoriesNew();return}if(view==="home"||view==="profile"){stopSprintTimer();if(runState&&runState.started){if(selectedMode==="sprint"&&sprintInterval){runState.sprintRemainingMs=Math.max(0,runState.sprintEndsAt-Date.now());runState.sprintEndsAt=null}save()}["modeHub","practicePanel"].forEach(id=>$(id).classList.add("hide"));originalShowView(view);return}originalShowView(view)};
+showView=function(view){if(view==="learn"){stopSprintTimer();if(runState&&runState.started){if(selectedMode==="sprint"&&sprintInterval){runState.sprintRemainingMs=Math.max(0,runState.sprintEndsAt-Date.now());runState.sprintEndsAt=null}save()}selectedCategory=null;selectedMode=null;runState=null;showOnly("categories");renderCategoriesNew();return}if(view==="home"||view==="profile"){stopSprintTimer();if(runState&&runState.started){if(selectedMode==="sprint"&&sprintInterval){runState.sprintRemainingMs=Math.max(0,runState.sprintEndsAt-Date.now());runState.sprintEndsAt=null}save()}["modeHub","studyPanel","practicePanel"].forEach(id=>$(id).classList.add("hide"));originalShowView(view);return}originalShowView(view)};
 renderCategoriesNew();
 })();
 </script>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const KH_SUPABASE_URL = "https://mxajfjsrdprmvtgzrsgh.supabase.co";
 const KH_SUPABASE_ANON_KEY = "sb_publishable_OXZriuVUL7q8x9jJ22Gf1Q_PntZjL-b";
@@ -335,4 +338,5 @@ if(window.supabase && KH_SUPABASE_URL.startsWith("https://") && !KH_SUPABASE_URL
  document.getElementById("authLogout").onclick=async()=>{await khClient.auth.signOut();khUser=null;document.getElementById("authLoggedOut").classList.remove("hide");document.getElementById("authLoggedIn").classList.add("hide");document.getElementById("accountPanel").classList.remove("hide");document.getElementById("accountTitle").textContent="Bejelentkezés szükséges";/* signed-out state is shown in the login panel */showView("home")};
 }else{document.getElementById("authSend").disabled=true;khMsg.textContent="A bejelentkezési szolgáltatás jelenleg nem érhető el. Frissítsd az oldalt később, vagy jelezd az oldal üzemeltetőjének. A tanulási tartalom bejelentkezés nélkül zárolva marad."}
 </script>
+<script>undefined</script>
 </body></html>
