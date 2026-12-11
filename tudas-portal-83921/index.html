@@ -361,8 +361,13 @@ function renderCategoriesNew(){
  if(!grid)return;
  grid.innerHTML=bank.map(c=>{
   const lessons=Array.isArray(c.lessons)?c.lessons:[];
-  const total=lessons.reduce((n,l)=>n+(Array.isArray(l.questions)?l.questions.length:0),0);
-  const gold=lessons.filter(l=>Object.values((learning()[c.id]||{})[l.id]||{}).some(x=>x&&x.completed)).length;
+  const total=c.id==="history"
+   ?(Array.isArray(c.questions)?c.questions.length:lessons.reduce((n,era)=>n+(era.lessons||[]).reduce((a,l)=>a+(Array.isArray(l.questions)?l.questions.length:0),0),0))
+   :lessons.reduce((n,l)=>n+(Array.isArray(l.questions)?l.questions.length:0),0);
+  const gold=lessons.filter(item=>{
+   const children=Array.isArray(item.lessons)?item.lessons:[item];
+   return children.some(l=>Object.values((learning()[c.id]||{})[l.id]||{}).some(x=>x&&x.completed));
+  }).length;
   return '<button type="button" class="category" data-id="'+c.id+'"><span class="emoji">'+c.icon+'</span><strong>'+c.name+'</strong><small>'+c.desc+'</small><span class="tag">'+lessons.length+' tananyag · '+total+' kérdés · '+gold+' aranycsillag</span></button>';
  }).join('');
 }
