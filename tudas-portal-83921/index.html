@@ -405,16 +405,20 @@ const khSend = document.getElementById("authSend");
 function khProfileName(email){const part=(email||"tanulo").split("@")[0].replace(/[._-]+/g," ").trim();return part.split(" ").map(x=>x.charAt(0).toUpperCase()+x.slice(1)).join(" ")||"Tanuló"}
 function khSetMessage(message,isError=false){khMsg.textContent=message;khMsg.style.color=isError?"#e59a9a":""}
 function khShowUser(user){
- khUser=user;
- document.body.classList.toggle("auth-locked",!user);
- document.getElementById("authLoggedOut").classList.toggle("hide",!!user);
- document.getElementById("authLoggedIn").classList.toggle("hide",!user);
- document.getElementById("accountTitle").textContent=user?"Bejelentkezve":"Jelentkezz be a folytatáshoz";
- document.getElementById("accountDescription").textContent=user?"Aktív e-mailes fiókkal használod a Knowledge Hubot.":"A tanulási tartalomhoz e-mailes bejelentkezés szükséges.";
- document.getElementById("accountPanel").classList.toggle("hide",!!user);
- document.querySelector(".mainnav").classList.toggle("hide",!user);
- document.getElementById("openProfile").classList.toggle("hide",!user);
- if(!user){document.getElementById("quiz").classList.add("hide");document.getElementById("quiz").style.display="none";document.getElementById("profileView").classList.add("hide")}
+ khUser=user||null;
+ document.body.classList.toggle("auth-locked",!khUser);
+ document.getElementById("authLoggedOut").classList.toggle("hide",!!khUser);
+ document.getElementById("authLoggedIn").classList.toggle("hide",!khUser);
+ document.getElementById("accountTitle").textContent=khUser?"Bejelentkezve":"Jelentkezz be a folytatáshoz";
+ document.getElementById("accountDescription").textContent=khUser?"Aktív e-mailes fiókkal használod a Knowledge Hubot.":"A tanulási tartalomhoz e-mailes bejelentkezés szükséges.";
+ document.getElementById("accountPanel").classList.toggle("hide",!!khUser);
+ document.querySelector(".mainnav").classList.toggle("hide",!khUser);
+ document.getElementById("openProfile").classList.toggle("hide",!khUser);
+ if(!khUser){
+  ["quiz","categories","lessonPanel","articlePanel","modeHub","studyPanel","practicePanel","profileView"].forEach(id=>{const el=document.getElementById(id);if(el)el.classList.add("hide")});
+  const quiz=document.getElementById("quiz");if(quiz)quiz.style.display="none";
+  if(typeof showView==="function")showView("home");
+ }
 }
 window.khCloudSave=async(progress)=>{
  if(!khUser||!khClient)return;
