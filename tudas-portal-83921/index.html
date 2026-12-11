@@ -3,224 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#111827">
-<meta name="robots" content="noindex,nofollow">
-<title>Alaptudás | Fedezd fel a világot</title>
+<meta name="theme-color" content="#101827">
+<title>Alaptudás</title>
 <style>
-:root{color-scheme:dark;--bg:#111827;--panel:#1b2638;--panel2:#243249;--line:#35445c;--text:#edf3fb;--muted:#a9b7ca;--blue:#77b7ff;--cyan:#69d5d0;--gold:#f3c86b;--red:#ff9292}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#1d3552 0,transparent 36%),var(--bg);color:var(--text);font:15px/1.55 Inter,"Segoe UI",Arial,sans-serif;min-height:100vh}button,input{font:inherit}button{cursor:pointer}.shell{width:min(1180px,calc(100% - 36px));margin:auto;padding:22px 0 48px}.top{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:4px 0 20px;border-bottom:1px solid var(--line);margin-bottom:26px}.brand{display:flex;align-items:center;gap:12px}.brandmark{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#62b8e9,#7775df);font-size:23px}.brand h1{font-size:19px;margin:0;letter-spacing:.3px}.brand p{margin:1px 0 0;color:var(--muted);font-size:12px}.topright{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:13px}.userpill{padding:7px 11px;border:1px solid var(--line);border-radius:99px;background:#1a2638}.hero{display:grid;grid-template-columns:1.5fr .8fr;gap:18px;margin-bottom:22px}.hero-main,.hero-stats,.panel{background:linear-gradient(145deg,#1d2b40,#192438);border:1px solid var(--line);border-radius:18px;padding:25px;box-shadow:0 12px 35px #050b1540}.eyebrow{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--cyan);font-weight:800}.hero h2{font-size:clamp(28px,4vw,43px);line-height:1.12;margin:9px 0 12px;max-width:650px}.hero p{color:var(--muted);max-width:650px;margin:0}.hero-stats{display:grid;align-content:center;gap:14px}.stat{display:flex;justify-content:space-between;align-items:center;color:var(--muted);gap:10px}.stat strong{font-size:22px;color:var(--text);font-variant-numeric:tabular-nums}.progress{height:8px;background:#101b2c;border-radius:20px;overflow:hidden}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan));transition:width .25s}.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:28px 2px 15px}.section-head h2{margin:0;font-size:22px}.section-head p{margin:3px 0 0;color:var(--muted);font-size:13px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.topic{border:1px solid var(--line);background:linear-gradient(150deg,#23334b,#1a2639);border-radius:16px;padding:19px;text-align:left;color:var(--text);min-height:194px;display:flex;flex-direction:column;gap:9px;transition:transform .16s,border-color .16s,background .16s}.topic:hover{transform:translateY(-3px);border-color:#6b9dc9;background:#293c56}.topic-icon{font-size:30px}.topic h3{margin:0;font-size:17px}.topic p{margin:0;color:var(--muted);font-size:13px}.topic-foot{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:auto;color:var(--blue);font-size:12px;font-weight:750}.pill{border:1px solid #3c5976;border-radius:99px;padding:3px 8px;color:#b9d8f6;font-size:11px}.view{display:none}.view.active{display:block}.back{border:1px solid var(--line);background:#202e43;color:var(--text);border-radius:10px;padding:9px 13px;margin-bottom:16px}.topic-title{display:flex;align-items:center;gap:14px;margin:6px 0 18px}.topic-title .bigicon{font-size:38px}.topic-title h2{margin:0;font-size:28px}.topic-title p{margin:2px 0 0;color:var(--muted)}.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.fact{background:#202e43;border:1px solid var(--line);border-radius:13px;padding:16px}.fact strong{display:block;margin-bottom:4px;color:#c5e1ff}.fact p{margin:0;color:var(--muted);font-size:14px}.quiz-launch{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-top:18px;padding:18px;border:1px solid #3b6489;border-radius:14px;background:linear-gradient(110deg,#1e3a56,#243b54)}.quiz-launch p{margin:3px 0 0;color:#c0d0e2;font-size:13px}.primary,.secondary{border-radius:10px;padding:11px 16px;font-weight:750;border:1px solid transparent}.primary{background:linear-gradient(135deg,#73c5ee,#7c9cff);color:#101b2c}.primary:hover{filter:brightness(1.08)}.secondary{background:#25354b;border-color:var(--line);color:var(--text)}.quizbox{margin-top:16px;background:#19263a;border:1px solid var(--line);border-radius:16px;padding:22px}.quiztop{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:13px}.quizbox h3{font-size:23px;line-height:1.35;margin:19px 0}.answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.answer{border:1px solid #435671;background:#24344b;color:var(--text);border-radius:11px;text-align:left;padding:14px;min-height:54px}.answer:hover:not(:disabled){border-color:var(--blue);background:#2b4260}.answer:disabled{cursor:default;opacity:1}.answer.correct{background:#214a45;border-color:#55c5a6}.answer.wrong{background:#512f3b;border-color:#e17c91}.feedback{min-height:28px;margin:13px 0;color:var(--muted)}.quiz-actions{display:flex;justify-content:space-between;gap:10px;align-items:center}.hidden{display:none!important}.auth{max-width:500px;margin:70px auto;background:#1b2638;border:1px solid var(--line);border-radius:18px;padding:28px}.auth h2{margin:0 0 8px}.auth p{color:var(--muted)}.auth input{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:#111d2e;color:var(--text);margin:8px 0 12px}.message{min-height:24px;color:var(--gold);font-size:13px}.footer{text-align:center;color:#71829a;font-size:12px;margin-top:28px}@media(max-width:850px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.shell{width:calc(100% - 22px);padding-top:13px}.top{align-items:flex-start}.topright{flex-direction:column;align-items:flex-end}.hero-main,.hero-stats,.panel{padding:19px}.grid,.facts,.answers{grid-template-columns:1fr}.topic{min-height:165px}.quiz-launch{align-items:flex-start;flex-direction:column}.topic-title h2{font-size:23px}}
-
-.map-panel{margin:18px 0 16px;padding:18px;background:linear-gradient(145deg,#172b40,#1c3046);border:1px solid #3b5873;border-radius:16px;overflow:hidden}
-.map-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px}.map-heading h3{margin:0;font-size:18px}.map-heading p{margin:3px 0 0;color:var(--muted);font-size:12px}
-.map-canvas{position:relative;background:radial-gradient(ellipse at 50% 45%,#24516a,#14283c 72%);border:1px solid #42627c;border-radius:13px;overflow:hidden}
-.world-svg{display:block;width:100%;height:auto;min-height:180px}.land{fill:#789c83;stroke:#b3c9a9;stroke-width:1.5;opacity:.88}.land:hover{fill:#a3c49a}.map-point{cursor:pointer;outline:none}.map-point circle{fill:#ffd477;stroke:#fff1c8;stroke-width:2;r:7;transition:r .15s}.map-point:hover circle,.map-point:focus circle,.map-point.selected circle{r:10;fill:#ff9e67}.map-point text{fill:#fff;font-size:12px;font-weight:700;paint-order:stroke;stroke:#102033;stroke-width:3px;stroke-linejoin:round;pointer-events:none}
-.map-detail{display:flex;align-items:flex-start;gap:12px;padding:13px 14px;margin-top:12px;background:#22364c;border:1px solid #405c76;border-radius:11px;min-height:66px}.map-detail b{display:block;color:#d9ecff}.map-detail p{margin:3px 0 0;color:#bdcadd;font-size:13px}
-.map-picks{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px}.map-pick{border:1px solid #49627c;background:#21354a;color:#d9e8f7;border-radius:99px;padding:7px 11px;font-size:12px}.map-pick.active,.map-pick:hover{background:#355777;border-color:#82b8e4}
-.compass-wrap{display:grid;grid-template-columns:220px 1fr;align-items:center;gap:18px;margin:18px 0;padding:18px;border:1px solid var(--line);border-radius:15px;background:#1c2b40}.compass{width:200px;aspect-ratio:1;border-radius:50%;border:2px solid #6483a0;background:radial-gradient(circle,#2b4560,#17283c 70%);position:relative;margin:auto;display:grid;place-items:center}.compass:before,.compass:after{content:"";position:absolute;background:#6c8aa4}.compass:before{width:1px;height:82%;}.compass:after{height:1px;width:82%}.compass-center{z-index:1;font-size:25px}.compass-label{position:absolute;font-weight:800;color:#dbeafa}.compass-label.n{top:7px;color:#ffcf77}.compass-label.s{bottom:7px}.compass-label.e{right:12px}.compass-label.w{left:12px}.compass-info h3{margin:0 0 5px}.compass-info p{margin:0;color:var(--muted);font-size:13px}
-@media(max-width:600px){.compass-wrap{grid-template-columns:1fr}.compass{width:170px}.map-heading{display:block}}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;width:100%;background:#101827;color:#edf4fc;font-family:Inter,"Segoe UI",Arial,sans-serif}
+body{min-height:100vh;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#1b3852 0%,#142438 37%,#101827 75%)}
+main{display:flex;flex-direction:column;align-items:center;text-align:center;padding:28px}
+.mark{width:76px;height:76px;border-radius:24px;display:grid;place-items:center;margin-bottom:32px;background:linear-gradient(145deg,#69c6dc,#747de0);box-shadow:0 12px 50px #5daee733;font-size:36px}
+.loader{width:58px;height:58px;border-radius:50%;border:4px solid #ffffff20;border-top-color:#8dd9e7;border-right-color:#8d9ff0;animation:spin 1.15s linear infinite;box-shadow:0 0 28px #72c8df22}
+h1{font-size:clamp(23px,4vw,30px);letter-spacing:.04em;margin:28px 0 8px;font-weight:700}
+p{margin:0;color:#9eafc3;font-size:14px;letter-spacing:.02em}
+.dots{display:flex;gap:7px;margin-top:27px}
+.dots span{width:5px;height:5px;border-radius:50%;background:#82cbdc;animation:pulse 1.3s ease-in-out infinite}
+.dots span:nth-child(2){animation-delay:.18s}.dots span:nth-child(3){animation-delay:.36s}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%,80%,100%{opacity:.25;transform:scale(.75)}40%{opacity:1;transform:scale(1.15)}}
+@media(prefers-reduced-motion:reduce){.loader,.dots span{animation:none}}
 </style>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
-<div id="authView" class="auth">
- <div class="brandmark">🌍</div><h2>Üdvözöl az Alaptudás!</h2>
- <p>Jelentkezz be e-mail-címeddel. A tanulási haladásodat automatikusan mentjük.</p>
- <input id="authEmail" type="email" placeholder="E-mail-cím" autocomplete="email">
- <button id="authSend" class="primary" type="button">Belépési link küldése</button>
- <div id="authMessage" class="message" aria-live="polite"></div>
-</div>
-<div id="app" class="shell hidden">
- <header class="top">
-  <div class="brand"><div class="brandmark">🌍</div><div><h1>ALAPTUDÁS</h1><p>Apró tudások, nagyobb világ</p></div></div>
-  <div class="topright"><span id="saveNote">Automatikus mentés</span><span class="userpill" id="userLabel">Tanuló</span></div>
- </header>
- <main>
-  <section id="homeView" class="view active">
-   <div class="hero">
-    <div class="hero-main"><div class="eyebrow">Fedezd fel a világot</div><h2>Mit érdemes tudni a világról?</h2><p>Tájékozódj a térképen, ismerd fel az országok zászlaját, járd be a Naprendszert, és ismerd meg a magyar történelem fontos uralkodóit. Rövid, könnyen megjegyezhető tudás, játékos gyakorlással.</p></div>
-    <div class="hero-stats"><div class="stat"><span>Megválaszolt kérdések</span><strong id="answeredCount">0</strong></div><div class="stat"><span>Helyes válaszok</span><strong id="correctCount">0</strong></div><div class="stat"><span>Elsajátított témák</span><strong id="topicCount">0 / 6</strong></div><div class="progress"><span id="overallProgress"></span></div></div>
-   </div>
-   <div class="section-head"><div><h2>Felfedezhető alapismeretek</h2><p>Válassz egy témát, nézd át a tudnivalókat, majd teszteld magad!</p></div></div>
-   <div id="topicGrid" class="grid"></div>
-  </section>
-  <section id="topicView" class="view">
-   <button id="backHome" class="back" type="button">← Vissza a témákhoz</button>
-   <div class="topic-title"><span class="bigicon" id="topicIcon"></span><div><h2 id="topicTitle"></h2><p id="topicDescription"></p></div></div>
-   <div id="mapMount"></div><div id="factsGrid" class="facts"></div>
-   <div class="quiz-launch"><div><strong>Próbáld ki, mennyire maradt meg!</strong><p id="quizInfo">Kattintós kvíz, azonnali magyarázatokkal.</p></div><button id="startQuiz" class="primary" type="button">Kvíz indítása →</button></div>
-   <div id="quizBox" class="quizbox hidden">
-    <div class="quiztop"><span id="questionCounter">1 / 10</span><span id="scoreCounter">Helyes: 0</span></div>
-    <div class="progress"><span id="quizProgress"></span></div>
-    <h3 id="questionText"></h3><div id="answerGrid" class="answers"></div>
-    <div id="feedback" class="feedback" aria-live="polite"></div>
-    <div class="quiz-actions"><button id="exitQuiz" class="secondary" type="button">Kilépés</button><button id="nextQuestion" class="primary hidden" type="button">Következő →</button></div>
-   </div>
-  </section>
- </main>
- <footer class="footer">Alaptudás · A haladásod automatikusan mentődik ezen a fiókon.</footer>
-</div>
-<script>
-(()=>{
-"use strict";
-const SUPABASE_URL="https://mxajfjsrdprmvtgzrsgh.supabase.co";
-const SUPABASE_KEY="sb_publishable_OXZriuVUL7q8x9jJ22Gf1Q_PntZjL-b";
-const topics=[
-{id:"directions",icon:"🧭",title:"Égtájak és tájékozódás",desc:"Észak, dél, kelet, nyugat és a térkép alapjai.",facts:[
-["A négy fő égtáj","Észak felül, dél alul, kelet jobbra, nyugat balra van az északi tájolású térképeken."],
-["A Nap járása","A Nap látszólag keleten kel és nyugaton nyugszik."],
-["Köztes égtájak","Északkelet, délkelet, délnyugat és északnyugat a négy fő irány közötti irány."],
-["Iránytű","A mágneses iránytű északi vége megközelítőleg a földrajzi észak felé mutat."],
-["Térkép jelkulcsa","A jelkulcs megmagyarázza, mit jelentenek a térképen használt színek és jelek."]
-],questions:[
-["Melyik irány van az északi tájolású térkép tetején?",["Észak","Dél","Kelet","Nyugat"],0,"Az északi tájolású térképen észak van felül."],
-["Melyik irányban kel fel a Nap?",["Nyugat","Kelet","Észak","Dél"],1,"A Nap látszólag keleten kel."],
-["Melyik égtáj van nyugattal szemben?",["Észak","Dél","Kelet","Északkelet"],2,"Kelet és nyugat egymással ellentétes irányok."],
-["Merre található dél az északi tájolású térképen?",["Felül","Alul","Jobbra","Balra"],1,"Dél a térkép alsó részén van."],
-["Melyik a két fő égtáj közötti irány észak és kelet között?",["Északnyugat","Délkelet","Délnyugat","Északkelet"],3,"Észak és kelet között északkelet található."],
-["Melyik eszköz segít a tájékozódásban a mágneses északi irány megmutatásával?",["Hőmérő","Iránytű","Távcső","Mérőszalag"],1,"Az iránytű mágnesezett mutatója az északi irányhoz igazodik."],
-["Melyik irányban nyugszik le a Nap látszólag?",["Kelet","Észak","Nyugat","Dél"],2,"A Nap látszólag nyugaton nyugszik."],
-["Mire való a térkép jelkulcsa?",["A térkép méretarányának növelésére","A jelek jelentésének magyarázatára","Az országok átnevezésére","A távolságok eltüntetésére"],1,"A jelkulcs a térképi jelek és színek jelentését mutatja be."]
-]},
-{id:"continents",icon:"🌎",title:"Kontinensek és óceánok",desc:"Hol található Európa, Afrika, Ázsia és a többi földrész?",facts:[
-["A hét kontinens","Európa, Ázsia, Afrika, Észak-Amerika, Dél-Amerika, Ausztrália és Antarktisz."],
-["Legnagyobb kontinens","Ázsia a legnagyobb kontinens terület szerint."],
-["Afrika","Afrikát az Atlanti-óceán és az Indiai-óceán határolja."],
-["Amerikák","Észak- és Dél-Amerikát a Panama-földszoros kapcsolja össze."],
-["Antarktisz","A Déli-sarkvidék kontinense, amelyet az óceán vesz körül."],
-["Óceánok","A leggyakrabban öt óceánt különítünk el: Csendes-, Atlanti-, Indiai-, Déli- és Jeges-óceán."]
-],questions:[
-["Melyik a legnagyobb kontinens?",["Afrika","Európa","Ázsia","Ausztrália"],2,"Ázsia a Föld legnagyobb kontinense."],
-["Melyik kontinensen található Magyarország?",["Ázsia","Európa","Afrika","Észak-Amerika"],1,"Magyarország Közép-Európában található."],
-["Melyik kontinens fekszik a Déli-sark körül?",["Antarktisz","Ausztrália","Dél-Amerika","Afrika"],0,"Antarktisz a déli sarkvidék kontinense."],
-["Melyik óceán található Amerika és Európa között?",["Indiai-óceán","Csendes-óceán","Atlanti-óceán","Déli-óceán"],2,"Az Atlanti-óceán választja el Európát és Afrikát Amerikától."],
-["Melyik kontinens található Európától délre, a Földközi-tengeren túl?",["Afrika","Antarktisz","Észak-Amerika","Ausztrália"],0,"A Földközi-tenger déli partján Afrika található."],
-["Melyik a legnagyobb óceán?",["Atlanti-óceán","Csendes-óceán","Indiai-óceán","Jeges-óceán"],1,"A Csendes-óceán a legnagyobb kiterjedésű óceán."],
-["Melyik két földrészt köti össze a Panama-földszoros?",["Európát és Ázsiát","Afrikát és Ázsiát","Észak- és Dél-Amerikát","Ázsiát és Ausztráliát"],2,"A Panama-földszoros Észak- és Dél-Amerikát kapcsolja össze."],
-["Melyik kontinens fekszik teljes egészében a déli féltekén?",["Európa","Antarktisz","Észak-Amerika","Ázsia"],1,"Antarktisz teljes egészében a déli féltekén fekszik."]
-]},
-{id:"seas",icon:"🌊",title:"Tengerek és földrajzi helyek",desc:"Földközi-tenger, Balti-tenger, Vörös-tenger és társaik.",facts:[
-["Földközi-tenger","Európa, Afrika és Ázsia között található."],
-["Balti-tenger","Észak-Európában fekszik, partján többek között Svédország, Finnország, Lengyelország és a balti államok találhatók."],
-["Fekete-tenger","Európa délkeleti részén, a Balkán és Anatólia között található."],
-["Vörös-tenger","Afrika és az Arab-félsziget között húzódik."],
-["Karib-tenger","Közép-Amerika és a Karib-szigetek térségében található."],
-["Adriai-tenger","Olaszország keleti partja és a Balkán-félsziget között fekszik."]
-],questions:[
-["Melyik tenger található Európa, Afrika és Ázsia között?",["Balti-tenger","Földközi-tenger","Karib-tenger","Északi-tenger"],1,"A Földközi-tenger három kontinens találkozásánál fekszik."],
-["Melyik tenger található Olaszország és a Balkán között?",["Adriai-tenger","Vörös-tenger","Balti-tenger","Arab-tenger"],0,"Az Adriai-tenger Olaszország keleti partja mellett található."],
-["Melyik tenger választja el Afrikát az Arab-félszigettől?",["Fekete-tenger","Balti-tenger","Vörös-tenger","Északi-tenger"],2,"A Vörös-tenger Afrika és az Arab-félsziget között húzódik."],
-["Melyik tenger található Észak-Európában?",["Karib-tenger","Balti-tenger","Korall-tenger","Arab-tenger"],1,"A Balti-tenger Észak-Európa fontos beltengere."],
-["Melyik tenger van a Balkán-félsziget és Anatólia között?",["Fekete-tenger","Adriai-tenger","Ír-tenger","Északi-tenger"],0,"A Fekete-tenger Európa délkeleti részén található."],
-["Melyik térségben található a Karib-tenger?",["Közép-Amerika mellett","Észak-Európában","Kelet-Ázsiában","Antarktisz közelében"],0,"A Karib-tenger Közép-Amerika és a Karib-szigetek térségében fekszik."],
-["Melyik óceánhoz kapcsolódik a Földközi-tenger a Gibraltári-szoroson keresztül?",["Csendes-óceán","Atlanti-óceán","Indiai-óceán","Déli-óceán"],1,"A Gibraltári-szoros az Atlanti-óceánt köti össze a Földközi-tengerrel."]
-]},
-{id:"flags",icon:"🏳️",title:"Országok és zászlók",desc:"Ismerd fel az országokat, fővárosokat és nemzeti zászlókat.",facts:[
-["Magyarország","Fővárosa Budapest. Zászlaja vízszintes piros, fehér és zöld sávból áll."],
-["Franciaország","Fővárosa Párizs. Zászlaja függőleges kék, fehér és piros sávos."],
-["Olaszország","Fővárosa Róma. Zászlaja függőleges zöld, fehér és piros sávos."],
-["Németország","Fővárosa Berlin. Zászlajának sávjai felülről: fekete, vörös, arany."],
-["Japán","Fővárosa Tokió. Fehér zászlajának közepén vörös kör látható."],
-["Kanada","Fővárosa Ottawa. Zászlajának közepén juharlevél található."],
-["Brazília","Fővárosa Brasília. Zászlaján zöld mezőben sárga rombusz és kék gömb látható."]
-],questions:[
-["Melyik ország zászlaja piros-fehér-zöld, vízszintes sávokkal?",["Magyarország","Franciaország","Olaszország","Németország"],0,"Magyarország zászlajának sávjai felülről piros, fehér, zöld."],
-["Melyik ország zászlaján látható juharlevél?",["Ausztrália","Kanada","Japán","Brazília"],1,"A juharlevél Kanada nemzeti jelképe."],
-["Melyik ország zászlajának közepén van vörös kör fehér alapon?",["Kína","Japán","Dél-Korea","India"],1,"Japán zászlaján a vörös napkorong látható."],
-["Mi Franciaország fővárosa?",["Lyon","Marseille","Párizs","Nizza"],2,"Franciaország fővárosa Párizs."],
-["Melyik ország zászlaja fekete-vörös-arany vízszintes sávos?",["Belgium","Németország","Hollandia","Ausztria"],1,"Németország zászlaján felül fekete, középen vörös, alul arany sáv található."],
-["Mi Olaszország fővárosa?",["Milánó","Velence","Róma","Nápoly"],2,"Olaszország fővárosa Róma."],
-["Melyik ország zászlaján látható kék gömb és sárga rombusz zöld alapon?",["Brazília","Argentína","Mexikó","Portugália"],0,"Brazília zászlajának jellegzetes elemei a sárga rombusz és a kék gömb."],
-["Mi Kanada fővárosa?",["Toronto","Vancouver","Ottawa","Montreal"],2,"Kanada fővárosa Ottawa, nem Toronto."],
-["Melyik ország zászlaja kék-fehér-piros függőleges sávos?",["Franciaország","Olaszország","Magyarország","Lengyelország"],0,"Franciaország zászlajának színei függőleges sávokban: kék, fehér, piros."]
-]},
-{id:"solar",icon:"🪐",title:"A Naprendszer",desc:"A bolygók sorrendje, a Nap, a Hold és az űr.",facts:[
-["A Nap","A Nap egy csillag, a Naprendszer központi égiteste."],
-["A bolygók sorrendje","Merkúr, Vénusz, Föld, Mars, Jupiter, Szaturnusz, Uránusz, Neptunusz."],
-["A legnagyobb bolygó","A Jupiter a Naprendszer legnagyobb bolygója."],
-["A gyűrűs bolygó","A Szaturnusz látványos gyűrűrendszeréről ismert."],
-["A vörös bolygó","A Mars felszínének vas-oxidjai miatt vöröses színű."],
-["A Föld kísérője","A Hold a Föld természetes holdja."],
-["A Föld helye","A Föld a Naptól számított harmadik bolygó."]
-],questions:[
-["Melyik égitest a Naprendszer központi csillaga?",["Sirius","Nap","Hold","Jupiter"],1,"A Nap a Naprendszer központi csillaga."],
-["Melyik bolygó van legközelebb a Naphoz?",["Vénusz","Föld","Merkúr","Mars"],2,"A Merkúr a Naphoz legközelebbi bolygó."],
-["Hányadik bolygó a Föld a Naptól számítva?",["Második","Harmadik","Negyedik","Ötödik"],1,"A Föld a harmadik bolygó."],
-["Melyik a Naprendszer legnagyobb bolygója?",["Szaturnusz","Neptunusz","Jupiter","Föld"],2,"A Jupiter a Naprendszer legnagyobb bolygója."],
-["Melyik bolygót nevezik vörös bolygónak?",["Mars","Vénusz","Merkúr","Uránusz"],0,"A Mars felszínén található vas-oxid adja a vöröses színt."],
-["Melyik bolygó híres látványos gyűrűiről?",["Föld","Szaturnusz","Mars","Merkúr"],1,"A Szaturnusz gyűrűrendszere különösen látványos."],
-["Melyik a Föld természetes kísérője?",["Phobos","Europa","Hold","Titan"],2,"A Hold a Föld természetes kísérője."],
-["Melyik bolygó következik a Föld után a Naptól távolodva?",["Vénusz","Mars","Jupiter","Merkúr"],1,"A Föld után a Mars következik."],
-["Melyik égitest saját fényt termel?",["Hold","Bolygó","Csillag","Kisbolygó"],2,"A csillagok saját fényt bocsátanak ki, a bolygók a csillagok fényét verik vissza."]
-]},
-{id:"hungary",icon:"👑",title:"Magyar királyok",desc:"A honfoglalástól az Árpád-házon át a Hunyadiakig.",facts:[
-["Szent István","Az első magyar király, koronázása 1000 karácsonyán vagy 1001. január 1-jén történt."],
-["Szent László","1077 és 1095 között uralkodott, törvényeiről és lovagkirályi emlékezetéről ismert."],
-["Könyves Kálmán","1095 és 1116 között uralkodott; törvényei közül ismert a boszorkányokról szóló rendelkezés."],
-["IV. Béla","A tatárjárás után újjászervezte az országot, ezért második honalapítóként is emlegetik."],
-["Károly Róbert","Az Anjou-házból származott, gazdasági reformokat vezetett be."],
-["Hunyadi Mátyás","1458 és 1490 között uralkodott; reneszánsz udvara és fekete serege is ismert."]
-],questions:[
-["Kit tartunk az első magyar királynak?",["Árpád","Szent István","Szent László","IV. Béla"],1,"Szent István volt az első magyar király."],
-["Kihez kötjük a magyar államalapítást?",["Hunyadi Mátyás","Könyves Kálmán","Szent István","Károly Róbert"],2,"Szent István megszervezte a keresztény magyar királyságot."],
-["Melyik királyt nevezik második honalapítónak a tatárjárás utáni újjáépítés miatt?",["IV. Béla","II. András","Szent László","Luxemburgi Zsigmond"],0,"IV. Béla a tatárjárás után újjáépítette az országot."],
-["Ki volt a reneszánsz uralkodó, akinek fekete serege is volt?",["Károly Róbert","Hunyadi Mátyás","Szent István","II. József"],1,"Hunyadi Mátyás uralkodása alatt jelentős reneszánsz udvar működött."],
-["Melyik uralkodó tartozott az Anjou-házhoz?",["Károly Róbert","Szent István","Hunyadi Mátyás","IV. Béla"],0,"Károly Róbert az Anjou-házból származott."],
-["Ki uralkodott 1077 és 1095 között?",["Szent László","Könyves Kálmán","IV. Béla","I. Károly"],0,"Szent László 1077-től 1095-ig volt király."],
-["Ki volt Szent László utódja a trónon?",["Szent István","Könyves Kálmán","IV. Béla","Hunyadi Mátyás"],1,"Könyves Kálmán követte Szent Lászlót."],
-["Melyik uralkodó vezette be a pénzügyi reformok fontos részét és erősítette a királyi bevételeket az Anjou-korban?",["Károly Róbert","IV. Béla","II. Lajos","II. András"],0,"Károly Róbert gazdasági és pénzügyi reformokat vezetett be."]
-]}
-];
-let progress={answered:0,correct:0,topics:{}},user=null,client=null,current=null,quiz=null;
-const $=id=>document.getElementById(id);
-function loadProgress(){try{const p=JSON.parse(localStorage.getItem("alaptudas-progress")||"{}");if(p&&typeof p==="object")progress={...progress,...p,topics:p.topics&&typeof p.topics==="object"?p.topics:{}}}catch(e){console.warn("A helyi mentés nem olvasható, új mentés indul.",e)}}
-function saveProgress(){try{localStorage.setItem("alaptudas-progress",JSON.stringify(progress))}catch(e){$("saveNote").textContent="Helyi mentési hiba"}renderStats();if(user&&client){client.from("profiles").update({progress:progress,updated_at:new Date().toISOString()}).eq("id",user.id).then(({error})=>{$("saveNote").textContent=error?"Helyben mentve":"Felhőbe mentve"}).catch(()=>$("saveNote").textContent="Helyben mentve")}}
-function renderStats(){const done=Object.values(progress.topics).filter(x=>x&&x.done).length;$("answeredCount").textContent=progress.answered||0;$("correctCount").textContent=progress.correct||0;$("topicCount").textContent=done+" / "+topics.length;$("overallProgress").style.width=(done/topics.length*100)+"%"}
-function renderTopics(){$("topicGrid").innerHTML=topics.map(t=>{const p=progress.topics[t.id]||{};return '<button class="topic" type="button" data-topic="'+t.id+'"><span class="topic-icon">'+t.icon+'</span><h3>'+t.title+'</h3><p>'+t.desc+'</p><span class="topic-foot"><span>'+(p.done?"✓ Teljesítve":"Felfedezés")+'</span><span class="pill">'+t.questions.length+' kérdés</span></span></button>'}).join("");$("topicGrid").querySelectorAll("[data-topic]").forEach(b=>b.addEventListener("click",()=>openTopic(b.dataset.topic)))}
-
-const mapContent={
-continents:{title:"A világ térképe",sub:"Kattints egy kontinensre, és nézd meg, hol található.",items:[
-["Észak-Amerika",18,28,"A nyugati féltekén, az Atlanti- és a Csendes-óceán között található."],
-["Dél-Amerika",29,65,"Észak-Amerikától délre, az Atlanti- és a Csendes-óceán között húzódik."],
-["Európa",51,25,"A Föld északi féltekéjén, Ázsiától nyugatra található. Magyarország is itt fekszik."],
-["Afrika",51,53,"Európától délre fekszik, nyugaton az Atlanti-, keleten az Indiai-óceán határolja."],
-["Ázsia",72,30,"A legnagyobb kontinens, Európától keletre terül el."],
-["Ausztrália",83,73,"A déli féltekén, Ázsiától délkeletre található."],
-["Antarktisz",52,91,"A Déli-sarkot körülvevő, jég borította kontinens."]]},
-seas:{title:"Tengerek és óceánok térképe",sub:"Válassz egy jelölőt. A térkép hozzávetőleges földrajzi helyeket mutat.",items:[
-["Földközi-tenger",52,40,"Európa, Afrika és Ázsia között fekszik. A Gibraltári-szoros köti össze az Atlanti-óceánnal."],
-["Balti-tenger",55,23,"Észak-Európában található, partján Svédország, Finnország, Lengyelország és a balti államok fekszenek."],
-["Fekete-tenger",61,34,"Európa délkeleti részén, a Balkán és Anatólia között található."],
-["Vörös-tenger",59,54,"Afrika és az Arab-félsziget között húzódik."],
-["Karib-tenger",25,43,"Közép-Amerika és a Karib-szigetek térségében található."],
-["Adriai-tenger",53,43,"Olaszország keleti partja és a Balkán-félsziget között fekszik."],
-["Atlanti-óceán",35,34,"Európa és Afrika nyugati, valamint az amerikai kontinensek keleti partja között terül el."],
-["Indiai-óceán",70,67,"Afrika, Ázsia és Ausztrália között található."]]},
-directions:{title:"Interaktív iránytű",sub:"Kattints az égtájakra, és tanuld meg az irányokat.",items:[
-["Észak",50,8,"Az északi irány a térképek többségén felül található."],["Kelet",92,50,"Kelet a térképen jobbra van. A Nap látszólag keleten kel."],["Dél",50,92,"Dél az északi tájolású térkép alján van."],["Nyugat",8,50,"Nyugat a térképen balra van. A Nap látszólag nyugaton nyugszik."],["Északkelet",79,21,"Észak és kelet közötti köztes égtáj."],["Délkelet",79,79,"Dél és kelet közötti köztes égtáj."],["Délnyugat",21,79,"Dél és nyugat közötti köztes égtáj."],["Északnyugat",21,21,"Észak és nyugat közötti köztes égtáj."]]}}
-function renderMap(id){
-const cfg=mapContent[id];if(!cfg){$("mapMount").innerHTML="";return}
-if(id==="directions"){
-$("mapMount").innerHTML='<section class="compass-wrap"><div class="compass" id="compassMap"><span class="compass-label n">É</span><span class="compass-label e">K</span><span class="compass-label s">D</span><span class="compass-label w">NY</span><span class="compass-center">✦</span></div><div class="compass-info"><h3>'+cfg.title+'</h3><p>'+cfg.sub+'</p><div class="map-picks">'+cfg.items.map((x,i)=>'<button class="map-pick" data-map-index="'+i+'">'+x[0]+'</button>').join("")+'</div><div class="map-detail" id="mapDetail"><div><b>Válassz egy égtájat!</b><p>Itt jelenik meg a rövid magyarázat.</p></div></div></div></section>';
-}else{
-const points=cfg.items.map((x,i)=>'<g class="map-point" tabindex="0" role="button" aria-label="'+x[0]+'" data-map-index="'+i+'"><circle cx="'+(x[1]*9.2+40)+'" cy="'+(x[2]*4.7+12)+'" r="7"/><text x="'+(x[1]*9.2+52)+'" y="'+(x[2]*4.7+16)+'">'+(i+1)+'</text></g>').join("");
-$("mapMount").innerHTML='<section class="map-panel"><div class="map-heading"><div><h3>'+cfg.title+'</h3><p>'+cfg.sub+'</p></div><span class="pill">Kattintható térkép</span></div><div class="map-canvas"><svg class="world-svg" viewBox="0 0 1000 500" role="img" aria-label="Egyszerűsített világtérkép kattintható jelölőkkel"><defs><pattern id="oceanGrid" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M50 0H0V50" fill="none" stroke="#6b91a8" stroke-opacity=".12"/></pattern></defs><rect width="1000" height="500" fill="url(#oceanGrid)"/><g class="land"><path d="M80 105l55-42 76 8 44 38-15 40-45 8-20 45-40 8-34-48-34-10z"/><path d="M255 220l35 16 24 55-17 63-25 70-26-37-4-70-20-45z"/><path d="M440 100l42-24 57 9 21 29-34 25-42-9-24 19-30-19z"/><path d="M470 175l55-38 62 8 24 38-30 45-38 60-35 42-25-49-25-55z"/><path d="M550 95l94-43 133 20 100 48 43 65-42 51-83-8-56 38-70-17-44-65-57-14-42-40z"/><path d="M740 305l65-27 71 30-19 62-59 28-55-39z"/><path d="M420 442l130-10 115 10 82-8 80 10-65 27H490z"/></g><g>'+points+'</g></svg></div><div class="map-picks">'+cfg.items.map((x,i)=>'<button class="map-pick" data-map-index="'+i+'">'+(i+1)+'. '+x[0]+'</button>').join("")+'</div><div class="map-detail" id="mapDetail"><div><b>Válassz egy jelölőt!</b><p>A kiválasztott földrajzi hely leírása itt jelenik meg.</p></div></div></section>';
-}
-const choose=i=>{const x=cfg.items[i];if(!x)return;const d=$("mapDetail");if(d)d.innerHTML='<div><b>'+x[0]+'</b><p>'+x[3]+'</p></div>';document.querySelectorAll("[data-map-index]").forEach(el=>el.classList.toggle("active",Number(el.dataset.mapIndex)===i));document.querySelectorAll(".map-point").forEach(el=>el.classList.toggle("selected",Number(el.dataset.mapIndex)===i))};
-document.querySelectorAll("[data-map-index]").forEach(el=>{el.addEventListener("click",()=>choose(Number(el.dataset.mapIndex)));el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();choose(Number(el.dataset.mapIndex))}})});
-choose(0);
-}
-function openTopic(id){current=topics.find(t=>t.id===id);if(!current)return;quiz=null;renderMap(id);$("homeView").classList.remove("active");$("topicView").classList.add("active");$("topicIcon").textContent=current.icon;$("topicTitle").textContent=current.title;$("topicDescription").textContent=current.desc;$("factsGrid").innerHTML=current.facts.map(f=>'<article class="fact"><strong>'+f[0]+'</strong><p>'+f[1]+'</p></article>').join("");$("quizInfo").textContent=current.questions.length+" kérdés · kattintós válaszok · minden válasz után rövid magyarázat";$("quizBox").classList.add("hidden");window.scrollTo({top:0,behavior:"smooth"})}
-function startQuiz(){if(!current||!current.questions.length)return;const order=current.questions.map((_,i)=>i).sort(()=>Math.random()-.5);quiz={index:0,correct:0,answered:false,order,completed:false};$("quizBox").classList.remove("hidden");renderQuestion();$("quizBox").scrollIntoView({behavior:"smooth",block:"start"})}
-function renderQuestion(){const q=current.questions[quiz.order[quiz.index]];quiz.answered=false;$("questionCounter").textContent=(quiz.index+1)+" / "+quiz.order.length;$("scoreCounter").textContent="Helyes: "+quiz.correct;$("quizProgress").style.width=(quiz.index/quiz.order.length*100)+"%";$("questionText").textContent=q[0];$("feedback").textContent="Válassz egy választ!";$("nextQuestion").classList.add("hidden");$("answerGrid").innerHTML=q[1].map((a,i)=>({a,i})).sort(()=>Math.random()-.5).map(o=>'<button type="button" class="answer" data-choice="'+o.i+'">'+o.a+'</button>').join("");$("answerGrid").querySelectorAll("[data-choice]").forEach(b=>b.addEventListener("click",()=>answer(Number(b.dataset.choice))))}
-function answer(choice){if(!quiz||quiz.answered)return;quiz.answered=true;const q=current.questions[quiz.order[quiz.index]],ok=choice===q[2];progress.answered=(progress.answered||0)+1;if(ok){quiz.correct++;progress.correct=(progress.correct||0)+1}$("answerGrid").querySelectorAll("[data-choice]").forEach(b=>{b.disabled=true;const i=Number(b.dataset.choice);if(i===q[2])b.classList.add("correct");else if(i===choice)b.classList.add("wrong")});$("scoreCounter").textContent="Helyes: "+quiz.correct;$("feedback").textContent=(ok?"✓ Helyes! ":"✕ Nem egészen. ")+q[3];$("nextQuestion").textContent=quiz.index===quiz.order.length-1?"Eredmény megtekintése":"Következő →";$("nextQuestion").classList.remove("hidden");saveProgress()}
-function nextQuestion(){if(!quiz)return;if(quiz.completed){startQuiz();return}if(!quiz.answered)return;if(quiz.index<quiz.order.length-1){quiz.index++;renderQuestion();return}const total=quiz.order.length,score=quiz.correct,percent=Math.round(score/total*100);$("questionCounter").textContent="Kvíz befejezve";$("quizProgress").style.width="100%";$("questionText").textContent="Eredmény: "+score+" / "+total+" ("+percent+"%)";$("answerGrid").innerHTML="";$("feedback").textContent=percent>=70?"Szép munka! Ezt a témát már jól ismered.":"Érdemes még egyszer átnézni a tudnivalókat, majd újra próbálkozni.";const old=progress.topics[current.id]||{};progress.topics[current.id]={done:old.done||percent>=70,best:Math.max(old.best||0,percent)};quiz.completed=true;$("nextQuestion").classList.remove("hidden");$("nextQuestion").textContent="Kvíz újrakezdése";renderTopics();saveProgress()}
-function backHome(){current=null;quiz=null;$("topicView").classList.remove("active");$("homeView").classList.add("active");$("quizBox").classList.add("hidden");renderStats();window.scrollTo({top:0,behavior:"smooth"})}
-$("backHome").addEventListener("click",backHome);$("startQuiz").addEventListener("click",startQuiz);$("nextQuestion").addEventListener("click",nextQuestion);$("exitQuiz").addEventListener("click",()=>{$("quizBox").classList.add("hidden");quiz=null});
-function showApp(){ $("authView").classList.add("hidden");$("app").classList.remove("hidden");$("userLabel").textContent=user?.email||"Tanuló";renderTopics();renderStats()}
-async function initAuth(){loadProgress();renderTopics();renderStats();if(!window.supabase?.createClient){$("authMessage").textContent="A bejelentkezési szolgáltatás nem töltődött be. Frissítsd az oldalt.";return}try{client=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);const {data,error}=await client.auth.getSession();if(error)throw error;user=data.session?.user||null;if(user){const {data:profile}=await client.from("profiles").select("progress,display_name").eq("id",user.id).maybeSingle();if(profile?.progress){progress={...progress,...profile.progress,topics:profile.progress.topics||progress.topics};localStorage.setItem("alaptudas-progress",JSON.stringify(progress))}showApp()}client.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_IN"){user=session?.user||null;showApp()}if(event==="SIGNED_OUT"){user=null;$("app").classList.add("hidden");$("authView").classList.remove("hidden")}})}catch(e){$("authMessage").textContent="Bejelentkezési hiba: "+(e.message||"Ismeretlen hiba")}}
-$("authSend").addEventListener("click",async()=>{const email=$("authEmail").value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){$("authMessage").textContent="Adj meg egy érvényes e-mail-címet.";return}if(!client){$("authMessage").textContent="A bejelentkezés még nem érhető el.";return}$("authSend").disabled=true;$("authMessage").textContent="Belépési link küldése...";try{const {error}=await client.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+location.pathname+location.search,shouldCreateUser:true}});if(error)throw error;$("authMessage").textContent="Elküldtük a belépési linket. Nézd meg a leveleidet és a spam mappát is."}catch(e){$("authMessage").textContent="Nem sikerült elküldeni: "+(e.message||"Ismeretlen hiba")}finally{$("authSend").disabled=false}});
-initAuth();
-})();
-</script>
+<main aria-live="polite" aria-label="Betöltés">
+<div class="mark" aria-hidden="true">🌍</div>
+<div class="loader" role="progressbar" aria-label="Betöltés folyamatban"></div>
+<h1>ALAPTUDÁS</h1>
+<p>Az oldal jelenleg pihenő üzemmódban van.</p>
+<div class="dots" aria-hidden="true"><span></span><span></span><span></span></div>
+</main>
 </body>
 </html>
