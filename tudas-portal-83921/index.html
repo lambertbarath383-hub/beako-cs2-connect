@@ -182,6 +182,7 @@ body.auth-locked .top{grid-template-columns:1fr;margin-bottom:28px}
 @media(max-width:620px){.login-card{margin:12px auto 0;padding:27px 22px 24px!important}.login-form{grid-template-columns:1fr}.login-form label,.login-hint,.login-message{grid-column:1}.login-form .primary{width:100%}}
 
 :root{--bg:#171b22;--panel:#222832;--panel2:#2b3340;--line:#3a4655;--text:#e8edf4;--muted:#aab5c4;--accent:#7fa8d8;--mint:#293c54;--gold:#e4b85c;--red:#d47d7d;--shadow:0 3px 14px rgba(0,0,0,.16)}body{background:#171b22;color:#e8edf4}.logo{background:#789bc4;color:#14202d}.profilechip,.profile-side,.profile-main,.welcome,.stats,.section,.quizbox,.mode-panel{background:#222832;color:#e8edf4}.category,.mode-card,.practice-answer,.answer,.metric,.learning-status span,.level,.secondary,.back{background:#2b3340;color:#e8edf4}.primary{background:#789bc4;border-color:#789bc4;color:#101a25}.primary:hover{background:#91b3da}.progress span{background:#789bc4}.avatar-mini,.avatar-large{background:#34465e;color:#a9c8ec}.navbtn:hover,.navbtn.active{background:#2b3543;border-color:#53657c;color:#e6edf7}.eyebrow,.tag,.mode-meta,.breadcrumb button{color:#91b7e5}.category:hover,.mode-card:hover,.practice-answer:hover:not(:disabled),.answer:hover:not(:disabled){background:#354153;border-color:#789bc4}.metric strong,.statrow strong{color:#b4ccec}.login-card{background:linear-gradient(145deg,#242d39,#1c232d)!important;border-color:#3a4655!important}.login-card:before{background:linear-gradient(#9bbbe3,#597da8)}.login-eyebrow{color:#a9c8ec}.login-form input,.profile-form input,.authrow input,.type-answer{background:#171d26;color:#e8edf4;border-color:#465466}.login-message{background:#1b2430;border-color:#3c4a5d;color:#b8c8dc}.lesson-table th{background:#303a49;color:#e8edf4}.lesson-table td{color:#d8e1ed}.autosave-note{color:#aab5c4;font-size:12px}.lesson-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}.lesson-card{position:relative;overflow:hidden;text-align:left;border:1px solid #3c4858;border-radius:12px;background:#242d39;color:#e8edf4;padding:0;display:flex;flex-direction:column;min-width:0;transition:transform .16s,border-color .16s}.lesson-card:hover{transform:translateY(-2px);border-color:#86a9d5}.lesson-card img{display:block;width:100%;height:145px;object-fit:cover;filter:saturate(.78) brightness(.78)}.lesson-card-body{padding:15px;display:flex;flex-direction:column;gap:7px;min-height:145px}.lesson-card h4{margin:0;font-size:16px}.lesson-card p{margin:0;color:#aab5c4;font-size:12px}.lesson-card .lesson-meta{margin-top:auto;color:#a9c8ec;font-size:12px;font-weight:700}.lesson-card.is-gold{border-color:#b99142;box-shadow:inset 0 0 0 1px rgba(228,184,92,.3)}.lesson-card .lesson-star{position:absolute;top:10px;right:10px;background:rgba(22,27,34,.86);color:#f0c66b;border-radius:20px;padding:5px 9px;font-weight:800}@media(max-width:900px){.lesson-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.lesson-grid{grid-template-columns:1fr}.lesson-card img{height:170px}}</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const bank = [
 {id:'geo',name:'Földrajz',icon:'🌍',desc:'Országok, fővárosok, kontinensek',questions:[
@@ -377,24 +378,90 @@ renderCategoriesNew();
 })();
 </script>
 
-<script>
-const KH_SUPABASE_URL = "https://mxajfjsrdprmvtgzrsgh.supabase.co";
+<script>const KH_SUPABASE_URL = "https://mxajfjsrdprmvtgzrsgh.supabase.co";
 const KH_SUPABASE_ANON_KEY = "sb_publishable_OXZriuVUL7q8x9jJ22Gf1Q_PntZjL-b";
 let khClient = null, khUser = null;
 const khEmail = document.getElementById("authEmail");
 const khMsg = document.getElementById("authMessage");
+const khSend = document.getElementById("authSend");
 function khProfileName(email){const part=(email||"tanulo").split("@")[0].replace(/[._-]+/g," ").trim();return part.split(" ").map(x=>x.charAt(0).toUpperCase()+x.slice(1)).join(" ")||"Tanuló"}
-if(window.supabase && KH_SUPABASE_URL.startsWith("https://") && !KH_SUPABASE_URL.includes("YOUR_") && !KH_SUPABASE_ANON_KEY.includes("YOUR_")){
- khClient=window.supabase.createClient(KH_SUPABASE_URL,KH_SUPABASE_ANON_KEY);
- const showUser=(user)=>{khUser=user;document.body.classList.toggle("auth-locked",!user);document.getElementById("authLoggedOut").classList.toggle("hide",!!user);document.getElementById("authLoggedIn").classList.toggle("hide",!user);document.getElementById("accountTitle").textContent=user?"Bejelentkezve":"Jelentkezz be a folytatáshoz";document.getElementById("accountDescription").textContent=user?"Aktív e-mailes fiókkal használod a Knowledge Hubot.":"A tanulási tartalomhoz e-mailes bejelentkezés szükséges.";document.getElementById("accountPanel").classList.toggle("hide",!!user);document.querySelector(".mainnav").classList.toggle("hide",!user);document.getElementById("openProfile").classList.toggle("hide",!user);/* account status is shown by the signed-in profile chip */if(!user){document.getElementById("quiz").classList.add("hide");document.getElementById("quiz").style.display="none";document.getElementById("profileView").classList.add("hide");}};
- window.khCloudSave=async(progress)=>{if(!khUser)return;const {error}=await khClient.from("profiles").update({xp:progress.xp||0,answered:progress.answered||0,correct:progress.correct||0,progress:progress,updated_at:new Date().toISOString()}).eq("id",khUser.id);if(error)document.getElementById("saveNote").textContent="Mentési hiba";else document.getElementById("saveNote").textContent="Felhőbe mentve"};
- async function khActivateSession(session){const user=session?.user||null;if(user){const {data:profile,error}=await khClient.from("profiles").select("*").eq("id",user.id).maybeSingle();if(!error&&profile){if(profile.progress){data={...data,...profile.progress};localStorage.setItem("kh-progress",JSON.stringify(data))}khDisplayName=profile.display_name||khProfileName(user.email)}else khDisplayName=khProfileName(user.email)}showUser(user);if(user){setDisplayName(khDisplayName);$("profileEmailView").textContent=user.email||"";$("profileAccountEmail").textContent=user.email||"";renderStats();showView("home");if(window.khCloudSave)window.khCloudSave(data)}}
- khClient.auth.getSession().then(({data:{session}})=>khActivateSession(session));
- khClient.auth.onAuthStateChange((event,session)=>{if(event!=="INITIAL_SESSION")queueMicrotask(()=>khActivateSession(session))});
- document.getElementById("authSend").onclick=async()=>{const email=khEmail.value.trim();if(!email){khMsg.textContent="Add meg az e-mail-címedet.";return}khMsg.textContent="Belépési link küldése...";const {error}=await khClient.auth.signInWithOtp({email,options:{emailRedirectTo:location.href.split("#")[0]}});khMsg.textContent=error?error.message:"Elküldtük a belépési linket. Nézd meg az e-mailjeidet!"};
-
-}else{document.getElementById("authSend").disabled=true;khMsg.textContent="Nem sikerült betölteni a bejelentkezési szolgáltatást. Ellenőrizd az internetkapcsolatot, majd frissítsd az oldalt."}
-</script>
+function khSetMessage(message,isError=false){khMsg.textContent=message;khMsg.style.color=isError?"#e59a9a":""}
+function khShowUser(user){
+ khUser=user;
+ document.body.classList.toggle("auth-locked",!user);
+ document.getElementById("authLoggedOut").classList.toggle("hide",!!user);
+ document.getElementById("authLoggedIn").classList.toggle("hide",!user);
+ document.getElementById("accountTitle").textContent=user?"Bejelentkezve":"Jelentkezz be a folytatáshoz";
+ document.getElementById("accountDescription").textContent=user?"Aktív e-mailes fiókkal használod a Knowledge Hubot.":"A tanulási tartalomhoz e-mailes bejelentkezés szükséges.";
+ document.getElementById("accountPanel").classList.toggle("hide",!!user);
+ document.querySelector(".mainnav").classList.toggle("hide",!user);
+ document.getElementById("openProfile").classList.toggle("hide",!user);
+ if(!user){document.getElementById("quiz").classList.add("hide");document.getElementById("quiz").style.display="none";document.getElementById("profileView").classList.add("hide")}
+}
+window.khCloudSave=async(progress)=>{
+ if(!khUser||!khClient)return;
+ try{
+  const {error}=await khClient.from("profiles").update({xp:progress.xp||0,answered:progress.answered||0,correct:progress.correct||0,progress:progress,updated_at:new Date().toISOString()}).eq("id",khUser.id);
+  if(error)document.getElementById("saveNote").textContent="Felhőmentési hiba";
+  else document.getElementById("saveNote").textContent="Felhőbe mentve";
+ }catch(e){document.getElementById("saveNote").textContent="Felhőmentési hiba"}
+};
+async function khActivateSession(session){
+ const user=session?.user||null;
+ if(user){
+  try{
+   const {data:profile,error}=await khClient.from("profiles").select("*").eq("id",user.id).maybeSingle();
+   if(!error&&profile){
+    if(profile.progress){data={...data,...profile.progress};localStorage.setItem("kh-progress",JSON.stringify(data))}
+    khDisplayName=profile.display_name||khProfileName(user.email);
+   }else khDisplayName=khProfileName(user.email);
+  }catch(e){khDisplayName=khProfileName(user.email)}
+ }
+ khShowUser(user);
+ if(user){
+  setDisplayName(khDisplayName);
+  document.getElementById("profileEmailView").textContent=user.email||"";
+  document.getElementById("profileAccountEmail").textContent=user.email||"";
+  renderStats();
+  showView("home");
+  if(window.khCloudSave)window.khCloudSave(data);
+  khSetMessage("Sikeres bejelentkezés.");
+ }
+}
+async function khInitAuth(){
+ if(!window.supabase||typeof window.supabase.createClient!=="function"){
+  khSend.disabled=true;khSetMessage("Nem sikerült betölteni a bejelentkezési szolgáltatást. Frissítsd az oldalt, vagy próbáld később.",true);return;
+ }
+ try{
+  khClient=window.supabase.createClient(KH_SUPABASE_URL,KH_SUPABASE_ANON_KEY);
+  const {data:sessionData,error}=await khClient.auth.getSession();
+  if(error)throw error;
+  await khActivateSession(sessionData.session);
+  khClient.auth.onAuthStateChange((event,session)=>{
+   if(event==="SIGNED_IN"||event==="SIGNED_OUT"||event==="TOKEN_REFRESHED"){
+    setTimeout(()=>khActivateSession(session),0);
+   }
+  });
+  khSend.disabled=false;
+ }catch(e){
+  khSend.disabled=true;khSetMessage("Bejelentkezési hiba: "+(e.message||"A szolgáltatás nem érhető el."),true);
+ }
+}
+khSend.onclick=async()=>{
+ const email=khEmail.value.trim();
+ if(!email){khSetMessage("Add meg az e-mail-címedet.",true);khEmail.focus();return}
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){khSetMessage("Ellenőrizd az e-mail-cím formátumát.",true);khEmail.focus();return}
+ if(!khClient){khSetMessage("A bejelentkezési szolgáltatás még nem érhető el. Frissítsd az oldalt.",true);return}
+ khSend.disabled=true;khSetMessage("Belépési link küldése...");
+ try{
+  const redirect=window.location.origin+window.location.pathname+window.location.search;
+  const {error}=await khClient.auth.signInWithOtp({email,options:{emailRedirectTo:redirect,shouldCreateUser:true}});
+  if(error)throw error;
+  khSetMessage("Elküldtük a belépési linket. Nézd meg a beérkező leveleket és a spam mappát is.");
+ }catch(e){khSetMessage("Nem sikerült elküldeni a belépési linket: "+(e.message||"Ismeretlen hiba"),true)}
+ finally{khSend.disabled=false}
+};
+khInitAuth();</script>
 
 <script>undefined</script>
 <script>undefined</script>
