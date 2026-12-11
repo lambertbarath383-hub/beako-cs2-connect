@@ -155,16 +155,42 @@ body{background:#151d1a;color:#e2ebe4}
 .lesson-table th{background:#29382f;color:#d4e0d6}
 .mode-complete{background:#3b3524;border-color:#8e7741}
 #accountPanel{background:#202b26}
+
+/* Focused sign-in screen */
+body.auth-locked .mainnav,body.auth-locked #openProfile{display:none!important}
+body.auth-locked .top{grid-template-columns:1fr;margin-bottom:28px}
+.login-card{position:relative;max-width:760px;margin:34px auto 0;padding:38px 42px 34px!important;background:linear-gradient(145deg,#202e27,#1b2721)!important;border:1px solid #405447!important;border-radius:16px!important;box-shadow:0 18px 55px rgba(0,0,0,.24)!important;overflow:hidden}
+.login-card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(#8cbd98,#477b5c)}
+.login-brandmark{width:54px;height:54px;border-radius:14px;display:grid;place-items:center;background:#78a88a;color:#17231c;font-size:28px;font-weight:900;margin-bottom:22px}
+.login-eyebrow{color:#8fbd9a;font-size:11px;letter-spacing:1.6px;font-weight:800;text-transform:uppercase}
+.login-copy h2{margin:8px 0 7px;font-size:clamp(25px,3vw,32px);line-height:1.2;color:#edf5ee}
+.login-copy p{margin:0;color:#aab9ad;max-width:570px;font-size:14px}
+.login-form{margin-top:27px;display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:10px 12px;align-items:end}
+.login-form label{grid-column:1/-1;color:#dce8df;font-size:13px;font-weight:700}
+.login-form input{width:100%;min-width:0;height:50px;border-radius:9px;border:1px solid #52675a;background:#131d18;color:#edf5ee;padding:0 15px;font:inherit;outline:none;color-scheme:dark}
+.login-form input::placeholder{color:#829488}
+.login-form input:focus{border-color:#8fbd9a;box-shadow:0 0 0 3px rgba(120,168,138,.16)}
+.login-form input:-webkit-autofill,.login-form input:-webkit-autofill:hover,.login-form input:-webkit-autofill:focus{-webkit-text-fill-color:#edf5ee;box-shadow:0 0 0 1000px #131d18 inset;transition:background-color 9999s ease-in-out 0s}
+.login-form .primary{height:50px;display:flex;justify-content:space-between;align-items:center;padding:0 17px;border-radius:9px;font-size:13px}
+.login-hint,.login-message{grid-column:1/-1;margin:0;font-size:12px}
+.login-hint{color:#9eafa2}
+.login-message{padding:11px 13px;border:1px solid #405447;background:#17231c;border-radius:8px;color:#b5c8b9;min-height:42px}
+.login-success{display:flex;align-items:center;gap:14px;margin-top:25px;padding:16px;background:#17251d;border:1px solid #405447;border-radius:10px}
+.login-success-icon{width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:#294c37;color:#a6d2b0;font-size:20px;font-weight:800}
+.login-success p{margin:2px 0 0;color:#aab9ad;font-size:13px}
+.login-success .secondary{margin-left:auto}
+@media(max-width:620px){.login-card{margin:12px auto 0;padding:27px 22px 24px!important}.login-form{grid-template-columns:1fr}.login-form label,.login-hint,.login-message{grid-column:1}.login-form .primary{width:100%}}
 </style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
-<body>
+<body class="auth-locked">
 <div class="shell">
 <header class="top">
  <div class="brand"><div class="logo">K</div><div><h1>KNOWLEDGE HUB</h1><small>Játssz. Tanulj. Fejlődj.</small></div></div>
  <nav class="mainnav"><button class="navbtn active" data-view="home">Áttekintés</button><button class="navbtn" data-view="learn">Tanulás</button><button class="navbtn" data-view="profile">Profilom</button></nav><button class="profilechip" id="openProfile"><span class="avatar-mini" id="avatarMini">T</span><span id="headerName">Tanuló</span><span class="level">SZINT <b id="level">1</b></span><span class="level"><b id="xp">0</b> XP</span></button>
 </header>
 <main>
-<section class="section" id="accountPanel"><div class="sectionhead"><div><h3 id="accountTitle">Bejelentkezés szükséges</h3><p id="accountDescription">A KNOWLEDGE HUB használatához jelentkezz be az e-mail-címeddel. Vendég módban a tanulási tartalom nem érhető el.</p></div></div><div id="authLoggedOut" class="authrow"><input id="authEmail" type="email" placeholder="E-mail-címed" autocomplete="email"><button class="primary" id="authSend">Belépési link küldése</button><span id="authMessage" class="toast">Az e-mailes belépés aktiválásához háttérrendszer szükséges.</span></div><div id="authLoggedIn" class="authrow hide"><strong id="profileName">Tanuló</strong><span id="profileEmail"></span><button class="secondary" id="authLogout">Kijelentkezés</button></div></section>
+<section class="section login-card" id="accountPanel"><div class="login-brandmark">K</div><div class="login-copy"><span class="login-eyebrow">KNOWLEDGE HUB Fiók</span><h2 id="accountTitle">Jelentkezz be a folytatáshoz</h2><p id="accountDescription">Lépj be az e-mail-címeddel, és folytasd ott, ahol legutóbb abbahagytad. A haladásod a saját fiókodhoz kapcsolódik.</p></div><div id="authLoggedOut" class="login-form"><label for="authEmail">E-mail-cím</label><input id="authEmail" type="email" placeholder="pelda@email.com" autocomplete="email"><button class="primary" id="authSend"><span>Belépési link küldése</span><span aria-hidden="true">→</span></button><p class="login-hint">E-mailben küldünk egy biztonságos belépési hivatkozást. Jelszóra nincs szükség.</p><div id="authMessage" class="login-message" role="status" aria-live="polite">A tanulási felület csak bejelentkezés után érhető el.</div></div><div id="authLoggedIn" class="login-success hide"><div class="login-success-icon">✓</div><div><strong id="profileName">Bejelentkezve</strong><p id="profileEmail"></p></div><button class="secondary" id="authLogout">Kijelentkezés</button></div></section>
 <section class="hero hide" id="homeHero">
  <div class="welcome"><div class="eyebrow">A kíváncsiságod a szupererőd</div><h2>Minden nap tanulhatsz valami újat.</h2><p>Fedezz fel tudományokat, teszteld magad rövid játékokkal, és építs valódi tudást kérdésről kérdésre.</p><button class="primary" id="randomBtn">▶ Véletlenszerű kihívás</button></div>
  <div class="stats">
@@ -350,14 +376,14 @@ const khMsg = document.getElementById("authMessage");
 function khProfileName(email){const part=(email||"tanulo").split("@")[0].replace(/[._-]+/g," ").trim();return part.split(" ").map(x=>x.charAt(0).toUpperCase()+x.slice(1)).join(" ")||"Tanuló"}
 if(window.supabase && KH_SUPABASE_URL.startsWith("https://") && !KH_SUPABASE_URL.includes("YOUR_") && !KH_SUPABASE_ANON_KEY.includes("YOUR_")){
  khClient=window.supabase.createClient(KH_SUPABASE_URL,KH_SUPABASE_ANON_KEY);
- const showUser=(user)=>{khUser=user;document.getElementById("authLoggedOut").classList.toggle("hide",!!user);document.getElementById("authLoggedIn").classList.toggle("hide",!user);document.getElementById("accountTitle").textContent=user?"Bejelentkezve":"Bejelentkezés szükséges";document.getElementById("accountDescription").textContent=user?"Aktív e-mailes fiókkal használod a Knowledge Hubot.":"A tanulási tartalomhoz e-mailes bejelentkezés szükséges.";document.getElementById("accountPanel").classList.remove("hide");document.querySelector(".mainnav").classList.toggle("hide",!user);document.getElementById("openProfile").classList.toggle("hide",!user);/* account status is shown by the signed-in profile chip */if(!user){document.getElementById("quiz").classList.add("hide");document.getElementById("quiz").style.display="none";document.getElementById("profileView").classList.add("hide");}};
+ const showUser=(user)=>{khUser=user;document.body.classList.toggle("auth-locked",!user);document.getElementById("authLoggedOut").classList.toggle("hide",!!user);document.getElementById("authLoggedIn").classList.toggle("hide",!user);document.getElementById("accountTitle").textContent=user?"Bejelentkezve":"Jelentkezz be a folytatáshoz";document.getElementById("accountDescription").textContent=user?"Aktív e-mailes fiókkal használod a Knowledge Hubot.":"A tanulási tartalomhoz e-mailes bejelentkezés szükséges.";document.getElementById("accountPanel").classList.remove("hide");document.querySelector(".mainnav").classList.toggle("hide",!user);document.getElementById("openProfile").classList.toggle("hide",!user);/* account status is shown by the signed-in profile chip */if(!user){document.getElementById("quiz").classList.add("hide");document.getElementById("quiz").style.display="none";document.getElementById("profileView").classList.add("hide");}};
  window.khCloudSave=async(progress)=>{if(!khUser)return;const {error}=await khClient.from("profiles").update({xp:progress.xp||0,answered:progress.answered||0,correct:progress.correct||0,progress:progress,updated_at:new Date().toISOString()}).eq("id",khUser.id);if(error)document.getElementById("saveNote").textContent="Mentési hiba";else document.getElementById("saveNote").textContent="Felhőbe mentve"};
  async function khActivateSession(session){const user=session?.user||null;if(user){const {data:profile,error}=await khClient.from("profiles").select("*").eq("id",user.id).maybeSingle();if(!error&&profile){if(profile.progress){data={...data,...profile.progress};localStorage.setItem("kh-progress",JSON.stringify(data))}khDisplayName=profile.display_name||khProfileName(user.email)}else khDisplayName=khProfileName(user.email)}showUser(user);if(user){setDisplayName(khDisplayName);$("profileEmailView").textContent=user.email||"";$("profileAccountEmail").textContent=user.email||"";renderStats();showView("home");if(window.khCloudSave)window.khCloudSave(data)}}
  khClient.auth.getSession().then(({data:{session}})=>khActivateSession(session));
  khClient.auth.onAuthStateChange((event,session)=>{if(event!=="INITIAL_SESSION")queueMicrotask(()=>khActivateSession(session))});
  document.getElementById("authSend").onclick=async()=>{const email=khEmail.value.trim();if(!email){khMsg.textContent="Add meg az e-mail-címedet.";return}khMsg.textContent="Belépési link küldése...";const {error}=await khClient.auth.signInWithOtp({email,options:{emailRedirectTo:location.href.split("#")[0]}});khMsg.textContent=error?error.message:"Elküldtük a belépési linket. Nézd meg az e-mailjeidet!"};
  document.getElementById("authLogout").onclick=async()=>{await khClient.auth.signOut();khUser=null;document.getElementById("authLoggedOut").classList.remove("hide");document.getElementById("authLoggedIn").classList.add("hide");document.getElementById("accountPanel").classList.remove("hide");document.getElementById("accountTitle").textContent="Bejelentkezés szükséges";/* signed-out state is shown in the login panel */showView("home")};
-}else{document.getElementById("authSend").disabled=true;khMsg.textContent="A bejelentkezési szolgáltatás jelenleg nem érhető el. Frissítsd az oldalt később, vagy jelezd az oldal üzemeltetőjének. A tanulási tartalom bejelentkezés nélkül zárolva marad."}
+}else{document.getElementById("authSend").disabled=true;khMsg.textContent="Nem sikerült betölteni a bejelentkezési szolgáltatást. Ellenőrizd az internetkapcsolatot, majd frissítsd az oldalt."}
 </script>
 <script>undefined</script>
 </body></html>
