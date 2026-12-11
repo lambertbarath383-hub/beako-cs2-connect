@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101522">
+<meta name="robots" content="noindex,nofollow">
+<title>KNOWLEDGE HUB | Tudásjáték</title>
+<style>
+:root{--bg:#0b1020;--panel:#131b2d;--panel2:#19243a;--line:#26334c;--text:#edf3ff;--muted:#9eacc4;--accent:#7c9cff;--mint:#56d6b1;--gold:#f3c96b;--red:#ff7f8b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#1b2b4a 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}button{font:inherit;cursor:pointer}.shell{max-width:1180px;margin:auto;padding:28px 22px 60px}.top{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:32px}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#83a2ff,#56d6b1);display:grid;place-items:center;color:#0b1020;font-size:23px;font-weight:900}.brand h1{font-size:18px;letter-spacing:1.5px;margin:0}.brand small{color:var(--muted);display:block;font-size:12px;letter-spacing:0}.profile{display:flex;gap:10px;align-items:center}.level{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px 13px;font-size:13px}.level b{color:var(--gold)}.hero{display:grid;grid-template-columns:1.5fr .8fr;gap:18px;margin-bottom:22px}.welcome,.stats,.section,.quizbox{background:linear-gradient(145deg,rgba(25,36,58,.96),rgba(17,25,42,.96));border:1px solid var(--line);border-radius:22px;padding:25px;box-shadow:0 14px 40px #0002}.eyebrow{color:var(--mint);font-size:11px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase}.welcome h2{font-size:clamp(28px,4vw,43px);line-height:1.1;margin:10px 0}.welcome p{color:var(--muted);max-width:570px;margin:0 0 20px}.primary,.secondary,.answer,.back{border:0;border-radius:12px;padding:11px 16px;font-weight:750;transition:.18s}.primary{background:linear-gradient(120deg,#8aa5ff,#6eddbb);color:#101729}.primary:hover{filter:brightness(1.08);transform:translateY(-1px)}.secondary,.back{background:#202d46;color:var(--text);border:1px solid var(--line)}.stats{display:flex;flex-direction:column;justify-content:center;gap:15px}.statrow{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:13px}.statrow strong{color:var(--text);font-size:19px}.progress{height:8px;border-radius:20px;background:#0b1220;overflow:hidden}.progress span{height:100%;display:block;background:linear-gradient(90deg,var(--accent),var(--mint));border-radius:20px;width:0;transition:width .3s}.section{margin-top:20px}.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:18px}.section h3{margin:0;font-size:20px}.sectionhead p{margin:3px 0 0;color:var(--muted);font-size:13px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.category{background:var(--panel2);border:1px solid var(--line);border-radius:17px;padding:17px;text-align:left;color:var(--text);min-height:148px;display:flex;flex-direction:column;gap:7px;transition:.18s}.category:hover{border-color:#718dce;transform:translateY(-3px);background:#202e49}.emoji{font-size:27px}.category strong{font-size:15px}.category small{color:var(--muted);font-size:12px}.tag{margin-top:auto;color:var(--mint);font-size:11px;font-weight:700}.quizbox{display:none;margin-top:20px}.quiztop{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--muted);font-size:13px}.question{font-size:clamp(22px,3vw,30px);line-height:1.25;margin:24px 0}.answers{display:grid;grid-template-columns:1fr 1fr;gap:11px}.answer{background:#202d46;border:1px solid #33425e;color:var(--text);text-align:left;padding:15px}.answer:hover:not(:disabled){border-color:var(--accent);background:#293a5b}.answer:disabled{cursor:default;opacity:.85}.answer.correct{border-color:var(--mint);background:#153b39}.answer.wrong{border-color:var(--red);background:#452631}.feedback{min-height:28px;margin:14px 0;color:var(--muted)}.quizactions{display:flex;justify-content:space-between;gap:10px;align-items:center}.hide{display:none!important}.footer{text-align:center;color:#71809a;font-size:12px;margin-top:25px}.toast{color:var(--gold);font-size:12px}.authrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.authrow input{min-width:220px;flex:1;background:#0d1526;border:1px solid var(--line);border-radius:11px;padding:12px;color:var(--text)}.authrow input:focus{outline:2px solid var(--accent)}@media(max-width:800px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:480px){.shell{padding:18px 13px 40px}.top{align-items:flex-start}.profile{flex-direction:column;align-items:flex-end}.welcome,.stats,.section,.quizbox{padding:19px}.answers{grid-template-columns:1fr}.category{min-height:135px;padding:14px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="top">
+ <div class="brand"><div class="logo">K</div><div><h1>KNOWLEDGE HUB</h1><small>Játssz. Tanulj. Fejlődj.</small></div></div>
+ <div class="profile"><div class="level" id="accountStatus">Vendég mód</div><div class="level">SZINT <b id="level">1</b> · <span id="rank">Kezdő felfedező</span></div><div class="level"><b id="xp">0</b> XP</div></div>
+</header>
+<main>
+<section class="section" id="accountPanel"><div class="sectionhead"><div><h3>🎓 Saját tanulói profil</h3><p>E-mailes belépés után a fejlődésed a fiókodhoz kapcsolódhat, és másik eszközön is folytathatod.</p></div></div><div id="authLoggedOut" class="authrow"><input id="authEmail" type="email" placeholder="E-mail-címed" autocomplete="email"><button class="primary" id="authSend">Belépési link küldése</button><span id="authMessage" class="toast">Az e-mailes belépés aktiválásához háttérrendszer szükséges.</span></div><div id="authLoggedIn" class="authrow hide"><strong id="profileName">Tanuló</strong><span id="profileEmail"></span><button class="secondary" id="authLogout">Kijelentkezés</button></div></section>
+<section class="hero" id="homeHero">
+ <div class="welcome"><div class="eyebrow">A kíváncsiságod a szupererőd</div><h2>Minden nap tanulhatsz valami újat.</h2><p>Fedezz fel tudományokat, teszteld magad rövid játékokkal, és építs valódi tudást kérdésről kérdésre.</p><button class="primary" id="randomBtn">▶ Véletlenszerű kihívás</button></div>
+ <div class="stats">
+  <div class="statrow"><span>Összesített fejlődés</span><strong id="percent">0%</strong></div><div class="progress"><span id="progressBar"></span></div>
+  <div class="statrow"><span>Megválaszolt kérdések</span><strong id="answered">0</strong></div>
+  <div class="statrow"><span>Helyes válaszok</span><strong id="correctCount">0</strong></div>
+  <div class="statrow"><span>Mai tanulás</span><strong id="today">0 kérdés</strong></div>
+ </div>
+</section>
+<section class="section" id="categories">
+ <div class="sectionhead"><div><h3>Fedezd fel a tudásterületeket</h3><p>Válassz egy témát, és indulhat a gyakorlás.</p></div><span class="toast" id="saveNote">Haladás automatikusan mentve</span></div>
+ <div class="grid" id="categoryGrid"></div>
+</section>
+<section class="quizbox" id="quiz">
+ <div class="quiztop"><span id="quizCategory">Tudáspróba</span><span id="questionCount">1 / 5</span></div>
+ <div class="progress"><span id="quizProgress"></span></div>
+ <h2 class="question" id="question">Kérdés</h2>
+ <div class="answers" id="answers"></div>
+ <div class="feedback" id="feedback" aria-live="polite"></div>
+ <div class="quizactions"><button class="back" id="backBtn">← Vissza</button><button class="primary hide" id="nextBtn">Következő →</button></div>
+</section>
+</main>
+<div class="footer">KNOWLEDGE HUB · A tudás nem verseny, hanem felfedezés.</div>
+</div>
+<script>
+const bank = [
+{id:'geo',name:'Földrajz',icon:'🌍',desc:'Országok, fővárosok, kontinensek',questions:[
+['Melyik ország fővárosa Ottawa?',['Kanada','Ausztrália','Írország','Norvégia'],0,'Ottawa Kanada fővárosa.'],
+['Melyik a világ legnagyobb óceánja?',['Atlanti-óceán','Indiai-óceán','Csendes-óceán','Jeges-tenger'],2,'A Csendes-óceán a Föld legnagyobb óceánja.'],
+['Melyik kontinensen található a Szahara?',['Ázsia','Afrika','Dél-Amerika','Ausztrália'],1,'A Szahara Észak-Afrikában terül el.'],
+['Mi Japán fővárosa?',['Kiotó','Oszaka','Tokió','Nagoja'],2,'Japán fővárosa Tokió.'],
+['Melyik folyó halad át Budapesten?',['Tisza','Duna','Dráva','Rába'],1,'Budapestet a Duna szeli ketté.']]},
+{id:'bio',name:'Biológia',icon:'🧬',desc:'Élőlények, szervek, sejtek',questions:[
+['Melyik sejtszervecske termeli a sejtek energiájának nagy részét?',['Sejtmag','Riboszóma','Mitokondrium','Lizoszóma'],2,'A mitokondrium a sejtlégzés fontos helyszíne.'],
+['Melyik szerv pumpálja a vért?',['Tüdő','Szív','Máj','Vese'],1,'A szív biztosítja a vér keringését.'],
+['Mi a fotoszintézis egyik kiindulási anyaga?',['Oxigén','Szén-dioxid','Fehérje','Nitrogén'],1,'A növények szén-dioxidot és vizet használnak fel.'],
+['Hány lába van a kifejlett rovaroknak?',['4','6','8','10'],1,'A rovaroknak három pár lábuk van.'],
+['Melyik örökítőanyag rövidítése a DNS?',['Dezoxiribonukleinsav','Ribonukleinsav','Adenozin-trifoszfát','Aminosav'],0,'A DNS hordozza az örökítő információt.']]},
+{id:'space',name:'Csillagászat',icon:'🪐',desc:'Bolygók, csillagok, univerzum',questions:[
+['Melyik bolygó van legközelebb a Naphoz?',['Vénusz','Föld','Merkúr','Mars'],2,'A Merkúr a Naprendszer legbelső bolygója.'],
+['Melyik csillag körül kering a Föld?',['Sirius','Nap','Vega','Polaris'],1,'A Nap a mi csillagunk.'],
+['Melyik bolygót nevezik vörös bolygónak?',['Jupiter','Mars','Szaturnusz','Neptunusz'],1,'A Mars felszínének vas-oxidjai miatt vöröses.'],
+['Mi a Tejútrendszer?',['Bolygó','Galaxis','Hold','Üstökös'],1,'A Tejútrendszer az a galaxis, amelyben a Naprendszer található.'],
+['Melyik égitest a Föld természetes kísérője?',['Europa','Titan','Hold','Phobos'],2,'A Hold a Föld természetes kísérője.']]},
+{id:'history',name:'Történelem',icon:'🏛️',desc:'Korok, események, személyek',questions:[
+['Melyik évben ért véget a második világháború Európában?',['1918','1939','1945','1956'],2,'Európában 1945-ben ért véget a háború.'],
+['Melyik ókori civilizáció építette a gízai piramisokat?',['Római','Egyiptomi','Görög','Perzsa'],1,'A gízai piramisokat az ókori egyiptomiak építették.'],
+['Ki volt az első magyar király?',['Mátyás király','IV. Béla','Szent István','Könyves Kálmán'],2,'Szent Istvánt 1000-ben koronázták királlyá.'],
+['Melyik városban írták alá a versailles-i békét 1919-ben?',['Berlin','Párizs','Róma','London'],1,'A békeszerződést Versailles-ban írták alá.'],
+['Melyik birodalom központja volt Róma?',['Bizánci','Oszmán','Római','Mongol'],2,'Róma volt a Római Birodalom központja.']]},
+{id:'chem',name:'Kémia',icon:'⚗️',desc:'Elemek, vegyjelek, reakciók',questions:[
+['Mi a víz kémiai képlete?',['CO₂','H₂O','O₂','NaCl'],1,'A víz két hidrogén- és egy oxigénatomból áll.'],
+['Mi az oxigén vegyjele?',['Ox','O','Og','Om'],1,'Az oxigén vegyjele O.'],
+['Melyik anyag kémhatása savas?',['Citromlé','Szappanos víz','Szódabikarbóna-oldat','Tiszta víz'],0,'A citromlé citromsavat tartalmaz.'],
+['Mi a konyhasó képlete?',['HCl','NaCl','KClO₃','CaCO₃'],1,'A konyhasó nátrium-klorid.'],
+['Melyik részecske negatív töltésű?',['Proton','Neutron','Elektron','Atommag'],2,'Az elektron negatív elektromos töltésű.']]},
+{id:'mind',name:'Pszichológia',icon:'🧠',desc:'Gondolkodás, memória, viselkedés',questions:[
+['Melyik folyamat segít az információk hosszú távú megőrzésében?',['Ismétlés és felidézés','Figyelem elterelése','Alvás teljes kerülése','Egyszeri átolvasás'],0,'Az aktív felidézés és az időközönkénti ismétlés segíti a tartós tanulást.'],
+['Mit jelent az empátia?',['Gyors számolás','Mások érzéseinek megértése','Emlékezetkiesés','Versengés'],1,'Az empátia mások érzelmi állapotának megértése.'],
+['Melyik az aktív felidézés példája?',['Újraolvasod a választ','Megpróbálod emlékezetből elmondani','Kiemelsz minden sort','Csak meghallgatod'],1,'Felidézéskor segítség nélkül próbálod előhívni a tudást.'],
+['Mi a figyelem egyik jellemzője?',['Korlátlan kapacitás','Szelektálás','Mindig automatikus','Nem befolyásolja a fáradtság'],1,'A figyelem kiválasztja, mire összpontosítunk.'],
+['Mit nevezünk szokásnak?',['Egyszeri véletlennek','Rendszeresen ismétlődő viselkedésnek','Örökletes betegségnek','Rövid emléknek'],1,'A szokás ismétlődés révén automatizálódó viselkedés.']]},
+{id:'tech',name:'Technológia',icon:'💻',desc:'Digitális világ, informatika, AI',questions:[
+['Mit jelent a CPU rövidítés?',['Central Processing Unit','Computer Power Utility','Core Program Upload','Central Print Unit'],0,'A CPU a számítógép központi feldolgozóegysége.'],
+['Mire használják a RAM-ot?',['Tartós archiválásra','Ideiglenes munkamemóriára','Képernyővédelemre','Hálózati kábelezésre'],1,'A RAM a futó programok ideiglenes adatait tárolja.'],
+['Mit jelent az URL?',['Webcím','Jelszó','Fájltípus','Processzor'],0,'Az URL egy internetes erőforrás címe.'],
+['Mi az algoritmus?',['Számítógépház','Lépések rendezett sorozata','Képernyőtípus','Adatkábel'],1,'Az algoritmus egy feladat megoldásának pontos lépéssora.'],
+['Mire való a kétlépcsős azonosítás?',['Gyorsabb letöltésre','Fiókbiztonság növelésére','Képek tömörítésére','Képernyőfelvételre'],1,'Egy második ellenőrzési lépéssel védi a fiókot.']]},
+{id:'culture',name:'Kultúra',icon:'🎨',desc:'Művészet, irodalom, zene',questions:[
+['Ki festette a Mona Lisát?',['Vincent van Gogh','Leonardo da Vinci','Pablo Picasso','Claude Monet'],1,'A Mona Lisa Leonardo da Vinci műve.'],
+['Ki írta a Rómeó és Júliát?',['Charles Dickens','William Shakespeare','Victor Hugo','Goethe'],1,'A tragédiát William Shakespeare írta.'],
+['Melyik hangszernek vannak billentyűi és húrjai?',['Fuvola','Hárfa','Zongora','Trombita'],2,'A zongorában a billentyűk kalapácsokat működtetnek, amelyek a húrokat ütik meg.'],
+['Melyik művészeti ág foglalkozik szobrok készítésével?',['Szobrászat','Grafika','Irodalom','Fotózás'],0,'A szobrászat térbeli műalkotásokat hoz létre.'],
+['Melyik városban található az Eiffel-torony?',['Róma','Párizs','Madrid','Bécs'],1,'Az Eiffel-torony Párizs egyik legismertebb jelképe.']]}
+];
+bank.push(
+{id:"math",name:"Matematika",icon:"➗",desc:"Számok, logika, alapműveletek",questions:[["Mennyi 12 × 8?",["86","96","108","88"],1,"12 × 8 = 96."],["Melyik szám prímszám?",["21","27","29","33"],2,"A 29 csak 1-gyel és önmagával osztható."],["Mennyi egy háromszög belső szögeinek összege?",["90°","180°","270°","360°"],1,"A síkbeli háromszög belső szögeinek összege 180°."],["Mennyi 15%-a 200-nak?",["15","20","30","35"],2,"200 × 0,15 = 30."],["Melyik szám négyzete 144?",["10","11","12","14"],2,"12 × 12 = 144."]]},
+{id:"language",name:"Nyelvek",icon:"🗣️",desc:"Szavak, nyelvtan, kifejezések",questions:[["Mit jelent angolul a knowledge?",["Tudás","Kaland","Lehetőség","Emlék"],0,"A knowledge jelentése: tudás, ismeret."],["Melyik a go ige múlt idejű alakja?",["goed","gone","went","going"],2,"A go rendhagyó múlt ideje: went."],["Melyik szó főnév?",["Gyorsan","Fut","Szépség","Kék"],2,"A szépség főnév, elvont fogalmat nevez meg."],["Mit jelent a német Danke?",["Jó reggelt","Köszönöm","Viszlát","Kérem"],1,"A Danke jelentése: köszönöm."],["Melyik írásjel zár kérdő mondatot?",["Pont","Vessző","Kérdőjel","Kettőspont"],2,"A kérdő mondat végére kérdőjel kerül."]]},
+{id:"nature",name:"Természet és ökológia",icon:"🌿",desc:"Ökoszisztémák, élőhelyek, környezet",questions:[["Melyik gázból vesznek fel a növények fotoszintézis közben?",["Oxigén","Szén-dioxid","Hidrogén","Hélium"],1,"A fotoszintézis során a növények szén-dioxidot kötnek meg."],["Mi a tápláléklánc termelője?",["Ragadozó","Zöld növény","Lebontó gomba","Növényevő állat"],1,"A termelők szervetlen anyagból állítanak elő szerves anyagot."],["Melyik élőhely jellemző a mangroveerdőkre?",["Sarkvidéki jég","Trópusi tengerpart","Magashegységi szikla","Sivatagi homok"],1,"A mangroveerdők trópusi, árapály által érintett partokon élnek."],["Mit jelent a biodiverzitás?",["Levegőszennyezés","Biológiai sokféleség","Talajerózió","Éghajlati övezet"],1,"A biodiverzitás az élővilág változatossága."],["Melyik energiaforrás megújuló?",["Kőszén","Kőolaj","Napenergia","Földgáz"],2,"A napenergia megújuló energiaforrás."]]},
+{id:"civics",name:"Társadalom és jog",icon:"⚖️",desc:"Állam, intézmények, alapfogalmak",questions:[["Mi a parlament egyik alapvető feladata?",["Törvényalkotás","Időjárás-előrejelzés","Pénzjegynyomtatás","Bírósági ítélethozatal minden ügyben"],0,"A parlament egyik fő feladata a törvényalkotás."],["Mit jelent a demokrácia?",["Egy ember korlátlan uralma","A nép részvétele a közhatalom gyakorlásában","Katonai irányítás","Örökletes uralkodás"],1,"A demokrácia a népszuverenitás elvére épül."],["Melyik intézmény bírál el jogvitákat?",["Bíróság","Könyvtár","Múzeum","Tőzsde"],0,"A bíróságok jogvitákat bírálnak el és ítéleteket hoznak."],["Mi az alkotmány?",["Egy ország alapvető jogi dokumentuma","Adóbevallás","Nemzetközi sportesemény","Helyi menetrend"],0,"Az alkotmány az állam működésének és az alapjogoknak az alapvető kereteit rögzíti."],["Mit jelent az állampolgári jog?",["Munkahelyi szabály","Az állampolgárt megillető, jogszabályban biztosított jogosultság","Sporteredmény","Vásárlási kedvezmény"],1,"Az állampolgári jogokat a jogrend biztosítja."]]},
+{id:"sports",name:"Sport és testmozgás",icon:"🏅",desc:"Sportágak, szabályok, teljesítmény",questions:[["Hány játékos van egyszerre egy labdarúgócsapatban a pályán?",["9","10","11","12"],2,"A hagyományos labdarúgásban csapatonként 11 játékos van a pályán."],["Melyik sportágban használnak ütőt és tollaslabdát?",["Squash","Tollaslabda","Baseball","Krikett"],1,"A tollaslabdában ütővel játsszák át a labdát a háló felett."],["Milyen hosszú a maratoni futás?",["21,097 km","30 km","42,195 km","50 km"],2,"A maratoni táv 42,195 kilométer."],["Melyik sportágban van büntetődobás?",["Kosárlabda","Úszás","Tenisz","Kerékpár"],0,"Kosárlabdában szabálytalanság után büntetődobás következhet."],["Melyik izomcsoport dolgozik elsődlegesen guggoláskor?",["Comb és farizom","Alkar","Nyakizmok","Ujjizmok"],0,"A guggolás főként az alsótest izmait terheli."]]}
+);
+const $=id=>document.getElementById(id);
+let data=JSON.parse(localStorage.getItem('kh-progress')||'{}');
+data.xp??=0;data.answered??=0;data.correct??=0;data.done??=[];data.todayDate??='';data.todayCount??=0;data.wrong??=[];
+let active=null,items=[],pos=0,locked=false,score=0;
+function save(){localStorage.setItem('kh-progress',JSON.stringify(data));renderStats();if(window.khCloudSave)window.khCloudSave(data)}
+function level(){return Math.floor(data.xp/100)+1}
+function rank(){let l=level();return l>=20?'Tudásmester':l>=10?'Mesterfelfedező':l>=5?'Haladó kutató':'Kezdő felfedező'}
+function renderStats(){let l=level(),inLevel=data.xp%100;$('level').textContent=l;$('rank').textContent=rank();$('xp').textContent=data.xp;$('answered').textContent=data.answered;$('correctCount').textContent=data.correct;$('percent').textContent=data.answered?Math.round(data.correct/data.answered*100)+'%':'0%';$('progressBar').style.width=(data.answered?Math.round(data.correct/data.answered*100):0)+'%';$('today').textContent=(data.todayDate===new Date().toDateString()?data.todayCount:0)+' kérdés'}
+function renderCategories(){$('categoryGrid').innerHTML=bank.map(c=>'<button class="category" data-id="'+c.id+'"><span class="emoji">'+c.icon+'</span><strong>'+c.name+'</strong><small>'+c.desc+'</small><span class="tag">'+c.questions.length+' kérdés · gyakorlás →</span></button>').join('');document.querySelectorAll('.category').forEach(b=>b.onclick=()=>start(b.dataset.id))}
+function start(id){active=bank.find(c=>c.id===id);const due=(data.wrong||[]).filter(w=>w.category===id).map(w=>active.questions.find(q=>q[0]===w.question)).filter(Boolean);const fresh=active.questions.filter(q=>!due.includes(q));items=[...due,...fresh.sort(()=>Math.random()-.5)];pos=0;score=0;locked=false;$('homeHero').classList.add('hide');$('categories').classList.add('hide');$('quiz').style.display='block';$('quizCategory').textContent=active.icon+' '+active.name;showQuestion();window.scrollTo({top:0,behavior:'smooth'})}
+function showQuestion(){locked=false;let q=items[pos];$('questionCount').textContent=(pos+1)+' / '+items.length;$('quizProgress').style.width=(pos/items.length*100)+'%';$('question').textContent=q[0];$('feedback').textContent='Válaszd ki a helyes választ!';$('nextBtn').classList.add('hide');$('answers').innerHTML=q[1].map((a,i)=>'<button class="answer" data-i="'+i+'">'+String.fromCharCode(65+i)+'. '+a+'</button>').join('');document.querySelectorAll('.answer').forEach(b=>b.onclick=()=>answer(Number(b.dataset.i)))}
+function answer(i){if(locked)return;locked=true;let q=items[pos],ok=i===q[2];data.answered++;if(ok){data.correct++;data.xp+=10;score++;$('feedback').textContent='✓ Helyes! '+q[3];}else{data.xp+=2;data.wrong.push({category:active.id,question:q[0],at:Date.now()});$('feedback').textContent='✕ Nem egészen. '+q[3];}if(data.todayDate!==new Date().toDateString()){data.todayDate=new Date().toDateString();data.todayCount=0}data.todayCount++;document.querySelectorAll('.answer').forEach((b,n)=>{b.disabled=true;if(n===q[2])b.classList.add('correct');else if(n===i)b.classList.add('wrong')});save();$('nextBtn').textContent=pos===items.length-1?'Eredmény megtekintése':'Következő →';$('nextBtn').classList.remove('hide')}
+function next(){if(!locked)return;if(pos<items.length-1){pos++;showQuestion()}else finish()}
+function finish(){$('questionCount').textContent='Kész!';$('quizProgress').style.width='100%';$('question').textContent='Szép munka! '+score+' / '+items.length+' helyes válasz.';$('answers').innerHTML='<div class="answer">+'+(score*10+(items.length-score)*2)+' XP megszerezve</div><div class="answer">Eddig összesen '+data.xp+' XP</div>';$('feedback').textContent='A hibás kérdések később újra előkerülhetnek. Gyakorolj még egy témát!';$('nextBtn').classList.add('hide');$('backBtn').textContent='Vissza a témákhoz';}
+function back(){active=null;$('quiz').style.display='none';$('homeHero').classList.remove('hide');$('categories').classList.remove('hide');$('backBtn').textContent='← Vissza';window.scrollTo({top:0,behavior:'smooth'})}
+$('nextBtn').onclick=next;$('backBtn').onclick=back;$('randomBtn').onclick=()=>start(bank[Math.floor(Math.random()*bank.length)].id);
+renderCategories();renderStats();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const KH_SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
+const KH_SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
+let khClient = null, khUser = null;
+const khEmail = document.getElementById("authEmail");
+const khMsg = document.getElementById("authMessage");
+function khProfileName(email){const part=(email||"tanulo").split("@")[0].replace(/[._-]+/g," ").trim();return part.split(" ").map(x=>x.charAt(0).toUpperCase()+x.slice(1)).join(" ")||"Tanuló"}
+if(window.supabase && KH_SUPABASE_URL.startsWith("https://") && !KH_SUPABASE_URL.includes("YOUR_") && !KH_SUPABASE_ANON_KEY.includes("YOUR_")){
+ khClient=window.supabase.createClient(KH_SUPABASE_URL,KH_SUPABASE_ANON_KEY);
+ const showUser=(user)=>{khUser=user;document.getElementById("authLoggedOut").classList.toggle("hide",!!user);document.getElementById("authLoggedIn").classList.toggle("hide",!user);document.getElementById("accountStatus").textContent=user?"Bejelentkezve":"Vendég mód";if(user){document.getElementById("profileName").textContent=khProfileName(user.email);document.getElementById("profileEmail").textContent=user.email||""}};
+ window.khCloudSave=async(progress)=>{if(!khUser)return;await khClient.from("profiles").upsert({id:khUser.id,email:khUser.email,display_name:khProfileName(khUser.email),xp:progress.xp||0,answered:progress.answered||0,correct:progress.correct||0,progress:progress,updated_at:new Date().toISOString()},{onConflict:"id"})};
+ khClient.auth.getSession().then(async({data:{session}})=>{showUser(session?.user||null);if(session?.user){const {data:profile}=await khClient.from("profiles").select("progress").eq("id",session.user.id).maybeSingle();if(profile?.progress){data={...data,...profile.progress};localStorage.setItem("kh-progress",JSON.stringify(data));renderStats()}}});
+ khClient.auth.onAuthStateChange((_event,session)=>showUser(session?.user||null));
+ document.getElementById("authSend").onclick=async()=>{const email=khEmail.value.trim();if(!email){khMsg.textContent="Add meg az e-mail-címedet.";return}khMsg.textContent="Belépési link küldése...";const {error}=await khClient.auth.signInWithOtp({email,options:{emailRedirectTo:location.href.split("#")[0]}});khMsg.textContent=error?error.message:"Elküldtük a belépési linket. Nézd meg az e-mailjeidet!"};
+ document.getElementById("authLogout").onclick=async()=>{await khClient.auth.signOut();khUser=null;document.getElementById("authLoggedOut").classList.remove("hide");document.getElementById("authLoggedIn").classList.add("hide");document.getElementById("accountStatus").textContent="Vendég mód"};
+}else{document.getElementById("authSend").disabled=true;khMsg.textContent="Az e-mailes belépéshez még össze kell kapcsolnunk a Supabase-projektet. Vendég módban addig ezen a böngészőn mentődik a haladásod."}
+</script>
+</body></html>
