@@ -193,7 +193,7 @@ body{padding:28px 34px 28px 250px}
 const API='https://beako-mix-api.lambertbarath383.workers.dev/mix/api/mix', PROFILE_KEY='beako_mix_profile_v1';
 const SEARCH_STARTED_KEY='beako_mix_search_started_v1';
 const $=id=>document.getElementById(id);
-let profile=readProfile(), currentState=null, busy=false, audioContext=null, alarmTimer=null, activeAcceptMatch=null;
+let profile=readProfile(), currentState=null, busy=false, stateLoaded=false, refreshInFlight=false, pollTimer=null, mutationVersion=0, audioContext=null, alarmTimer=null, activeAcceptMatch=null;
 function readProfile(){try{const p=JSON.parse(localStorage.getItem(PROFILE_KEY)||'null');if(p&&/^\d{17}$/.test(p.steamId)&&typeof p.name==='string'&&p.name.length>=2&&p.name.length<=24)return p;}catch{}return null;}
 function setProfile(p){profile=p;if(p)localStorage.setItem(PROFILE_KEY,JSON.stringify(p));else localStorage.removeItem(PROFILE_KEY);}
 function status(text,kind=''){$('playStatus').textContent=text;$('playStatus').className='status '+kind;}
@@ -218,52 +218,141 @@ function unlockAudio(){try{const C=window.AudioContext||window.webkitAudioContex
 function beep(){try{if(!audioContext||audioContext.state!=='running')return;const now=audioContext.currentTime;[0,.22,.44].forEach((o,i)=>{const osc=audioContext.createOscillator(),g=audioContext.createGain();osc.type='sine';osc.frequency.value=i===1?880:660;g.gain.setValueAtTime(.0001,now+o);g.gain.exponentialRampToValueAtTime(.15,now+o+.025);g.gain.exponentialRampToValueAtTime(.0001,now+o+.17);osc.connect(g);g.connect(audioContext.destination);osc.start(now+o);osc.stop(now+o+.18);});}catch{}}
 function stopAlarm(){if(alarmTimer){clearInterval(alarmTimer);alarmTimer=null;}activeAcceptMatch=null;}
 function startAlarm(id){if(activeAcceptMatch===id)return;stopAlarm();activeAcceptMatch=id;beep();alarmTimer=setInterval(beep,2600);}
-async function api(path='',body=null){const opts={method:body?'POST':'GET',cache:'no-store'};if(body){opts.headers={'Content-Type':'application/json'};opts.body=JSON.stringify(body);}const res=await fetch(API+path,opts);const raw=await res.text();let data;try{data=JSON.parse(raw);}catch{throw new Error(`MIX API error (HTTP ${res.status}).`);}if(!res.ok||data.error)throw new Error(data.error||`HTTP ${res.status}`);return data.state||data;}
+async function api(path='',body=null){
+ const controller=new AbortController();
+ const timeout=setTimeout(()=>controller.abort(),12000);
+ const options={method:body===null?'GET':'POST',cache:'no-store',signal:controller.signal};
+ if(body!==null){options.headers={'Content-Type':'application/json'};options.body=JSON.stringify(body);}
+ try{
+  const response=await fetch(API+path,options);
+  const raw=await response.text();
+  let data;
+  try{data=JSON.parse(raw);}catch{throw new Error('MIX API returned an invalid response (HTTP '+response.status+').');}
+  if(!response.ok||data?.error)throw new Error(typeof data?.error==='string'?data.error:'HTTP '+response.status);
+  const state=data?.state??data;
+  if(!state||typeof state!=='object'||Array.isArray(state))throw new Error('MIX API returned an unexpected data format.');
+  return state;
+ }catch(error){
+  if(error?.name==='AbortError')throw new Error('MIX API request timed out. Please try again.');
+  if(error instanceof TypeError)throw new Error('Could not connect to the MIX API. Check your connection.');
+  throw error;
+ }finally{clearTimeout(timeout);}
+}
 function renderAcceptance(state){
- const m=state.match, participant=!!profile&&!!m&&(m.players||[]).some(p=>p.steamId===profile.steamId);
- if(state.phase!=='accepting'||!participant){$('acceptModal').classList.remove('show');stopAlarm();return;}
- const accepted=m.acceptance?.acceptedSteamIds||[],isAccepted=accepted.includes(profile.steamId),deadline=Date.parse(m.acceptance?.deadlineAt||Date.now()),seconds=Math.max(0,Math.ceil((deadline-Date.now())/1000));
- $('acceptModal').classList.add('show');$('acceptCount').textContent=`${accepted.length} / 10 PLAYERS ACCEPTED`;$('acceptTimer').textContent=`${seconds} SECONDS LEFT`;$('acceptProgress').style.width=`${seconds/30*100}%`;
- $('acceptButton').disabled=isAccepted||busy;$('acceptButton').textContent=isAccepted?'WAITING FOR PLAYERS...':'ACCEPT MATCH';$('declineButton').classList.toggle('hidden',isAccepted);
+ const match=state.match;
+ const players=Array.isArray(match?.players)?match.players:[];
+ const participant=!!profile&&players.some(player=>String(player?.steamId)===String(profile.steamId));
+ if(state.phase!=='accepting'||!participant){
+  $('acceptModal').classList.remove('show');stopAlarm();return;
+ }
+ const accepted=Array.isArray(match.acceptance?.acceptedSteamIds)?match.acceptance.acceptedSteamIds:[];
+ const isAccepted=accepted.some(id=>String(id)===String(profile.steamId));
+ const parsedDeadline=Date.parse(match.acceptance?.deadlineAt||'');
+ const deadline=Number.isFinite(parsedDeadline)?parsedDeadline:Date.now()+30000;
+ const seconds=Math.max(0,Math.ceil((deadline-Date.now())/1000));
+ const progress=Math.max(0,Math.min(100,seconds/30*100));
+ $('acceptModal').classList.add('show');
+ $('acceptCount').textContent=accepted.length+' / 10 PLAYERS ACCEPTED';
+ $('acceptTimer').textContent=seconds+' SECONDS LEFT';
+ $('acceptProgress').style.width=progress+'%';
+ $('acceptButton').disabled=isAccepted||busy;
+ $('acceptButton').textContent=isAccepted?'WAITING FOR PLAYERS...':'ACCEPT MATCH';
+ $('declineButton').classList.toggle('hidden',isAccepted);
  $('acceptStatus').textContent=isAccepted?'You accepted. Waiting for the other players.':'Confirm that you are ready to play.';
- if(isAccepted)stopAlarm();else startAlarm(m.id);
+ if(isAccepted)stopAlarm();else startAlarm(match.id);
 }
 function render(state){
- const oldPhase=currentState?.phase;currentState=state;
- $('queueCount').textContent=`${state.queueCount} in queue`;
- const inQueue=!!profile&&(state.queue||[]).some(p=>p.steamId===profile.steamId);
+ if(!state||typeof state!=='object')return;
+ currentState=state;stateLoaded=true;
+ const queue=Array.isArray(state.queue)?state.queue:[];
+ const count=Number.isFinite(Number(state.queueCount))?Number(state.queueCount):queue.length;
+ $('queueCount').textContent=count+' in queue';
+ const inQueue=!!profile&&queue.some(player=>String(player?.steamId)===String(profile.steamId));
  if(inQueue){
-   let started=Number(localStorage.getItem(SEARCH_STARTED_KEY)||0);
-   if(!started){started=Date.now();localStorage.setItem(SEARCH_STARTED_KEY,String(started));}
-   const elapsed=Math.max(0,Math.floor((Date.now()-started)/1000));
-   const mm=String(Math.floor(elapsed/60)).padStart(2,'0'),ss=String(elapsed%60).padStart(2,'0');
-   $('playButton').classList.add('searching');
-   $('playButton').innerHTML=`<span class="spinner"></span><span class="search-time">${mm}:${ss}</span>`;
-   $('playButton').title='Click again to cancel matchmaking';$('playButton').disabled=false;status('');
+  let started=Number(localStorage.getItem(SEARCH_STARTED_KEY)||0);
+  if(!Number.isFinite(started)||started<=0){started=Date.now();localStorage.setItem(SEARCH_STARTED_KEY,String(started));}
+  const elapsed=Math.max(0,Math.floor((Date.now()-started)/1000));
+  const mm=String(Math.floor(elapsed/60)).padStart(2,'0'),ss=String(elapsed%60).padStart(2,'0');
+  $('playButton').classList.add('searching');
+  $('playButton').innerHTML='<span class="spinner" aria-hidden="true"></span><span class="search-time">'+mm+':'+ss+'</span>';
+  $('playButton').title='Click again to cancel matchmaking';
+  $('playButton').disabled=busy;
  }else{
-   localStorage.removeItem(SEARCH_STARTED_KEY);
-   $('playButton').classList.remove('searching');$('playButton').textContent='PLAY';$('playButton').title='Start matchmaking';$('playButton').disabled=state.phase!=='queue';status('');
+  localStorage.removeItem(SEARCH_STARTED_KEY);
+  $('playButton').classList.remove('searching');
+  $('playButton').textContent='PLAY';
+  $('playButton').title='Start matchmaking';
+  $('playButton').disabled=busy||state.phase!=='queue';
  }
  renderAcceptance(state);
 }
-async function refresh(){try{const state=await api();render(state);}catch(e){if(profile)status(e.message,'error');}}
-$('profilePageCreate').addEventListener('click',openProfile);$('profilePageEdit').addEventListener('click',openProfile);$('guestProfileButton').addEventListener('click',openProfile);$('closeProfile').addEventListener('click',closeProfile);
-$('profileModal').addEventListener('click',e=>{if(e.target===$('profileModal'))closeProfile();});
+async function refresh(){
+ if(busy||refreshInFlight||document.visibilityState==='hidden')return;
+ refreshInFlight=true;
+ const version=mutationVersion;
+ try{
+  const state=await api();
+  if(!busy&&version===mutationVersion)render(state);
+ }catch(error){
+  if(profile&&!busy&&version===mutationVersion)status(error.message,'error');
+ }finally{refreshInFlight=false;}
+}
+function scheduleRefresh(){
+ if(pollTimer)clearTimeout(pollTimer);
+ if(document.visibilityState==='hidden')return;
+ pollTimer=setTimeout(async()=>{pollTimer=null;await refresh();scheduleRefresh();},2000);
+}
+$('profilePageCreate').addEventListener('click',openProfile);
+$('profilePageEdit').addEventListener('click',openProfile);
+$('guestProfileButton').addEventListener('click',openProfile);
+$('closeProfile').addEventListener('click',closeProfile);
+$('profileModal').addEventListener('click',event=>{if(event.target===$('profileModal'))closeProfile();});
 $('saveProfile').addEventListener('click',()=>{
- const steamId=$('steamId').value.trim(),name=$('playerName').value.normalize('NFKC').trim().replace(/\s+/gu,' ');
+ const steamId=$('steamId').value.trim();
+ const name=$('playerName').value.normalize('NFKC').trim().replace(/\s+/gu,' ');
  if(!/^\d{17}$/.test(steamId)){$('profileStatus').textContent='Steam64ID must contain exactly 17 digits.';$('profileStatus').className='status error';return;}
  if(name.length<2||name.length>24){$('profileStatus').textContent='Player name must be 2–24 characters.';$('profileStatus').className='status error';return;}
- if(profile&&currentState?.queue?.some(p=>p.steamId===profile.steamId)&&(steamId!==profile.steamId||name!==profile.name)){$('profileStatus').textContent='Leave matchmaking before changing your profile.';$('profileStatus').className='status error';return;}
- setProfile({steamId,name});updateProfileUI();closeProfile();status('');unlockAudio();refresh();
+ const queue=Array.isArray(currentState?.queue)?currentState.queue:[];
+ if(profile&&queue.some(player=>String(player?.steamId)===String(profile.steamId))&&(steamId!==profile.steamId||name!==profile.name)){
+  $('profileStatus').textContent='Leave matchmaking before changing your profile.';$('profileStatus').className='status error';return;
+ }
+ setProfile({steamId,name});updateProfileUI();closeProfile();status('');unlockAudio();refresh();scheduleRefresh();
 });
 $('playButton').addEventListener('click',async()=>{
- if(!profile){openProfile();return;}if(busy)return;busy=true;unlockAudio();$('playButton').disabled=true;
- try{const inQueue=!!currentState?.queue?.some(p=>p.steamId===profile.steamId);const state=await api(inQueue?'/leave':'/join',inQueue?{steamId:profile.steamId}:{steamId:profile.steamId,name:profile.name});render(state);if(inQueue)status('');}
- catch(e){status(e.message,'error');}
- finally{busy=false;if(currentState)render(currentState);}
+ if(!profile){openProfile();return;}
+ if(busy||!stateLoaded||!currentState)return;
+ busy=true;mutationVersion++;$('playButton').disabled=true;unlockAudio();
+ const queue=Array.isArray(currentState.queue)?currentState.queue:[];
+ const inQueue=queue.some(player=>String(player?.steamId)===String(profile.steamId));
+ try{
+  const next=await api(inQueue?'/leave':'/join',inQueue?{steamId:profile.steamId}:{steamId:profile.steamId,name:profile.name});
+  render(next);status('');
+ }catch(error){status(error.message,'error');}
+ finally{busy=false;if(currentState)render(currentState);scheduleRefresh();}
 });
-$('acceptButton').addEventListener('click',async()=>{if(!profile||busy)return;busy=true;unlockAudio();$('acceptButton').disabled=true;try{render(await api('/accept',{steamId:profile.steamId}));}catch(e){$('acceptStatus').textContent=e.message;}finally{busy=false;if(currentState)render(currentState);}});
-$('declineButton').addEventListener('click',async()=>{if(!profile||busy)return;busy=true;try{render(await api('/leave',{steamId:profile.steamId}));stopAlarm();$('acceptModal').classList.remove('show');status('You left matchmaking.');}catch(e){$('acceptStatus').textContent=e.message;}finally{busy=false;}});
-updateProfileUI();activateView('matchmaking');refresh();setInterval(refresh,2000);
+$('acceptButton').addEventListener('click',async()=>{
+ if(!profile||busy)return;
+ busy=true;mutationVersion++;unlockAudio();$('acceptButton').disabled=true;
+ try{render(await api('/accept',{steamId:profile.steamId}));}
+ catch(error){$('acceptStatus').textContent=error.message;}
+ finally{busy=false;if(currentState)render(currentState);scheduleRefresh();}
+});
+$('declineButton').addEventListener('click',async()=>{
+ if(!profile||busy)return;
+ busy=true;mutationVersion++;$('declineButton').disabled=true;
+ try{render(await api('/leave',{steamId:profile.steamId}));stopAlarm();$('acceptModal').classList.remove('show');status('You left matchmaking.');}
+ catch(error){$('acceptStatus').textContent=error.message;}
+ finally{busy=false;$('declineButton').disabled=false;if(currentState)render(currentState);scheduleRefresh();}
+});
+updateProfileUI();
+$('playButton').disabled=true;
+activateView('matchmaking');
+refresh().finally(scheduleRefresh);
+document.addEventListener('visibilitychange',()=>{
+ if(document.visibilityState==='visible'){refresh().finally(scheduleRefresh);}
+ else if(pollTimer){clearTimeout(pollTimer);pollTimer=null;}
+});
+window.addEventListener('online',()=>{refresh().finally(scheduleRefresh);});
+window.addEventListener('pagehide',stopAlarm);
 </script>
 </body>
