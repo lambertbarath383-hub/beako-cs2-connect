@@ -1,0 +1,335 @@
+{
+  "schedule": {
+    "0": "piheno",
+    "1": "angol",
+    "2": "tortenelem",
+    "3": "matematika",
+    "4": "magyar-nyelv",
+    "5": "irodalom",
+    "6": "ismetles"
+  },
+  "subjects": [
+    {
+      "id": "angol",
+      "name": "Angol",
+      "level": "Emelt szint",
+      "color": "#8bd5ca",
+      "description": "Nyelvhasználat, szövegértés és érettségi kommunikáció."
+    },
+    {
+      "id": "tortenelem",
+      "name": "Történelem",
+      "level": "Emelt szint",
+      "color": "#e7bd83",
+      "description": "Korszakok, összefüggések, forráselemzés és esszé."
+    },
+    {
+      "id": "matematika",
+      "name": "Matematika",
+      "level": "Középszint",
+      "color": "#9db5ff",
+      "description": "Biztos alapok, módszerek és feladattípusok."
+    },
+    {
+      "id": "magyar-nyelv",
+      "name": "Magyar nyelv",
+      "level": "Középszint",
+      "color": "#d5a5e8",
+      "description": "Nyelvtan, kommunikáció és szövegelemzés."
+    },
+    {
+      "id": "irodalom",
+      "name": "Irodalom",
+      "level": "Középszint",
+      "color": "#f0a6a6",
+      "description": "Szerzők, művek, korszakok és műértelmezés."
+    }
+  ],
+  "lessons": [
+    {
+      "id": "angol-001",
+      "subject": "angol",
+      "title": "First-footing és újévi hagyományok",
+      "date": "2026-12-14",
+      "duration": 35,
+      "intro": "A first-footing egy skót újévi hagyomány: az első ember, aki éjfél után belép egy otthonba, jelképesen szerencsét hozhat a következő évre.",
+      "sections": [
+        {
+          "heading": "What is first-footing?",
+          "body": "In Scotland, the first person to cross the threshold of a house after midnight on New Year's Eve is called the first-footer. This person is traditionally believed to bring luck to the household."
+        },
+        {
+          "heading": "Traditional gifts",
+          "body": "The first-footer may bring symbolic gifts, such as coal for warmth, shortbread for food, or a drink for good cheer. Traditions can vary from one family or region to another."
+        },
+        {
+          "heading": "Useful vocabulary",
+          "body": "threshold = küszöb; household = háztartás; bring luck = szerencsét hoz; symbolic = jelképes; tradition = hagyomány."
+        }
+      ],
+      "questions": [
+        {
+          "q": "What does first-footing refer to?",
+          "options": [
+            "The first person to enter a home after midnight",
+            "The first meal of the new year",
+            "A traditional Scottish dance",
+            "The first sunrise of January"
+          ],
+          "answer": 0,
+          "why": "A first-footer az első ember, aki újévkor éjfél után belép a házba. A hagyomány szerint szerencsét hoz."
+        },
+        {
+          "q": "What does the word 'threshold' mean?",
+          "options": [
+            "A fireplace",
+            "A doorway entrance or sill",
+            "A present",
+            "A family gathering"
+          ],
+          "answer": 1,
+          "why": "A threshold az ajtó küszöbe, vagyis a bejárat alsó része."
+        },
+        {
+          "q": "Which gift traditionally symbolises warmth?",
+          "options": [
+            "Shortbread",
+            "A book",
+            "Coal",
+            "Flowers"
+          ],
+          "answer": 2,
+          "why": "A coal, vagyis a szén a meleget és a fűtést jelképezi."
+        }
+      ]
+    },
+    {
+      "id": "tortenelem-001",
+      "subject": "tortenelem",
+      "title": "Az ipari forradalom kezdete",
+      "date": "2026-12-15",
+      "duration": 35,
+      "intro": "Az első ipari forradalom a 18. század második felében Nagy-Britanniából indult. A termelésben a kézi munkát egyre inkább gépek és gyárak váltották fel.",
+      "sections": [
+        {
+          "heading": "Miért Nagy-Britanniában kezdődött?",
+          "body": "A szigetországban rendelkezésre állt a szén és a vasérc, fejlődött a mezőgazdaság, volt tőke a beruházásokhoz, és jelentős belső, valamint gyarmati piacok álltak rendelkezésre."
+        },
+        {
+          "heading": "A textilipar és a gőzgép",
+          "body": "A gépesítés először különösen a textiliparban gyorsult fel. A gőzgép továbbfejlesztése lehetővé tette, hogy a gépek ne kizárólag vízenergiától függjenek."
+        },
+        {
+          "heading": "Társadalmi következmények",
+          "body": "Nőtt a városok népessége, kialakult a modern ipari munkásság, és megerősödött a tőkés vállalkozói réteg. A gyors urbanizáció lakhatási és közegészségügyi problémákat is okozott."
+        }
+      ],
+      "questions": [
+        {
+          "q": "Hol kezdődött az első ipari forradalom?",
+          "options": [
+            "Franciaországban",
+            "Nagy-Britanniában",
+            "Poroszországban",
+            "Az Oszmán Birodalomban"
+          ],
+          "answer": 1,
+          "why": "Az első ipari forradalom a 18. század második felében Nagy-Britanniában bontakozott ki."
+        },
+        {
+          "q": "Melyik energiaforrás vált különösen fontossá a gőzgépek elterjedésével?",
+          "options": [
+            "Szén",
+            "Urán",
+            "Napenergia",
+            "Földgáz"
+          ],
+          "answer": 0,
+          "why": "A gőzgépek működtetéséhez nagy mennyiségű szénre volt szükség."
+        },
+        {
+          "q": "Mi az urbanizáció?",
+          "options": [
+            "A mezőgazdaság gépesítése",
+            "A városok növekedése és a városi népesség arányának emelkedése",
+            "A külkereskedelem visszaesése",
+            "A népesség teljes elvándorlása"
+          ],
+          "answer": 1,
+          "why": "Az urbanizáció a városiasodás folyamata: a városok és a városi népesség növekedése."
+        }
+      ]
+    },
+    {
+      "id": "matematika-001",
+      "subject": "matematika",
+      "title": "Százalékszámítás alapjai",
+      "date": "2026-12-16",
+      "duration": 35,
+      "intro": "A százalék a századrészt jelenti. A p százalékos érték kiszámításához az alapot megszorozzuk p/100-dal.",
+      "sections": [
+        {
+          "heading": "Alapképlet",
+          "body": "Százalékérték = alap × százalékláb / 100. Például 240-nek a 15%-a: 240 × 15 / 100 = 36."
+        },
+        {
+          "heading": "Növekedés és csökkenés",
+          "body": "20%-os növekedéskor az eredeti értéket 1,20-szal szorozzuk. 20%-os csökkenéskor 0,80-szal szorzunk."
+        },
+        {
+          "heading": "Gyakori hiba",
+          "body": "A százalékos változás alapja mindig az eredeti érték. Ha egy ár 1000 Ft-ról 1200 Ft-ra nő, a növekedés 200/1000 = 20%."
+        }
+      ],
+      "questions": [
+        {
+          "q": "Mennyi 240-nek a 15%-a?",
+          "options": [
+            "24",
+            "30",
+            "36",
+            "45"
+          ],
+          "answer": 2,
+          "why": "240 × 0,15 = 36."
+        },
+        {
+          "q": "Egy 5000 Ft-os termék árát 10%-kal csökkentik. Mennyi az új ár?",
+          "options": [
+            "4500 Ft",
+            "4900 Ft",
+            "4000 Ft",
+            "5500 Ft"
+          ],
+          "answer": 0,
+          "why": "Az új ár az eredeti 90%-a: 5000 × 0,9 = 4500 Ft."
+        },
+        {
+          "q": "Egy érték 80-ról 100-ra nő. Hány százalékos a növekedés?",
+          "options": [
+            "20%",
+            "25%",
+            "  30%",
+            "  80%"
+          ],
+          "answer": 1,
+          "why": "A növekedés 20. Az eredeti értékhez viszonyítunk: 20/80 × 100 = 25%."
+        }
+      ]
+    },
+    {
+      "id": "magyar-nyelv-001",
+      "subject": "magyar-nyelv",
+      "title": "A kommunikáció tényezői",
+      "date": "2026-12-17",
+      "duration": 35,
+      "intro": "A kommunikáció információcsere legalább két résztvevő között. A sikeres közléshez több tényező összehangolt működése szükséges.",
+      "sections": [
+        {
+          "heading": "A kommunikáció alapvető tényezői",
+          "body": "Feladó, címzett, üzenet, kód, csatorna és beszédhelyzet. A feladó megfogalmazza és elküldi az üzenetet, a címzett pedig értelmezi."
+        },
+        {
+          "heading": "Kód és csatorna",
+          "body": "A kód az a jelrendszer, amelyet a felek használnak, például a magyar nyelv. A csatorna az üzenet továbbításának közege, például a beszédhang vagy az írás."
+        },
+        {
+          "heading": "Visszacsatolás",
+          "body": "A visszacsatolás a címzett reakciója, amely jelzi a feladónak, hogy az üzenet megérkezett és hogyan értelmezték."
+        }
+      ],
+      "questions": [
+        {
+          "q": "Ki fogalmazza meg és küldi el az üzenetet?",
+          "options": [
+            "A címzett",
+            "A feladó",
+            "A csatorna",
+            "A kód"
+          ],
+          "answer": 1,
+          "why": "A feladó indítja a kommunikációt, ő kódolja és továbbítja az üzenetet."
+        },
+        {
+          "q": "Mi lehet a kommunikáció kódja?",
+          "options": [
+            "A magyar nyelv",
+            "A telefonvonal",
+            "A levegő",
+            "A papír"
+          ],
+          "answer": 0,
+          "why": "A kód közös jelrendszer, például egy természetes nyelv."
+        },
+        {
+          "q": "Mi a visszacsatolás szerepe?",
+          "options": [
+            "Megszünteti az üzenetet",
+            "Jelzi a címzett reakcióját",
+            "Mindig megváltoztatja a kódot",
+            "Kizárja a feladót"
+          ],
+          "answer": 1,
+          "why": "A visszacsatolás a címzett reakciója, amely segít ellenőrizni a megértést."
+        }
+      ]
+    },
+    {
+      "id": "irodalom-001",
+      "subject": "irodalom",
+      "title": "A romantika fő jellemzői",
+      "date": "2026-12-18",
+      "duration": 35,
+      "intro": "A romantika a 18. század végén és a 19. században kibontakozó művészeti és irodalmi irányzat. Középpontjában gyakran az érzelem, a képzelet és az egyéniség áll.",
+      "sections": [
+        {
+          "heading": "A romantika jellemzői",
+          "body": "Fontos az erős érzelmi világ, a szabadságvágy, a természet szerepe, a nemzeti múlt iránti érdeklődés és a különleges, szélsőséges helyzetek bemutatása."
+        },
+        {
+          "heading": "A romantikus hős",
+          "body": "Gyakran magányos, lázadó, kivételes személyiség, aki konfliktusba kerül a társadalommal vagy a saját korával."
+        },
+        {
+          "heading": "Magyar romantika",
+          "body": "A magyar romantika meghatározó alkotói közé tartozik például Vörösmarty Mihály, Petőfi Sándor és Jókai Mór."
+        }
+      ],
+      "questions": [
+        {
+          "q": "Melyik jellemző leginkább a romantikára?",
+          "options": [
+            "Az érzelmek és a képzelet hangsúlya",
+            "A szabályos antik formák kizárólagossága",
+            "A technikai leírások túlsúlya",
+            "Az érzelmek teljes háttérbe szorítása"
+          ],
+          "answer": 0,
+          "why": "A romantika az érzelmeket, a képzeletet, az egyéniséget és a szabadságvágyat hangsúlyozza."
+        },
+        {
+          "q": "Ki tartozik a magyar romantika jelentős alkotói közé?",
+          "options": [
+            "Janus Pannonius",
+            "Vörösmarty Mihály",
+            "Mikes Kelemen",
+            "Apáczai Csere János"
+          ],
+          "answer": 1,
+          "why": "Vörösmarty Mihály a magyar romantika egyik meghatározó költője."
+        },
+        {
+          "q": "Milyen gyakran a romantikus hős?",
+          "options": [
+            "Teljesen átlagos és konfliktusmentes",
+            "Magányos, lázadó és kivételes személyiség",
+            "Kizárólag komikus mellékszereplő",
+            "Mindig történelmi uralkodó"
+          ],
+          "answer": 1,
+          "why": "A romantikus hős gyakran kivételes, magányos vagy lázadó figura."
+        }
+      ]
+    }
+  ]
+}
