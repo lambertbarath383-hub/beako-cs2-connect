@@ -194,7 +194,7 @@ function syncVocabDeck(){if(!vocabData)return;if(!Array.isArray(vocabState.maste
 function drawVocabCard(){if(!vocabState.remaining.length&&!vocabState.retryQueue.length){vocabState.current=null;vocabState.revealed=false;vocabState.currentOutcome=null;saveVocabState();return}let retryIndex=vocabState.retryQueue.findIndex(x=>(typeof x==='string'?0:x.dueAt||0)<=vocabState.turns);if(retryIndex<0&&!vocabState.remaining.length)retryIndex=0;if(retryIndex>=0){const item=vocabState.retryQueue.splice(retryIndex,1)[0];vocabState.current=typeof item==='string'?item:item.id}else vocabState.current=vocabState.remaining.shift();vocabState.revealed=false;vocabState.currentOutcome=null;vocabState.lastInput='';vocabState.lastFeedback='';saveVocabState()}
 function renderVocabulary(){
  if(!vocabData)return;
- const total=vocabData.words.length,remaining=vocabState.remaining.length+vocabState.retryQueue.length,seen=vocabState.seen.length+(vocabState.current?1:0);
+ const total=vocabData.words.length,remaining=vocabState.remaining.length+vocabState.retryQueue.length,seen=new Set([...vocabState.seen,...(vocabState.current?[vocabState.current]:[])]).size;
  document.getElementById('vocab-total').textContent=total;
  document.getElementById('vocab-remaining').textContent=remaining+(vocabState.current?1:0);
  document.getElementById('vocab-seen').textContent=seen;
