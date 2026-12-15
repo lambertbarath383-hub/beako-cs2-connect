@@ -52,7 +52,7 @@
       "title": "First-footing és újévi hagyományok | Komplex emelt szintű írásbeli gyakorlófeladatsor",
       "date": "2026-12-14",
       "duration": 45,
-      "quizVersion": 2,
+      "quizVersion": 3,
       "intro": "Komplex, emelt szintű angol írásbeli gyakorlófeladatsor. A feladatok az olvasott szöveg értését, a részletek és következtetések felismerését, a szókincset, valamint a nyelvhelyességet gyakoroltatják. Javasolt idő: 45 perc. Először olvasd el figyelmesen a szövegeket, majd oldd meg a hozzájuk tartozó feladatokat.",
       "sections": [
         {
@@ -76,7 +76,7 @@
       ],
       "questions": [
         {
-          "task": "TASK 1 · Reading for detail",
+          "task": "Önálló szövegértés",
           "q": "According to the first paragraph, what does the term 'first-footing' describe?",
           "options": [
             "The first person to leave a house after midnight",
@@ -85,19 +85,23 @@
             "A public ceremony held in the town centre"
           ],
           "answer": 1,
-          "why": "A szöveg szerint a first-footer az első ember, aki éjfél után belép a házba."
+          "why": "A first-footing annak a hagyománya, hogy ki lép be elsőként a házba éjfél után. A válaszban a belépés és az időpont a lényeg.",
+          "type": "short",
+          "accepted": [
+            "the first person to enter a house after midnight",
+            "the first person entering a house after midnight"
+          ]
         },
         {
-          "task": "TASK 1 · Reading for detail",
-          "q": "What is the traditional purpose of the first-footer's visit?",
+          "task": "Igaz vagy hamis",
+          "q": "The first-footer traditionally visits a home to bring good fortune for the coming year.",
           "options": [
-            "To bring good fortune for the coming year",
-            "To collect money for the community",
-            "To announce the beginning of winter",
-            "To deliver official news"
+            "Igaz",
+            "Hamis"
           ],
           "answer": 0,
-          "why": "A látogató a hagyomány szerint szerencsét hoz a ház lakóinak az előttük álló évre."
+          "why": "A szöveg szerint a látogató szerencsét hoz a ház lakóinak az előttük álló évre.",
+          "type": "truefalse"
         },
         {
           "task": "TASK 1 · Understanding reference",
@@ -368,15 +372,15 @@
       ],
       "questions": [
         {
-          "q": "Melyik országban bontakozott ki elsőként az ipari forradalom?",
+          "q": "Az első ipari forradalom Franciaországban bontakozott ki először.",
           "options": [
-            "Franciaország",
-            "Nagy-Britannia",
-            "Oroszország",
-            "Spanyolország"
+            "Igaz",
+            "Hamis"
           ],
           "answer": 1,
-          "why": "Az első ipari forradalom a 18. század második felében Nagy-Britanniában indult."
+          "why": "Az első ipari forradalom a 18. század második felében Nagy-Britanniában indult.",
+          "type": "truefalse",
+          "task": "Állítás értékelése"
         },
         {
           "q": "Melyik időszakra tehető az első ipari forradalom kezdete?",
@@ -401,15 +405,35 @@
           "why": "A bekerítések során a korábban közösen használt földeket elkülönítették, gyakran magánbirtokként hasznosították. Ez sok vidéki embert megélhetésének átalakítására kényszerített."
         },
         {
-          "q": "Miért volt fontos a mezőgazdaság fejlődése az ipari forradalom szempontjából?",
+          "q": "Párosítsd a történelmi fogalmakat a meghatározásukkal!",
           "options": [
             "Megszüntette a városi piacokat.",
             "Több élelmiszert termelt, és munkaerőt szabadíthatott fel az ipar számára.",
             "Megakadályozta a népesség növekedését.",
             "Feleslegessé tette a kereskedelmet."
           ],
-          "answer": 1,
-          "why": "A növekvő mezőgazdasági termelékenység több embert tudott ellátni, miközben a mezőgazdaságban kevesebb munkaerőre lehetett szükség."
+          "answer": [
+            0,
+            1,
+            2
+          ],
+          "why": "A bekerítések átalakították a földhasználatot, az urbanizáció városiasodást jelent, a gőzgép pedig a gépesített termelés egyik fontos energiaforrása lett.",
+          "type": "matching",
+          "task": "Fogalompárosítás",
+          "pairs": [
+            {
+              "left": "Bekerítések (enclosure)",
+              "right": "A közös földek elkülönítése és magánkézbe kerülése"
+            },
+            {
+              "left": "Urbanizáció",
+              "right": "A városok és a városi népesség növekedése"
+            },
+            {
+              "left": "Gőzgép",
+              "right": "A hőenergiát mechanikai munkává alakító gép"
+            }
+          ]
         },
         {
           "q": "Melyik iparágban indult meg különösen korán a gépesítés?",
@@ -499,7 +523,8 @@
           "answer": 2,
           "why": "A történelmi folyamatot több tényező együttesen magyarázza: tőke, piacok, nyersanyagok, munkaerő, mezőgazdasági változások és technikai újítások."
         }
-      ]
+      ],
+      "quizVersion": 2
     },
     {
       "id": "matematika-001",
@@ -532,31 +557,40 @@
             "45"
           ],
           "answer": 2,
-          "why": "240 × 0,15 = 36."
+          "why": "A százalékérték: 240 × 15 / 100 = 36. A válaszban a számértéket add meg.",
+          "type": "numeric",
+          "task": "Önálló számolás"
         },
         {
-          "q": "Egy 5000 Ft-os termék árát 10%-kal csökkentik. Mennyi az új ár?",
+          "q": "Egy 5000 Ft-os termék árát 10%-kal csökkentik. Hány forint lesz az új ár?",
           "options": [
             "4500 Ft",
             "4900 Ft",
             "4000 Ft",
             "5500 Ft"
           ],
-          "answer": 0,
-          "why": "Az új ár az eredeti 90%-a: 5000 × 0,9 = 4500 Ft."
+          "answer": 4500,
+          "why": "A csökkentés utáni ár az eredeti 90%-a: 5000 × 0,9 = 4500 Ft.",
+          "type": "numeric",
+          "task": "Szöveges számolási feladat",
+          "tolerance": 0.01
         },
         {
-          "q": "Egy érték 80-ról 100-ra nő. Hány százalékos a növekedés?",
+          "q": "Egy érték 80-ról 100-ra nő. Hány százalékos a növekedés? Csak a számot írd be!",
           "options": [
             "20%",
             "25%",
             "  30%",
             "  80%"
           ],
-          "answer": 1,
-          "why": "A növekedés 20. Az eredeti értékhez viszonyítunk: 20/80 × 100 = 25%."
+          "answer": 25,
+          "why": "A növekedés 20. Az eredeti értékhez viszonyítunk: 20 / 80 × 100 = 25%.",
+          "type": "numeric",
+          "task": "Százalékos változás",
+          "tolerance": 0.01
         }
-      ]
+      ],
+      "quizVersion": 2
     },
     {
       "id": "magyar-nyelv-001",
@@ -581,7 +615,7 @@
       ],
       "questions": [
         {
-          "q": "Ki fogalmazza meg és küldi el az üzenetet?",
+          "q": "Hogyan nevezzük a kommunikáció azon résztvevőjét, aki megfogalmazza és elküldi az üzenetet?",
           "options": [
             "A címzett",
             "A feladó",
@@ -589,18 +623,44 @@
             "A kód"
           ],
           "answer": 1,
-          "why": "A feladó indítja a kommunikációt, ő kódolja és továbbítja az üzenetet."
+          "why": "A feladó indítja a kommunikációt, ő kódolja és továbbítja az üzenetet.",
+          "type": "short",
+          "task": "Fogalom önálló felidézése",
+          "accepted": [
+            "feladó",
+            "a feladó"
+          ]
         },
         {
-          "q": "Mi lehet a kommunikáció kódja?",
+          "q": "Párosítsd a kommunikáció tényezőit a megfelelő meghatározással!",
           "options": [
             "A magyar nyelv",
             "A telefonvonal",
             "A levegő",
             "A papír"
           ],
-          "answer": 0,
-          "why": "A kód közös jelrendszer, például egy természetes nyelv."
+          "answer": [
+            0,
+            1,
+            2
+          ],
+          "why": "A kód például a magyar nyelv, a csatorna lehet beszédhang vagy írás, a visszacsatolás pedig a címzett reakciója.",
+          "type": "matching",
+          "task": "Fogalompárosítás",
+          "pairs": [
+            {
+              "left": "Kód",
+              "right": "A felek által használt közös jelrendszer"
+            },
+            {
+              "left": "Csatorna",
+              "right": "Az üzenet továbbításának közege"
+            },
+            {
+              "left": "Visszacsatolás",
+              "right": "A címzett reakciója az üzenetre"
+            }
+          ]
         },
         {
           "q": "Mi a visszacsatolás szerepe?",
@@ -613,7 +673,8 @@
           "answer": 1,
           "why": "A visszacsatolás a címzett reakciója, amely segít ellenőrizni a megértést."
         }
-      ]
+      ],
+      "quizVersion": 2
     },
     {
       "id": "irodalom-001",
@@ -638,18 +699,23 @@
       ],
       "questions": [
         {
-          "q": "Melyik jellemző leginkább a romantikára?",
+          "q": "Mely állítások jellemzőek a romantikára? Jelöld meg az összes helyes választ!",
           "options": [
             "Az érzelmek és a képzelet hangsúlya",
-            "A szabályos antik formák kizárólagossága",
-            "A technikai leírások túlsúlya",
-            "Az érzelmek teljes háttérbe szorítása"
+            "A szabadságvágy és az egyéniség kiemelt szerepe",
+            "Az érzelmek teljes háttérbe szorítása",
+            "Kizárólag tárgyilagos, technikai leírások használata"
           ],
-          "answer": 0,
-          "why": "A romantika az érzelmeket, a képzeletet, az egyéniséget és a szabadságvágyat hangsúlyozza."
+          "answer": [
+            0,
+            1
+          ],
+          "why": "A romantika hangsúlyozza az érzelmeket, a képzeletet, a szabadságvágyat és az egyéniséget. A másik két állítás inkább ellentétes ezzel a szemlélettel.",
+          "type": "multi",
+          "task": "Több helyes válasz"
         },
         {
-          "q": "Ki tartozik a magyar romantika jelentős alkotói közé?",
+          "q": "Nevezz meg egy jelentős magyar romantikus költőt a tananyagból!",
           "options": [
             "Janus Pannonius",
             "Vörösmarty Mihály",
@@ -657,20 +723,27 @@
             "Apáczai Csere János"
           ],
           "answer": 1,
-          "why": "Vörösmarty Mihály a magyar romantika egyik meghatározó költője."
+          "why": "Vörösmarty Mihály és Petőfi Sándor is a magyar romantika meghatározó alkotói közé tartozik.",
+          "type": "short",
+          "task": "Szerző önálló felidézése",
+          "accepted": [
+            "vörösmarty mihály",
+            "petőfi sándor"
+          ]
         },
         {
-          "q": "Milyen gyakran a romantikus hős?",
+          "q": "A romantikus hős mindig átlagos, konfliktusmentes személyiség.",
           "options": [
-            "Teljesen átlagos és konfliktusmentes",
-            "Magányos, lázadó és kivételes személyiség",
-            "Kizárólag komikus mellékszereplő",
-            "Mindig történelmi uralkodó"
+            "Igaz",
+            "Hamis"
           ],
           "answer": 1,
-          "why": "A romantikus hős gyakran kivételes, magányos vagy lázadó figura."
+          "why": "A romantikus hős gyakran magányos, lázadó, kivételes személyiség, aki konfliktusba kerül a társadalommal vagy a saját korával.",
+          "type": "truefalse",
+          "task": "Állítás értékelése"
         }
-      ]
+      ],
+      "quizVersion": 2
     }
   ]
 }
