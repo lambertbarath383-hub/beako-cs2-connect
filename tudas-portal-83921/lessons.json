@@ -562,18 +562,15 @@
           "task": "Önálló számolás"
         },
         {
-          "q": "Egy 5000 Ft-os termék árát 10%-kal csökkentik. Hány forint lesz az új ár?",
+          "type": "truefalse",
+          "task": "Eredmény ellenőrzése",
+          "q": "Egy 5000 Ft-os termék 10%-os árcsökkentése után az új ár 4500 Ft.",
           "options": [
-            "4500 Ft",
-            "4900 Ft",
-            "4000 Ft",
-            "5500 Ft"
+            "Igaz",
+            "Hamis"
           ],
-          "answer": 4500,
-          "why": "A csökkentés utáni ár az eredeti 90%-a: 5000 × 0,9 = 4500 Ft.",
-          "type": "numeric",
-          "task": "Szöveges számolási feladat",
-          "tolerance": 0.01
+          "answer": 0,
+          "why": "A 10%-os csökkentés 500 Ft, ezért az új ár 5000 − 500 = 4500 Ft."
         },
         {
           "q": "Egy érték 80-ról 100-ra nő. Hány százalékos a növekedés? Csak a számot írd be!",
