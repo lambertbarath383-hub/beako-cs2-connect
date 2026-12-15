@@ -27,6 +27,17 @@ button{font:inherit;cursor:pointer}button:focus-visible{outline:2px solid var(--
 @media(max-width:540px){.calendar-panel{padding:10px}.calendar-weekdays,.calendar-grid{gap:3px}.calendar-day{min-height:66px;padding:5px;border-radius:8px}.calendar-day-title{font-size:9px}.calendar-weekdays span{font-size:10px;padding:3px}.shell{padding:18px 14px 45px}.topbar{margin-bottom:25px}.local-tag{font-size:10px}.hero{padding:22px}.grid{grid-template-columns:1fr}.progress-grid{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.lesson-row{align-items:flex-start;flex-direction:column}.quiz{padding:17px}.nav{gap:3px}.nav button{padding:8px 10px;font-size:13px}}
 
 .type-hint{margin:0 0 10px;font-size:13px}.choice-label{display:flex;align-items:center;gap:10px;cursor:pointer}.choice-label input{accent-color:var(--accent);width:17px;height:17px;flex:0 0 auto}.response-input,.structured-row select{width:100%;background:#0d1726;color:var(--text);border:1px solid #40536d;border-radius:10px;padding:12px 13px;font:inherit}.response-input:focus,.structured-row select:focus{outline:2px solid var(--accent);outline-offset:2px}.structured-list{display:grid;gap:9px}.structured-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(125px,.8fr);align-items:center;gap:12px;background:#18263a;border:1px solid #334760;border-radius:11px;padding:10px 12px}.structured-row span{font-size:14px}.answer.selected{border-color:var(--accent);background:#20364a}.quiz-actions #submit-answer{margin-left:auto}.quiz-actions #next-question{margin-left:0}@media(max-width:540px){.structured-row{grid-template-columns:1fr}.quiz-actions{flex-wrap:wrap}.quiz-actions #submit-answer{margin-left:0}}
+
+.vocab-toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0}
+.vocab-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.vocab-card{max-width:720px;margin:18px auto;padding:clamp(22px,5vw,38px);text-align:center;background:linear-gradient(150deg,#1b3046,#111c2c);border:1px solid #3a526e;border-radius:20px;min-height:270px;display:flex;flex-direction:column;justify-content:center}
+.vocab-word{font-size:clamp(30px,6vw,46px);font-weight:850;letter-spacing:-.04em;margin:12px 0}
+.vocab-hint{color:var(--muted);font-size:13px}
+.vocab-input{display:block;width:100%;max-width:520px;margin:18px auto 0;background:#0d1726;color:var(--text);border:1px solid #40536d;border-radius:11px;padding:13px 15px;font:inherit}
+.vocab-meaning{font-size:22px;font-weight:750;color:var(--accent);margin:14px 0 4px}
+.vocab-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:18px}
+.vocab-feedback{max-width:650px;margin:14px auto 0;padding:13px;border-radius:12px;background:#1b2a3d;border:1px solid #40536d;text-align:left}
+@media(max-width:540px){.vocab-stats{grid-template-columns:1fr}.vocab-card{min-height:230px}}
 </style>
 </head>
 <body>
@@ -36,7 +47,7 @@ button{font:inherit;cursor:pointer}button:focus-visible{outline:2px solid var(--
   <div class="local-tag">Bejelentkezés nélkül · Helyi mentés</div>
 </header>
 <nav class="nav" aria-label="Fő navigáció">
-  <button class="active" data-view="home">Áttekintés</button><button data-view="subjects">Tantárgyak</button><button data-view="calendar">Naptár</button><button data-view="archive">Tananyagok</button><button data-view="progress">Haladásom</button>
+  <button class="active" data-view="home">Áttekintés</button><button data-view="subjects">Tantárgyak</button><button data-view="calendar">Naptár</button><button data-view="vocabulary">Szókártyák</button><button data-view="archive">Tananyagok</button><button data-view="progress">Haladásom</button>
 </nav>
 <main>
 <section id="home" class="view active">
@@ -59,6 +70,18 @@ button{font:inherit;cursor:pointer}button:focus-visible{outline:2px solid var(--
   <div class="section-head"><div><h2>Tananyagarchívum</h2><p>Az elérhető leckék bármikor újra átvehetők.</p></div></div>
   <div class="subnav" id="archive-filters"></div><div id="archive-list" class="list"></div>
 </section>
+<section id="vocabulary" class="view">
+  <div class="section-head"><div><h2>Angol szókártyák</h2><p>Napi 50 új szóval bővülő pakli. Egy körön belül nincs ismétlés.</p></div></div>
+  <div class="vocab-stats">
+    <div class="stat"><strong id="vocab-total">0</strong><span>Összes szó a pakliban</span></div>
+    <div class="stat"><strong id="vocab-remaining">0</strong><span>Hátralévő szó ebben a körben</span></div>
+    <div class="stat"><strong id="vocab-seen">0</strong><span>Megnézett kártya ebben a körben</span></div>
+  </div>
+  <div class="vocab-toolbar"><span class="pill" id="vocab-date">Napi szókincs</span><span class="pill" id="vocab-counter">Kártya 0 / 0</span><button class="secondary" id="vocab-shuffle">Pakli megkeverése</button></div>
+  <div id="vocab-stage" class="vocab-card"><div class="vocab-hint">A szókártyák betöltése…</div></div>
+  <div class="vocab-actions" id="vocab-actions"></div>
+  <p class="translation-note" style="text-align:center">A válaszaid és a pakli állapota ezen a böngészőn mentődik. A keverés az összes eddig hozzáadott szót visszateszi a pakliba.</p>
+</section>
 <section id="progress" class="view">
   <div class="section-head"><div><h2>Haladásom</h2><p>A válaszaid alapján számolt, ezen a böngészőn tárolt eredmények.</p></div><button class="secondary" id="reset-progress">Haladás törlése</button></div>
   <div id="progress-summary" class="progress-grid"></div><div id="progress-details" class="panel"></div>
@@ -70,6 +93,8 @@ button{font:inherit;cursor:pointer}button:focus-visible{outline:2px solid var(--
 const STORAGE_KEY='erettsegi-portal-progress-v1';
 let data=null, activeLesson=null, questionIndex=0, selectedAnswer=null, filterSubject='all';
 let progress=loadProgress();
+const VOCAB_STORAGE_KEY='erettsegi-portal-vocab-v1';
+let vocabData=null,vocabState=loadVocabState();
 function loadProgress(){try{return JSON.parse(localStorage.getItem(STORAGE_KEY))||{answers:{},completed:{}}}catch(e){return {answers:{},completed:{}}}}
 function saveProgress(){localStorage.setItem(STORAGE_KEY,JSON.stringify(progress))}
 function answerKey(lesson,index){return lesson.id+(lesson.quizVersion?':v'+lesson.quizVersion:'')+':'+index}
@@ -79,7 +104,7 @@ function weekday(){return new Date().getDay()}
 function subjectById(id){return data.subjects.find(s=>s.id===id)||(id==='ismetles'?{id:'ismetles',name:'Vegyes ismétlés',level:'Ismétlés',color:'#b9a2f5',description:'Korábbi témakörök vegyes gyakorlása.'}:null)}
 function lessonForSubject(id){const list=data.lessons.filter(l=>l.subject===id).sort((a,b)=>a.date.localeCompare(b.date));const eligible=list.filter(l=>l.date<=todayISO());return eligible.at(-1)||list[0]||null}
 function currentLesson(){const day=weekday(),id=data.schedule[String(day)];if(id==='piheno')return null;if(id==='ismetles')return data.lessons.slice().sort((a,b)=>b.date.localeCompare(a.date))[0]||null;return lessonForSubject(id)}
-function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('.nav [data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===id));if(id==='calendar')renderCalendar();window.scrollTo({top:0,behavior:'smooth'})}
+function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('.nav [data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===id));if(id==='calendar')renderCalendar();if(id==='vocabulary')renderVocabulary();window.scrollTo({top:0,behavior:'smooth'})}
 function subjectCard(s){const done=data.lessons.filter(l=>l.subject===s.id&&progress.completed[l.id]).length;const total=data.lessons.filter(l=>l.subject===s.id).length;return '<article class="subject-card"><div class="subject-top"><span><i class="dot" style="background:'+s.color+'"></i><span class="level">'+esc(s.level)+'</span></span><span class="level">'+done+'/'+total+' lecke</span></div><h3>'+esc(s.name)+'</h3><p>'+esc(s.description)+'</p><button class="text-button" data-subject="'+s.id+'">Tantárgy megnyitása →</button></article>'}
 function renderHome(){const now=new Date();document.getElementById('today-label').textContent=now.toLocaleDateString('hu-HU',{year:'numeric',month:'long',day:'numeric',weekday:'long'}).toUpperCase();const day=weekday(),id=data.schedule[String(day)],daily=document.getElementById('daily-content');if(id==='piheno'){document.getElementById('today-subtitle').textContent='Vasárnap: pihenőnap';daily.innerHTML='<div class="panel daily-main"><span class="eyebrow">Pihenőnap</span><h3>Ma töltsd fel a tartalékaidat.</h3><p>A rendszeres felkészülés része a pihenés is. Ha mégis tanulnál, bármelyik korábbi leckét megnyithatod az archívumból.</p><button class="secondary" data-go="archive">Korábbi leckék megnyitása</button></div><div class="daily-side"><div class="stat"><strong>'+Object.keys(progress.completed).length+'</strong><span>Befejezett lecke</span></div><div class="stat"><strong>'+Object.keys(progress.answers).length+'</strong><span>Megválaszolt kérdés</span></div></div>';}else{const l=id==='ismetles'?currentLesson():lessonForSubject(id),s=subjectById(id);document.getElementById('today-subtitle').textContent=id==='ismetles'?'Szombati vegyes ismétlés':s.name+' · '+s.level;if(!l){daily.innerHTML='<div class="panel">Ehhez a naphoz még nem készült lecke. Nézz körül az archívumban!</div>';}else{daily.innerHTML='<div class="panel daily-main"><span class="eyebrow">'+esc(id==='ismetles'?'Ismétlés':s.name)+' · '+l.duration+' perc</span><h3>'+esc(l.title)+'</h3><p>'+esc(l.intro)+'</p><button class="primary" data-lesson="'+l.id+'">Tanulás indítása</button></div><div class="daily-side"><div class="stat"><strong>'+Object.keys(progress.completed).length+'</strong><span>Befejezett lecke</span></div><div class="stat"><strong>'+Object.keys(progress.answers).length+'</strong><span>Megválaszolt kérdés</span></div></div>'}}document.getElementById('home-subjects').innerHTML=data.subjects.map(subjectCard).join('')}
 function renderSubjects(){document.getElementById('subject-grid').innerHTML=data.subjects.map(subjectCard).join('')}
@@ -133,10 +158,43 @@ function renderCalendar(){
 document.getElementById('calendar-prev').addEventListener('click',()=>{calendarCursor=new Date(calendarCursor.getFullYear(),calendarCursor.getMonth()-1,1);renderCalendar()});
 document.getElementById('calendar-next').addEventListener('click',()=>{calendarCursor=new Date(calendarCursor.getFullYear(),calendarCursor.getMonth()+1,1);renderCalendar()});
 
+
+function loadVocabState(){try{return JSON.parse(localStorage.getItem(VOCAB_STORAGE_KEY))||{remaining:[],seen:[],current:null,revealed:false,attempts:0,correct:0}}catch(e){return {remaining:[],seen:[],current:null,revealed:false,attempts:0,correct:0}}}
+function saveVocabState(){localStorage.setItem(VOCAB_STORAGE_KEY,JSON.stringify(vocabState))}
+function shuffleArray(a){const x=a.slice();for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x}
+function vocabWord(id){return vocabData?.words.find(w=>w.id===id)}
+function syncVocabDeck(){if(!vocabData)return;const known=new Set([...vocabState.remaining,...vocabState.seen,...(vocabState.current?[vocabState.current]:[])]);const added=vocabData.words.map(w=>w.id).filter(id=>!known.has(id));if(!vocabState.current&&!vocabState.remaining.length&&!vocabState.seen.length)vocabState.remaining=shuffleArray(vocabData.words.map(w=>w.id));else if(added.length)vocabState.remaining.push(...shuffleArray(added));if(!vocabState.current&&vocabState.remaining.length)drawVocabCard();saveVocabState()}
+function drawVocabCard(){if(!vocabState.remaining.length){vocabState.current=null;vocabState.revealed=false;saveVocabState();return}vocabState.current=vocabState.remaining.shift();vocabState.revealed=false;saveVocabState()}
+function renderVocabulary(){
+ if(!vocabData)return;
+ const total=vocabData.words.length,remaining=vocabState.remaining.length,seen=vocabState.seen.length+(vocabState.current?1:0);
+ document.getElementById('vocab-total').textContent=total;
+ document.getElementById('vocab-remaining').textContent=remaining+(vocabState.current?1:0);
+ document.getElementById('vocab-seen').textContent=seen;
+ document.getElementById('vocab-date').textContent='Napi bővítés: +50 szó';
+ document.getElementById('vocab-counter').textContent=vocabState.current?'Kártya '+seen+' / '+total:'A kör végére értél';
+ const stage=document.getElementById('vocab-stage'),actions=document.getElementById('vocab-actions');
+ if(!vocabState.current){stage.innerHTML='<div class="eyebrow">Pakli kiürült</div><div class="vocab-word">Minden kártyán végigmentél.</div><p class="vocab-hint">Keverd meg a paklit, ha újra szeretnéd gyakorolni a teljes szógyűjteményt.</p>';actions.innerHTML='<button class="primary" id="vocab-shuffle-bottom">Teljes pakli megkeverése</button>';document.getElementById('vocab-shuffle-bottom').onclick=shuffleVocab;return}
+ const w=vocabWord(vocabState.current);if(!w)return;
+ stage.innerHTML='<div class="eyebrow">Angol szó</div><div class="vocab-word">'+esc(w.word)+'</div><div class="vocab-hint">'+(w.partOfSpeech?esc(w.partOfSpeech)+' · ':'')+'Írd be magyarul a jelentését!</div>'+(vocabState.revealed?'<div class="vocab-meaning">'+esc((w.meanings||[w.meaning]).join(' / '))+'</div>'+(w.example?'<p class="vocab-hint">'+esc(w.example)+'</p>':''):'<input class="vocab-input" id="vocab-answer" type="text" autocomplete="off" placeholder="Magyar jelentés…">');
+ if(vocabState.revealed){actions.innerHTML='<div class="vocab-feedback">'+(vocabState.lastFeedback?esc(vocabState.lastFeedback):'A helyes jelentés fent látható.')+'</div><button class="primary" id="vocab-next">Következő</button>'}
+ else{actions.innerHTML='<button class="secondary" id="vocab-dontknow">Nem tudom</button><button class="primary" id="vocab-check">Ellenőrzés</button>'}
+ const input=document.getElementById('vocab-answer');if(input)input.addEventListener('keydown',e=>{if(e.key==='Enter')checkVocabAnswer()});
+ const check=document.getElementById('vocab-check');if(check)check.onclick=checkVocabAnswer;
+ const dont=document.getElementById('vocab-dontknow');if(dont)dont.onclick=()=>{vocabState.lastFeedback='Megnézted a jelentést. A szó a kör végéig már nem ismétlődik.';revealVocab()};
+ const next=document.getElementById('vocab-next');if(next)next.onclick=nextVocab;
+}
+function revealVocab(){if(!vocabState.current)return;vocabState.revealed=true;saveVocabState();renderVocabulary()}
+function checkVocabAnswer(){const input=document.getElementById('vocab-answer');if(!input)return;const value=normalizeAnswer(input.value);if(!value){input.focus();return}const w=vocabWord(vocabState.current),answers=(w.meanings||[w.meaning]).map(normalizeAnswer);const good=answers.some(a=>a===value)||answers.some(a=>a.length>4&&value.includes(a))||answers.some(a=>value.length>4&&a.includes(value));vocabState.attempts++;if(good)vocabState.correct++;vocabState.lastFeedback=good?'Helyes! A megadott jelentés elfogadható.':'Most nem egyezett az elfogadott jelentésekkel.';revealVocab()}
+function nextVocab(){if(!vocabState.current)return;vocabState.seen.push(vocabState.current);drawVocabCard();renderVocabulary()}
+function shuffleVocab(){if(!vocabData)return;vocabState.remaining=shuffleArray(vocabData.words.map(w=>w.id));vocabState.seen=[];vocabState.current=null;vocabState.revealed=false;vocabState.lastFeedback='';drawVocabCard();saveVocabState();renderVocabulary()}
+
 function renderProgress(){let answered=Object.values(progress.answers),correct=answered.filter(a=>a.correct).length;document.getElementById('progress-summary').innerHTML='<div class="stat"><strong>'+Object.keys(progress.completed).length+'</strong><span>Befejezett lecke</span></div><div class="stat"><strong>'+answered.length+'</strong><span>Megválaszolt kérdés</span></div><div class="stat"><strong>'+(answered.length?Math.round(correct/answered.length*100):0)+'%</strong><span>Összesített pontosság</span></div>';document.getElementById('progress-details').innerHTML='<h3 style="margin-top:0">Tantárgyankénti eredmények</h3>'+data.subjects.map(s=>{const ls=data.lessons.filter(l=>l.subject===s.id),done=ls.filter(l=>progress.completed[l.id]).length,qs=ls.flatMap(l=>l.questions.map((q,i)=>progress.answers[answerKey(l,i)])).filter(Boolean),right=qs.filter(x=>x.correct).length,rate=qs.length?Math.round(right/qs.length*100):0;return '<div style="margin:17px 0"><div style="display:flex;justify-content:space-between;gap:10px"><strong>'+esc(s.name)+'</strong><span class="muted">'+done+'/'+ls.length+' lecke · '+rate+'% helyes ('+qs.length+' kérdés)</span></div><div class="bar"><i style="width:'+rate+'%;background:'+s.color+'"></i></div></div>'}).join('')+'<p class="muted" style="font-size:12px;margin-bottom:0">A statisztika ezen a böngészőn tárolt válaszokból készül. A tananyagok bővülésével a kimutatás is részletesebb lesz.</p>'}
 document.addEventListener('click',e=>{const calLesson=e.target.closest('[data-calendar-lesson]');if(calLesson){openLesson(calLesson.dataset.calendarLesson);return}const calDay=e.target.closest('[data-calendar-date]');if(calDay){calendarSelected=calDay.dataset.calendarDate;const picked=new Date(calendarSelected+'T12:00:00');calendarCursor=new Date(picked.getFullYear(),picked.getMonth(),1);renderCalendar()}const view=e.target.closest('[data-view]');if(view)showView(view.dataset.view);const go=e.target.closest('[data-go]');if(go)showView(go.dataset.go);const lesson=e.target.closest('[data-lesson]');if(lesson)openLesson(lesson.dataset.lesson);const subj=e.target.closest('[data-subject]');if(subj){filterSubject=subj.dataset.subject;renderArchive();showView('archive')}})
+document.getElementById('vocab-shuffle').addEventListener('click',shuffleVocab);
 document.getElementById('reset-progress').addEventListener('click',()=>{if(confirm('Biztosan törlöd az ezen a böngészőn mentett összes eredményedet?')){progress={answers:{},completed:{}};saveProgress();renderProgress();renderHome()}})
-fetch('./lessons.json?v='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('A tananyagfájl nem érhető el.');return r.json()}).then(json=>{data=json;renderHome();renderSubjects();renderArchive();renderProgress()}).catch(err=>{document.querySelector('main').innerHTML='<div class="empty"><h2>A tananyag most nem tölthető be.</h2><p>'+esc(err.message)+' Frissítsd az oldalt később.</p></div>'})
+fetch('./vocabulary.json?v='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('A szókártyák nem érhetők el.');return r.json()}).then(v=>{vocabData=v;syncVocabDeck()}).catch(()=>{vocabData={words:[]};});
+fetch('./lessons.json?v='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('A tananyagfájl nem érhető el.');return r.json()}).then(json=>{data=json;renderHome();renderSubjects();renderArchive();renderProgress();if(vocabData)renderVocabulary()}).catch(err=>{document.querySelector('main').innerHTML='<div class="empty"><h2>A tananyag most nem tölthető be.</h2><p>'+esc(err.message)+' Frissítsd az oldalt később.</p></div>'})
 </script>
 </body>
 </html>
