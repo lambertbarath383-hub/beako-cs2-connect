@@ -1,0 +1,445 @@
+{
+  "version": 1,
+  "words": [
+    {
+      "id": "vocab-001",
+      "word": "abandon",
+      "meanings": [
+        "elhagyni",
+        "feladni"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-002",
+      "word": "ability",
+      "meanings": [
+        "képesség"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-003",
+      "word": "abroad",
+      "meanings": [
+        "külföldön",
+        "külföldre"
+      ],
+      "partOfSpeech": "adverb"
+    },
+    {
+      "id": "vocab-004",
+      "word": "absence",
+      "meanings": [
+        "hiány",
+        "távollét"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-005",
+      "word": "absolute",
+      "meanings": [
+        "teljes",
+        "abszolút"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-006",
+      "word": "absorb",
+      "meanings": [
+        "felszívni",
+        "magába szívni"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-007",
+      "word": "abuse",
+      "meanings": [
+        "bántalmazás",
+        "visszaélés"
+      ],
+      "partOfSpeech": "noun/verb"
+    },
+    {
+      "id": "vocab-008",
+      "word": "academic",
+      "meanings": [
+        "tanulmányi",
+        "tudományos"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-009",
+      "word": "accept",
+      "meanings": [
+        "elfogadni"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-010",
+      "word": "access",
+      "meanings": [
+        "hozzáférés",
+        "hozzáférni"
+      ],
+      "partOfSpeech": "noun/verb"
+    },
+    {
+      "id": "vocab-011",
+      "word": "accomplish",
+      "meanings": [
+        "véghezvinni",
+        "teljesíteni"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-012",
+      "word": "account",
+      "meanings": [
+        "számla",
+        "beszámoló",
+        "fiók"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-013",
+      "word": "accurate",
+      "meanings": [
+        "pontos"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-014",
+      "word": "achieve",
+      "meanings": [
+        "elérni",
+        "megvalósítani"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-015",
+      "word": "acknowledge",
+      "meanings": [
+        "elismerni",
+        "tudomásul venni"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-016",
+      "word": "acquire",
+      "meanings": [
+        "megszerezni",
+        "elsajátítani"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-017",
+      "word": "adapt",
+      "meanings": [
+        "alkalmazkodni",
+        "átalakítani"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-018",
+      "word": "adequate",
+      "meanings": [
+        "megfelelő",
+        "elegendő"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-019",
+      "word": "adjust",
+      "meanings": [
+        "beállítani",
+        "hozzáigazítani"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-020",
+      "word": "admire",
+      "meanings": [
+        "csodálni"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-021",
+      "word": "admit",
+      "meanings": [
+        "beismerni",
+        "beengedni"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-022",
+      "word": "adopt",
+      "meanings": [
+        "örökbe fogadni",
+        "átvenni"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-023",
+      "word": "advance",
+      "meanings": [
+        "előrelépés",
+        "előrehaladni"
+      ],
+      "partOfSpeech": "noun/verb"
+    },
+    {
+      "id": "vocab-024",
+      "word": "advantage",
+      "meanings": [
+        "előny"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-025",
+      "word": "adventure",
+      "meanings": [
+        "kaland"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-026",
+      "word": "advertise",
+      "meanings": [
+        "hirdetni",
+        "reklámozni"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-027",
+      "word": "affect",
+      "meanings": [
+        "hatással lenni valamire"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-028",
+      "word": "afford",
+      "meanings": [
+        "megengedhet magának"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-029",
+      "word": "aim",
+      "meanings": [
+        "cél",
+        "céloz"
+      ],
+      "partOfSpeech": "noun/verb"
+    },
+    {
+      "id": "vocab-030",
+      "word": "allow",
+      "meanings": [
+        "megengedni",
+        "lehetővé tenni"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-031",
+      "word": "alter",
+      "meanings": [
+        "megváltoztatni"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-032",
+      "word": "although",
+      "meanings": [
+        "bár",
+        "habár"
+      ],
+      "partOfSpeech": "conjunction"
+    },
+    {
+      "id": "vocab-033",
+      "word": "ambition",
+      "meanings": [
+        "ambíció",
+        "törekvés"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-034",
+      "word": "amount",
+      "meanings": [
+        "mennyiség",
+        "összeg"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-035",
+      "word": "analyse",
+      "meanings": [
+        "elemezni"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-036",
+      "word": "announce",
+      "meanings": [
+        "bejelenteni"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-037",
+      "word": "annual",
+      "meanings": [
+        "éves"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-038",
+      "word": "anxiety",
+      "meanings": [
+        "szorongás",
+        "aggodalom"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-039",
+      "word": "apparent",
+      "meanings": [
+        "nyilvánvaló",
+        "látszólagos"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-040",
+      "word": "appeal",
+      "meanings": [
+        "vonzalom",
+        "fellebbezés",
+        "vonzani"
+      ],
+      "partOfSpeech": "noun/verb"
+    },
+    {
+      "id": "vocab-041",
+      "word": "approach",
+      "meanings": [
+        "megközelítés",
+        "megközelíteni"
+      ],
+      "partOfSpeech": "noun/verb"
+    },
+    {
+      "id": "vocab-042",
+      "word": "appropriate",
+      "meanings": [
+        "megfelelő",
+        "helyénvaló"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-043",
+      "word": "approve",
+      "meanings": [
+        "jóváhagyni",
+        "helyeselni"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-044",
+      "word": "argue",
+      "meanings": [
+        "vitatkozni",
+        "érvelni"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-045",
+      "word": "arise",
+      "meanings": [
+        "felmerülni",
+        "kialakulni"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-046",
+      "word": "arrange",
+      "meanings": [
+        "elrendezni",
+        "megszervezni"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-047",
+      "word": "aspect",
+      "meanings": [
+        "szempont",
+        "vonatkozás"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-048",
+      "word": "assess",
+      "meanings": [
+        "felmérni",
+        "értékelni"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-049",
+      "word": "assume",
+      "meanings": [
+        "feltételezni",
+        "magára vállalni"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-050",
+      "word": "aware",
+      "meanings": [
+        "tudatában lévő",
+        "tisztában lévő"
+      ],
+      "partOfSpeech": "adjective"
+    }
+  ]
+}
