@@ -49,114 +49,320 @@
     {
       "id": "angol-001",
       "subject": "angol",
-      "title": "First-footing és újévi hagyományok",
+      "title": "First-footing és újévi hagyományok | Emelt szintű gyakorlás",
       "date": "2026-12-14",
-      "duration": 35,
-      "intro": "A first-footing egy skót újévi hagyomány: az első ember, aki éjfél után belép egy otthonba, jelképesen szerencsét hozhat a következő évre.",
+      "duration": 40,
+      "intro": "A lecke a skót first-footing hagyományt dolgozza fel emelt szintű angol szövegértési, szókincs- és nyelvhasználati feladatokkal. Figyelj a szövegkörnyezetből kikövetkeztethető jelentésekre és a pontos nyelvtani szerkezetekre.",
       "sections": [
         {
-          "heading": "What is first-footing?",
-          "body": "In Scotland, the first person to cross the threshold of a house after midnight on New Year's Eve is called the first-footer. This person is traditionally believed to bring luck to the household."
+          "heading": "Reading: What is first-footing?",
+          "body": "In Scotland, Hogmanay is the name for New Year's Eve celebrations. One well-known custom is first-footing. The first person to cross the threshold of a home after midnight on New Year's Day is called the first-footer. According to tradition, this visitor can influence the household's luck for the coming year. In some areas, a tall, dark-haired man is traditionally considered a particularly lucky first-footer, although customs differ between families and regions."
         },
         {
-          "heading": "Traditional gifts",
-          "body": "The first-footer may bring symbolic gifts, such as coal for warmth, shortbread for food, or a drink for good cheer. Traditions can vary from one family or region to another."
+          "heading": "Symbolic gifts and their meaning",
+          "body": "A first-footer may bring small gifts. Coal traditionally represents warmth, shortbread stands for food and hospitality, and a drink can symbolise good cheer. These objects are not valuable because of their price; their importance comes from what they represent. The custom is still observed in some communities, while others celebrate New Year in different ways."
         },
         {
-          "heading": "Useful vocabulary",
-          "body": "threshold = küszöb; household = háztartás; bring luck = szerencsét hoz; symbolic = jelképes; tradition = hagyomány."
+          "heading": "Useful vocabulary and language",
+          "body": "threshold = küszöb; household = háztartás, otthon lakói; custom = szokás; coming year = következő év; hospitality = vendégszeretet; stand for / represent = jelképez; observe a custom = megtart egy szokást; differ = különbözik. Figyeld meg: 'is called' passzív szerkezet, 'is believed to bring' szintén passzív jelentésű fordulat."
+        },
+        {
+          "heading": "Exam strategy",
+          "body": "Szövegértésnél különítsd el a szövegben szereplő tényt a hagyományhoz kapcsolódó hiedelemtől. A 'according to tradition' nem bizonyított tényt, hanem a hagyomány szerinti értelmezést jelöli. Ismeretlen szónál vizsgáld meg a környező mondatokat, a szókapcsolatokat és a mondat logikáját."
         }
       ],
       "questions": [
         {
-          "q": "What does first-footing refer to?",
+          "q": "What is a first-footer?",
           "options": [
-            "The first person to enter a home after midnight",
-            "The first meal of the new year",
-            "A traditional Scottish dance",
-            "The first sunrise of January"
+            "The person who enters a home first after midnight on New Year's Day",
+            "The person who organises a Hogmanay party",
+            "The first child born in the new year",
+            "A musician who plays at midnight"
           ],
           "answer": 0,
-          "why": "A first-footer az első ember, aki újévkor éjfél után belép a házba. A hagyomány szerint szerencsét hoz."
+          "why": "A first-footer az első látogató, aki újév napján éjfél után átlépi egy otthon küszöbét."
         },
         {
-          "q": "What does the word 'threshold' mean?",
+          "q": "What does the word 'threshold' mean in the text?",
           "options": [
-            "A fireplace",
-            "A doorway entrance or sill",
-            "A present",
-            "A family gathering"
+            "A roof",
+            "A doorstep or entrance",
+            "A chimney",
+            "A window frame"
           ],
           "answer": 1,
-          "why": "A threshold az ajtó küszöbe, vagyis a bejárat alsó része."
+          "why": "A threshold az ajtó küszöbe, illetve átvitt értelemben a belépés határa."
         },
         {
-          "q": "Which gift traditionally symbolises warmth?",
+          "q": "What does coal traditionally represent?",
           "options": [
-            "Shortbread",
-            "A book",
-            "Coal",
-            "Flowers"
+            "Wealth",
+            "Good health",
+            "Warmth",
+            "Long journeys"
           ],
           "answer": 2,
-          "why": "A coal, vagyis a szén a meleget és a fűtést jelképezi."
+          "why": "A szén a meleget jelképezi, mivel hagyományosan a fűtéshez kapcsolódik."
+        },
+        {
+          "q": "Which statement is supported by the text?",
+          "options": [
+            "Every Scottish family follows exactly the same custom.",
+            "The first-footer must be a family member.",
+            "The gifts are important mainly because of their symbolic meaning.",
+            "The tradition is compulsory throughout Scotland."
+          ],
+          "answer": 2,
+          "why": "A szöveg szerint az ajándékok jelentőségét nem az áruk, hanem a jelképes tartalmuk adja."
+        },
+        {
+          "q": "The phrase 'coming year' is closest in meaning to...",
+          "options": [
+            "the previous year",
+            "the year ahead",
+            "the current month",
+            "the distant past"
+          ],
+          "answer": 1,
+          "why": "A coming year a most következő, előttünk álló évet jelenti."
+        },
+        {
+          "q": "Choose the correct passive form: 'People call this visitor the first-footer.'",
+          "options": [
+            "This visitor called the first-footer.",
+            "This visitor is called the first-footer.",
+            "This visitor has calling the first-footer.",
+            "This visitor is call the first-footer."
+          ],
+          "answer": 1,
+          "why": "Present simple passive: alany + am/is/are + past participle. A call harmadik alakja called."
+        },
+        {
+          "q": "Complete the sentence: 'The custom is still ______ in some communities.'",
+          "options": [
+            "observed",
+            "observing",
+            "observe",
+            "observation"
+          ],
+          "answer": 0,
+          "why": "A 'is still observed' passzív szerkezet: a szokást még mindig megtartják."
+        },
+        {
+          "q": "Which word is closest in meaning to 'hospitality'?",
+          "options": [
+            "Friendliness towards guests",
+            "Fear of strangers",
+            "A formal disagreement",
+            "A financial reward"
+          ],
+          "answer": 0,
+          "why": "A hospitality vendégszeretetet jelent, vagyis a vendégek barátságos fogadását."
+        },
+        {
+          "q": "Choose the grammatically correct sentence.",
+          "options": [
+            "Although customs differ, the tradition remains well known.",
+            "Although customs differs, the tradition remain well known.",
+            "Despite customs differs, the tradition remain known.",
+            "Although customs differing, the tradition is remain known."
+          ],
+          "answer": 0,
+          "why": "A customs többes számú alany, ezért differ állítmányt kap. A tradition egyes számú, ezért remains."
+        },
+        {
+          "q": "What does 'according to tradition' signal?",
+          "options": [
+            "A scientifically proven result",
+            "A personal order",
+            "A belief or explanation within a custom",
+            "A future prediction made by a government"
+          ],
+          "answer": 2,
+          "why": "A fordulat azt jelzi, hogy az állítás a hagyomány szerinti hiedelmet vagy értelmezést mutatja be."
+        },
+        {
+          "q": "Choose the best linking word: 'The gifts may be inexpensive; ______, they have symbolic value.'",
+          "options": [
+            "however",
+            "because",
+            "unless",
+            "whereas"
+          ],
+          "answer": 0,
+          "why": "A however ellentétet fejez ki: lehetnek olcsók, ennek ellenére jelképes értékük van."
+        },
+        {
+          "q": "Which is the best summary of the text?",
+          "options": [
+            "First-footing is a modern competition about expensive presents.",
+            "First-footing is a Scottish New Year custom in which the first visitor is associated with luck and symbolic gifts.",
+            "Hogmanay is a religious ceremony celebrated only by children.",
+            "The custom requires every household to invite the same person."
+          ],
+          "answer": 1,
+          "why": "Ez foglalja össze pontosan a hagyomány lényegét: az első látogatóhoz szerencsét társítanak, és jelképes ajándékokat hozhat."
         }
       ]
     },
     {
       "id": "tortenelem-001",
       "subject": "tortenelem",
-      "title": "Az ipari forradalom kezdete",
+      "title": "Az első ipari forradalom | Emelt szintű gyakorlás",
       "date": "2026-12-15",
-      "duration": 35,
-      "intro": "Az első ipari forradalom a 18. század második felében Nagy-Britanniából indult. A termelésben a kézi munkát egyre inkább gépek és gyárak váltották fel.",
+      "duration": 40,
+      "intro": "Az első ipari forradalom a 18. század második felében Nagy-Britanniából indult ki, és alapvetően átalakította a termelést, a közlekedést és a társadalmat. A lecke az okokra, találmányokra, következményekre és az emelt szintű történelmi összefüggésekre koncentrál.",
       "sections": [
         {
-          "heading": "Miért Nagy-Britanniában kezdődött?",
-          "body": "A szigetországban rendelkezésre állt a szén és a vasérc, fejlődött a mezőgazdaság, volt tőke a beruházásokhoz, és jelentős belső, valamint gyarmati piacok álltak rendelkezésre."
+          "heading": "A kibontakozás feltételei",
+          "body": "Az ipari forradalom elsőként Nagy-Britanniában bontakozott ki. A mezőgazdaság fejlődése növelte az élelmiszer-termelést és munkaerőt szabadított fel. A bekerítések (enclosure) következtében sok paraszt elveszítette korábbi földhasználati lehetőségeit, és bérmunkát keresett. A gyarmati és belső piacok keresletet biztosítottak, a kereskedelemből felhalmozott tőke pedig beruházásokat tett lehetővé. A szén- és vasérckészletek fontos nyersanyag- és energiaforrást jelentettek."
         },
         {
           "heading": "A textilipar és a gőzgép",
-          "body": "A gépesítés először különösen a textiliparban gyorsult fel. A gőzgép továbbfejlesztése lehetővé tette, hogy a gépek ne kizárólag vízenergiától függjenek."
+          "body": "A gépesítés egyik első központja a textilipar volt. A fonás és szövés gépesítése felgyorsította a termelést. James Watt a 18. század második felében jelentősen tökéletesítette a gőzgépet, amely egyre több ipari folyamatban biztosított energiát. A gyáriparban a termelés központosult: a munkások gépekkel, munkamegosztásban, kötöttebb időrend szerint dolgoztak."
         },
         {
-          "heading": "Társadalmi következmények",
-          "body": "Nőtt a városok népessége, kialakult a modern ipari munkásság, és megerősödött a tőkés vállalkozói réteg. A gyors urbanizáció lakhatási és közegészségügyi problémákat is okozott."
+          "heading": "Közlekedés és társadalmi átalakulás",
+          "body": "A gőzerő a közlekedésben is forradalmi változásokat hozott. A vasút és a gőzhajó gyorsította az áruk és emberek szállítását, összekapcsolta a piacokat. A városok gyorsan növekedtek (urbanizáció), kialakult és megerősödött az ipari munkásság, valamint a tőkés vállalkozói réteg. A munkakörülmények gyakran nehezek voltak: hosszú munkaidő, alacsony bérek, gyermekmunka és zsúfolt városi lakhatás jellemezhette a korszakot."
+        },
+        {
+          "heading": "Történelmi értelmezés",
+          "body": "Az ipari forradalom nem egyetlen találmány következménye volt, hanem gazdasági, társadalmi, természeti és technikai feltételek kölcsönhatásából alakult ki. Rövid távon súlyos társadalmi feszültségeket is okozott, hosszabb távon azonban növelte a termelékenységet, átalakította a munkamegosztást és megteremtette a modern ipari társadalom alapjait."
         }
       ],
       "questions": [
         {
-          "q": "Hol kezdődött az első ipari forradalom?",
+          "q": "Melyik országban bontakozott ki elsőként az ipari forradalom?",
           "options": [
-            "Franciaországban",
-            "Nagy-Britanniában",
-            "Poroszországban",
-            "Az Oszmán Birodalomban"
+            "Franciaország",
+            "Nagy-Britannia",
+            "Oroszország",
+            "Spanyolország"
           ],
           "answer": 1,
-          "why": "Az első ipari forradalom a 18. század második felében Nagy-Britanniában bontakozott ki."
+          "why": "Az első ipari forradalom a 18. század második felében Nagy-Britanniában indult."
         },
         {
-          "q": "Melyik energiaforrás vált különösen fontossá a gőzgépek elterjedésével?",
+          "q": "Melyik időszakra tehető az első ipari forradalom kezdete?",
           "options": [
-            "Szén",
-            "Urán",
-            "Napenergia",
-            "Földgáz"
+            "A 15. század eleje",
+            "A 16. század közepe",
+            "A 18. század második fele",
+            "A 20. század eleje"
+          ],
+          "answer": 2,
+          "why": "A folyamat a 18. század második felében gyorsult fel Nagy-Britanniában."
+        },
+        {
+          "q": "Mit jelentett a bekerítés (enclosure) folyamata?",
+          "options": [
+            "A városok fallal való körülvételét",
+            "A közös földek magánkézbe kerülését és elkülönítését",
+            "A gyárak állami tulajdonba vételét",
+            "A gyarmatok függetlenedését"
+          ],
+          "answer": 1,
+          "why": "A bekerítések során a korábban közösen használt földeket elkülönítették, gyakran magánbirtokként hasznosították. Ez sok vidéki embert megélhetésének átalakítására kényszerített."
+        },
+        {
+          "q": "Miért volt fontos a mezőgazdaság fejlődése az ipari forradalom szempontjából?",
+          "options": [
+            "Megszüntette a városi piacokat.",
+            "Több élelmiszert termelt, és munkaerőt szabadíthatott fel az ipar számára.",
+            "Megakadályozta a népesség növekedését.",
+            "Feleslegessé tette a kereskedelmet."
+          ],
+          "answer": 1,
+          "why": "A növekvő mezőgazdasági termelékenység több embert tudott ellátni, miközben a mezőgazdaságban kevesebb munkaerőre lehetett szükség."
+        },
+        {
+          "q": "Melyik iparágban indult meg különösen korán a gépesítés?",
+          "options": [
+            "Textilipar",
+            "Repülőgépgyártás",
+            "Vegyipari műanyaggyártás",
+            "Autóipar"
           ],
           "answer": 0,
-          "why": "A gőzgépek működtetéséhez nagy mennyiségű szénre volt szükség."
+          "why": "A fonás és szövés gépesítése a korai ipari forradalom egyik meghatározó folyamata volt."
         },
         {
-          "q": "Mi az urbanizáció?",
+          "q": "Melyik állítás kapcsolódik James Watt nevéhez?",
           "options": [
-            "A mezőgazdaság gépesítése",
-            "A városok növekedése és a városi népesség arányának emelkedése",
-            "A külkereskedelem visszaesése",
-            "A népesség teljes elvándorlása"
+            "Ő találta fel a vasutat.",
+            "Jelentősen tökéletesítette a gőzgépet.",
+            "Ő építette az első automobil gyárat.",
+            "Ő vezette be a villamos energiát a háztartásokba."
           ],
           "answer": 1,
-          "why": "Az urbanizáció a városiasodás folyamata: a városok és a városi népesség növekedése."
+          "why": "James Watt a gőzgép hatékonyságának javításával járult hozzá az ipari alkalmazás elterjedéséhez. Nem ő találta fel az első gőzgépet."
+        },
+        {
+          "q": "Melyik két nyersanyag/energiaforrás volt különösen fontos a brit iparosodásban?",
+          "options": [
+            "Arany és ezüst",
+            "Szén és vasérc",
+            "Kőolaj és urán",
+            "Só és kén"
+          ],
+          "answer": 1,
+          "why": "A szén energiaforrásként, a vasérc pedig a gépek, szerszámok és infrastruktúra előállításához volt alapvető."
+        },
+        {
+          "q": "Mit jelent az urbanizáció?",
+          "options": [
+            "A falvak teljes elnéptelenedését",
+            "A városok és a városi népesség növekedését",
+            "A mezőgazdasági területek növekedését",
+            "A gyarmati kereskedelem megszűnését"
+          ],
+          "answer": 1,
+          "why": "Az urbanizáció városiasodás: a városok növekedése és a városi népesség arányának emelkedése."
+        },
+        {
+          "q": "Melyik társadalmi csoport erősödött meg a gyáripar terjedésével?",
+          "options": [
+            "Ipari munkásság és tőkés vállalkozói réteg",
+            "Kizárólag a középkori lovagság",
+            "A rabszolgatartó patríciusok",
+            "A céhes mesterek kizárólagos csoportja"
+          ],
+          "answer": 0,
+          "why": "A gyáriparban bérmunkát végző ipari munkásság és a tőkét befektető vállalkozói réteg vált meghatározóvá."
+        },
+        {
+          "q": "Melyik volt az ipari forradalom egyik jellemző társadalmi problémája?",
+          "options": [
+            "A városok teljes megszűnése",
+            "A munkanapok rövidülése minden munkás számára",
+            "A zsúfolt lakhatás és a kedvezőtlen gyári munkakörülmények",
+            "A pénzgazdálkodás eltűnése"
+          ],
+          "answer": 2,
+          "why": "A gyors városnövekedés gyakran nem járt együtt megfelelő lakás- és közegészségügyi feltételekkel, a gyárakban pedig hosszú munkaidő és alacsony bérek is jellemzőek voltak."
+        },
+        {
+          "q": "Milyen hatással volt a vasút és a gőzhajó elterjedése a gazdaságra?",
+          "options": [
+            "Elszigetelte egymástól a piacokat.",
+            "Gyorsította az emberek és áruk szállítását, összekapcsolta a piacokat.",
+            "Megszüntette a távolsági kereskedelmet.",
+            "Csak a mezőgazdasági termelést csökkentette."
+          ],
+          "answer": 1,
+          "why": "A gőzerővel működő közlekedési eszközök csökkentették a szállítási időt és költséget, így bővítették a piacokat."
+        },
+        {
+          "q": "Melyik magyarázat ragadja meg legpontosabban az ipari forradalom okait?",
+          "options": [
+            "Egyetlen feltaláló egyetlen találmánya indította el.",
+            "Kizárólag a gyarmatok léte okozta.",
+            "Több gazdasági, társadalmi, természeti és technikai feltétel kölcsönhatása vezetett hozzá.",
+            "Kizárólag a népesség csökkenése idézte elő."
+          ],
+          "answer": 2,
+          "why": "A történelmi folyamatot több tényező együttesen magyarázza: tőke, piacok, nyersanyagok, munkaerő, mezőgazdasági változások és technikai újítások."
         }
       ]
     },
