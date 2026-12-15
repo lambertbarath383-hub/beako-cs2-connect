@@ -58,6 +58,12 @@ button{font:inherit;cursor:pointer}button:focus-visible{outline:2px solid var(--
 .vocab-front{animation:vocab-glow 5s ease-in-out infinite}
 @media(max-width:540px){.vocab-stats{grid-template-columns:1fr}.vocab-card.vocab-scene,.vocab-flipper,.vocab-face{min-height:310px}.vocab-face{padding:55px 20px 28px}.vocab-card-top{top:15px;left:16px;right:16px}}
 @media(prefers-reduced-motion:reduce){.vocab-flipper,.vocab-front,.vocab-actions button,.vocab-input{animation:none!important;transition:none!important}}
+
+.vocab-result-card{animation:vocab-result-in .48s cubic-bezier(.2,.8,.2,1) both}
+.vocab-result-face{position:relative;min-height:330px;transform:none!important;animation:none!important}
+.vocab-result-word{font-size:clamp(22px,4vw,30px)!important;letter-spacing:0!important}
+.vocab-result-face .vocab-feedback{position:relative;z-index:2;margin-top:18px}
+@keyframes vocab-result-in{0%{opacity:0;transform:rotateY(-35deg) translateY(12px) scale(.96)}100%{opacity:1;transform:rotateY(0) translateY(0) scale(1)}}
 </style>
 </head>
 <body>
@@ -197,20 +203,40 @@ function renderVocabulary(){
  stage.className='vocab-card vocab-scene';
  if(!vocabState.current){stage.classList.add('is-empty');stage.innerHTML='<div><div class="eyebrow">Pakli kiürült</div><div class="vocab-word">Minden kártyán végigmentél.</div><p class="vocab-hint">Keverd meg a paklit, ha újra szeretnéd gyakorolni a teljes szógyűjteményt.</p></div>';actions.innerHTML='<button class="primary" id="vocab-shuffle-bottom">Teljes pakli megkeverése</button>';document.getElementById('vocab-shuffle-bottom').onclick=shuffleVocab;return}
  const w=vocabWord(vocabState.current);if(!w)return;
- const meaning=(w.meanings||[w.meaning]).join(' / ');
+ const meanings=(w.meanings||[w.meaning]).filter(Boolean);
  const header='<div class="vocab-card-top"><span>Érettségi szókincs</span><span class="vocab-card-index">'+seen+' / '+total+'</span></div>';
- const front='<div class="vocab-face vocab-front">'+header+'<div class="vocab-card-icon">A</div><div class="eyebrow">Angol szó</div><div class="vocab-word">'+esc(w.word)+'</div><div class="vocab-hint">'+(w.partOfSpeech?esc(w.partOfSpeech)+' · ':'')+'Írd be magyarul a jelentését!</div><input class="vocab-input" id="vocab-answer" type="text" autocomplete="off" placeholder="Magyar jelentés…"></div>';
- const back='<div class="vocab-face vocab-back">'+header+'<div class="vocab-card-icon">✓</div><div class="eyebrow">Magyar jelentés</div><div class="vocab-word" style="font-size:18px;letter-spacing:0">A szó jelentése</div><div class="vocab-meaning">'+esc(meaning)+'</div>'+(w.example?'<p class="vocab-hint">'+esc(w.example)+'</p>':'')+'<div class="vocab-feedback">'+(vocabState.lastFeedback?esc(vocabState.lastFeedback):'Jegyezd meg, majd lépj tovább!')+'</div></div>';
- stage.innerHTML='<div class="vocab-flipper '+(vocabState.revealed?'is-flipped':'')+'">'+front+back+'</div>';
- const input=document.getElementById('vocab-answer');if(input){input.disabled=vocabState.revealed;input.value=vocabState.lastInput||'';input.addEventListener('keydown',e=>{if(e.key==='Enter')checkVocabAnswer()})}
- if(vocabState.revealed){actions.innerHTML='<button class="primary" id="vocab-next">Következő kártya</button>'}
- else{actions.innerHTML='<button class="secondary" id="vocab-dontknow">Nem tudom</button><button class="primary" id="vocab-check">Ellenőrzés</button>'}
- const check=document.getElementById('vocab-check');if(check)check.onclick=checkVocabAnswer;
- const dont=document.getElementById('vocab-dontknow');if(dont)dont.onclick=()=>{vocabState.lastFeedback='Megnézted a jelentést. A szó a kör végéig már nem ismétlődik.';vocabState.lastInput='';revealVocab()};
- const next=document.getElementById('vocab-next');if(next)next.onclick=nextVocab;
+ if(vocabState.revealed){
+   stage.innerHTML='<div class="vocab-flipper vocab-result-card"><div class="vocab-face vocab-back vocab-result-face">'+header+'<div class="vocab-card-icon">✓</div><div class="eyebrow">Magyar jelentés</div><div class="vocab-word vocab-result-word">'+esc(w.word)+'</div><div class="vocab-meaning">'+esc(meanings.join(' · '))+'</div>'+(w.example?'<p class="vocab-hint">'+esc(w.example)+'</p>':'')+'<div class="vocab-feedback">'+esc(vocabState.lastFeedback||'Jegyezd meg a jelentést, majd lépj tovább!')+'</div></div></div>';
+   actions.innerHTML='<button class="primary" id="vocab-next">Következő kártya</button>';
+   document.getElementById('vocab-next').onclick=nextVocab;
+   return;
+ }
+ stage.innerHTML='<div class="vocab-flipper vocab-question-card"><div class="vocab-face vocab-front">'+header+'<div class="vocab-card-icon">A</div><div class="eyebrow">Angol szó</div><div class="vocab-word">'+esc(w.word)+'</div><div class="vocab-hint">'+(w.partOfSpeech?esc(w.partOfSpeech)+' · ':'')+'Írd be magyarul a jelentését!</div><input class="vocab-input" id="vocab-answer" type="text" autocomplete="off" placeholder="Magyar jelentés…"></div></div>';
+ const input=document.getElementById('vocab-answer');
+ if(input){input.value=vocabState.lastInput||'';input.addEventListener('keydown',e=>{if(e.key==='Enter')checkVocabAnswer()})}
+ actions.innerHTML='<button class="secondary" id="vocab-dontknow">Nem tudom</button><button class="primary" id="vocab-check">Ellenőrzés</button>';
+ document.getElementById('vocab-check').onclick=checkVocabAnswer;
+ document.getElementById('vocab-dontknow').onclick=()=>{vocabState.lastFeedback='Nem adtál meg választ. Tanuld meg a jelentést, majd lépj tovább.';vocabState.lastInput='';revealVocab()};
 }
 function revealVocab(){if(!vocabState.current)return;vocabState.revealed=true;saveVocabState();renderVocabulary()}
-function checkVocabAnswer(){const input=document.getElementById('vocab-answer');if(!input)return;const raw=input.value.trim(),value=normalizeAnswer(raw);if(!value){input.focus();return}const w=vocabWord(vocabState.current),answers=(w.meanings||[w.meaning]).map(normalizeAnswer);const good=answers.some(a=>a===value)||answers.some(a=>a.length>4&&value.includes(a))||answers.some(a=>value.length>4&&a.includes(value));vocabState.attempts++;if(good)vocabState.correct++;vocabState.lastInput=raw;vocabState.lastFeedback=good?'Helyes! A megadott jelentés elfogadható.':'Most nem egyezett az elfogadott jelentésekkel.';revealVocab()}
+function checkVocabAnswer(){
+ const input=document.getElementById('vocab-answer');if(!input)return;
+ const raw=input.value.trim(),value=normalizeAnswer(raw);
+ if(!value){input.focus();return}
+ const w=vocabWord(vocabState.current),answers=(w.meanings||[w.meaning]).filter(Boolean).map(normalizeAnswer);
+ const tokens=x=>normalizeAnswer(x).split(/[^a-z0-9]+/).filter(t=>t.length>2);
+ const good=answers.some(a=>{
+   if(a===value||value.includes(a)||a.includes(value))return true;
+   const at=tokens(a),vt=tokens(value);if(!at.length||!vt.length)return false;
+   const overlap=vt.filter(t=>at.includes(t)).length;
+   return overlap/Math.max(at.length,vt.length)>=0.66;
+ });
+ vocabState.attempts=(vocabState.attempts||0)+1;
+ if(good)vocabState.correct=(vocabState.correct||0)+1;
+ vocabState.lastInput=raw;
+ vocabState.lastFeedback=good?'Helyes! A válaszod elfogadható.':'Nem egészen. A helyes jelentés(ek): '+(w.meanings||[w.meaning]).join(' / ');
+ revealVocab();
+}
 function nextVocab(){if(!vocabState.current)return;vocabState.seen.push(vocabState.current);vocabState.lastInput='';vocabState.lastFeedback='';drawVocabCard();renderVocabulary()}
 function shuffleVocab(){if(!vocabData)return;vocabState.remaining=shuffleArray(vocabData.words.map(w=>w.id));vocabState.seen=[];vocabState.current=null;vocabState.revealed=false;vocabState.lastFeedback='';drawVocabCard();saveVocabState();renderVocabulary()}
 
