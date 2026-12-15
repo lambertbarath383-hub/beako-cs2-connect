@@ -383,15 +383,20 @@
           "task": "Állítás értékelése"
         },
         {
-          "q": "Melyik időszakra tehető az első ipari forradalom kezdete?",
-          "options": [
-            "A 15. század eleje",
-            "A 16. század közepe",
-            "A 18. század második fele",
-            "A 20. század eleje"
+          "type": "ordering",
+          "task": "Folyamat sorrendbe rendezése",
+          "q": "Rendezd a következő ipari változásokat a kibontakozásuk egyszerűsített sorrendjébe!",
+          "items": [
+            "A textilipari gépesítés korai elterjedése",
+            "A gőzgép szélesebb körű ipari alkalmazása",
+            "A gőzerő közlekedésben való elterjedése"
           ],
-          "answer": 2,
-          "why": "A folyamat a 18. század második felében gyorsult fel Nagy-Britanniában."
+          "answer": [
+            0,
+            1,
+            2
+          ],
+          "why": "A korai gépesítés a textiliparban indult, a gőzgép tovább bővítette a gyáripar energiaellátását, majd a gőzerő a közlekedésben is meghatározóvá vált. A folyamatok részben átfedték egymást, a feladat a fő fejlődési ívet kéri."
         },
         {
           "q": "Mit jelentett a bekerítés (enclosure) folyamata?",
