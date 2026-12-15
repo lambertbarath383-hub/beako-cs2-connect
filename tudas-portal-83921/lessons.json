@@ -49,160 +49,293 @@
     {
       "id": "angol-001",
       "subject": "angol",
-      "title": "First-footing és újévi hagyományok | Emelt szintű gyakorlás",
+      "title": "First-footing és újévi hagyományok | Komplex emelt szintű írásbeli gyakorlófeladatsor",
       "date": "2026-12-14",
-      "duration": 40,
-      "intro": "A lecke a skót first-footing hagyományt dolgozza fel emelt szintű angol szövegértési, szókincs- és nyelvhasználati feladatokkal. Figyelj a szövegkörnyezetből kikövetkeztethető jelentésekre és a pontos nyelvtani szerkezetekre.",
+      "duration": 45,
+      "quizVersion": 2,
+      "intro": "Komplex, emelt szintű angol írásbeli gyakorlófeladatsor. A feladatok az olvasott szöveg értését, a részletek és következtetések felismerését, a szókincset, valamint a nyelvhelyességet gyakoroltatják. Javasolt idő: 45 perc. Először olvasd el figyelmesen a szövegeket, majd oldd meg a hozzájuk tartozó feladatokat.",
       "sections": [
         {
-          "heading": "Reading: What is first-footing?",
-          "body": "In Scotland, Hogmanay is the name for New Year's Eve celebrations. One well-known custom is first-footing. The first person to cross the threshold of a home after midnight on New Year's Day is called the first-footer. According to tradition, this visitor can influence the household's luck for the coming year. In some areas, a tall, dark-haired man is traditionally considered a particularly lucky first-footer, although customs differ between families and regions."
+          "heading": "TASK 1. Reading comprehension: A Scottish New Year tradition",
+          "body": "Read the text carefully.\n\nIn Scotland, the final night of the year is known as Hogmanay, and its celebrations have developed a character of their own. Among the customs associated with the occasion is first-footing. The name refers to the first person who crosses the threshold of a house after midnight. Traditionally, this visitor is expected to bring good fortune to the people living there during the year ahead.\n\nIn some parts of Scotland, a tall, dark-haired man was once considered the ideal first-footer. This preference is often linked to historical beliefs and periods when the arrival of an unfamiliar fair-haired stranger could be associated with danger. Today, however, families interpret the custom in different ways, and the identity of the visitor is usually less important than the friendly spirit of the occasion.\n\nThe first-footer may bring symbolic presents. A piece of coal represents warmth, while shortbread stands for food and hospitality. A drink can symbolise good cheer, and salt has sometimes been associated with prosperity. The gifts are generally modest. Their value lies not in their cost but in the wishes they express for the household.\n\nAlthough first-footing is not practised by everyone, it remains a recognisable part of Scottish cultural heritage. Some people continue to visit friends and neighbours just after midnight, while others prefer modern parties or public celebrations. Like many traditions, first-footing has changed over time without losing all of its original meaning."
         },
         {
-          "heading": "Symbolic gifts and their meaning",
-          "body": "A first-footer may bring small gifts. Coal traditionally represents warmth, shortbread stands for food and hospitality, and a drink can symbolise good cheer. These objects are not valuable because of their price; their importance comes from what they represent. The custom is still observed in some communities, while others celebrate New Year in different ways."
+          "heading": "TASK 2. Reading comprehension: New customs in a changing world",
+          "body": "Read the second text.\n\nTraditions are often described as something passed unchanged from one generation to the next. In reality, they are rarely fixed. Families adapt old customs to fit their circumstances, and communities sometimes give familiar practices new meanings. This does not necessarily mean that a tradition is disappearing. In many cases, adaptation is precisely what allows it to survive.\n\nTechnology has also changed the way people celebrate. Relatives who live far apart can now share a midnight greeting through a video call. Some families organise online quizzes or send digital invitations. These activities may look very different from celebrations held a century ago, yet they can serve a similar purpose: bringing people together and creating a sense of belonging.\n\nThere can be disagreements about what counts as an authentic tradition. Some people believe that certain details must be preserved, while others argue that participation and shared meaning matter more than strict rules. Both views reveal that traditions are not simply objects from the past. They are practices that people actively maintain, question and reshape."
         },
         {
-          "heading": "Useful vocabulary and language",
-          "body": "threshold = küszöb; household = háztartás, otthon lakói; custom = szokás; coming year = következő év; hospitality = vendégszeretet; stand for / represent = jelképez; observe a custom = megtart egy szokást; differ = különbözik. Figyeld meg: 'is called' passzív szerkezet, 'is believed to bring' szintén passzív jelentésű fordulat."
+          "heading": "TASK 3. Use of English: Grammar and vocabulary",
+          "body": "Choose the option that best completes each sentence. Pay attention to verb forms, prepositions, linking words, word meaning and grammatical structure.\n\nRemember: after 'although' we normally use a clause; 'despite' is followed by a noun or an -ing form. In the passive voice, use the appropriate form of 'be' plus the past participle. In a conditional sentence, check whether the situation is real, hypothetical or impossible in the past."
         },
         {
-          "heading": "Exam strategy",
-          "body": "Szövegértésnél különítsd el a szövegben szereplő tényt a hagyományhoz kapcsolódó hiedelemtől. A 'according to tradition' nem bizonyított tényt, hanem a hagyomány szerinti értelmezést jelöli. Ismeretlen szónál vizsgáld meg a környező mondatokat, a szókapcsolatokat és a mondat logikáját."
+          "heading": "TASK 4. Exam technique",
+          "body": "A jó megoldáshoz ne csak kulcsszavakat keress. Olvasd el a teljes mondatot és a környezetét, különítsd el a tényt a véleménytől, és figyelj a hasonló jelentésű, de nyelvtanilag eltérően használható kötőszavakra. A feladatsor kattintós gyakorlóváltozat, ezért az íráskészség külön esszéfeladatát most nem tartalmazza."
         }
       ],
       "questions": [
         {
-          "q": "What is a first-footer?",
+          "task": "TASK 1 · Reading for detail",
+          "q": "According to the first paragraph, what does the term 'first-footing' describe?",
           "options": [
-            "The person who enters a home first after midnight on New Year's Day",
-            "The person who organises a Hogmanay party",
-            "The first child born in the new year",
-            "A musician who plays at midnight"
-          ],
-          "answer": 0,
-          "why": "A first-footer az első látogató, aki újév napján éjfél után átlépi egy otthon küszöbét."
-        },
-        {
-          "q": "What does the word 'threshold' mean in the text?",
-          "options": [
-            "A roof",
-            "A doorstep or entrance",
-            "A chimney",
-            "A window frame"
+            "The first person to leave a house after midnight",
+            "The first person to enter a house after midnight",
+            "The first meal eaten on New Year's Day",
+            "A public ceremony held in the town centre"
           ],
           "answer": 1,
-          "why": "A threshold az ajtó küszöbe, illetve átvitt értelemben a belépés határa."
+          "why": "A szöveg szerint a first-footer az első ember, aki éjfél után belép a házba."
         },
         {
-          "q": "What does coal traditionally represent?",
+          "task": "TASK 1 · Reading for detail",
+          "q": "What is the traditional purpose of the first-footer's visit?",
           "options": [
-            "Wealth",
-            "Good health",
-            "Warmth",
-            "Long journeys"
+            "To bring good fortune for the coming year",
+            "To collect money for the community",
+            "To announce the beginning of winter",
+            "To deliver official news"
+          ],
+          "answer": 0,
+          "why": "A látogató a hagyomány szerint szerencsét hoz a ház lakóinak az előttük álló évre."
+        },
+        {
+          "task": "TASK 1 · Understanding reference",
+          "q": "In the first paragraph, what does 'there' refer to in 'the people living there'?",
+          "options": [
+            "Scotland",
+            "The first-footer's workplace",
+            "The house being visited",
+            "The town's main square"
           ],
           "answer": 2,
-          "why": "A szén a meleget jelképezi, mivel hagyományosan a fűtéshez kapcsolódik."
+          "why": "A 'there' a meglátogatott házra utal."
         },
         {
-          "q": "Which statement is supported by the text?",
+          "task": "TASK 1 · Reading for inference",
+          "q": "Why might a dark-haired visitor have been preferred in some areas in the past?",
           "options": [
-            "Every Scottish family follows exactly the same custom.",
-            "The first-footer must be a family member.",
-            "The gifts are important mainly because of their symbolic meaning.",
-            "The tradition is compulsory throughout Scotland."
+            "Dark hair was required by Scottish law.",
+            "The preference was connected with historical beliefs about danger.",
+            "Dark-haired visitors were believed to be wealthier.",
+            "They were the only people allowed to travel at night."
+          ],
+          "answer": 1,
+          "why": "A szöveg történelmi hiedelmekhez kapcsolja ezt a preferenciát, nem jogi vagy gyakorlati szabályhoz."
+        },
+        {
+          "task": "TASK 1 · Vocabulary in context",
+          "q": "Which word is closest in meaning to 'modest' as used in the third paragraph?",
+          "options": [
+            "Expensive",
+            "Unusual",
+            "Simple and not costly",
+            "Extremely large"
           ],
           "answer": 2,
-          "why": "A szöveg szerint az ajándékok jelentőségét nem az áruk, hanem a jelképes tartalmuk adja."
+          "why": "A modest gifts itt szerény, nem drága ajándékokat jelent."
         },
         {
-          "q": "The phrase 'coming year' is closest in meaning to...",
+          "task": "TASK 1 · Identifying information",
+          "q": "Which gift is associated with hospitality?",
           "options": [
-            "the previous year",
-            "the year ahead",
-            "the current month",
-            "the distant past"
+            "Coal",
+            "Shortbread",
+            "Salt",
+            "A candle"
           ],
           "answer": 1,
-          "why": "A coming year a most következő, előttünk álló évet jelenti."
+          "why": "A szöveg szerint a shortbread az ételt és a vendégszeretetet jelképezi."
         },
         {
-          "q": "Choose the correct passive form: 'People call this visitor the first-footer.'",
+          "task": "TASK 1 · Main idea",
+          "q": "What is the main point of the final paragraph?",
           "options": [
-            "This visitor called the first-footer.",
-            "This visitor is called the first-footer.",
-            "This visitor has calling the first-footer.",
-            "This visitor is call the first-footer."
-          ],
-          "answer": 1,
-          "why": "Present simple passive: alany + am/is/are + past participle. A call harmadik alakja called."
-        },
-        {
-          "q": "Complete the sentence: 'The custom is still ______ in some communities.'",
-          "options": [
-            "observed",
-            "observing",
-            "observe",
-            "observation"
-          ],
-          "answer": 0,
-          "why": "A 'is still observed' passzív szerkezet: a szokást még mindig megtartják."
-        },
-        {
-          "q": "Which word is closest in meaning to 'hospitality'?",
-          "options": [
-            "Friendliness towards guests",
-            "Fear of strangers",
-            "A formal disagreement",
-            "A financial reward"
-          ],
-          "answer": 0,
-          "why": "A hospitality vendégszeretetet jelent, vagyis a vendégek barátságos fogadását."
-        },
-        {
-          "q": "Choose the grammatically correct sentence.",
-          "options": [
-            "Although customs differ, the tradition remains well known.",
-            "Although customs differs, the tradition remain well known.",
-            "Despite customs differs, the tradition remain known.",
-            "Although customs differing, the tradition is remain known."
-          ],
-          "answer": 0,
-          "why": "A customs többes számú alany, ezért differ állítmányt kap. A tradition egyes számú, ezért remains."
-        },
-        {
-          "q": "What does 'according to tradition' signal?",
-          "options": [
-            "A scientifically proven result",
-            "A personal order",
-            "A belief or explanation within a custom",
-            "A future prediction made by a government"
+            "The custom is compulsory for all Scottish families.",
+            "The tradition has disappeared completely.",
+            "The custom continues in different forms and is not followed by everyone.",
+            "Modern parties are considered harmful."
           ],
           "answer": 2,
-          "why": "A fordulat azt jelzi, hogy az állítás a hagyomány szerinti hiedelmet vagy értelmezést mutatja be."
+          "why": "A bekezdés kiemeli, hogy a szokás változott, és ma sem mindenki gyakorolja."
         },
         {
-          "q": "Choose the best linking word: 'The gifts may be inexpensive; ______, they have symbolic value.'",
+          "task": "TASK 2 · Understanding the text",
+          "q": "According to the second text, why do traditions often change?",
           "options": [
-            "however",
-            "because",
-            "unless",
-            "whereas"
-          ],
-          "answer": 0,
-          "why": "A however ellentétet fejez ki: lehetnek olcsók, ennek ellenére jelképes értékük van."
-        },
-        {
-          "q": "Which is the best summary of the text?",
-          "options": [
-            "First-footing is a modern competition about expensive presents.",
-            "First-footing is a Scottish New Year custom in which the first visitor is associated with luck and symbolic gifts.",
-            "Hogmanay is a religious ceremony celebrated only by children.",
-            "The custom requires every household to invite the same person."
+            "People always forget their history.",
+            "Families and communities adapt them to new circumstances.",
+            "Governments force people to replace them.",
+            "Technology makes all old customs impossible."
           ],
           "answer": 1,
-          "why": "Ez foglalja össze pontosan a hagyomány lényegét: az első látogatóhoz szerencsét társítanak, és jelképes ajándékokat hozhat."
+          "why": "A hagyományok a megváltozott élethelyzetekhez igazodnak, ettől még fennmaradhatnak."
+        },
+        {
+          "task": "TASK 2 · Reading for detail",
+          "q": "How can technology help people celebrate together?",
+          "options": [
+            "By preventing relatives from travelling",
+            "By replacing every family custom with a game",
+            "By allowing distant relatives to share greetings and activities",
+            "By making public celebrations illegal"
+          ],
+          "answer": 2,
+          "why": "A szöveg példaként videóhívást, online kvízt és digitális meghívót említ."
+        },
+        {
+          "task": "TASK 2 · Inference",
+          "q": "What does the writer suggest about adapting traditions?",
+          "options": [
+            "It can help traditions survive.",
+            "It always destroys their original meaning.",
+            "It should be avoided in every situation.",
+            "It is only acceptable for young people."
+          ],
+          "answer": 0,
+          "why": "A szerző szerint az alkalmazkodás sokszor éppen a hagyomány fennmaradását teszi lehetővé."
+        },
+        {
+          "task": "TASK 2 · Meaning in context",
+          "q": "The phrase 'a sense of belonging' is closest in meaning to...",
+          "options": [
+            "a feeling of being accepted as part of a group",
+            "a desire to travel alone",
+            "a fear of unfamiliar places",
+            "a strong interest in expensive objects"
+          ],
+          "answer": 0,
+          "why": "A sense of belonging azt az érzést jelenti, hogy valaki egy közösséghez tartozik."
+        },
+        {
+          "task": "TASK 2 · Identifying the writer's view",
+          "q": "Which statement best reflects the writer's attitude towards authenticity?",
+          "options": [
+            "Only old-fashioned celebrations are authentic.",
+            "There is no possible disagreement about traditions.",
+            "People have different views about whether rules or shared meaning matter more.",
+            "Authenticity is determined by technology."
+          ],
+          "answer": 2,
+          "why": "A szöveg két eltérő álláspontot mutat be: a részletek megőrzését és a közös jelentés fontosságát."
+        },
+        {
+          "task": "TASK 3 · Passive voice",
+          "q": "Choose the correct sentence: 'People still observe the custom in some communities.'",
+          "options": [
+            "The custom is still observed in some communities.",
+            "The custom still observes in some communities.",
+            "The custom was still observe in some communities.",
+            "The custom is still observing in some communities."
+          ],
+          "answer": 0,
+          "why": "Present simple passive: is + past participle. Az observe múlt idejű melléknévi igenévi alakja observed."
+        },
+        {
+          "task": "TASK 3 · Linking words",
+          "q": "Choose the correct option: '_____ the tradition has changed, many families still value it.'",
+          "options": [
+            "Despite",
+            "Although",
+            "Because of",
+            "In spite"
+          ],
+          "answer": 1,
+          "why": "Although után teljes tagmondat áll. A 'despite' és az 'in spite of' főnévi szerkezetet vagy -ing alakot kíván."
+        },
+        {
+          "task": "TASK 3 · Verb patterns",
+          "q": "Complete the sentence: 'Some families avoid _____ the celebration too commercial.'",
+          "options": [
+            "make",
+            "to make",
+            "making",
+            "made"
+          ],
+          "answer": 2,
+          "why": "Az avoid után gerund, vagyis -ing alak következik: avoid making."
+        },
+        {
+          "task": "TASK 3 · Prepositions",
+          "q": "Choose the correct preposition: 'The custom is associated _____ good luck.'",
+          "options": [
+            "for",
+            "with",
+            "at",
+            "by"
+          ],
+          "answer": 1,
+          "why": "A helyes vonzat: be associated with something."
+        },
+        {
+          "task": "TASK 3 · Conditionals",
+          "q": "Choose the correct completion: 'If I _____ in Scotland, I would like to experience Hogmanay.'",
+          "options": [
+            "live",
+            "will live",
+            "lived",
+            "have lived"
+          ],
+          "answer": 2,
+          "why": "Második típusú feltételes mondat: If + past simple, would + infinitive. Hipotetikus jelenről beszélünk."
+        },
+        {
+          "task": "TASK 3 · Word formation",
+          "q": "Choose the correct form: 'The visitor's gifts have a symbolic _____.'",
+          "options": [
+            "mean",
+            "meaning",
+            "meaningful",
+            "meaningly"
+          ],
+          "answer": 1,
+          "why": "A mondatban főnév szükséges a symbolic melléknév után: meaning."
+        },
+        {
+          "task": "TASK 3 · Sentence transformation",
+          "q": "Choose the sentence closest in meaning to: 'The gifts are not valuable because they are expensive.'",
+          "options": [
+            "The gifts matter for what they represent, not for their price.",
+            "The gifts are valuable only when they cost a lot.",
+            "The gifts have no meaning at all.",
+            "The gifts are always more expensive than expected."
+          ],
+          "answer": 0,
+          "why": "A szöveg szerint az ajándékok jelentőségét a jelképes tartalmuk, nem az áruk adja."
+        },
+        {
+          "task": "TASK 3 · Collocations",
+          "q": "Which phrase is the natural collocation?",
+          "options": [
+            "Do a tradition",
+            "Make a custom",
+            "Observe a tradition",
+            "Give a celebration"
+          ],
+          "answer": 2,
+          "why": "Az observe a tradition természetes angol szókapcsolat, jelentése: megtart egy hagyományt."
+        },
+        {
+          "task": "TASK 3 · Discourse markers",
+          "q": "Choose the best connector: 'The celebration has become more modern. _____, its central purpose is still to bring people together.'",
+          "options": [
+            "Nevertheless",
+            "For example",
+            "As a result",
+            "Similarly"
+          ],
+          "answer": 0,
+          "why": "A nevertheless ellentétet jelez: a forma modernebb lett, ennek ellenére a cél hasonló maradt."
+        },
+        {
+          "task": "TASK 4 · Overall comprehension",
+          "q": "Which title best captures the two texts?",
+          "options": [
+            "Why Scotland Banned New Year Celebrations",
+            "First-footing and the Ways Traditions Adapt",
+            "The History of Modern Technology",
+            "How to Choose Expensive New Year Gifts"
+          ],
+          "answer": 1,
+          "why": "A cím mindkét szöveg fő témáját lefedi: a first-footing hagyományát és a hagyományok változását."
         }
       ]
     },
