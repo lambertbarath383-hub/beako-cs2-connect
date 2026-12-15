@@ -30,14 +30,34 @@ button{font:inherit;cursor:pointer}button:focus-visible{outline:2px solid var(--
 
 .vocab-toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0}
 .vocab-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
-.vocab-card{max-width:720px;margin:18px auto;padding:clamp(22px,5vw,38px);text-align:center;background:linear-gradient(150deg,#1b3046,#111c2c);border:1px solid #3a526e;border-radius:20px;min-height:270px;display:flex;flex-direction:column;justify-content:center}
-.vocab-word{font-size:clamp(30px,6vw,46px);font-weight:850;letter-spacing:-.04em;margin:12px 0}
-.vocab-hint{color:var(--muted);font-size:13px}
-.vocab-input{display:block;width:100%;max-width:520px;margin:18px auto 0;background:#0d1726;color:var(--text);border:1px solid #40536d;border-radius:11px;padding:13px 15px;font:inherit}
-.vocab-meaning{font-size:22px;font-weight:750;color:var(--accent);margin:14px 0 4px}
+.vocab-card.vocab-scene{max-width:720px;margin:25px auto 18px;padding:0;min-height:330px;perspective:1400px;background:transparent;border:0;overflow:visible}
+.vocab-flipper{position:relative;width:100%;min-height:330px;transform-style:preserve-3d;transition:transform .72s cubic-bezier(.2,.75,.2,1);animation:vocab-arrive .55s cubic-bezier(.2,.8,.2,1) both}
+.vocab-flipper.is-flipped{transform:rotateY(180deg)}
+.vocab-face{position:absolute;inset:0;min-height:330px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:clamp(25px,5vw,48px);border-radius:25px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid rgba(151,190,224,.34);box-shadow:0 24px 60px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.09)}
+.vocab-face:before,.vocab-face:after{content:"";position:absolute;pointer-events:none;border-radius:50%;border:1px solid rgba(151,213,218,.12)}
+.vocab-face:before{width:290px;height:290px;right:-145px;top:-155px;box-shadow:0 0 0 22px rgba(151,213,218,.025),0 0 0 46px rgba(151,213,218,.02)}
+.vocab-face:after{width:190px;height:190px;left:-100px;bottom:-110px;box-shadow:0 0 0 18px rgba(151,213,218,.025)}
+.vocab-front{background:radial-gradient(ellipse at 50% 0%,rgba(91,151,183,.27),transparent 58%),linear-gradient(145deg,#203b55 0%,#14263b 52%,#101b2c 100%)}
+.vocab-back{transform:rotateY(180deg);background:radial-gradient(ellipse at 50% 0%,rgba(112,211,186,.22),transparent 58%),linear-gradient(145deg,#1b4549 0%,#17343e 55%,#102631 100%)}
+.vocab-card-top{position:absolute;top:20px;left:22px;right:22px;display:flex;justify-content:space-between;align-items:center;gap:10px;color:#a8c9d8;font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.vocab-card-index{border:1px solid rgba(180,211,229,.2);background:rgba(5,15,28,.2);padding:6px 10px;border-radius:30px;letter-spacing:.05em}
+.vocab-card-icon{width:46px;height:46px;display:grid;place-items:center;border-radius:15px;background:linear-gradient(145deg,rgba(145,223,215,.22),rgba(99,151,202,.13));border:1px solid rgba(170,224,225,.25);color:#b4eee1;font-size:20px;box-shadow:0 8px 25px rgba(0,0,0,.16)}
+.vocab-word{position:relative;z-index:1;font-size:clamp(34px,6vw,54px);font-weight:850;letter-spacing:-.045em;margin:17px 0 10px;text-shadow:0 5px 25px rgba(0,0,0,.25)}
+.vocab-hint{position:relative;z-index:1;color:#a9bbce;font-size:13px}
+.vocab-input{position:relative;z-index:1;display:block;width:100%;max-width:520px;margin:20px auto 0;background:rgba(7,18,31,.65);color:var(--text);border:1px solid rgba(163,194,220,.34);border-radius:13px;padding:15px 16px;font:inherit;box-shadow:inset 0 2px 8px rgba(0,0,0,.18);transition:border-color .2s,box-shadow .2s,transform .2s}
+.vocab-input:focus{outline:none;border-color:#8ad9ce;box-shadow:0 0 0 4px rgba(138,217,206,.13);transform:translateY(-2px)}
+.vocab-meaning{position:relative;z-index:1;font-size:clamp(22px,4vw,30px);font-weight:800;color:#a5f0d9;margin:17px 0 6px}
+.vocab-back .vocab-hint{color:#b7d6d1}
 .vocab-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:18px}
-.vocab-feedback{max-width:650px;margin:14px auto 0;padding:13px;border-radius:12px;background:#1b2a3d;border:1px solid #40536d;text-align:left}
-@media(max-width:540px){.vocab-stats{grid-template-columns:1fr}.vocab-card{min-height:230px}}
+.vocab-actions button{transition:transform .2s,box-shadow .2s}
+.vocab-actions button:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(0,0,0,.2)}
+.vocab-feedback{max-width:650px;margin:14px auto 0;padding:13px;border-radius:12px;background:rgba(7,22,32,.32);border:1px solid rgba(179,231,217,.2);text-align:center;color:#d4eee7}
+.vocab-scene.is-empty{min-height:270px;border:1px dashed rgba(151,190,224,.28);border-radius:25px;background:rgba(20,37,57,.35);display:flex;align-items:center;justify-content:center;padding:25px}
+@keyframes vocab-arrive{0%{opacity:0;transform:translateY(22px) rotateX(8deg) scale(.96)}100%{opacity:1;transform:translateY(0) rotateX(0) scale(1)}}
+@keyframes vocab-glow{0%,100%{box-shadow:0 24px 60px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.09)}50%{box-shadow:0 28px 68px rgba(0,0,0,.32),0 0 35px rgba(113,211,197,.08),inset 0 1px 0 rgba(255,255,255,.12)}}
+.vocab-front{animation:vocab-glow 5s ease-in-out infinite}
+@media(max-width:540px){.vocab-stats{grid-template-columns:1fr}.vocab-card.vocab-scene,.vocab-flipper,.vocab-face{min-height:310px}.vocab-face{padding:55px 20px 28px}.vocab-card-top{top:15px;left:16px;right:16px}}
+@media(prefers-reduced-motion:reduce){.vocab-flipper,.vocab-front,.vocab-actions button,.vocab-input{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -174,19 +194,24 @@ function renderVocabulary(){
  document.getElementById('vocab-date').textContent='Napi bővítés: +50 szó';
  document.getElementById('vocab-counter').textContent=vocabState.current?'Kártya '+seen+' / '+total:'A kör végére értél';
  const stage=document.getElementById('vocab-stage'),actions=document.getElementById('vocab-actions');
- if(!vocabState.current){stage.innerHTML='<div class="eyebrow">Pakli kiürült</div><div class="vocab-word">Minden kártyán végigmentél.</div><p class="vocab-hint">Keverd meg a paklit, ha újra szeretnéd gyakorolni a teljes szógyűjteményt.</p>';actions.innerHTML='<button class="primary" id="vocab-shuffle-bottom">Teljes pakli megkeverése</button>';document.getElementById('vocab-shuffle-bottom').onclick=shuffleVocab;return}
+ stage.className='vocab-card vocab-scene';
+ if(!vocabState.current){stage.classList.add('is-empty');stage.innerHTML='<div><div class="eyebrow">Pakli kiürült</div><div class="vocab-word">Minden kártyán végigmentél.</div><p class="vocab-hint">Keverd meg a paklit, ha újra szeretnéd gyakorolni a teljes szógyűjteményt.</p></div>';actions.innerHTML='<button class="primary" id="vocab-shuffle-bottom">Teljes pakli megkeverése</button>';document.getElementById('vocab-shuffle-bottom').onclick=shuffleVocab;return}
  const w=vocabWord(vocabState.current);if(!w)return;
- stage.innerHTML='<div class="eyebrow">Angol szó</div><div class="vocab-word">'+esc(w.word)+'</div><div class="vocab-hint">'+(w.partOfSpeech?esc(w.partOfSpeech)+' · ':'')+'Írd be magyarul a jelentését!</div>'+(vocabState.revealed?'<div class="vocab-meaning">'+esc((w.meanings||[w.meaning]).join(' / '))+'</div>'+(w.example?'<p class="vocab-hint">'+esc(w.example)+'</p>':''):'<input class="vocab-input" id="vocab-answer" type="text" autocomplete="off" placeholder="Magyar jelentés…">');
- if(vocabState.revealed){actions.innerHTML='<div class="vocab-feedback">'+(vocabState.lastFeedback?esc(vocabState.lastFeedback):'A helyes jelentés fent látható.')+'</div><button class="primary" id="vocab-next">Következő</button>'}
+ const meaning=(w.meanings||[w.meaning]).join(' / ');
+ const header='<div class="vocab-card-top"><span>Érettségi szókincs</span><span class="vocab-card-index">'+seen+' / '+total+'</span></div>';
+ const front='<div class="vocab-face vocab-front">'+header+'<div class="vocab-card-icon">A</div><div class="eyebrow">Angol szó</div><div class="vocab-word">'+esc(w.word)+'</div><div class="vocab-hint">'+(w.partOfSpeech?esc(w.partOfSpeech)+' · ':'')+'Írd be magyarul a jelentését!</div><input class="vocab-input" id="vocab-answer" type="text" autocomplete="off" placeholder="Magyar jelentés…"></div>';
+ const back='<div class="vocab-face vocab-back">'+header+'<div class="vocab-card-icon">✓</div><div class="eyebrow">Magyar jelentés</div><div class="vocab-word" style="font-size:18px;letter-spacing:0">A szó jelentése</div><div class="vocab-meaning">'+esc(meaning)+'</div>'+(w.example?'<p class="vocab-hint">'+esc(w.example)+'</p>':'')+'<div class="vocab-feedback">'+(vocabState.lastFeedback?esc(vocabState.lastFeedback):'Jegyezd meg, majd lépj tovább!')+'</div></div>';
+ stage.innerHTML='<div class="vocab-flipper '+(vocabState.revealed?'is-flipped':'')+'">'+front+back+'</div>';
+ const input=document.getElementById('vocab-answer');if(input){input.disabled=vocabState.revealed;input.value=vocabState.lastInput||'';input.addEventListener('keydown',e=>{if(e.key==='Enter')checkVocabAnswer()})}
+ if(vocabState.revealed){actions.innerHTML='<button class="primary" id="vocab-next">Következő kártya</button>'}
  else{actions.innerHTML='<button class="secondary" id="vocab-dontknow">Nem tudom</button><button class="primary" id="vocab-check">Ellenőrzés</button>'}
- const input=document.getElementById('vocab-answer');if(input)input.addEventListener('keydown',e=>{if(e.key==='Enter')checkVocabAnswer()});
  const check=document.getElementById('vocab-check');if(check)check.onclick=checkVocabAnswer;
- const dont=document.getElementById('vocab-dontknow');if(dont)dont.onclick=()=>{vocabState.lastFeedback='Megnézted a jelentést. A szó a kör végéig már nem ismétlődik.';revealVocab()};
+ const dont=document.getElementById('vocab-dontknow');if(dont)dont.onclick=()=>{vocabState.lastFeedback='Megnézted a jelentést. A szó a kör végéig már nem ismétlődik.';vocabState.lastInput='';revealVocab()};
  const next=document.getElementById('vocab-next');if(next)next.onclick=nextVocab;
 }
 function revealVocab(){if(!vocabState.current)return;vocabState.revealed=true;saveVocabState();renderVocabulary()}
-function checkVocabAnswer(){const input=document.getElementById('vocab-answer');if(!input)return;const value=normalizeAnswer(input.value);if(!value){input.focus();return}const w=vocabWord(vocabState.current),answers=(w.meanings||[w.meaning]).map(normalizeAnswer);const good=answers.some(a=>a===value)||answers.some(a=>a.length>4&&value.includes(a))||answers.some(a=>value.length>4&&a.includes(value));vocabState.attempts++;if(good)vocabState.correct++;vocabState.lastFeedback=good?'Helyes! A megadott jelentés elfogadható.':'Most nem egyezett az elfogadott jelentésekkel.';revealVocab()}
-function nextVocab(){if(!vocabState.current)return;vocabState.seen.push(vocabState.current);drawVocabCard();renderVocabulary()}
+function checkVocabAnswer(){const input=document.getElementById('vocab-answer');if(!input)return;const raw=input.value.trim(),value=normalizeAnswer(raw);if(!value){input.focus();return}const w=vocabWord(vocabState.current),answers=(w.meanings||[w.meaning]).map(normalizeAnswer);const good=answers.some(a=>a===value)||answers.some(a=>a.length>4&&value.includes(a))||answers.some(a=>value.length>4&&a.includes(value));vocabState.attempts++;if(good)vocabState.correct++;vocabState.lastInput=raw;vocabState.lastFeedback=good?'Helyes! A megadott jelentés elfogadható.':'Most nem egyezett az elfogadott jelentésekkel.';revealVocab()}
+function nextVocab(){if(!vocabState.current)return;vocabState.seen.push(vocabState.current);vocabState.lastInput='';vocabState.lastFeedback='';drawVocabCard();renderVocabulary()}
 function shuffleVocab(){if(!vocabData)return;vocabState.remaining=shuffleArray(vocabData.words.map(w=>w.id));vocabState.seen=[];vocabState.current=null;vocabState.revealed=false;vocabState.lastFeedback='';drawVocabCard();saveVocabState();renderVocabulary()}
 
 function renderProgress(){let answered=Object.values(progress.answers),correct=answered.filter(a=>a.correct).length;document.getElementById('progress-summary').innerHTML='<div class="stat"><strong>'+Object.keys(progress.completed).length+'</strong><span>Befejezett lecke</span></div><div class="stat"><strong>'+answered.length+'</strong><span>Megválaszolt kérdés</span></div><div class="stat"><strong>'+(answered.length?Math.round(correct/answered.length*100):0)+'%</strong><span>Összesített pontosság</span></div>';document.getElementById('progress-details').innerHTML='<h3 style="margin-top:0">Tantárgyankénti eredmények</h3>'+data.subjects.map(s=>{const ls=data.lessons.filter(l=>l.subject===s.id),done=ls.filter(l=>progress.completed[l.id]).length,qs=ls.flatMap(l=>l.questions.map((q,i)=>progress.answers[answerKey(l,i)])).filter(Boolean),right=qs.filter(x=>x.correct).length,rate=qs.length?Math.round(right/qs.length*100):0;return '<div style="margin:17px 0"><div style="display:flex;justify-content:space-between;gap:10px"><strong>'+esc(s.name)+'</strong><span class="muted">'+done+'/'+ls.length+' lecke · '+rate+'% helyes ('+qs.length+' kérdés)</span></div><div class="bar"><i style="width:'+rate+'%;background:'+s.color+'"></i></div></div>'}).join('')+'<p class="muted" style="font-size:12px;margin-bottom:0">A statisztika ezen a böngészőn tárolt válaszokból készül. A tananyagok bővülésével a kimutatás is részletesebb lesz.</p>'}
