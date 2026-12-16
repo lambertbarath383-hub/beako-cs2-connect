@@ -69,6 +69,16 @@ button{font:inherit;cursor:pointer}button:focus-visible{outline:2px solid var(--
 #vocab-mode-toggle{border-color:rgba(143,216,205,.38);background:rgba(84,157,150,.13)}
 #learn-known{min-width:150px}
 .word-library-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:12px 0 20px;align-items:stretch}.word-tile{padding:12px;min-width:0;min-height:84px;display:flex;flex-direction:column;justify-content:space-between;gap:8px}.word-tile strong{font-size:15px;overflow-wrap:anywhere}.word-pos{font-size:11px;margin-top:3px}.word-meaning{color:var(--muted);font-size:12px;overflow-wrap:anywhere}#word-library-panel[hidden]{display:none}#word-library-panel.is-open~#vocab-stage,#word-library-panel.is-open~#vocab-actions,#word-library-panel.is-open~.translation-note{display:none!important}.word-library-pagination{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0 26px}.word-library-pagination span{color:var(--muted);font-size:13px;min-width:110px;text-align:center}@media(max-width:1100px){.word-library-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:760px){.word-library-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:420px){.word-library-grid{grid-template-columns:1fr}}
+
+.vocab-choice-list{position:relative;z-index:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;width:100%;max-width:560px;margin:22px auto 0}
+.vocab-choice{display:flex;align-items:center;gap:10px;min-height:54px;padding:11px 13px;text-align:left;background:rgba(7,18,31,.62);color:var(--text);border:1px solid rgba(163,194,220,.3);border-radius:12px;font:inherit;transition:border-color .15s,background .15s}
+.vocab-choice:not(:disabled):hover{border-color:var(--accent);background:#20364a}
+.vocab-choice:disabled{cursor:default;opacity:1}
+.vocab-choice.correct{border-color:var(--good);background:#173629}
+.vocab-choice.wrong{border-color:var(--bad);background:#3a2229}
+.vocab-choice-letter{display:grid;place-items:center;flex:0 0 27px;height:27px;border-radius:8px;background:#ffffff12;color:#b9d8e6;font-size:12px;font-weight:800}
+@media(max-width:540px){.vocab-choice-list{grid-template-columns:1fr;gap:8px}.vocab-choice{min-height:49px}}
+
 </style>
 </head>
 <body>
@@ -213,15 +223,22 @@ function renderVocabulary(){
   vocabState.learnOrder=words;
   vocabState.learnIndex=Math.min(vocabState.learnIndex||0,words.length-1);
   const index=vocabState.learnIndex||0,w=vocabWord(words[index]),meanings=(w.meanings||[w.meaning]).filter(Boolean);
+  if(!vocabState.learnQuiz||vocabState.learnQuiz.id!==w.id){
+   const correct=meanings[0]||'';
+   const distractors=shuffleArray([...new Set(vocabData.words.filter(x=>x.id!==w.id).flatMap(x=>(x.meanings||[x.meaning]).filter(Boolean)).filter(x=>x!==correct))]).slice(0,3);
+   const choices=shuffleArray([correct,...distractors]);
+   vocabState.learnQuiz={id:w.id,choices,answer:choices.indexOf(correct),selected:null,answered:false};
+   saveVocabState();
+  }
+  const quiz=vocabState.learnQuiz;
   document.getElementById('vocab-counter').textContent='Tanulás '+(index+1)+' / '+words.length;
   const stage=document.getElementById('vocab-stage'),actions=document.getElementById('vocab-actions');
   stage.className='vocab-card vocab-scene';
-  stage.innerHTML='<div class="vocab-flipper vocab-result-card"><div class="vocab-face vocab-result-face vocab-back"><div class="vocab-card-top"><span>Tanuló mód</span><span class="vocab-card-index">'+(index+1)+' / '+words.length+'</span></div><div class="eyebrow">Angol szó</div><div class="vocab-word">'+esc(w.word)+'</div><div class="vocab-meaning">'+esc(meanings.join(' · '))+'</div><div class="vocab-hint">'+(w.partOfSpeech?esc(w.partOfSpeech):'')+'</div>'+(w.example?'<p class="vocab-hint">'+esc(w.example)+'</p>':'')+'<div class="vocab-feedback">Olvasd el a szót és a jelentését együtt. Mondd ki hangosan, majd próbálj mondatot alkotni vele.</div></div></div>';
-  const known=(vocabState.studyKnown||[]).includes(w.id);
-  actions.innerHTML='<button class="secondary" id="learn-prev" '+(index===0?'disabled':'')+'>Előző</button><button class="'+(known?'secondary':'primary')+'" id="learn-known">'+(known?'Már megjelölve':'Megtanultam')+'</button><button class="secondary" id="learn-next">'+(index===words.length-1?'Befejezés':'Következő')+'</button>';
-  document.getElementById('learn-prev').onclick=()=>{vocabState.learnIndex=Math.max(0,index-1);saveVocabState();renderVocabulary()};
-  document.getElementById('learn-known').onclick=()=>{const list=vocabState.studyKnown||(vocabState.studyKnown=[]);if(!list.includes(w.id))list.push(w.id);saveVocabState();renderVocabulary()};
-  document.getElementById('learn-next').onclick=()=>{if(index===words.length-1){vocabState.studyMode=false;vocabState.learnIndex=0}else vocabState.learnIndex=index+1;saveVocabState();renderVocabulary()};
+  stage.innerHTML='<div class="vocab-flipper vocab-result-card"><div class="vocab-face vocab-front vocab-result-face"><div class="vocab-card-top"><span>Tanuló mód · Válaszd ki a jelentést</span><span class="vocab-card-index">'+(index+1)+' / '+words.length+'</span></div><div class="eyebrow">Mit jelent magyarul?</div><div class="vocab-word">'+esc(w.word)+'</div><div class="vocab-hint">'+(w.partOfSpeech?esc(w.partOfSpeech):'')+'</div><div class="vocab-choice-list">'+quiz.choices.map((choice,i)=>'<button type="button" class="vocab-choice'+(quiz.answered&&i===quiz.answer?' correct':'')+(quiz.answered&&i===quiz.selected&&i!==quiz.answer?' wrong':'')+'" data-learn-choice="'+i+'" '+(quiz.answered?'disabled':'')+'><span class="vocab-choice-letter">'+String.fromCharCode(65+i)+'</span><span>'+esc(choice)+'</span></button>').join('')+'</div>'+(quiz.answered?'<div class="vocab-feedback '+(quiz.selected===quiz.answer?'good':'bad')+'">'+(quiz.selected===quiz.answer?'Helyes válasz!':'Nem ez a helyes válasz. A helyes jelentés: <strong>'+esc(quiz.choices[quiz.answer])+'</strong>.')+(meanings.length>1?' További jelentés: '+esc(meanings.slice(1).join(', '))+'.':'')+'</div>':'<div class="vocab-hint">Válassz a négy lehetőség közül!</div>')+'</div></div>';
+  actions.innerHTML='<button class="secondary" id="learn-prev" '+(index===0?'disabled':'')+'>Előző</button><button class="primary" id="learn-next" '+(!quiz.answered?'disabled':'')+'>'+(index===words.length-1?'Befejezés':'Következő szó')+'</button>';
+  document.querySelectorAll('[data-learn-choice]').forEach(btn=>{btn.onclick=()=>{if(vocabState.learnQuiz?.answered)return;vocabState.learnQuiz.selected=Number(btn.dataset.learnChoice);vocabState.learnQuiz.answered=true;const st=vocabState.stats[w.id]||(vocabState.stats[w.id]={correct:0,wrong:0,unknown:0,correctStreak:0,failCount:0});if(vocabState.learnQuiz.selected===vocabState.learnQuiz.answer){st.correct=(st.correct||0)+1;st.correctStreak=(st.correctStreak||0)+1;st.failCount=0}else{st.wrong=(st.wrong||0)+1;st.correctStreak=0;st.failCount=(st.failCount||0)+1}saveVocabState();renderVocabulary()}});
+  document.getElementById('learn-prev').onclick=()=>{vocabState.learnIndex=Math.max(0,index-1);vocabState.learnQuiz=null;saveVocabState();renderVocabulary()};
+  document.getElementById('learn-next').onclick=()=>{if(!quiz.answered)return;if(index===words.length-1){vocabState.studyMode=false;vocabState.learnIndex=0;vocabState.learnQuiz=null}else{vocabState.learnIndex=index+1;vocabState.learnQuiz=null}saveVocabState();renderVocabulary()};
   return;
  }
  document.getElementById('vocab-counter').textContent=vocabState.current?'Kártya '+seen+' / '+total:'A kör végére értél';
