@@ -440,6 +440,441 @@
         "tisztában lévő"
       ],
       "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-20261216-01",
+      "word": "sustainable",
+      "meanings": [
+        "fenntartható"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-20261216-02",
+      "word": "negotiate",
+      "meanings": [
+        "tárgyalni",
+        "alkudozni"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261216-03",
+      "word": "deadline",
+      "meanings": [
+        "határidő"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261216-04",
+      "word": "whereas",
+      "meanings": [
+        "míg",
+        "ellenben"
+      ],
+      "partOfSpeech": "conjunction"
+    },
+    {
+      "id": "vocab-20261216-05",
+      "word": "outcome",
+      "meanings": [
+        "eredmény",
+        "kimenetel"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261216-06",
+      "word": "hesitate",
+      "meanings": [
+        "habozni"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261216-07",
+      "word": "reliable",
+      "meanings": [
+        "megbízható"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-20261216-08",
+      "word": "drawback",
+      "meanings": [
+        "hátrány"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261216-09",
+      "word": "maintain",
+      "meanings": [
+        "fenntartani",
+        "megőrizni"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261216-10",
+      "word": "increasingly",
+      "meanings": [
+        "egyre inkább"
+      ],
+      "partOfSpeech": "adverb"
+    },
+    {
+      "id": "vocab-20261216-11",
+      "word": "beyond",
+      "meanings": [
+        "valamin túl",
+        "meghaladva"
+      ],
+      "partOfSpeech": "preposition/adverb"
+    },
+    {
+      "id": "vocab-20261216-12",
+      "word": "consequence",
+      "meanings": [
+        "következmény"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261216-13",
+      "word": "overcome",
+      "meanings": [
+        "leküzdeni"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261216-14",
+      "word": "roughly",
+      "meanings": [
+        "nagyjából",
+        "körülbelül"
+      ],
+      "partOfSpeech": "adverb"
+    },
+    {
+      "id": "vocab-20261216-15",
+      "word": "efficient",
+      "meanings": [
+        "hatékony"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-20261216-16",
+      "word": "take into account",
+      "meanings": [
+        "figyelembe venni"
+      ],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "vocab-20261216-17",
+      "word": "welfare",
+      "meanings": [
+        "jólét",
+        "jóléti ellátás"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261216-18",
+      "word": "justify",
+      "meanings": [
+        "indokolni",
+        "igazolni"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261216-19",
+      "word": "meanwhile",
+      "meanings": [
+        "eközben",
+        "mindeközben"
+      ],
+      "partOfSpeech": "adverb"
+    },
+    {
+      "id": "vocab-20261216-20",
+      "word": "shortage",
+      "meanings": [
+        "hiány",
+        "hiánycikk"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261216-21",
+      "word": "contribute",
+      "meanings": [
+        "hozzájárulni",
+        "adományozni"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261216-22",
+      "word": "widespread",
+      "meanings": [
+        "elterjedt",
+        "széles körű"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-20261216-23",
+      "word": "despite",
+      "meanings": [
+        "annak ellenére"
+      ],
+      "partOfSpeech": "preposition"
+    },
+    {
+      "id": "vocab-20261216-24",
+      "word": "carry out",
+      "meanings": [
+        "végrehajtani",
+        "elvégezni"
+      ],
+      "partOfSpeech": "phrasal verb"
+    },
+    {
+      "id": "vocab-20261216-25",
+      "word": "emerge",
+      "meanings": [
+        "megjelenni",
+        "kialakulni"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261216-26",
+      "word": "particularly",
+      "meanings": [
+        "különösen"
+      ],
+      "partOfSpeech": "adverb"
+    },
+    {
+      "id": "vocab-20261216-27",
+      "word": "funding",
+      "meanings": [
+        "finanszírozás",
+        "támogatás"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261216-28",
+      "word": "issue",
+      "meanings": [
+        "kérdés",
+        "ügy",
+        "probléma"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261216-29",
+      "word": "precise",
+      "meanings": [
+        "pontos",
+        "szabatos"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-20261216-30",
+      "word": "revenue",
+      "meanings": [
+        "bevétel"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261216-31",
+      "word": "regardless",
+      "meanings": [
+        "tekintet nélkül",
+        "függetlenül"
+      ],
+      "partOfSpeech": "adverb"
+    },
+    {
+      "id": "vocab-20261216-32",
+      "word": "whereby",
+      "meanings": [
+        "amely által",
+        "aminek révén"
+      ],
+      "partOfSpeech": "conjunction/adverb"
+    },
+    {
+      "id": "vocab-20261216-33",
+      "word": "boost",
+      "meanings": [
+        "növelni",
+        "fellendíteni"
+      ],
+      "partOfSpeech": "verb/noun"
+    },
+    {
+      "id": "vocab-20261216-34",
+      "word": "inequality",
+      "meanings": [
+        "egyenlőtlenség"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261216-35",
+      "word": "temporary",
+      "meanings": [
+        "ideiglenes",
+        "átmeneti"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-20261216-36",
+      "word": "put forward",
+      "meanings": [
+        "előterjeszteni",
+        "javasolni"
+      ],
+      "partOfSpeech": "phrasal verb"
+    },
+    {
+      "id": "vocab-20261216-37",
+      "word": "crucial",
+      "meanings": [
+        "döntő fontosságú",
+        "kulcsfontosságú"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-20261216-38",
+      "word": "approximately",
+      "meanings": [
+        "megközelítőleg"
+      ],
+      "partOfSpeech": "adverb"
+    },
+    {
+      "id": "vocab-20261216-39",
+      "word": "lack",
+      "meanings": [
+        "hiány",
+        "hiányolni"
+      ],
+      "partOfSpeech": "noun/verb"
+    },
+    {
+      "id": "vocab-20261216-40",
+      "word": "environmental",
+      "meanings": [
+        "környezeti",
+        "környezetvédelmi"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-20261216-41",
+      "word": "distinguish",
+      "meanings": [
+        "megkülönböztetni"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261216-42",
+      "word": "nevertheless",
+      "meanings": [
+        "mindazonáltal",
+        "ennek ellenére"
+      ],
+      "partOfSpeech": "adverb"
+    },
+    {
+      "id": "vocab-20261216-43",
+      "word": "evidence",
+      "meanings": [
+        "bizonyíték",
+        "bizonyítékok"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261216-44",
+      "word": "compelling",
+      "meanings": [
+        "meggyőző",
+        "nyomós"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-20261216-45",
+      "word": "ultimately",
+      "meanings": [
+        "végső soron"
+      ],
+      "partOfSpeech": "adverb"
+    },
+    {
+      "id": "vocab-20261216-46",
+      "word": "perceive",
+      "meanings": [
+        "észlelni",
+        "felfogni"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261216-47",
+      "word": "allocate",
+      "meanings": [
+        "elosztani",
+        "kiutalni"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261216-48",
+      "word": "controversial",
+      "meanings": [
+        "vitatott",
+        "ellentmondásos"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-20261216-49",
+      "word": "therefore",
+      "meanings": [
+        "ezért",
+        "ennélfogva"
+      ],
+      "partOfSpeech": "adverb"
+    },
+    {
+      "id": "vocab-20261216-50",
+      "word": "withdraw",
+      "meanings": [
+        "visszavonni",
+        "visszalépni",
+        "pénzt felvenni"
+      ],
+      "partOfSpeech": "verb"
     }
   ]
 }
