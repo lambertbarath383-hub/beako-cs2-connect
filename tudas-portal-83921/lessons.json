@@ -532,67 +532,175 @@
       "quizVersion": 2
     },
     {
-      "id": "matematika-001",
+      "id": "matematika-20261216",
       "subject": "matematika",
-      "title": "Százalékszámítás alapjai",
+      "title": "Százalékszámítás, százalékos változás és összetett feladatok",
       "date": "2026-12-16",
-      "duration": 35,
-      "intro": "A százalék a századrészt jelenti. A p százalékos érték kiszámításához az alapot megszorozzuk p/100-dal.",
+      "duration": 40,
+      "intro": "A százalék a századrészt jelenti. A témakör érettségi feladataiban az alap, a százalékláb és a százalékérték felismerése mellett a százalékos növekedést, csökkenést és az egymást követő változásokat is számolni kell.",
       "sections": [
         {
-          "heading": "Alapképlet",
-          "body": "Százalékérték = alap × százalékláb / 100. Például 240-nek a 15%-a: 240 × 15 / 100 = 36."
+          "heading": "Alapfogalmak és alapképlet",
+          "body": "Az alap az a mennyiség, amelynek a százalékát keressük. A százalékérték = alap × százalékláb / 100. Például 360-nak a 25%-a 360 × 0,25 = 90."
         },
         {
-          "heading": "Növekedés és csökkenés",
-          "body": "20%-os növekedéskor az eredeti értéket 1,20-szal szorozzuk. 20%-os csökkenéskor 0,80-szal szorzunk."
+          "heading": "Százalékos növekedés és csökkenés",
+          "body": "A p%-os növekedés szorzótényezője 1 + p/100, a p%-os csökkenésé 1 − p/100. A százalékos változást az eredeti értékhez viszonyítjuk: (új − régi) / régi × 100%."
         },
         {
-          "heading": "Gyakori hiba",
-          "body": "A százalékos változás alapja mindig az eredeti érték. Ha egy ár 1000 Ft-ról 1200 Ft-ra nő, a növekedés 200/1000 = 20%."
+          "heading": "Egymást követő százalékos változások",
+          "body": "A változások szorzótényezőit egymás után alkalmazzuk. Például 20%-os növekedés, majd 20%-os csökkenés: 1,2 × 0,8 = 0,96, vagyis összességében 4%-os csökkenés."
+        },
+        {
+          "heading": "Érettségi stratégia",
+          "body": "Szöveges feladatban először azonosítsd az eredeti alapot. Minden újabb változásnál az aktuális értékből indulj ki. A végén ellenőrizd a mértékegységet, a kerekítést és azt, hogy az eredmény nagyságrendileg reális-e."
         }
       ],
       "questions": [
         {
-          "q": "Mennyi 240-nek a 15%-a?",
-          "options": [
-            "24",
-            "30",
-            "36",
-            "45"
-          ],
-          "answer": 2,
-          "why": "A százalékérték: 240 × 15 / 100 = 36. A válaszban a számértéket add meg.",
+          "q": "Mennyi 360-nak a 25%-a?",
           "type": "numeric",
-          "task": "Önálló számolás"
+          "answer": 90,
+          "why": "A 25% = 0,25, ezért 360 × 0,25 = 90."
         },
         {
+          "q": "Egy 8000 Ft-os termék árát 15%-kal csökkentik. Az új ár 6800 Ft.",
           "type": "truefalse",
-          "task": "Eredmény ellenőrzése",
-          "q": "Egy 5000 Ft-os termék 10%-os árcsökkentése után az új ár 4500 Ft.",
           "options": [
             "Igaz",
             "Hamis"
           ],
           "answer": 0,
-          "why": "A 10%-os csökkentés 500 Ft, ezért az új ár 5000 − 500 = 4500 Ft."
+          "why": "A csökkentés 8000 × 0,15 = 1200 Ft. Az új ár 8000 − 1200 = 6800 Ft."
         },
         {
-          "q": "Egy érték 80-ról 100-ra nő. Hány százalékos a növekedés? Csak a számot írd be!",
-          "options": [
-            "20%",
+          "q": "Egy termék ára 12 000 Ft-ról 15 000 Ft-ra emelkedett. Hány százalékos volt az emelkedés?",
+          "type": "short",
+          "accepted": [
             "25%",
-            "  30%",
-            "  80%"
+            "25 százalék",
+            "25 százalékos növekedés"
           ],
-          "answer": 25,
-          "why": "A növekedés 20. Az eredeti értékhez viszonyítunk: 20 / 80 × 100 = 25%.",
+          "why": "A növekedés 3000 Ft. Az eredeti árhoz viszonyítunk: 3000 / 12000 × 100 = 25%."
+        },
+        {
+          "q": "Párosítsd a változást a szorzótényezővel!",
+          "type": "matching",
+          "pairs": [
+            {
+              "left": "30%-os növekedés",
+              "right": "1,30"
+            },
+            {
+              "left": "25%-os csökkenés",
+              "right": "0,75"
+            },
+            {
+              "left": "10%-os csökkenés",
+              "right": "0,90"
+            },
+            {
+              "left": "5%-os növekedés",
+              "right": "1,05"
+            }
+          ],
+          "answer": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "why": "Növekedéskor 1-hez hozzáadjuk a százalék tizedes tört alakját, csökkenéskor kivonjuk belőle."
+        },
+        {
+          "q": "Mely állítások igazak?",
+          "type": "multi",
+          "options": [
+            "200-nak a 20%-a 40.",
+            "100-nak a 150%-a 150.",
+            "400-nak az 5%-a 40.",
+            "80-nak a 125%-a 100."
+          ],
+          "answer": [
+            0,
+            1,
+            3
+          ],
+          "why": "200 × 0,2 = 40; 100 × 1,5 = 150; 400 × 0,05 = 20, nem 40; 80 × 1,25 = 100."
+        },
+        {
+          "q": "Rendezd növekvő sorrendbe a százalékértékeket: (A) 150-nek a 20%-a; (B) 100-nak a 25%-a; (C) 200-nak a 10%-a; (D) 80-nak az 50%-a.",
+          "type": "ordering",
+          "items": [
+            "150-nek a 20%-a",
+            "100-nak a 25%-a",
+            "200-nak a 10%-a",
+            "80-nak az 50%-a"
+          ],
+          "answer": [
+            2,
+            1,
+            0,
+            3
+          ],
+          "why": "Az értékek rendre 30, 25, 20 és 40. Növekvő sorrendben: 20, 25, 30, 40, tehát C, B, A, D."
+        },
+        {
+          "q": "Egy 24 000 Ft-os ruhadarabot először 20%-kal, majd az új árat további 10%-kal csökkentik. Mennyi a végső ár?",
           "type": "numeric",
-          "task": "Százalékos változás",
-          "tolerance": 0.01
+          "answer": 17280,
+          "why": "Első lépés: 24 000 × 0,8 = 19 200 Ft. Második lépés: 19 200 × 0,9 = 17 280 Ft. A második csökkentést már az új árból kell számolni."
+        },
+        {
+          "q": "Egy érték 60-ról 75-re változik. Hány százalékos a növekedés, és mi a viszonyítási alap?",
+          "type": "short",
+          "accepted": [
+            "25%, az eredeti 60",
+            "25 százalék, 60",
+            "25%-os növekedés, a viszonyítási alap 60"
+          ],
+          "why": "A növekedés 15. A százalékos változás 15 / 60 × 100 = 25%. A viszonyítási alap mindig az eredeti érték, itt 60."
+        },
+        {
+          "q": "Egy 5000 Ft-os termék árát 20%-kal megemelik, majd az új árból 20%-ot engednek. Mennyi lesz a végső ár?",
+          "type": "mcq",
+          "options": [
+            "4800 Ft",
+            "5000 Ft",
+            "5200 Ft",
+            "6000 Ft"
+          ],
+          "answer": 0,
+          "why": "5000 × 1,2 = 6000 Ft, majd 6000 × 0,8 = 4800 Ft. A két azonos százalékos változás nem oltja ki egymást, mert más az alap."
+        },
+        {
+          "q": "Egy osztályban 32 tanuló van. A tanulók 75%-a sikeresen teljesített egy dolgozatot. Hány tanuló teljesítette sikeresen?",
+          "type": "numeric",
+          "answer": 24,
+          "why": "32 × 0,75 = 24, tehát 24 tanuló érte el a sikeres eredményt."
+        },
+        {
+          "q": "Ha egy termék ára 50%-kal nő, majd 50%-kal csökken, visszatér az eredeti árhoz.",
+          "type": "truefalse",
+          "options": [
+            "Igaz",
+            "Hamis"
+          ],
+          "answer": 1,
+          "why": "Például 10 000 Ft × 1,5 = 15 000 Ft, majd 15 000 × 0,5 = 7500 Ft. A végső ár az eredeti 75%-a, vagyis 25%-kal kisebb."
+        },
+        {
+          "q": "Egy laptop eredeti ára 240 000 Ft. Először 15% kedvezményt kap, majd a kedvezményes árból további 5%-ot engednek. Add meg a végső árat, a teljes megtakarítást és annak az eredeti árhoz viszonyított százalékát!",
+          "type": "short",
+          "accepted": [
+            "193800 Ft; 46200 Ft; 19,25%",
+            "193 800 Ft, 46 200 Ft, 19,25 százalék",
+            "193800; 46200; 19.25%"
+          ],
+          "why": "Az első kedvezmény után 240 000 × 0,85 = 204 000 Ft. A második után 204 000 × 0,95 = 193 800 Ft. A megtakarítás 240 000 − 193 800 = 46 200 Ft, ami 46 200 / 240 000 × 100 = 19,25%."
         }
       ],
-      "quizVersion": 2
+      "quizVersion": 3
     },
     {
       "id": "magyar-nyelv-001",
