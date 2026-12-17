@@ -594,7 +594,7 @@ function renderMatch(m){
  const columns=m.maps.map((map,i)=>{
    const action=actionByMap.get(map),result=resultByMap.get(map);
    const state=action?(action.type==="ban"?"banned":"picked"):(result?"decider":"available");
-   const actionLabel=state==="banned"?"BANNED":state==="picked"?"PICK":state==="decider"?"DECIDER":phase;
+   const actionLabel=state==="banned"?"BANNED":state==="picked"?"PICKED":state==="decider"?"DECIDER":phase;
    const teamLabel=action?(action.team==="A"?m.teamA:m.teamB):"";
    const enabled=!m.complete&&!action&&canAct;
    return '<button type="button" class="veto-map-card veto-column '+(state==="banned"?"is-banned":state==="picked"?"is-picked":state==="decider"?"is-decider":"")+' '+(enabled?(phase==="BAN"?"can-ban":"can-pick"):"")+' '+(!canAct&&!action?"is-waiting":"")+'" data-map="'+esc(map)+'" '+(enabled?"":"disabled aria-disabled=\"true\"")+'><span class="veto-map-art"><img class="veto-map-photo" src="'+mapPhoto(map)+'" alt="" loading="eager"><img class="veto-map-icon" src="'+mapImg(map)+'" alt="'+esc(map)+'" loading="lazy"></span><span class="veto-map-shade"></span><span class="veto-map-index">'+String(i+1).padStart(2,"0")+'</span><span class="veto-map-symbol">'+(state==="banned"?"BANNED":state==="picked"?"◆":state==="decider"?"★":phase==="PICK"?"◆":"")+'</span><span class="veto-map-name">'+esc(map)+'</span><span class="veto-map-action">'+actionLabel+(teamLabel?" · "+esc(teamLabel):"")+'</span>'+(enabled?'<span class="hold-track"><i></i></span>':"")+'</button>';
