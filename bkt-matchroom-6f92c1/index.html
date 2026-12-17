@@ -1190,6 +1190,54 @@
  #createView .map-card img,#createView #createMatch{transition:none!important}
 }
 
+
+/* Layout correction: keep the creator comfortably narrow and all sections full-width. */
+#createView{
+  width:100%;
+  max-width:1180px!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+  grid-template-columns:repeat(12,minmax(0,1fr))!important;
+}
+#createView>.panel{
+  grid-column:1/-1!important;
+  width:100%;
+  min-width:0;
+}
+#createView>.creator-hero{grid-column:1/-1!important}
+#createView>.panel:has(#createMatch){
+  grid-column:1/-1!important;
+  width:100%;
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) minmax(250px,auto)!important;
+  align-items:center!important;
+}
+#createView>.panel:has(#createMatch) .invite-note{
+  min-width:0!important;
+  width:auto!important;
+  max-width:560px;
+  overflow-wrap:normal;
+  word-break:normal;
+}
+#createView>.panel:has(#createMatch) .actions{
+  min-width:0!important;
+  width:auto!important;
+}
+#createView #createMatch{white-space:normal}
+@media(min-width:1200px){
+  #createView .maps{grid-template-columns:repeat(7,minmax(0,1fr))!important}
+}
+@media(max-width:700px){
+  #createView{max-width:100%!important}
+  #createView>.panel:has(#createMatch){
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:stretch!important;
+  }
+  #createView>.panel:has(#createMatch) .invite-note{max-width:none;width:100%!important}
+  #createView>.panel:has(#createMatch) .actions{width:100%!important}
+}
+
 </style></head>
 <body><main class="shell">
 <header class="top"><div class="brand">BEAKO / MATCH VETO <span style="display:block;margin-top:7px;color:#8190ad;font-size:9px;letter-spacing:.18em;text-align:center">PUBLIC MATCH CREATOR · NO LOGIN</span></div></header>
