@@ -6,53 +6,59 @@ A felület külön, nem linkelt útvonalon fut:
 
 A főoldalhoz, a MIX rendszerhez, a Discord bothoz és a CS2 szerverekhez nincs kapcsolata. Kizárólag a mapveto folyamatot jeleníti meg.
 
+## Cloudflare Worker telepítése
+
+A különálló API Worker neve: `beako-mapveto-api`.
+
+1. A Worker kódját a `cloudflare/beako-mapveto-api/src/index.js` fájl tartalmazza.
+2. A `cloudflare/beako-mapveto-api/wrangler.toml` fájl tartalmazza a két Durable Object bindingot és az első migrációt.
+3. Cloudflare Workers & Pages alatt nyisd meg a `beako-mapveto-api` Workert, és az Edit code felületen cseréld le a Hello World kódot a `src/index.js` teljes tartalmára.
+4. A Worker beállításainál add hozzá a Durable Objects bindings értékeket:
+   - `MATCHES` → `MatchRoom`
+   - `RATE_LIMITER` → `RateLimiter`
+5. Add hozzá a SQLite-backed Durable Objects migrációt:
+   - tag: `v1`
+   - new_sqlite_classes: `MatchRoom, RateLimiter`
+6. Deployold a Workert. A publikus API címe:
+   `https://beako-mapveto-api.lambertbarath383.workers.dev`
+
+A Wrangler konfiguráció ugyanennek a beállításnak a kódbeli megfelelője. A Dashboardban a bindingokat és a migrációt külön is fel kell venni, ha a kódot közvetlenül a böngészős szerkesztőben deployolod.
+
 ## Hozzáférés és adatvédelem
 
 - Nincs adminfiók, adminjogosultság, emailes vagy Steam-bejelentkezés.
 - Bárki indíthat mérkőzést a rejtett útvonal ismeretében.
 - A létrehozó két külön, 256 bites véletlen kapitányi tokent kap.
-- A tokenekből csak SHA-256 hash kerül az adatbázisba.
+- A tokenekből csak SHA-256 hash kerül a Durable Object tárolójába.
 - A kapitányok csak a saját tokenükkel tudják lekérni és módosítani az adott mérkőzést.
-- A nyers tokenek nem kerülnek adatbázisba vagy naplóba.
+- A mérkőzés létrehozása IP-hash alapján legfeljebb 8 kérés / 10 perc korlátozást kap.
+- A nyers IP-cím nem kerül tárolásra.
 - A keresőrobotok tiltást kapnak (`noindex,nofollow,noarchive`), és az oldal nincs belinkelve a publikus navigációból.
-- A háttér API nyilvános címe önmagában nem ad hozzáférést egy mérkőzéshez. A mérkőzésállapot és a lépések kapitányi tokenhez kötöttek.
-- A mérkőzésindítás IP-hash alapján korlátozott: legfeljebb 8 létrehozási kérés / 10 perc / IP-hash. A nyers IP-cím nem kerül tárolásra.
+- A rejtett útvonal nem helyettesíti a tokenes jogosultság-ellenőrzést.
 
-A rejtett útvonal nem helyettesíti a tokenes jogosultság-ellenőrzést. A biztonságot a szerveroldali tokenhash-ellenőrzés és a korlátozott adatbázis-hozzáférés adja.
+## Frontend
 
-## Supabase telepítés
+A frontend a következő API címet használja alapértelmezésként:
 
-1. Hozz létre vagy válassz egy Supabase projektet.
-2. Futtasd le a `supabase/tournament-schema.sql` teljes tartalmát a Supabase SQL Editorban. A script a korábbi prototípus `admin_key_hash` oszlopát is eltávolítja.
-3. A statikus oldal konfigurációjában állítsd be:
-   - `window.BEAKO_TOURNAMENT_API = "https://PROJECT_REF.supabase.co/functions/v1/tournament"`
-   - Opcionálisan `window.BEAKO_TOURNAMENT_ANON_KEY` a Supabase publikus anon kulcsával, ha a projekt gateway beállítása megköveteli.
-   
-   Ezek publikus kliensbeállítások, nem titkok. A service role kulcsot soha ne tedd a HTML-be.
-4. Állítsd be az Edge Function titkait:
-   - `SUPABASE_URL`
-   - `SUPABASE_SERVICE_ROLE_KEY`
-   - `TOURNAMENT_PUBLIC_URL=https://connect.szamarszervers.eu`
-5. Deployold az Edge Functiont:
-   `supabase functions deploy tournament`
-6. A statikus oldalt a GitHub Pages publikálja a külön útvonalon.
+`https://beako-mapveto-api.lambertbarath383.workers.dev`
 
-A Supabase Edge Function JWT-ellenőrzése ki van kapcsolva, mert a funkció saját, véletlen kapitányi tokeneket ellenőriz. Az adatbázis elérése kizárólag a szerveroldali service role kulccsal történik.
+A kapitányi meghívó URL a mérkőzésazonosítót és a véletlen tokent tartalmazza. A Worker a mérkőzésazonosító alapján választja ki a Durable Objectet, majd a token hash alapján ellenőrzi a jogosultságot.
 
 ## Mapveto szabályok
 
 - BO1: a csapatok felváltva bannolnak, amíg egy pálya marad.
-- BO3: 2 pick és a végső decider marad; nagyobb poolnál a szükséges további banokkal.
-- BO5: 4 pick és a végső decider marad.
+- BO3: a map pool méretétől függően a csapatok pickelnek és bannolnak, amíg egy decider marad.
+- BO5: a csapatok felváltva pickelnek, amíg egy decider marad.
 - Minimum pályaszám: BO1 1, BO3 5, BO5 7.
 - Maximum pályaszám: 7.
 - Map pool: Ancient, Anubis, Cache, Cobblestone, Dust II, Inferno, Mirage, Nuke, Overpass, Train, Vertigo.
 
-A kapitányok állapota 900 ms-onként frissül. Az adatbázis-módosítás atomi, így két párhuzamos kattintás nem írhatja felül egymást.
+A kapitányok állapota 900 ms-onként frissül. A Durable Object egyetlen mérkőzés minden lépését sorosan kezeli, így a párhuzamos lépések nem írhatják felül egymást.
 
 ## Tudatosan nem része
 
 - Nincs szerverválasztás, szerver IP vagy CS2 csatlakozás.
 - Nincs bot, Discord vagy játékszerver integráció.
 - Nincs adminfelület vagy adminjogosultság.
-- Nincs mérkőzéslista vagy publikus böngészhető gyűjtemény.
+- Nincs Supabase vagy emailes bejelentkezés.
+- Nincs publikus mérkőzéslista.
