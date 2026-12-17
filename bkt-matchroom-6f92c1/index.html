@@ -803,7 +803,21 @@ function renderMatch(m){
    const isNew=fresh&&i===0;
    return '<div class="veto-feed-item '+(a.type==="pick"?"pick":"ban")+(isNew?" is-new":"")+'"><img class="veto-feed-icon" src="'+mapImg(a.map)+'" alt=""><div><b>'+esc(a.map)+'</b><small>'+esc(a.team==="A"?m.teamA:m.teamB)+'</small><span class="feed-kind">'+(a.type==="ban"?"KITILTOTTA":"KIVÁLASZTOTTA")+'</span></div></div>';
  }).join("");
+ const preservedFinalGrid=showAllForExit?$("vetoSteps").querySelector(".veto-map-grid"):null;
  $("vetoSteps").innerHTML='<div class="veto-stage '+(revealComplete?"is-complete":"")+'"><div class="veto-main"><div class="veto-stage-head"><div><div class="veto-versus">'+esc(m.teamA)+' <span>VS</span> '+esc(m.teamB)+'</div><div class="veto-turn">'+(m.complete?"A MAPVETO LEZÁRULT":'KÖVETKEZŐ LÉPÉS: <strong>'+esc(team)+' · '+phase+'</strong>')+'</div></div><span class="phase-pill '+(phase==="PICK"?"pick":"")+'">'+phase+'</span></div><div class="veto-map-grid">'+columns+'</div></div><aside class="veto-feed"><div class="veto-feed-head">VETO ESEMÉNYEK</div><div class="veto-feed-list">'+(feed||'<div class="muted">A szavazás eseményei itt jelennek meg.</div>')+'</div></aside></div>';
+ if(preservedFinalGrid){
+   const freshGrid=$("vetoSteps").querySelector(".veto-map-grid");
+   if(freshGrid){freshGrid.replaceWith(preservedFinalGrid);
+     const sidesByMap=new Map((m.sideSelections||[]).map(item=>[item.map,item]));
+     preservedFinalGrid.querySelectorAll(".veto-map-card").forEach(card=>{
+       card.querySelector(".veto-side-badge")?.remove();
+       const side=sidesByMap.get(card.dataset.map);if(!side)return;
+       const sideTeam=side.team==="A"?m.teamA:m.teamB;
+       const sideLogo=side.side==="CT"?CT_SIDE_LOGO:T_SIDE_LOGO;
+       card.insertAdjacentHTML("beforeend",'<div class="veto-side-badge is-entering"><span class="veto-side-team">'+esc(sideTeam)+' <b>→</b></span><img src="'+sideLogo+'" alt="'+esc(side.side)+'"><strong>'+esc(side.side)+'</strong></div>');
+     });
+   }
+ }
 
  if(m.complete&&!sidesDone){
    $("resultPanel").classList.add("hidden");
