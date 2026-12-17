@@ -875,6 +875,437 @@
         "pénzt felvenni"
       ],
       "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261217-01",
+      "word": "carry on",
+      "meanings": [
+        "folytatni",
+        "továbbvinni"
+      ],
+      "partOfSpeech": "phrasal verb"
+    },
+    {
+      "id": "vocab-20261217-02",
+      "word": "insight",
+      "meanings": [
+        "betekintés",
+        "mélyebb felismerés"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261217-03",
+      "word": "barely",
+      "meanings": [
+        "alig",
+        "éppen csak"
+      ],
+      "partOfSpeech": "adverb"
+    },
+    {
+      "id": "vocab-20261217-04",
+      "word": "urban",
+      "meanings": [
+        "városi"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-20261217-05",
+      "word": "to some extent",
+      "meanings": [
+        "bizonyos mértékig"
+      ],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "vocab-20261217-06",
+      "word": "persuade",
+      "meanings": [
+        "meggyőzni",
+        "rávenni"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261217-07",
+      "word": "household",
+      "meanings": [
+        "háztartás",
+        "egy háztartásban élők"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261217-08",
+      "word": "wherever",
+      "meanings": [
+        "bárhol",
+        "bárhová"
+      ],
+      "partOfSpeech": "conjunction/adverb"
+    },
+    {
+      "id": "vocab-20261217-09",
+      "word": "accurately",
+      "meanings": [
+        "pontosan"
+      ],
+      "partOfSpeech": "adverb"
+    },
+    {
+      "id": "vocab-20261217-10",
+      "word": "reveal",
+      "meanings": [
+        "feltárni",
+        "felfedni"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261217-11",
+      "word": "convenient",
+      "meanings": [
+        "kényelmes",
+        "alkalmas"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-20261217-12",
+      "word": "get along with",
+      "meanings": [
+        "jól kijön valakivel"
+      ],
+      "partOfSpeech": "phrasal verb"
+    },
+    {
+      "id": "vocab-20261217-13",
+      "word": "expenditure",
+      "meanings": [
+        "kiadás",
+        "költség"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261217-14",
+      "word": "biodiversity",
+      "meanings": [
+        "biológiai sokféleség"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261217-15",
+      "word": "reluctant",
+      "meanings": [
+        "vonakodó"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-20261217-16",
+      "word": "eventually",
+      "meanings": [
+        "végül",
+        "idővel"
+      ],
+      "partOfSpeech": "adverb"
+    },
+    {
+      "id": "vocab-20261217-17",
+      "word": "raise awareness",
+      "meanings": [
+        "felhívni a figyelmet"
+      ],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "vocab-20261217-18",
+      "word": "neighbourhood",
+      "meanings": [
+        "szomszédság",
+        "városrész"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261217-19",
+      "word": "consume",
+      "meanings": [
+        "fogyasztani",
+        "felhasználni"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261217-20",
+      "word": "desirable",
+      "meanings": [
+        "kívánatos"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-20261217-21",
+      "word": "regulate",
+      "meanings": [
+        "szabályozni"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261217-22",
+      "word": "in advance",
+      "meanings": [
+        "előre"
+      ],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "vocab-20261217-23",
+      "word": "withdrawal",
+      "meanings": [
+        "visszavonás",
+        "elvonás"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261217-24",
+      "word": "overlook",
+      "meanings": [
+        "figyelmen kívül hagyni",
+        "átnézni"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261217-25",
+      "word": "substantial",
+      "meanings": [
+        "jelentős",
+        "tekintélyes"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-20261217-26",
+      "word": "take part in",
+      "meanings": [
+        "részt venni valamiben"
+      ],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "vocab-20261217-27",
+      "word": "inevitably",
+      "meanings": [
+        "elkerülhetetlenül"
+      ],
+      "partOfSpeech": "adverb"
+    },
+    {
+      "id": "vocab-20261217-28",
+      "word": "device",
+      "meanings": [
+        "eszköz",
+        "készülék"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261217-29",
+      "word": "furthermore",
+      "meanings": [
+        "továbbá",
+        "ezenfelül"
+      ],
+      "partOfSpeech": "adverb"
+    },
+    {
+      "id": "vocab-20261217-30",
+      "word": "cope with",
+      "meanings": [
+        "megbirkózni valamivel"
+      ],
+      "partOfSpeech": "phrasal verb"
+    },
+    {
+      "id": "vocab-20261217-31",
+      "word": "employer",
+      "meanings": [
+        "munkáltató"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261217-32",
+      "word": "sensible",
+      "meanings": [
+        "ésszerű",
+        "józan"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-20261217-33",
+      "word": "inquiry",
+      "meanings": [
+        "érdeklődés",
+        "vizsgálat"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261217-34",
+      "word": "enhance",
+      "meanings": [
+        "javítani",
+        "fokozni"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261217-35",
+      "word": "despite the fact that",
+      "meanings": [
+        "annak ellenére, hogy"
+      ],
+      "partOfSpeech": "conjunction"
+    },
+    {
+      "id": "vocab-20261217-36",
+      "word": "outstanding",
+      "meanings": [
+        "kiemelkedő",
+        "fennálló"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-20261217-37",
+      "word": "shift",
+      "meanings": [
+        "műszak",
+        "változás",
+        "eltolni"
+      ],
+      "partOfSpeech": "noun/verb"
+    },
+    {
+      "id": "vocab-20261217-38",
+      "word": "frequently",
+      "meanings": [
+        "gyakran"
+      ],
+      "partOfSpeech": "adverb"
+    },
+    {
+      "id": "vocab-20261217-39",
+      "word": "rely on",
+      "meanings": [
+        "támaszkodni valamire"
+      ],
+      "partOfSpeech": "phrasal verb"
+    },
+    {
+      "id": "vocab-20261217-40",
+      "word": "fundamental",
+      "meanings": [
+        "alapvető"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-20261217-41",
+      "word": "witness",
+      "meanings": [
+        "tanú",
+        "tanúja valaminek"
+      ],
+      "partOfSpeech": "noun/verb"
+    },
+    {
+      "id": "vocab-20261217-42",
+      "word": "scarce",
+      "meanings": [
+        "szűkös",
+        "ritka"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-20261217-43",
+      "word": "take advantage of",
+      "meanings": [
+        "kihasználni",
+        "előnyére fordítani"
+      ],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "vocab-20261217-44",
+      "word": "outweigh",
+      "meanings": [
+        "nagyobb súlyú/fontosabb valaminél"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261217-45",
+      "word": "regardless of",
+      "meanings": [
+        "valamitől függetlenül"
+      ],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "vocab-20261217-46",
+      "word": "achievement",
+      "meanings": [
+        "teljesítmény",
+        "eredmény"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261217-47",
+      "word": "consequently",
+      "meanings": [
+        "következésképpen"
+      ],
+      "partOfSpeech": "adverb"
+    },
+    {
+      "id": "vocab-20261217-48",
+      "word": "launch",
+      "meanings": [
+        "elindítani",
+        "bevezetni"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261217-49",
+      "word": "yield",
+      "meanings": [
+        "hozam",
+        "engedni",
+        "eredményezni"
+      ],
+      "partOfSpeech": "noun/verb"
+    },
+    {
+      "id": "vocab-20261217-50",
+      "word": "vulnerable",
+      "meanings": [
+        "sérülékeny",
+        "veszélyeztetett"
+      ],
+      "partOfSpeech": "adjective"
     }
   ]
 }
