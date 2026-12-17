@@ -530,6 +530,14 @@
 @keyframes holdChargePick{0%{box-shadow:0 0 0 0 #45d6a000;filter:brightness(1)}45%{box-shadow:0 0 24px 5px #45d6a066;filter:brightness(1.16)}100%{box-shadow:0 0 38px 9px #45d6a099;filter:brightness(1.28)}}
 @keyframes holdBloom{0%{opacity:0;transform:scale(.72)}55%{opacity:.9;transform:scale(1.03)}100%{opacity:1;transform:scale(1)}}
 
+
+/* Picked maps get a distinct cool-blue completion treatment. */
+#captainView .veto-map-card.is-picked .veto-map-symbol{opacity:1;transform:translate(-50%,-50%);width:auto;height:auto;min-width:76px;padding:7px 12px;border-radius:6px;background:#17649be8;border:1px solid #8bd5ff;color:#eaf8ff;font-size:11px;font-weight:1000;letter-spacing:.13em;text-shadow:0 1px 5px #06243d;box-shadow:0 0 24px #48baff88}
+#captainView .veto-map-card.is-picked .veto-map-art img.veto-map-photo{filter:grayscale(.12) saturate(.82) brightness(.78) sepia(.08) hue-rotate(155deg)}
+#captainView .veto-map-card.is-picked .veto-map-shade{background:linear-gradient(180deg,#0b315044 0%,#124c7770 48%,#071729ed 100%)}
+#captainView .veto-map-card.is-picked .veto-map-action{background:linear-gradient(90deg,#174b70,#246b99);color:#e5f6ff;border-top:1px solid #78caff88}
+#captainView .veto-map-card.is-picked{border-color:#6bc8ff;box-shadow:0 0 0 1px #78caff66,0 12px 32px #1689c533}
+
 </style></head>
 <body><main class="shell">
 <header class="top"><div class="brand">BEAKO / MATCH VETO <span style="display:block;margin-top:7px;color:#8190ad;font-size:9px;letter-spacing:.18em;text-align:center">PUBLIC MATCH CREATOR · NO LOGIN</span></div></header>
@@ -594,7 +602,7 @@ function renderMatch(m){
  const columns=m.maps.map((map,i)=>{
    const action=actionByMap.get(map),result=resultByMap.get(map);
    const state=action?(action.type==="ban"?"banned":"picked"):(result?"decider":"available");
-   const actionLabel=state==="banned"?"BANNED":state==="picked"?"PICK":state==="decider"?"DECIDER":phase;
+   const actionLabel=state==="banned"?"BANNED":state==="picked"?"PICKED":state==="decider"?"DECIDER":phase;
    const teamLabel=action?(action.team==="A"?m.teamA:m.teamB):"";
    const enabled=!m.complete&&!action&&canAct;
    return '<button type="button" class="veto-map-card veto-column '+(state==="banned"?"is-banned":state==="picked"?"is-picked":state==="decider"?"is-decider":"")+' '+(enabled?(phase==="BAN"?"can-ban":"can-pick"):"")+' '+(!canAct&&!action?"is-waiting":"")+'" data-map="'+esc(map)+'" '+(enabled?"":"disabled aria-disabled=\"true\"")+'><span class="veto-map-art"><img class="veto-map-photo" src="'+mapPhoto(map)+'" alt="" loading="eager"><img class="veto-map-icon" src="'+mapImg(map)+'" alt="'+esc(map)+'" loading="lazy"></span><span class="veto-map-shade"></span><span class="veto-map-index">'+String(i+1).padStart(2,"0")+'</span><span class="veto-map-symbol">'+(state==="banned"?"BANNED":state==="picked"?"◆":state==="decider"?"★":phase==="PICK"?"◆":"")+'</span><span class="veto-map-name">'+esc(map)+'</span><span class="veto-map-action">'+actionLabel+(teamLabel?" · "+esc(teamLabel):"")+'</span>'+(enabled?'<span class="hold-track"><i></i></span>':"")+'</button>';
