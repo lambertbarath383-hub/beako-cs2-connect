@@ -499,6 +499,19 @@
  .veto-feed-list{grid-template-columns:1fr}
 }
 
+
+#captainView .veto-stage-head .phase-pill{display:none!important}
+#captainView .veto-map-card.can-ban:not(:disabled):hover{border-color:#ff647b;box-shadow:0 0 0 2px #ff647b55,0 18px 42px #f0445e35}
+#captainView .veto-map-card.can-ban:not(:disabled):hover .veto-map-shade{background:linear-gradient(180deg,#ff314b38 0%,#a817354c 42%,#4a0d20e8 100%)}
+#captainView .veto-map-card.can-ban:not(:disabled):hover .veto-map-symbol{color:#fff;background:#d92d4dcc;border-color:#ff9aaa;box-shadow:0 0 30px #ff435f99}
+#captainView .veto-map-card.can-ban:not(:disabled):hover::after{content:"BAN";position:absolute;top:12px;right:12px;z-index:3;padding:6px 10px;border-radius:6px;background:#ed405c;color:#fff;font-size:11px;font-weight:950;letter-spacing:.13em;box-shadow:0 5px 18px #ed405c66;animation:actionPreview .2s ease-out both}
+#captainView .veto-map-card.can-pick:not(:disabled):hover{border-color:#45d6a0;box-shadow:0 0 0 2px #45d6a055,0 18px 42px #1ebd8a35}
+#captainView .veto-map-card.can-pick:not(:disabled):hover .veto-map-shade{background:linear-gradient(180deg,#24d99a38 0%,#087e7450 42%,#073c3be8 100%)}
+#captainView .veto-map-card.can-pick:not(:disabled):hover .veto-map-symbol{color:#fff;background:#119c7dcc;border-color:#8bf0cb;box-shadow:0 0 30px #25d9a399}
+#captainView .veto-map-card.can-pick:not(:disabled):hover::after{content:"PICK";position:absolute;top:12px;right:12px;z-index:3;padding:6px 10px;border-radius:6px;background:#159b79;color:#fff;font-size:11px;font-weight:950;letter-spacing:.13em;box-shadow:0 5px 18px #159b7966;animation:actionPreview .2s ease-out both}
+@keyframes actionPreview{from{opacity:0;transform:translateY(-5px) scale(.92)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(hover:none){#captainView .veto-map-card.can-ban:not(:disabled)::after,#captainView .veto-map-card.can-pick:not(:disabled)::after{display:none}}
+
 </style></head>
 <body><main class="shell">
 <header class="top"><div class="brand">BEAKO / MATCH VETO <span style="display:block;margin-top:7px;color:#8190ad;font-size:9px;letter-spacing:.18em;text-align:center">PUBLIC MATCH CREATOR · NO LOGIN</span></div></header>
@@ -566,7 +579,7 @@ function renderMatch(m){
    const actionLabel=state==="banned"?"BAN":state==="picked"?"PICK":state==="decider"?"DECIDER":phase;
    const teamLabel=action?(action.team==="A"?m.teamA:m.teamB):"";
    const enabled=!m.complete&&!action&&canAct;
-   return '<button type="button" class="veto-map-card veto-column '+(state==="banned"?"is-banned":state==="picked"?"is-picked":state==="decider"?"is-decider":"")+' '+(!canAct&&!action?"is-waiting":"")+'" data-map="'+esc(map)+'" '+(enabled?"":"disabled aria-disabled=\"true\"")+'><span class="veto-map-art"><img class="veto-map-photo" src="'+mapPhoto(map)+'" alt="" loading="eager"><img class="veto-map-icon" src="'+mapImg(map)+'" alt="'+esc(map)+'" loading="lazy"></span><span class="veto-map-shade"></span><span class="veto-map-index">'+String(i+1).padStart(2,"0")+'</span><span class="veto-map-symbol">'+(state==="banned"?"✕":state==="picked"?"◆":state==="decider"?"★":phase==="BAN"?"✕":"◆")+'</span><span class="veto-map-name">'+esc(map)+'</span><span class="veto-map-action">'+actionLabel+(teamLabel?" · "+esc(teamLabel):"")+'</span>'+(enabled?'<span class="hold-track"><i></i></span>':"")+'</button>';
+   return '<button type="button" class="veto-map-card veto-column '+(state==="banned"?"is-banned":state==="picked"?"is-picked":state==="decider"?"is-decider":"")+' '+(enabled?(phase==="BAN"?"can-ban":"can-pick"):"")+' '+(!canAct&&!action?"is-waiting":"")+'" data-map="'+esc(map)+'" '+(enabled?"":"disabled aria-disabled=\"true\"")+'><span class="veto-map-art"><img class="veto-map-photo" src="'+mapPhoto(map)+'" alt="" loading="eager"><img class="veto-map-icon" src="'+mapImg(map)+'" alt="'+esc(map)+'" loading="lazy"></span><span class="veto-map-shade"></span><span class="veto-map-index">'+String(i+1).padStart(2,"0")+'</span><span class="veto-map-symbol">'+(state==="banned"?"✕":state==="picked"?"◆":state==="decider"?"★":phase==="BAN"?"✕":"◆")+'</span><span class="veto-map-name">'+esc(map)+'</span><span class="veto-map-action">'+actionLabel+(teamLabel?" · "+esc(teamLabel):"")+'</span>'+(enabled?'<span class="hold-track"><i></i></span>':"")+'</button>';
  }).join("");
  const feed=m.actions.slice().reverse().map((a,i)=>{
    const isNew=fresh&&i===0;
