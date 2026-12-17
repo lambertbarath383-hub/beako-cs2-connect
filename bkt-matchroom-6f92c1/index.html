@@ -574,6 +574,19 @@
 .side-choice-btn.ct{border-color:#65c6f4;background:linear-gradient(135deg,#205d7e,#163b60);box-shadow:inset 0 1px #ffffff22}
 .side-choice-btn.t{border-color:#e4b66a;background:linear-gradient(135deg,#805725,#503719);box-shadow:inset 0 1px #ffffff22}
 .side-choice-btn:hover{transform:translateY(-4px) scale(1.025);filter:brightness(1.18);box-shadow:0 12px 30px #0006}
+
+/* Side choice: deliberate hold-to-confirm controls with clear CT/T insignias. */
+.side-choice-buttons{gap:14px}
+.side-choice-btn{position:relative;isolation:isolate;overflow:hidden;min-height:112px;padding:13px 10px 11px;gap:8px;touch-action:none;user-select:none;-webkit-user-select:none}
+.side-choice-btn:before{content:"";position:absolute;z-index:-1;inset:0;transform:scaleX(0);transform-origin:left center;transition:transform 1.25s linear;background:linear-gradient(90deg,#8de2ff44,#3e9fd866)}
+.side-choice-btn.t:before{background:linear-gradient(90deg,#ffe0a044,#d9943d77)}
+.side-choice-btn.is-holding:before{transform:scaleX(1)}
+.side-choice-btn .side-emblem{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;font-size:17px;font-weight:1000;letter-spacing:.04em;color:#e8f8ff;border:2px solid #9de3ff;background:radial-gradient(circle at 35% 25%,#4c9fca,#174361 68%);box-shadow:0 0 0 4px #72c9f322,inset 0 2px 8px #ffffff35,0 6px 16px #0006}
+.side-choice-btn.t .side-emblem{color:#fff3d8;border-color:#f1c47b;background:radial-gradient(circle at 35% 25%,#bd8a43,#593918 68%);box-shadow:0 0 0 4px #e6b96b22,inset 0 2px 8px #ffffff35,0 6px 16px #0006}
+.side-choice-btn .side-hold-label{font-size:10px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;opacity:.92}
+.side-choice-btn.is-holding{transform:scale(.985);filter:brightness(1.22)}
+.side-choice-btn.is-confirmed{filter:brightness(1.3);box-shadow:0 0 0 2px #fff5,0 0 28px #83d9ff55}
+.side-choice-btn:focus-visible{outline:3px solid #d5c6ff;outline-offset:4px}
 .side-choice-modal.is-submitting{filter:brightness(1.2);transform:scale(.985);transition:transform .4s,filter .4s}
 .side-choice-waiting{grid-template-columns:240px minmax(0,1fr)}
 .side-choice-waiting .side-choice-art{min-height:280px}
@@ -681,16 +694,34 @@ function renderMatch(m){
    const waitingFor=nextSidePick&&nextSidePick.team===m.captainTeam?nextSidePick:null;
    const pickedBy=pending?(pending.team==="A"?m.teamA:m.teamB):"";
    const prompt=pending
-     ? '<div class="side-choice-overlay"><div class="side-choice-modal"><div class="side-choice-kicker">MAP VETO · OLDALVÁLASZTÁS</div><div class="side-choice-art"><img class="side-choice-photo" src="'+mapPhoto(pending.map)+'" alt=""><img class="side-choice-logo" src="'+mapImg(pending.map)+'" alt="'+esc(pending.map)+'"></div><div class="side-choice-copy"><span class="side-choice-team">'+esc(m.captainTeam==="A"?m.teamA:m.teamB)+'</span><h2>Melyik oldalon kezdjetek?</h2><p><strong>'+esc(pickedBy)+'</strong> ezt a pályát választotta. Most te döntesz a kezdő oldalról.</p><div class="side-choice-mapname">'+esc(pending.map)+'</div><div class="side-choice-buttons"><button type="button" class="side-choice-btn ct" data-side-map="'+esc(pending.map)+'" data-side="CT"><b>CT</b><span>Védekező oldal</span></button><button type="button" class="side-choice-btn t" data-side-map="'+esc(pending.map)+'" data-side="T"><b>T</b><span>Támadó oldal</span></button></div></div></div></div>'
+     ? '<div class="side-choice-overlay"><div class="side-choice-modal"><div class="side-choice-kicker">MAP VETO · OLDALVÁLASZTÁS</div><div class="side-choice-art"><img class="side-choice-photo" src="'+mapPhoto(pending.map)+'" alt=""><img class="side-choice-logo" src="'+mapImg(pending.map)+'" alt="'+esc(pending.map)+'"></div><div class="side-choice-copy"><span class="side-choice-team">'+esc(m.captainTeam==="A"?m.teamA:m.teamB)+'</span><h2>Melyik oldalon kezdjetek?</h2><p><strong>'+esc(pickedBy)+'</strong> ezt a pályát választotta. Most te döntesz a kezdő oldalról.</p><div class="side-choice-mapname">'+esc(pending.map)+'</div><div class="side-choice-buttons"><button type="button" class="side-choice-btn ct" data-side-map="'+esc(pending.map)+'" data-side="CT" aria-label="CT oldal kiválasztása, tartsd nyomva"><span class="side-emblem" aria-hidden="true">CT</span><span class="side-hold-label">Tartsd nyomva</span></button><button type="button" class="side-choice-btn t" data-side-map="'+esc(pending.map)+'" data-side="T" aria-label="T oldal kiválasztása, tartsd nyomva"><span class="side-emblem" aria-hidden="true">T</span><span class="side-hold-label">Tartsd nyomva</span></button></div></div></div></div>'
      : '<div class="side-choice-overlay"><div class="side-choice-modal side-choice-waiting"><div class="side-choice-kicker">MAP VETO · OLDALVÁLASZTÁS</div><div class="side-choice-art"><img class="side-choice-logo" src="'+mapImg(waitingFor?.map||m.resultMaps[0]?.map||"Ancient")+'" alt=""></div><div class="side-choice-copy"><h2>Az ellenfél választ</h2><p>A pályát a te csapatod pickelte, ezért a másik kapitány döntheti el, hogy CT vagy T oldalon kezdjen.</p><span class="side-choice-wait-pulse">Várakozás a másik kapitányra…</span></div></div></div>';
    $("vetoSteps").insertAdjacentHTML("beforeend",prompt);
-   $("vetoSteps").querySelectorAll("[data-side-map]").forEach(btn=>btn.addEventListener("click",async()=>{
-     if(btn.disabled)return;
-     btn.disabled=true;
-     btn.closest(".side-choice-modal").classList.add("is-submitting");
-     try{await request({action:"side",map:btn.dataset.sideMap,side:btn.dataset.side},inviteToken);lastRenderKey="";await loadMatch()}
-     catch(e){status("vetoStatus",e.message,"error");btn.disabled=false;btn.closest(".side-choice-modal").classList.remove("is-submitting")}
-   }));
+   $("vetoSteps").querySelectorAll("[data-side-map]").forEach(btn=>{
+     let holdTimer=null, holding=false, submitted=false;
+     const cancelHold=()=>{
+       if(holdTimer)clearTimeout(holdTimer);
+       holdTimer=null;holding=false;
+       if(!submitted){btn.classList.remove("is-holding");btn.style.setProperty("--hold-progress","0");}
+     };
+     const commitSide=async()=>{
+       if(submitted||btn.disabled)return;
+       submitted=true;btn.disabled=true;btn.classList.remove("is-holding");btn.classList.add("is-confirmed");
+       btn.closest(".side-choice-modal").classList.add("is-submitting");
+       try{await request({action:"side",map:btn.dataset.sideMap,side:btn.dataset.side},inviteToken);lastRenderKey="";await loadMatch()}
+       catch(e){status("vetoStatus",e.message,"error");submitted=false;btn.disabled=false;btn.classList.remove("is-confirmed");btn.closest(".side-choice-modal").classList.remove("is-submitting")}
+     };
+     btn.addEventListener("pointerdown",event=>{
+       if(btn.disabled||submitted||event.button!==0)return;
+       event.preventDefault();holding=true;btn.classList.add("is-holding");
+       holdTimer=setTimeout(()=>{holdTimer=null;if(holding)commitSide()},1250);
+     });
+     btn.addEventListener("pointerup",cancelHold);
+     btn.addEventListener("pointerleave",cancelHold);
+     btn.addEventListener("pointercancel",cancelHold);
+     btn.addEventListener("contextmenu",event=>event.preventDefault());
+     btn.addEventListener("click",event=>event.preventDefault());
+   });
    status("vetoStatus",pending?"Válaszd ki a kezdő oldalt a másik csapat által pickelt pályán.":"Az ellenfél kapitányának oldalválasztására vártok.","good");
    return;
  }
