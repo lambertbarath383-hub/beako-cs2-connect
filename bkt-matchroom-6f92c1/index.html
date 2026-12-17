@@ -439,6 +439,66 @@
  .veto-feed-list{grid-template-columns:1fr}
 }
 
+
+/* Follow-up: single team heading, taller map pillars, viewport-edge event rail */
+#captainView .hero{margin:18px 0 24px}
+.veto-stage,.veto-stage.is-complete{display:block;width:100%;overflow:visible}
+.veto-main{width:100%;overflow:visible}
+.veto-stage-head{display:flex;justify-content:center;align-items:center;margin:0 auto 20px;min-height:44px}
+.veto-stage-head>div{flex:0 1 auto;text-align:center}
+.veto-versus{display:none!important}
+.veto-turn{text-align:center;font-size:13px;margin:0;letter-spacing:.09em}
+.veto-stage-head .phase-pill{position:absolute;right:clamp(18px,4vw,64px);margin-top:0}
+.veto-map-grid{
+ display:flex;justify-content:center;align-items:stretch;gap:12px;
+ width:min(100%,1500px);margin:0 auto;padding:10px 4px 24px;overflow:visible
+}
+.veto-map-card{
+ flex:1 1 0;max-width:190px;min-width:0;
+ height:clamp(500px,62vh,700px);min-height:500px;
+ border-radius:12px;box-shadow:0 22px 40px #0007,0 4px 12px #0006
+}
+.veto-map-art img.veto-map-photo{object-fit:cover}
+.veto-map-art img.veto-map-icon{height:42%;width:74%}
+.veto-feed{
+ position:fixed;z-index:20;right:18px;top:24%;width:218px;
+ max-height:58vh;overflow-y:auto;overflow-x:hidden;
+ padding:0 4px 8px 0;border:0;background:transparent;
+ scrollbar-width:thin;scrollbar-color:#586887 transparent;
+ pointer-events:none
+}
+.veto-feed-head{
+ padding:0 8px 10px;margin-bottom:8px;
+ text-shadow:0 2px 8px #000;font-size:11px
+}
+.veto-feed-list{gap:10px}
+.veto-feed-item{pointer-events:auto;animation:feedIn .55s cubic-bezier(.16,1,.3,1) both}
+.veto-stage.is-complete .veto-map-grid{display:flex;justify-content:center;gap:18px}
+.veto-stage.is-complete .veto-map-card.is-picked,
+.veto-stage.is-complete .veto-map-card.is-decider{
+ flex:0 1 210px;max-width:210px;height:clamp(390px,48vh,560px)
+}
+@media(max-width:1050px){
+ .veto-map-grid{gap:8px}
+ .veto-map-card{height:clamp(430px,58vh,600px);min-height:430px}
+ .veto-feed{right:10px;width:190px}
+}
+@media(max-width:760px){
+ .veto-stage-head{justify-content:flex-start;padding:0 4px}
+ .veto-stage-head .phase-pill{position:static;margin-left:auto}
+ .veto-map-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+ .veto-map-card{height:340px;min-height:320px;max-width:none}
+ .veto-feed{position:relative;top:auto;right:auto;width:100%;max-height:none;margin:12px 0 0;padding:0;pointer-events:auto}
+ .veto-feed-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .veto-stage.is-complete .veto-map-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .veto-stage.is-complete .veto-map-card.is-picked,.veto-stage.is-complete .veto-map-card.is-decider{max-width:none;height:320px}
+}
+@media(max-width:480px){
+ .veto-map-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .veto-map-card{height:290px;min-height:270px}
+ .veto-feed-list{grid-template-columns:1fr}
+}
+
 </style></head>
 <body><main class="shell">
 <header class="top"><div class="brand">BEAKO / MATCH VETO <span style="display:block;margin-top:7px;color:#8190ad;font-size:9px;letter-spacing:.18em;text-align:center">PUBLIC MATCH CREATOR · NO LOGIN</span></div></header>
