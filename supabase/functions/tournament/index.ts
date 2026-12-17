@@ -26,7 +26,7 @@ Deno.serve(async req=>{
    const {data,error}=await db.from("tournament_matches").insert({state,admin_key_hash:await hash(admin),captain_a_hash:await hash(a),captain_b_hash:await hash(b)}).select("id").single();
    if(error)throw error;
    const base=Deno.env.get("TOURNAMENT_PUBLIC_URL")||"https://connect.szamarszervers.eu";
-   return reply({id:data.id,inviteA:base+"/bkt-matchroom-6f92c1/?invite="+a,inviteB:base+"/tournament/?invite="+b});
+   return reply({id:data.id,inviteA:base+"/bkt-matchroom-6f92c1/?invite="+a,inviteB:base+"/bkt-matchroom-6f92c1/?invite="+b});
   }
   const auth=(req.headers.get("authorization")||"").replace(/^Bearer\\s+/i,"");
   if(!auth)return reply({error:"Hiányzó meghívótoken."},401);
