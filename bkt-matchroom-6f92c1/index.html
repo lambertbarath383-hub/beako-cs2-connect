@@ -14,7 +14,7 @@
 <footer class="foot">BEAKO TOURNAMENT · PRIVATE MATCH INFRASTRUCTURE</footer></main>
 <script>
 const MAPS=["Ancient","Anubis","Cache","Cobblestone","Dust II","Inferno","Mirage","Nuke","Overpass","Train","Vertigo"];
-const API="/functions/v1/tournament";
+const API=window.BEAKO_TOURNAMENT_API||"https://YOUR_SUPABASE_PROJECT.supabase.co/functions/v1/tournament";
 const $=id=>document.getElementById(id);
 let adminSecret="",match=null,inviteToken="",poll=null,selected= new Set(["Ancient","Anubis","Cache","Dust II","Inferno","Mirage","Nuke"]),lastState="";
 function status(id,msg,kind=""){$(id).textContent=msg;$(id).className="status "+kind}
