@@ -675,8 +675,10 @@ function renderMatch(m){
  if(m.complete&&!sidesDone){
    $("resultPanel").classList.add("hidden");
    const sideByMap=new Map((m.sideSelections||[]).map(item=>[item.map,item]));
-   const pending=(m.resultMaps||[]).find(item=>item.type==="pick"&&!sideByMap.has(item.map)&&item.team!==m.captainTeam);
-   const waitingFor=(m.resultMaps||[]).find(item=>item.type==="pick"&&!sideByMap.has(item.map)&&item.team===m.captainTeam);
+   // Both captains see this same step, but only the opposing captain gets CT/T controls.
+   const nextSidePick=(m.resultMaps||[]).find(item=>item.type==="pick"&&!sideByMap.has(item.map));
+   const pending=nextSidePick&&nextSidePick.team!==m.captainTeam?nextSidePick:null;
+   const waitingFor=nextSidePick&&nextSidePick.team===m.captainTeam?nextSidePick:null;
    const pickedBy=pending?(pending.team==="A"?m.teamA:m.teamB):"";
    const prompt=pending
      ? '<div class="side-choice-overlay"><div class="side-choice-modal"><div class="side-choice-kicker">MAP VETO · OLDALVÁLASZTÁS</div><div class="side-choice-art"><img class="side-choice-photo" src="'+mapPhoto(pending.map)+'" alt=""><img class="side-choice-logo" src="'+mapImg(pending.map)+'" alt="'+esc(pending.map)+'"></div><div class="side-choice-copy"><span class="side-choice-team">'+esc(m.captainTeam==="A"?m.teamA:m.teamB)+'</span><h2>Melyik oldalon kezdjetek?</h2><p><strong>'+esc(pickedBy)+'</strong> ezt a pályát választotta. Most te döntesz a kezdő oldalról.</p><div class="side-choice-mapname">'+esc(pending.map)+'</div><div class="side-choice-buttons"><button type="button" class="side-choice-btn ct" data-side-map="'+esc(pending.map)+'" data-side="CT"><b>CT</b><span>Védekező oldal</span></button><button type="button" class="side-choice-btn t" data-side-map="'+esc(pending.map)+'" data-side="T"><b>T</b><span>Támadó oldal</span></button></div></div></div></div>'
