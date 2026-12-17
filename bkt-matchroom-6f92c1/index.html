@@ -512,6 +512,24 @@
 @keyframes actionPreview{from{opacity:0;transform:translateY(-5px) scale(.92)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(hover:none){#captainView .veto-map-card.can-ban:not(:disabled)::after,#captainView .veto-map-card.can-pick:not(:disabled)::after{display:none}}
 
+
+#captainView .veto-map-card:not(.is-banned):not(.is-picked):not(.is-decider) .veto-map-symbol{opacity:0;transform:translate(-50%,-50%) scale(.55)}
+#captainView .veto-map-card.can-ban:not(:disabled):hover .veto-map-symbol{opacity:1;transform:translate(-50%,-50%) scale(1);color:#fff;background:#d92d4dcc;border-color:#ff9aaa;box-shadow:0 0 30px #ff435f99}
+#captainView .veto-map-card.can-ban:not(:disabled):hover .veto-map-symbol::after{content:"";position:absolute;inset:8px;background:linear-gradient(45deg,transparent 45%,#fff 46%,#fff 54%,transparent 55%),linear-gradient(-45deg,transparent 45%,#fff 46%,#fff 54%,transparent 55%);animation:banMarkIn .24s cubic-bezier(.2,.8,.2,1) both}
+@keyframes banMarkIn{from{opacity:0;transform:scale(.35) rotate(-35deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+#captainView .veto-map-card.is-banned .veto-map-symbol{opacity:1;transform:translate(-50%,-50%);width:auto;height:auto;padding:7px 11px;border-radius:6px;background:#762d43;color:#ffe0e8;font-size:11px;font-weight:1000;letter-spacing:.13em;text-shadow:none}
+#captainView .veto-map-card .hold-track{display:none!important}
+#captainView .veto-map-card.is-holding{animation:holdCharge .72s ease-in-out both;border-color:#ff647b;z-index:2}
+#captainView .veto-map-card.can-pick.is-holding{border-color:#45d6a0;animation:holdChargePick .72s ease-in-out both}
+#captainView .veto-map-card.is-holding .veto-map-art img.veto-map-photo{transform:scale(1.19);filter:saturate(1.35) brightness(1.12)}
+#captainView .veto-map-card.is-holding .veto-map-symbol{opacity:1;transform:translate(-50%,-50%) scale(1.38);box-shadow:0 0 0 9px #ff647b25,0 0 38px #ff647b99}
+#captainView .veto-map-card.can-pick.is-holding .veto-map-symbol{box-shadow:0 0 0 9px #45d6a025,0 0 38px #45d6a099}
+#captainView .veto-map-card.is-holding::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(circle at 50% 48%,#ff647b35,transparent 58%);animation:holdBloom .72s ease-in-out both}
+#captainView .veto-map-card.can-pick.is-holding::before{background:radial-gradient(circle at 50% 48%,#45d6a035,transparent 58%)}
+@keyframes holdCharge{0%{box-shadow:0 0 0 0 #ff647b00;filter:brightness(1)}45%{box-shadow:0 0 24px 5px #ff647b66;filter:brightness(1.16)}100%{box-shadow:0 0 38px 9px #ff647b99;filter:brightness(1.28)}}
+@keyframes holdChargePick{0%{box-shadow:0 0 0 0 #45d6a000;filter:brightness(1)}45%{box-shadow:0 0 24px 5px #45d6a066;filter:brightness(1.16)}100%{box-shadow:0 0 38px 9px #45d6a099;filter:brightness(1.28)}}
+@keyframes holdBloom{0%{opacity:0;transform:scale(.72)}55%{opacity:.9;transform:scale(1.03)}100%{opacity:1;transform:scale(1)}}
+
 </style></head>
 <body><main class="shell">
 <header class="top"><div class="brand">BEAKO / MATCH VETO <span style="display:block;margin-top:7px;color:#8190ad;font-size:9px;letter-spacing:.18em;text-align:center">PUBLIC MATCH CREATOR · NO LOGIN</span></div></header>
@@ -576,10 +594,10 @@ function renderMatch(m){
  const columns=m.maps.map((map,i)=>{
    const action=actionByMap.get(map),result=resultByMap.get(map);
    const state=action?(action.type==="ban"?"banned":"picked"):(result?"decider":"available");
-   const actionLabel=state==="banned"?"BAN":state==="picked"?"PICK":state==="decider"?"DECIDER":phase;
+   const actionLabel=state==="banned"?"BANNED":state==="picked"?"PICK":state==="decider"?"DECIDER":phase;
    const teamLabel=action?(action.team==="A"?m.teamA:m.teamB):"";
    const enabled=!m.complete&&!action&&canAct;
-   return '<button type="button" class="veto-map-card veto-column '+(state==="banned"?"is-banned":state==="picked"?"is-picked":state==="decider"?"is-decider":"")+' '+(enabled?(phase==="BAN"?"can-ban":"can-pick"):"")+' '+(!canAct&&!action?"is-waiting":"")+'" data-map="'+esc(map)+'" '+(enabled?"":"disabled aria-disabled=\"true\"")+'><span class="veto-map-art"><img class="veto-map-photo" src="'+mapPhoto(map)+'" alt="" loading="eager"><img class="veto-map-icon" src="'+mapImg(map)+'" alt="'+esc(map)+'" loading="lazy"></span><span class="veto-map-shade"></span><span class="veto-map-index">'+String(i+1).padStart(2,"0")+'</span><span class="veto-map-symbol">'+(state==="banned"?"✕":state==="picked"?"◆":state==="decider"?"★":phase==="BAN"?"✕":"◆")+'</span><span class="veto-map-name">'+esc(map)+'</span><span class="veto-map-action">'+actionLabel+(teamLabel?" · "+esc(teamLabel):"")+'</span>'+(enabled?'<span class="hold-track"><i></i></span>':"")+'</button>';
+   return '<button type="button" class="veto-map-card veto-column '+(state==="banned"?"is-banned":state==="picked"?"is-picked":state==="decider"?"is-decider":"")+' '+(enabled?(phase==="BAN"?"can-ban":"can-pick"):"")+' '+(!canAct&&!action?"is-waiting":"")+'" data-map="'+esc(map)+'" '+(enabled?"":"disabled aria-disabled=\"true\"")+'><span class="veto-map-art"><img class="veto-map-photo" src="'+mapPhoto(map)+'" alt="" loading="eager"><img class="veto-map-icon" src="'+mapImg(map)+'" alt="'+esc(map)+'" loading="lazy"></span><span class="veto-map-shade"></span><span class="veto-map-index">'+String(i+1).padStart(2,"0")+'</span><span class="veto-map-symbol">'+(state==="banned"?"BANNED":state==="picked"?"◆":state==="decider"?"★":phase==="PICK"?"◆":"")+'</span><span class="veto-map-name">'+esc(map)+'</span><span class="veto-map-action">'+actionLabel+(teamLabel?" · "+esc(teamLabel):"")+'</span>'+(enabled?'<span class="hold-track"><i></i></span>':"")+'</button>';
  }).join("");
  const feed=m.actions.slice().reverse().map((a,i)=>{
    const isNew=fresh&&i===0;
