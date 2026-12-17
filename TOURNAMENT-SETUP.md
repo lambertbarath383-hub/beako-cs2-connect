@@ -1,35 +1,64 @@
-# Beako Tournament setup
+# Beako Match Veto
 
-The static portal is intentionally published at the unlisted path:
+A felület külön, nem linkelt útvonalon fut:
+
 `https://connect.szamarszervers.eu/bkt-matchroom-6f92c1/`
 
-It is not linked from the public homepage and sends `noindex,nofollow,noarchive` to crawlers. Captain URLs contain independent 256-bit random tokens. Only SHA-256 token hashes are stored in the database. To invalidate both links for a match, delete its row from `tournament_matches`.
+A főoldalhoz, a MIX rendszerhez, a Discord bothoz és a CS2 szerverekhez nincs kapcsolata. Kizárólag a mapveto folyamatot jeleníti meg.
 
-## Supabase deployment (required for live synchronization)
+## Cloudflare Worker telepítése
 
-1. Create/use a Supabase project.
-2. Run `supabase/tournament-schema.sql` in the SQL Editor.
-3. In `bkt-matchroom-6f92c1/index.html`, replace `YOUR_SUPABASE_PROJECT` in `BEAKO_TOURNAMENT_API` with the project ref, e.g. `https://PROJECT_REF.supabase.co/functions/v1/tournament`, and set `window.BEAKO_TOURNAMENT_ANON_KEY` to the project's public anon key in the same page.
-4. Set Edge Function secrets:
-   - `SUPABASE_URL`
-   - `SUPABASE_SERVICE_ROLE_KEY`
-   - `TOURNAMENT_ADMIN_KEY` (long random secret shared only with tournament admins)
-   - `TOURNAMENT_PUBLIC_URL=https://connect.szamarszervers.eu`
-   - `SERVER_1_NAME`, `SERVER_1_CONNECT`
-   - `SERVER_2_NAME`, `SERVER_2_CONNECT`
-5. Deploy `supabase/functions/tournament` with `supabase functions deploy tournament`. The included config disables Supabase JWT verification because this endpoint validates its own admin/captain tokens.
-6. Merge this branch into `main` to publish the static portal through GitHub Pages.
+A különálló API Worker neve: `beako-mapveto-api`.
 
-The portal polls the shared match state every 650 ms, so both captains see each completed action without refreshing. The Edge Function validates each turn and performs a compare-and-swap update to prevent two simultaneous actions from overwriting one another.
+1. A Worker kódját a `cloudflare/beako-mapveto-api/src/index.js` fájl tartalmazza.
+2. A `cloudflare/beako-mapveto-api/wrangler.toml` fájl tartalmazza a két Durable Object bindingot és az első migrációt.
+3. Cloudflare Workers & Pages alatt nyisd meg a `beako-mapveto-api` Workert, és az Edit code felületen cseréld le a Hello World kódot a `src/index.js` teljes tartalmára.
+4. A Worker beállításainál add hozzá a Durable Objects bindings értékeket:
+   - `MATCHES` → `MatchRoom`
+   - `RATE_LIMITER` → `RateLimiter`
+5. Add hozzá a SQLite-backed Durable Objects migrációt:
+   - tag: `v1`
+   - new_sqlite_classes: `MatchRoom, RateLimiter`
+6. Deployold a Workert. A publikus API címe:
+   `https://beako-mapveto-api.lambertbarath383.workers.dev`
 
-## Veto rules
+A Wrangler konfiguráció ugyanennek a beállításnak a kódbeli megfelelője. A Dashboardban a bindingokat és a migrációt külön is fel kell venni, ha a kódot közvetlenül a böngészős szerkesztőben deployolod.
 
-- BO1: alternating bans until one map remains.
-- BO3: two alternating bans, two alternating picks, then alternating bans until one map remains.
-- BO5: two alternating bans, then four alternating picks, leaving the decider.
-- Minimum pool: BO1 1 map, BO3 5 maps, BO5 7 maps. Maximum: 7 maps.
-- Current map selector: Ancient, Anubis, Cache, Cobblestone, Dust II, Inferno, Mirage, Nuke, Overpass, Train, Vertigo.
+## Hozzáférés és adatvédelem
 
-## Important
+- Nincs adminfiók, adminjogosultság, emailes vagy Steam-bejelentkezés.
+- Bárki indíthat mérkőzést a rejtett útvonal ismeretében.
+- A létrehozó két külön, 256 bites véletlen kapitányi tokent kap.
+- A tokenekből csak SHA-256 hash kerül a Durable Object tárolójába.
+- A kapitányok csak a saját tokenükkel tudják lekérni és módosítani az adott mérkőzést.
+- A mérkőzés létrehozása IP-hash alapján legfeljebb 8 kérés / 10 perc korlátozást kap.
+- A nyers IP-cím nem kerül tárolásra.
+- A keresőrobotok tiltást kapnak (`noindex,nofollow,noarchive`), és az oldal nincs belinkelve a publikus navigációból.
+- A rejtett útvonal nem helyettesíti a tokenes jogosultság-ellenőrzést.
 
-The GitHub Pages portal alone is not a backend. Until the Supabase project, secrets, and the two server connect addresses are configured and the Edge Function is deployed, creating matches and live captain sessions will not work. The existing homepage and MIX files are not changed by this feature.
+## Frontend
+
+A frontend a következő API címet használja alapértelmezésként:
+
+`https://beako-mapveto-api.lambertbarath383.workers.dev`
+
+A kapitányi meghívó URL a mérkőzésazonosítót és a véletlen tokent tartalmazza. A Worker a mérkőzésazonosító alapján választja ki a Durable Objectet, majd a token hash alapján ellenőrzi a jogosultságot.
+
+## Mapveto szabályok
+
+- BO1: a csapatok felváltva bannolnak, amíg egy pálya marad.
+- BO3: a map pool méretétől függően a csapatok pickelnek és bannolnak, amíg egy decider marad.
+- BO5: a csapatok felváltva pickelnek, amíg egy decider marad.
+- Minimum pályaszám: BO1 1, BO3 5, BO5 7.
+- Maximum pályaszám: 7.
+- Map pool: Ancient, Anubis, Cache, Cobblestone, Dust II, Inferno, Mirage, Nuke, Overpass, Train, Vertigo.
+
+A kapitányok állapota 900 ms-onként frissül. A Durable Object egyetlen mérkőzés minden lépését sorosan kezeli, így a párhuzamos lépések nem írhatják felül egymást.
+
+## Tudatosan nem része
+
+- Nincs szerverválasztás, szerver IP vagy CS2 csatlakozás.
+- Nincs bot, Discord vagy játékszerver integráció.
+- Nincs adminfelület vagy adminjogosultság.
+- Nincs Supabase vagy emailes bejelentkezés.
+- Nincs publikus mérkőzéslista.
