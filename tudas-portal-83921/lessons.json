@@ -705,86 +705,183 @@
     {
       "id": "magyar-nyelv-001",
       "subject": "magyar-nyelv",
-      "title": "A kommunikáció tényezői",
+      "title": "A szóelemek, a toldalékok és a szófaj-mondatrész különbsége | Érettségi gyakorló",
       "date": "2026-12-17",
-      "duration": 35,
-      "intro": "A kommunikáció információcsere legalább két résztvevő között. A sikeres közléshez több tényező összehangolt működése szükséges.",
+      "duration": 40,
+      "intro": "A lecke a magyar szavak belső felépítését, a morfémák és toldalékok szerepét, valamint a szófaj és a mondatrész megkülönböztetését gyakoroltatja. Olvasd el a rövid összefoglalót, majd oldd meg a 12 változatos feladatot. Javasolt idő: 40 perc.",
       "sections": [
         {
-          "heading": "A kommunikáció alapvető tényezői",
-          "body": "Feladó, címzett, üzenet, kód, csatorna és beszédhelyzet. A feladó megfogalmazza és elküldi az üzenetet, a címzett pedig értelmezi."
+          "heading": "A morféma és a szóelemek",
+          "body": "A morféma a nyelv legkisebb jelentéssel vagy nyelvtani funkcióval rendelkező egysége. A szótő hordozza az alapszótári jelentést. A toldalékok három fő csoportja a képző, a jel és a rag. A képző új szót hoz létre, gyakran a szófajt is megváltoztatja (tanul → tanuló). A jel nyelvtani jelentést fejez ki (ház-ak, szép-ebb). A rag a szó mondatbeli viszonyát jelöli (ház-ban, könyv-et)."
         },
         {
-          "heading": "Kód és csatorna",
-          "body": "A kód az a jelrendszer, amelyet a felek használnak, például a magyar nyelv. A csatorna az üzenet továbbításának közege, például a beszédhang vagy az írás."
+          "heading": "A toldalékok sorrendje",
+          "body": "A magyar szóalakok tipikus felépítése: szótő + képző + jel + rag. Például: kert-ész-ek-nek. A kert a szótő, az -ész képző, az -ek többes számjel, a -nek rag. Nem minden szóalak tartalmazza mind a négy elemet, és egy szóban több képző vagy jel is előfordulhat."
         },
         {
-          "heading": "Visszacsatolás",
-          "body": "A visszacsatolás a címzett reakciója, amely jelzi a feladónak, hogy az üzenet megérkezett és hogyan értelmezték."
+          "heading": "Szófaj és mondatrész",
+          "body": "A szófaj a szó nyelvtani kategóriája, a mondatrész pedig a mondatban betöltött szerepe. Például a gyorsan határozószó, és a mondatban módhatározó lehet. A két elemzési szintet mindig külön kell megnevezni."
+        },
+        {
+          "heading": "Érettségi elemzési stratégia",
+          "body": "Szóelemzéskor először keresd meg a szótövet, majd haladj kifelé a toldalékokon. Minden toldaléknál azt vizsgáld, hogy új szót hoz-e létre, nyelvtani jelentést fejez-e ki, vagy mondatbeli viszonyt jelöl. Mondatban különítsd el a szófaji és mondatrészi kérdést."
         }
       ],
       "questions": [
         {
-          "q": "Hogyan nevezzük a kommunikáció azon résztvevőjét, aki megfogalmazza és elküldi az üzenetet?",
-          "options": [
-            "A címzett",
-            "A feladó",
-            "A csatorna",
-            "A kód"
-          ],
-          "answer": 1,
-          "why": "A feladó indítja a kommunikációt, ő kódolja és továbbítja az üzenetet.",
+          "q": "Bontsd szóelemekre a „házakban” szóalakot, és nevezd meg az elemek funkcióját!",
           "type": "short",
-          "task": "Fogalom önálló felidézése",
           "accepted": [
-            "feladó",
-            "a feladó"
-          ]
+            "ház + -ak + -ban; ház: szótő, -ak: többes szám jele, -ban: belső helyviszonyt kifejező rag",
+            "ház szótő, -ak többes számjel, -ban rag",
+            "ház/-ak/-ban; szótő, jel, rag"
+          ],
+          "why": "A ház hordozza az alapszótári jelentést. Az -ak a többes számot jelöli, a -ban pedig azt fejezi ki, hogy valami a ház belsejében van."
         },
         {
-          "q": "Párosítsd a kommunikáció tényezőit a megfelelő meghatározással!",
+          "q": "Melyik állítás írja le helyesen a képző szerepét?",
+          "type": "mcq",
           "options": [
-            "A magyar nyelv",
-            "A telefonvonal",
-            "A levegő",
-            "A papír"
+            "Mindig mondatragként működik.",
+            "Új szót hoz létre, és gyakran a szófajt is megváltoztatja.",
+            "Kizárólag a többes számot jelöli.",
+            "Mindig a szó legvégén álló rag."
+          ],
+          "answer": 1,
+          "why": "A képző szóképző toldalék. Például a tanul igéből az -ó képzővel tanuló főnév vagy melléknév jöhet létre a használattól függően."
+        },
+        {
+          "q": "A -ban/-ben a többes szám jele.",
+          "type": "truefalse",
+          "options": [
+            "Igaz",
+            "Hamis"
+          ],
+          "answer": 1,
+          "why": "Hamis. A -ban/-ben belső helyviszonyt kifejező rag. A többes szám jele általában a -k, például ház-ak."
+        },
+        {
+          "q": "Párosítsd a toldalékokat a funkciójukkal! A jobb oldali meghatározások sorrendje eltérhet.",
+          "type": "matching",
+          "pairs": [
+            {
+              "left": "-ság/-ség",
+              "right": "Főnévképző"
+            },
+            {
+              "left": "-k",
+              "right": "Többes szám jele"
+            },
+            {
+              "left": "-ban/-ben",
+              "right": "Belső helyviszony ragja"
+            },
+            {
+              "left": "-bb",
+              "right": "Középfok jele"
+            }
           ],
           "answer": [
             0,
             1,
-            2
+            2,
+            3
           ],
-          "why": "A kód például a magyar nyelv, a csatorna lehet beszédhang vagy írás, a visszacsatolás pedig a címzett reakciója.",
-          "type": "matching",
-          "task": "Fogalompárosítás",
-          "pairs": [
-            {
-              "left": "Kód",
-              "right": "A felek által használt közös jelrendszer"
-            },
-            {
-              "left": "Csatorna",
-              "right": "Az üzenet továbbításának közege"
-            },
-            {
-              "left": "Visszacsatolás",
-              "right": "A címzett reakciója az üzenetre"
-            }
-          ]
+          "why": "A -ság/-ség főnevet képez, a -k többes számot jelöl, a -ban/-ben helyviszonyt fejez ki, a -bb pedig a melléknév középfokának jele."
         },
         {
-          "q": "Mi a visszacsatolás szerepe?",
-          "options": [
-            "Megszünteti az üzenetet",
-            "Jelzi a címzett reakcióját",
-            "Mindig megváltoztatja a kódot",
-            "Kizárja a feladót"
+          "q": "Rendezd helyes sorrendbe a szóalak tipikus felépítésének elemeit!",
+          "type": "ordering",
+          "items": [
+            "rag",
+            "szótő",
+            "jel",
+            "képző"
           ],
-          "answer": 1,
-          "why": "A visszacsatolás a címzett reakciója, amely segít ellenőrizni a megértést."
+          "answer": [
+            1,
+            3,
+            2,
+            0
+          ],
+          "why": "A tipikus sorrend: szótő + képző + jel + rag. A toldalékok a szótő után ebben a sorrendben kapcsolódnak."
+        },
+        {
+          "q": "A „legszebb” szóban melyik elem jelöli a középfokot, és melyik a felsőfokot?",
+          "type": "short",
+          "accepted": [
+            "-bb a középfok jele, a leg- a felsőfok jele",
+            "a -bb középfokjel, a leg- felsőfokjel"
+          ],
+          "why": "A melléknevek középfokának jele a -bb, a felsőfok kifejezésére a leg- előtagot használjuk."
+        },
+        {
+          "q": "Jelöld meg az összes képzett szót!",
+          "type": "multi",
+          "options": [
+            "asztal",
+            "olvasó",
+            "barátság",
+            "házban",
+            "futás"
+          ],
+          "answer": [
+            1,
+            2,
+            4
+          ],
+          "why": "Az olvasó, a barátság és a futás képzett szó. Az asztal egyszerű szó, a házban pedig a ház szótő ragos alakja."
+        },
+        {
+          "q": "Magyarázd meg saját szavaiddal, miért nem azonos a szófaj és a mondatrész! Írj egy példát is!",
+          "type": "short",
+          "accepted": [
+            "A szófaj a szó nyelvtani kategóriája, a mondatrész a mondatbeli szerepe; például a gyorsan határozószó és módhatározó.",
+            "A szófaj azt mutatja meg, milyen fajta szó, a mondatrész pedig a mondatban betöltött szerepét; gyorsan: határozószó, módhatározó."
+          ],
+          "why": "A szófaj a szó tulajdonsága, a mondatrész a mondatban betöltött funkciója. Egy határozószó például módhatározóként szerepelhet."
+        },
+        {
+          "q": "A „A diák gondosan kijavította a dolgozatát” mondatban milyen szófajú a „gondosan”, és milyen mondatrész?",
+          "type": "short",
+          "accepted": [
+            "határozószó, módhatározó",
+            "módhatározó szerepű határozószó"
+          ],
+          "why": "A gondosan a cselekvés módját fejezi ki. Szófaja határozószó, mondatrészi szerepe módhatározó."
+        },
+        {
+          "q": "Melyik elemzés helyes a „könyveinkből” szóalakra?",
+          "type": "mcq",
+          "options": [
+            "könyv + -eink + -ből: birtokos személyjel és elativusi rag",
+            "könyv + -ből + -eink: rag, majd képző",
+            "könyv + -einkből: egyetlen képző",
+            "könyv + -ek + -ből: kizárólag többes számjel és rag"
+          ],
+          "answer": 0,
+          "why": "A -eink a többes szám első személyű birtokos alakot fejezi ki: a mi könyveink. A -ből rag a valamiből való kikerülés, eredet viszonyát jelöli."
+        },
+        {
+          "q": "Miért hibás az állítás: „A házban szóban a -ban képző, mert új jelentést ad”?",
+          "type": "short",
+          "accepted": [
+            "A -ban rag, mert helyviszonyt jelöl, nem új szót hoz létre; a ház szófaja nem változik.",
+            "A -ban rag, a szó mondatbeli viszonyát/helyviszonyát fejezi ki, nem képző."
+          ],
+          "why": "Nem minden jelentéstöbbletet hordozó toldalék képző. A rag a szó mondatbeli viszonyát jelöli, és nem hoz létre új szót."
+        },
+        {
+          "q": "Olvasd el a két mondatot: „A városban új park nyílt. Ez a zöld terület sok családnak kínál pihenési lehetőséget.” Mire utal az „Ez” névmás, és mi a szerepe a szövegben?",
+          "type": "short",
+          "accepted": [
+            "Az előző mondatban említett új parkra utal; visszautaló elem, amely összekapcsolja a mondatokat.",
+            "Az új parkra utal, és a szövegkohéziót biztosítja.",
+            "A parkra utal; visszautalás."
+          ],
+          "why": "Az Ez az előző mondatban szereplő új parkra utal vissza. A névmási visszautalás a szövegkohézió egyik eszköze, mert kapcsolatot teremt a mondatok között."
         }
-      ],
-      "quizVersion": 2
+      ]
     },
     {
       "id": "irodalom-001",
