@@ -102,7 +102,8 @@ export class MatchRoom {
       if (!state.complete) return json({ error: "A kezdő oldal csak a mapveto lezárása után választható." }, 409);
       const picked = (state.resultMaps || []).find(item => item.map === body.map && item.type === "pick");
       if (!picked) return json({ error: "Kezdő oldalt csak pickelt pályán lehet választani." }, 400);
-      if (picked.team === team) return json({ error: "A saját csapatod által pickelt pályán az ellenfél választ kezdő oldalt." }, 403);
+      const pickedByTeam = state.actions.find(action => action.map === body.map && action.type === "pick")?.team || picked.team || null;
+      if (!pickedByTeam || pickedByTeam === team) return json({ error: "A saját csapatod által pickelt pályán az ellenfél választ kezdő oldalt." }, 403);
       state.sideSelections ||= [];
       const nextSidePick = (state.resultMaps || []).find(item => item.type === "pick" && !state.sideSelections.some(selection => selection.map === item.map));
       if (!nextSidePick || nextSidePick.map !== body.map) return json({ error: "Most a másik pickelt pálya kezdő oldalát kell előbb kiválasztani." }, 409);
@@ -156,5 +157,9 @@ function makeResult(state, decider) {
 }
 function publicState(state, team) {
   const next = state.complete ? null : nextMove(state);
-  return { teamA: state.teamA, teamB: state.teamB, format: state.format, maps: state.maps, first: state.first, server: state.complete ? state.server : null, actions: state.actions, complete: state.complete, resultMaps: state.resultMaps, sideSelections: state.sideSelections || [], captainTeam: team, next: next ? { ...next, canAct: next.team === team } : null };
+  const sideSelections = state.sideSelections || [];
+  const nextSidePick = (state.resultMaps || []).find(item => item.type === "pick" && !sideSelections.some(selection => selection.map === item.map));
+  const pickerTeam = nextSidePick ? (state.actions.find(action => action.map === nextSidePick.map && action.type === "pick")?.team || nextSidePick.team || null) : null;
+  const sideChoice = nextSidePick ? { map: nextSidePick.map, pickerTeam, canChoose: !!pickerTeam && pickerTeam !== team } : null;
+  return { teamA: state.teamA, teamB: state.teamB, format: state.format, maps: state.maps, first: state.first, server: state.complete ? state.server : null, actions: state.actions, complete: state.complete, resultMaps: state.resultMaps, sideSelections, sideChoice, captainTeam: team, next: next ? { ...next, canAct: next.team === team } : null };
 }
