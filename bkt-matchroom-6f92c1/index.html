@@ -296,6 +296,13 @@
 .veto-map-card{height:clamp(260px,29vw,370px);min-height:240px;border-radius:8px;border-color:#43516e;background:linear-gradient(160deg,#1b2b42,#0a1222);box-shadow:0 10px 24px #0003}
 .veto-map-art{background:radial-gradient(ellipse at 50% 34%,#334b67,#111c30 65%,#080d17)}
 .veto-map-art img{width:100%;height:100%;object-fit:contain;opacity:.94;filter:drop-shadow(0 12px 12px #0008);transform:none;padding:15px}
+.veto-map-art{overflow:hidden}
+.veto-map-art img.veto-map-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.78;filter:saturate(.88) contrast(1.08);padding:0;transform:scale(1.04);transition:transform .65s cubic-bezier(.2,.8,.2,1),filter .65s}
+.veto-map-card:hover .veto-map-art img.veto-map-photo{transform:scale(1.12);filter:saturate(1.08) contrast(1.08)}
+.veto-map-art img.veto-map-icon{position:relative;z-index:1;width:58%;height:45%;object-fit:contain;padding:0;opacity:.94;filter:drop-shadow(0 8px 10px #000c)}
+.veto-map-card.is-banned .veto-map-art img.veto-map-photo{filter:grayscale(.8) brightness(.48)}
+.veto-map-card.is-picked .veto-map-art img.veto-map-photo{filter:saturate(1.15) brightness(.9)}
+
 .veto-map-shade{background:linear-gradient(180deg,#07101b08 0%,#09111d18 44%,#080d19ee 100%)}
 .veto-map-symbol{top:48%;width:36px;height:36px;border-radius:50%;font-size:21px}
 .veto-map-name{font-size:clamp(9px,.9vw,12px);padding:0 3px 8px;white-space:normal}
@@ -373,13 +380,16 @@
 <div class="panel hidden" id="resultPanel"><h2 class="final-result-title">MÉRKŐZÉS KÉSZ</h2><p class="final-result-sub">A mapveto lezárult. Ezeken a pályákon játszotok, a kiválasztott szerveren.</p><div id="resultMaps"></div><div id="resultServer"></div></div>
 </section>
 <div class="status error hidden" id="fatalStatus"></div>
-<footer class="foot">BEAKO MATCH VETO · MAP RADAR IMAGES: <a href="https://cs2.gs/maps/" target="_blank" rel="noopener noreferrer" style="color:#9e8dd8">CS2.GS</a></footer></main>
+<footer class="foot">BEAKO MATCH VETO · MAP VISUALS: <a href="https://cs2.gs/maps/" target="_blank" rel="noopener noreferrer" style="color:#9e8dd8">CS2.GS</a></footer></main>
 <script>
 const MAPS=["Ancient","Anubis","Cache","Cobblestone","Dust II","Inferno","Mirage","Nuke","Overpass","Train","Vertigo"];
 const API=window.BEAKO_TOURNAMENT_API||"https://beako-mapveto-api.lambertbarath383.workers.dev";
 const SERVER_LIST={main:{name:"Fő szerver",label:"CS2 · FŐ",address:"212.73.137.7:27914"},secondary:{name:"Másodlagos szerver",label:"CS2 · SECONDARY",address:"212.73.137.40:27381"}};
 const MAP_IMAGES={"Ancient":"https://cdn.source.gs/cs2/img/map-de-ancient-cd868f.svg","Anubis":"https://cdn.source.gs/cs2/img/map-de-anubis-ba1eb2.svg","Cache":"https://cdn.source.gs/cs2/img/map-de-cache-deb533.svg","Cobblestone":"https://cdn.source.gs/cs2/img/map-de-cbble-b30ff5.svg","Dust II":"https://cdn.source.gs/cs2/img/map-de-dust2-48037e.svg","Inferno":"https://cdn.source.gs/cs2/img/map-de-inferno-2f6064.svg","Mirage":"https://cdn.source.gs/cs2/img/map-de-mirage-5b6fba.svg","Nuke":"https://cdn.source.gs/cs2/img/map-de-nuke-156e8c.svg","Overpass":"https://cdn.source.gs/cs2/img/map-de-overpass-e90cd3.svg","Train":"https://cdn.source.gs/cs2/img/map-de-train-e9de5a.svg","Vertigo":"https://cdn.source.gs/cs2/img/map-de-vertigo-d1023b.svg"};
 const mapImg=m=>MAP_IMAGES[m]||"";
+const MAP_PHOTOS={"Ancient":"https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_ancient_1_png.png","Anubis":"https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_anubis_1_png.png","Cache":"https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_cache_1_png.png","Cobblestone":"https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_cbble_png.png","Dust II":"https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_dust2_1_png.png","Inferno":"https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_inferno_1_png.png","Mirage":"https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_mirage_1_png.png","Nuke":"https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_nuke_1_png.png","Overpass":"https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_overpass_1_png.png","Train":"https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_train_1_png.png","Vertigo":"https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_vertigo_1_png.png"};
+const mapPhoto=m=>MAP_PHOTOS[m]||"";
+
 const STATUS_URL="https://raw.githubusercontent.com/lambertbarath383-hub/beako-cs2-connect/live-status/status.json";
 const mapFromStatus=raw=>{const key=String(raw||"").replace("de_","").replace(/_/g," ");return key.replace(/(^|\s)\w/g,c=>c.toUpperCase())};
 async function refreshServerStatus(){try{const r=await fetch(STATUS_URL,{cache:"no-store"});if(!r.ok)throw new Error("status unavailable");const d=await r.json();for(const id of ["main","secondary"]){const s=d[id];if(!s)continue;const online=!!s.online;$(id+"Dot").className="server-dot "+(online?"online":"offline");$(id+"Online").textContent=online?"Online":"Offline";$(id+"Players").textContent=(Number(s.players)||0)+" / "+(Number(s.maxPlayers)||16);const map=mapFromStatus(s.map);$(id+"MapName").textContent=map;$(id+"MapImage").src=mapImg(map)||mapImg("Ancient");}}catch{for(const id of ["main","secondary"]){$(id+"Online").textContent="Nem elérhető";$(id+"Dot").className="server-dot offline";$(id+"Players").textContent="-- / 16";}}}
@@ -414,7 +424,7 @@ function renderMatch(m){
    const actionLabel=state==="banned"?"BAN":state==="picked"?"PICK":state==="decider"?"DECIDER":phase;
    const teamLabel=action?(action.team==="A"?m.teamA:m.teamB):"";
    const enabled=!m.complete&&!action&&canAct;
-   return '<button type="button" class="veto-map-card veto-column '+(state==="banned"?"is-banned":state==="picked"?"is-picked":state==="decider"?"is-decider":"")+' '+(!canAct&&!action?"is-waiting":"")+'" data-map="'+esc(map)+'" '+(enabled?"":"disabled aria-disabled=\"true\"")+'><span class="veto-map-art"><img src="'+mapImg(map)+'" alt="'+esc(map)+'" loading="eager"></span><span class="veto-map-shade"></span><span class="veto-map-index">'+String(i+1).padStart(2,"0")+'</span><span class="veto-map-symbol">'+(state==="banned"?"✕":state==="picked"?"◆":state==="decider"?"★":phase==="BAN"?"✕":"◆")+'</span><span class="veto-map-name">'+esc(map)+'</span><span class="veto-map-action">'+actionLabel+(teamLabel?" · "+esc(teamLabel):"")+'</span>'+(enabled?'<span class="hold-track"><i></i></span>':"")+'</button>';
+   return '<button type="button" class="veto-map-card veto-column '+(state==="banned"?"is-banned":state==="picked"?"is-picked":state==="decider"?"is-decider":"")+' '+(!canAct&&!action?"is-waiting":"")+'" data-map="'+esc(map)+'" '+(enabled?"":"disabled aria-disabled=\"true\"")+'><span class="veto-map-art"><img class="veto-map-photo" src="'+mapPhoto(map)+'" alt="" loading="eager"><img class="veto-map-icon" src="'+mapImg(map)+'" alt="'+esc(map)+'" loading="lazy"></span><span class="veto-map-shade"></span><span class="veto-map-index">'+String(i+1).padStart(2,"0")+'</span><span class="veto-map-symbol">'+(state==="banned"?"✕":state==="picked"?"◆":state==="decider"?"★":phase==="BAN"?"✕":"◆")+'</span><span class="veto-map-name">'+esc(map)+'</span><span class="veto-map-action">'+actionLabel+(teamLabel?" · "+esc(teamLabel):"")+'</span>'+(enabled?'<span class="hold-track"><i></i></span>':"")+'</button>';
  }).join("");
  const feed=m.actions.slice().reverse().map((a,i)=>{
    const isNew=fresh&&i===0;
