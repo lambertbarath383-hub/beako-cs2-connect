@@ -646,6 +646,50 @@
 #resultPanel .server-result-actions button{background:#1b2942;border:1px solid #425476;color:#e4eafa}
 @media(max-width:700px){.veto-stage.is-rearranged .veto-map-grid{gap:9px;overflow-x:auto;padding-bottom:14px}.veto-stage.is-rearranged .veto-map-card.is-picked,.veto-stage.is-rearranged .veto-map-card.is-decider{flex-basis:clamp(135px,42vw,175px)}#resultPanel .server-result-top,#resultPanel .server-result-bottom{align-items:flex-start;flex-direction:column;padding:16px}#resultPanel .server-result-feature{grid-template-columns:100px 1fr;gap:12px;padding:14px 16px}#resultPanel .server-result-feature>img{height:90px}#resultPanel .server-result-feature b{font-size:20px}#resultPanel .server-result-bottom{gap:14px}#resultPanel .server-result-actions{width:100%;display:grid;grid-template-columns:1fr 1fr}#resultPanel .server-result-actions>*{grid-column:auto!important;padding:0 8px!important;font-size:9px!important}}
 
+
+/* Final state: keep only the three selected map columns and dock the server panel beside them. */
+.veto-stage.is-complete,
+.veto-stage.is-rearranged{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) minmax(310px,390px)!important;
+  align-items:stretch!important;
+  gap:22px!important;
+}
+.veto-stage.is-complete .veto-main{min-width:0;align-self:center}
+.veto-stage.is-complete .veto-map-grid,
+.veto-stage.is-rearranged .veto-map-grid{
+  display:flex!important;justify-content:flex-start!important;align-items:stretch!important;
+  flex-wrap:nowrap!important;width:100%!important;max-width:none!important;gap:12px!important;
+}
+.veto-stage.is-rearranged .veto-map-card.is-picked,
+.veto-stage.is-rearranged .veto-map-card.is-decider{
+  flex:1 1 0!important;min-width:0!important;max-width:210px!important;
+}
+.veto-stage.is-complete #resultPanel{
+  display:block!important;grid-column:2;grid-row:1;align-self:center;
+  width:100%;max-width:none;margin:0!important;padding:0!important;
+  background:transparent!important;border:0!important;box-shadow:none!important;
+}
+#resultPanel .final-result-title,#resultPanel .final-result-sub,#resultPanel #resultMaps{display:none!important}
+#resultPanel .server-result{width:100%;max-width:none!important;margin:0!important}
+#resultPanel{opacity:0;transform:translateY(60px);filter:blur(6px);animation:none!important}
+#resultPanel.is-revealed{animation:serverPanelRise 1.15s cubic-bezier(.16,1,.3,1) both!important}
+@keyframes serverPanelRise{
+  0%{opacity:0;transform:translateY(60px);filter:blur(6px)}
+  70%{opacity:1;filter:blur(0)}
+  100%{opacity:1;transform:translateY(0);filter:blur(0)}
+}
+#resultPanel .server-result{border-radius:16px}
+@media(max-width:1050px){
+ .veto-stage.is-complete,.veto-stage.is-rearranged{grid-template-columns:minmax(0,1fr)!important}
+ .veto-stage.is-complete #resultPanel{grid-column:1;grid-row:2;max-width:700px;margin:12px auto 0!important}
+ .veto-stage.is-complete .veto-map-grid,.veto-stage.is-rearranged .veto-map-grid{justify-content:center!important}
+}
+@media(max-width:700px){
+ .veto-stage.is-complete .veto-map-grid,.veto-stage.is-rearranged .veto-map-grid{overflow-x:auto!important;justify-content:flex-start!important}
+ .veto-stage.is-rearranged .veto-map-card.is-picked,.veto-stage.is-rearranged .veto-map-card.is-decider{flex:0 0 145px!important}
+}
+
 </style></head>
 <body><main class="shell">
 <header class="top"><div class="brand">BEAKO / MATCH VETO <span style="display:block;margin-top:7px;color:#8190ad;font-size:9px;letter-spacing:.18em;text-align:center">PUBLIC MATCH CREATOR · NO LOGIN</span></div></header>
@@ -778,7 +822,9 @@ function renderMatch(m){
  }
  if(m.complete){
    status("vetoStatus","A mapveto lezárult. A végleges pályák lent láthatók.","good");
+   const finalStage=$("vetoSteps").querySelector(".veto-stage");
    $("resultPanel").classList.remove("hidden");
+   if(finalStage&&!finalStage.contains($("resultPanel")))finalStage.appendChild($("resultPanel"));
    const sideByMap=new Map((m.sideSelections||[]).map(item=>[item.map,item]));
    $("resultMaps").innerHTML=m.resultMaps.map((x,i)=>{
      const picker=x.team==="A"?m.teamA:m.teamB;
