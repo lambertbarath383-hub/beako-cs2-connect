@@ -49,7 +49,7 @@ export default {
       }
       const matchId = body?.matchId;
       if (!isUuid(matchId)) return json({ error: "Hiányzó vagy érvénytelen mérkőzésazonosító." }, 400, cors);
-      const token = (request.headers.get("Authorization") || "").replace(/^Bearer\\s+/i, "").trim();
+      const token = (request.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "").trim();
       if (!/^[a-f0-9]{64}$/i.test(token)) return json({ error: "Érvénytelen vagy hiányzó meghívólink." }, 401, cors);
       const room = env.MATCHES.get(env.MATCHES.idFromName(matchId));
       const response = await room.fetch("https://match.internal/action", {
