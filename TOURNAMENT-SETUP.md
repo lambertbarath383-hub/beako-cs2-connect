@@ -3,13 +3,13 @@
 The static portal is intentionally published at the unlisted path:
 `https://connect.szamarszervers.eu/bkt-matchroom-6f92c1/`
 
-It is not linked from the public homepage and sends `noindex,nofollow,noarchive` to crawlers. Captain URLs contain independent 256-bit random tokens. Only SHA-256 token hashes are stored in the database.
+It is not linked from the public homepage and sends `noindex,nofollow,noarchive` to crawlers. Captain URLs contain independent 256-bit random tokens. Only SHA-256 token hashes are stored in the database. To invalidate both links for a match, delete its row from `tournament_matches`.
 
 ## Supabase deployment (required for live synchronization)
 
 1. Create/use a Supabase project.
 2. Run `supabase/tournament-schema.sql` in the SQL Editor.
-3. In `bkt-matchroom-6f92c1/index.html`, replace `YOUR_SUPABASE_PROJECT` in `BEAKO_TOURNAMENT_API` with the project ref, e.g. `https://PROJECT_REF.supabase.co/functions/v1/tournament`.
+3. In `bkt-matchroom-6f92c1/index.html`, replace `YOUR_SUPABASE_PROJECT` in `BEAKO_TOURNAMENT_API` with the project ref, e.g. `https://PROJECT_REF.supabase.co/functions/v1/tournament`, and set `window.BEAKO_TOURNAMENT_ANON_KEY` to the project's public anon key in the same page.
 4. Set Edge Function secrets:
    - `SUPABASE_URL`
    - `SUPABASE_SERVICE_ROLE_KEY`
