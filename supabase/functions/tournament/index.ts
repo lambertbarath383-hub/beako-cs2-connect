@@ -5,7 +5,7 @@ const hash=async(s:string)=>Array.from(new Uint8Array(await crypto.subtle.digest
 const token=()=>{const b=new Uint8Array(32);crypto.getRandomValues(b);return Array.from(b,x=>x.toString(16).padStart(2,"0")).join("")};
 const reply=(body:unknown,status=200)=>new Response(JSON.stringify(body),{status,headers:cors});
 const MAPS=["Ancient","Anubis","Cache","Cobblestone","Dust II","Inferno","Mirage","Nuke","Overpass","Train","Vertigo"];
-const minMaps={BO1:1,BO3:3,BO5:5} as const;
+const minMaps={BO1:1,BO3:5,BO5:7} as const;
 Deno.serve(async req=>{
  if(req.method==="OPTIONS")return new Response("ok",{headers:cors});
  if(req.method!=="POST")return reply({error:"Method not allowed"},405);
