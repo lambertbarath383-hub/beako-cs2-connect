@@ -804,7 +804,7 @@ function renderMatch(m){
    return '<div class="veto-feed-item '+(a.type==="pick"?"pick":"ban")+(isNew?" is-new":"")+'"><img class="veto-feed-icon" src="'+mapImg(a.map)+'" alt=""><div><b>'+esc(a.map)+'</b><small>'+esc(a.team==="A"?m.teamA:m.teamB)+'</small><span class="feed-kind">'+(a.type==="ban"?"KITILTOTTA":"KIVÁLASZTOTTA")+'</span></div></div>';
  }).join("");
  const preservedFinalGrid=showAllForExit?$("vetoSteps").querySelector(".veto-map-grid"):null;
- $("vetoSteps").innerHTML='<div class="veto-stage '+(revealComplete?"is-complete":"")+'"><div class="veto-main"><div class="veto-stage-head"><div><div class="veto-versus">'+esc(m.teamA)+' <span>VS</span> '+esc(m.teamB)+'</div><div class="veto-turn">'+(m.complete?"A MAPVETO LEZÁRULT":'KÖVETKEZŐ LÉPÉS: <strong>'+esc(team)+' · '+phase+'</strong>')+'</div></div><span class="phase-pill '+(phase==="PICK"?"pick":"")+'">'+phase+'</span></div><div class="veto-map-grid">'+columns+'</div></div><aside class="veto-feed"><div class="veto-feed-head">VETO ESEMÉNYEK</div><div class="veto-feed-list">'+(feed||'<div class="muted">A szavazás eseményei itt jelennek meg.</div>')+'</div></aside></div>';
+ $("vetoSteps").innerHTML='<div class="veto-stage '+(revealComplete?"is-complete":"")+(showAllForExit?" is-revealing":"")+'"><div class="veto-main"><div class="veto-stage-head"><div><div class="veto-versus">'+esc(m.teamA)+' <span>VS</span> '+esc(m.teamB)+'</div><div class="veto-turn">'+(m.complete?"A MAPVETO LEZÁRULT":'KÖVETKEZŐ LÉPÉS: <strong>'+esc(team)+' · '+phase+'</strong>')+'</div></div><span class="phase-pill '+(phase==="PICK"?"pick":"")+'">'+phase+'</span></div><div class="veto-map-grid">'+columns+'</div></div><aside class="veto-feed"><div class="veto-feed-head">VETO ESEMÉNYEK</div><div class="veto-feed-list">'+(feed||'<div class="muted">A szavazás eseményei itt jelennek meg.</div>')+'</div></aside></div>';
  if(preservedFinalGrid){
    const freshGrid=$("vetoSteps").querySelector(".veto-map-grid");
    if(freshGrid){freshGrid.replaceWith(preservedFinalGrid);
@@ -912,3 +912,58 @@ function renderMatch(m){
 const params=new URLSearchParams(location.search);const invite=params.get("invite");const match=params.get("match");
 if(invite||match){if(!/^[a-f0-9]{64}$/i.test(invite||"")||! /^[0-9a-f-]{36}$/i.test(match||"")){status("fatalStatus","Érvénytelen meghívólink.");$("fatalStatus").classList.remove("hidden");$("createView").classList.add("hidden")}else enterCaptain(invite,match)}
 </script></body></html>
+
+/* Completion reveal: suppress CSS motion before the first frame; JS owns the entire card transition. */
+.veto-stage.is-revealing .veto-map-card,
+.veto-stage.is-revealing .veto-feed,
+.veto-stage.is-revealing .veto-map-grid{
+  animation:none!important;
+  transition:none!important;
+}
+.veto-stage.is-revealing .veto-map-card{
+  will-change:transform,opacity,filter;
+  backface-visibility:hidden;
+  transform:translate3d(0,0,0);
+}
+
+/* Server panel shares the map-card visual language without changing its layout. */
+#resultPanel .server-result{
+  position:relative;
+  border:1px solid #536b8a!important;
+  border-radius:13px!important;
+  background:linear-gradient(155deg,#1b2b42 0%,#111d31 58%,#0a1424 100%)!important;
+  box-shadow:0 18px 38px #0007,0 0 0 1px #8db9df16,inset 0 1px #ffffff12!important;
+  overflow:hidden;
+}
+#resultPanel .server-result::before{
+  content:"";
+  position:absolute;inset:0 0 auto;height:3px;
+  background:linear-gradient(90deg,#7cc9ed,#9b8cff 52%,#6e9dc4);
+  opacity:.9;z-index:2;
+}
+#resultPanel .server-result-top{
+  background:linear-gradient(110deg,#22334d,#18243a)!important;
+  border-bottom:1px solid #7891b522!important;
+}
+#resultPanel .server-result-feature{
+  background:linear-gradient(100deg,#15243a88,#0d192b55);
+}
+#resultPanel .server-result-feature>img{
+  border:1px solid #536b8a!important;
+  border-radius:10px!important;
+  background:linear-gradient(145deg,#0b1425,#1c3049)!important;
+  box-shadow:0 8px 20px #0005,inset 0 1px #ffffff10;
+}
+#resultPanel .server-result-bottom{
+  background:linear-gradient(90deg,#0d192b99,#17253a88)!important;
+  border-top:1px solid #7891b522!important;
+}
+#resultPanel .server-result-actions .connect-server{
+  background:linear-gradient(110deg,#347da5,#4e9cc4)!important;
+  border:1px solid #83c8eb!important;
+  box-shadow:0 8px 22px #2c83ad33!important;
+}
+#resultPanel .server-result-actions button{
+  background:linear-gradient(145deg,#20334c,#14243a)!important;
+  border:1px solid #536b8a!important;
+}
