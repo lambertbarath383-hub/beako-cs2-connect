@@ -75,6 +75,24 @@
   .shell{max-width:1080px}
   .maps{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
+
+/* Compact final server panel: only the two useful actions remain. */
+.server-result{max-width:820px;margin:18px auto 0;padding:16px 18px;border-radius:12px}
+.server-result-head h3{font-size:18px}
+.server-result-address{margin:8px 0 10px;font-size:13px}
+.server-result-map{grid-template-columns:124px 1fr;gap:12px;margin:10px 0;padding:8px}
+.server-result-map img{height:76px}
+.server-result-map b{font-size:14px}
+.server-result-map small{font-size:9px}
+.server-result-actions{grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+.server-result-actions a,.server-result-actions button{min-height:44px;padding:9px;font-size:11px}
+.server-result-actions .connect-server{grid-column:auto}
+@media(max-width:700px){
+ .server-result{padding:13px}
+ .server-result-map{grid-template-columns:90px 1fr}
+ .server-result-map img{height:66px}
+ .server-result-actions{grid-template-columns:1fr}
+}
 </style></head>
 <body><main class="shell">
 <header class="top"><div class="brand">BEAKO / MATCH VETO <span style="display:block;margin-top:7px;color:#8190ad;font-size:9px;letter-spacing:.18em;text-align:center">PUBLIC MATCH CREATOR · NO LOGIN</span></div></header>
@@ -128,9 +146,9 @@ $("captainBState").textContent="BAN: "+(m.actions.filter(x=>x.team==="B"&&x.type
 const history=m.actions.map((x,i)=>'<div class="history-card"><img src="'+mapImg(x.map)+'" alt="'+esc(x.map)+'"><div><b>'+esc(x.map)+'</b><small>'+esc(x.team==="A"?m.teamA:m.teamB)+' · '+(x.type==="ban"?"kizárta":"kiválasztotta")+'</small><span class="history-tag '+(x.type==="ban"?"ban":"pick")+'">'+(x.type==="ban"?"BAN":"PICK")+' · #'+(i+1)+'</span></div></div>').join("");
 if(m.complete){status("vetoStatus","A mapveto lezárult. A végleges pályák lent láthatók.","good");$("vetoSteps").innerHTML=history?'<h3 class="muted">VETO ELŐZMÉNYEK</h3><div class="veto-history">'+history+'</div>':"";$("resultPanel").classList.remove("hidden");$("resultMaps").innerHTML=m.resultMaps.map((x,i)=>'<div class="result-map"><img src="'+mapImg(x.map)+'" alt="'+esc(x.map)+'"><div><b>'+esc(x.map)+'</b><small>'+(x.type==="decider"?"DECIDER":esc(x.team==="A"?m.teamA:m.teamB)+" PICK")+'</small></div><span class="badge done">MAP '+(i+1)+'</span></div>').join("");
 const server=m.server||SERVER_LIST.main;const address=server.address||"";const password=server.password||"";const command="password "+password+"; connect "+address;const map=m.resultMaps[0]?.map||m.maps[0]||"Ancient";
-$("resultServer").innerHTML='<div class="server-result"><div class="server-result-head"><h3>'+esc(server.name)+'</h3><span class="badge done">'+esc(server.label)+'</span></div><div class="server-result-address">'+esc(address)+'</div><div class="server-result-map"><img src="'+mapImg(map)+'" alt="'+esc(map)+'"><div><small>ELSŐ VÉGLEGES PÁLYA</small><b>'+esc(map)+'</b><small style="margin-top:7px">A teljes pályasorrend fent látható.</small></div></div><div class="server-result-stats"><div><small>SZERVER IP / PORT</small><b>'+esc(address)+'</b></div><div><small>CSATLAKOZÁSI JELSZÓ</small><b>'+esc(password)+'</b></div></div><div class="server-result-actions"><a class="connect-server" href="steam://connect/'+encodeURIComponent(address)+'/'+encodeURIComponent(password)+'">CS2 CSATLAKOZÁS</a><button type="button" id="copyServerIp">IP-CÍM MÁSOLÁSA</button><button type="button" id="copyServerPassword">JELSZÓ MÁSOLÁSA</button><button type="button" id="copyServerCommand">TELJES CSATLAKOZÁSI PARANCS MÁSOLÁSA</button></div></div>';
+$("resultServer").innerHTML='<div class="server-result"><div class="server-result-head"><h3>'+esc(server.name)+'</h3><span class="badge done">'+esc(server.label)+'</span></div><div class="server-result-address">'+esc(address)+'</div><div class="server-result-map"><img src="'+mapImg(map)+'" alt="'+esc(map)+'"><div><small>ELSŐ VÉGLEGES PÁLYA</small><b>'+esc(map)+'</b><small style="margin-top:7px">A teljes pályasorrend fent látható.</small></div></div><div class="server-result-actions"><a class="connect-server" href="steam://connect/'+encodeURIComponent(address)+'/'+encodeURIComponent(password)+'">CS2 CSATLAKOZÁS</a><button type="button" id="copyServerCommand">TELJES CSATLAKOZÁSI PARANCS MÁSOLÁSA</button></div></div>';
 const copyText=async(text,id)=>{const b=$(id);try{await navigator.clipboard.writeText(text);const old=b.textContent;b.textContent="MÁSOLVA";setTimeout(()=>b.textContent=old,1400)}catch{b.textContent="MÁSOLÁS NEM SIKERÜLT"}};
-$("copyServerIp").onclick=()=>copyText(address,"copyServerIp");$("copyServerPassword").onclick=()=>copyText(password,"copyServerPassword");$("copyServerCommand").onclick=()=>copyText(command,"copyServerCommand");return}
+$("copyServerCommand").onclick=()=>copyText(command,"copyServerCommand");return}
 $("resultPanel").classList.add("hidden");const next=m.next;if(!next){status("vetoStatus","A mérkőzés állapota nem értelmezhető.","error");return}
 const team=next.team==="A"?m.teamA:m.teamB,canAct=next.canAct===true,phase=next.type==="ban"?"BAN":"PICK";status("vetoStatus",canAct?"TE KÖVETKEZEL: "+phase:"VÁRAKOZÁS: "+team+" következik · "+phase,canAct?"good":"");
 const choices=m.maps.filter(x=>!m.actions.some(a=>a.map===x));
