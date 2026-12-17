@@ -278,6 +278,28 @@
   #createView>.panel:last-of-type .actions{margin-top:12px}
   #createMatch{width:100%;min-height:50px;border-radius:9px}
 }
+
+/* Layout correction: balanced page width and full-width captain panel */
+@media(min-width:701px){
+ .shell{width:min(100%,1320px)!important;max-width:1320px!important;margin-inline:auto}
+ #createView>.panel:last-of-type{display:grid!important;width:100%!important;min-width:0!important;box-sizing:border-box!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:center!important;gap:12px 24px!important;padding:20px 24px!important}
+ #createView>.panel:last-of-type h2{grid-column:1/-1!important;grid-row:auto!important;margin:0 0 2px!important}
+ #createView>.panel:last-of-type .invite-note{grid-column:1!important;grid-row:2!important;min-width:0!important;max-width:none!important;margin:0!important;line-height:1.55}
+ #createView>.panel:last-of-type>.actions{grid-column:2!important;grid-row:2!important;align-self:center!important;justify-self:end!important;margin:0!important}
+ #createView>.panel:last-of-type #createMatch{min-width:230px;white-space:normal}
+ #createView>.panel:last-of-type #createStatus{grid-column:1/-1!important;grid-row:auto!important;min-width:0}
+ #createView>.panel:last-of-type #inviteResults{grid-column:1/-1!important;width:100%;min-width:0;box-sizing:border-box}
+ #createView>.panel:last-of-type #inviteResults .team{min-width:0}
+ #createView .maps{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+}
+@media(min-width:1400px){.shell{width:min(100%,1320px)!important}}
+@media(max-width:700px){
+ #createView>.panel:last-of-type{display:block!important;width:100%!important;box-sizing:border-box!important}
+ #createView>.panel:last-of-type .invite-note{max-width:none!important}
+ #createView>.panel:last-of-type .actions{margin-top:14px!important}
+ #createView>.panel:last-of-type #createMatch{width:100%}
+ #createView .maps{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
 </style></head>
 <body><main class="shell">
 <header class="top"><div class="brand">BEAKO / MATCH VETO <span style="display:block;margin-top:7px;color:#8190ad;font-size:9px;letter-spacing:.18em;text-align:center">PUBLIC MATCH CREATOR · NO LOGIN</span></div></header>
@@ -327,6 +349,7 @@ function updateMapCount(){const min={BO1:1,BO3:5,BO5:7}[$("format").value];$("ma
 renderMaps();refreshServerStatus();$("format").onchange=updateMapCount;restoreLatestInvites();$("newMatchButton").onclick=startNewMatch;
 async function request(payload,token=""){const headers={"Content-Type":"application/json"};if(token)headers.Authorization="Bearer "+token;const body={...payload};if(matchId)body.matchId=matchId;const r=await fetch(API,{method:"POST",headers,body:JSON.stringify(body),cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer"});const d=await r.json().catch(()=>({error:"Érvénytelen szerverválasz."}));if(!r.ok||d.error)throw new Error(d.error||"HTTP "+r.status);return d}
 $("createMatch").onclick=async()=>{if(loading)return;const a=$("teamA").value.trim(),b=$("teamB").value.trim(),format=$("format").value,min={BO1:1,BO3:5,BO5:7}[format];if(!a||!b||a.toLocaleLowerCase("hu")===b.toLocaleLowerCase("hu")){status("createStatus","Adj meg két különböző csapatnevet.","error");return}if(selected.size<min||selected.size>7){status("createStatus",format+" esetén legalább "+min+" és legfeljebb 7 pálya szükséges.","error");return}loading=true;$("createMatch").disabled=true;try{const d=await request({action:"create",teamA:a,teamB:b,format,maps:[...selected],first:$("first").value,serverId:document.querySelector('input[name="server"]:checked').value});const saved={matchId:d.matchId||d.id||String(Date.now()),teamA:a,teamB:b,inviteA:d.inviteA,inviteB:d.inviteB,createdAt:Date.now()};saveInvites(saved);showInviteResults(saved);status("createStatus","A mérkőzés elkészült. A meghívók frissítés után is megmaradnak ezen az eszközön.","good")}catch(e){status("createStatus",e.message,"error")}finally{loading=false;$("createMatch").disabled=false}};
+["teamA","teamB"].forEach(id=>$(id).addEventListener("input",()=>{if($("createStatus").classList.contains("error"))status("createStatus","")}));
 document.querySelectorAll("[data-copy]").forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText($(b.dataset.copy).textContent);const old=b.textContent;b.textContent="MÁSOLVA";setTimeout(()=>b.textContent=old,1300)}catch{status("createStatus","A másolás nem sikerült, jelöld ki a linket kézzel.","error")}});
 function enterCaptain(token,id){inviteToken=token;matchId=id;$("createView").classList.add("hidden");$("captainView").classList.remove("hidden");$("fatalStatus").classList.add("hidden");document.title="Beako Match Veto";history.replaceState({captain:true},"",location.pathname+"?match="+encodeURIComponent(id)+"&invite="+encodeURIComponent(token));history.pushState({captain:true},"",location.href);addEventListener("popstate",()=>history.pushState({captain:true},"",location.href));lastRenderKey="";loadMatch();poll=setInterval(loadMatch,1000)}
 async function loadMatch(){try{const d=await request({action:"state"},inviteToken);const m=d.match;const key=JSON.stringify({actions:m.actions,next:m.next,complete:m.complete,resultMaps:m.resultMaps});if(key===lastRenderKey)return;lastRenderKey=key;renderMatch(m);if(m.complete&&poll){clearInterval(poll);poll=null}}catch(e){status("vetoStatus",e.message,"error");if(poll){clearInterval(poll);poll=null}}}
