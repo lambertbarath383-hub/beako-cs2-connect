@@ -103,9 +103,10 @@ export class MatchRoom {
       const picked = (state.resultMaps || []).find(item => item.map === body.map && item.type === "pick");
       if (!picked) return json({ error: "Kezdő oldalt csak pickelt pályán lehet választani." }, 400);
       if (picked.team === team) return json({ error: "A saját csapatod által pickelt pályán az ellenfél választ kezdő oldalt." }, 403);
-      if (!["CT", "T"].includes(body.side)) return json({ error: "Válassz CT vagy T oldalt." }, 400);
       state.sideSelections ||= [];
-      if (state.sideSelections.some(item => item.map === body.map)) return json({ error: "Ehhez a pályához már választottak kezdő oldalt." }, 409);
+      const nextSidePick = (state.resultMaps || []).find(item => item.type === "pick" && !state.sideSelections.some(selection => selection.map === item.map));
+      if (!nextSidePick || nextSidePick.map !== body.map) return json({ error: "Most a másik pickelt pálya kezdő oldalát kell előbb kiválasztani." }, 409);
+      if (!["CT", "T"].includes(body.side)) return json({ error: "Válassz CT vagy T oldalt." }, 400);
       state.sideSelections.push({ map: body.map, team, side: body.side, at: new Date().toISOString() });
       await this.ctx.storage.put("match", stored);
       return json({ match: publicState(state, team) });
