@@ -614,6 +614,38 @@
 @media(max-width:700px){.side-choice-overlay{padding:12px}.side-choice-modal,.side-choice-waiting{grid-template-columns:1fr}.side-choice-art,.side-choice-waiting .side-choice-art{min-height:190px;max-height:210px}.side-choice-copy{padding:22px}.side-choice-copy h2{font-size:25px}}
 @media(prefers-reduced-motion:reduce){.side-choice-overlay,.side-choice-modal,.side-choice-btn,.side-choice-wait-pulse,#resultPanel,.veto-stage.is-complete .veto-feed,.veto-stage.is-complete .veto-map-card{animation:none!important;transition:none!important}}
 
+
+/* Final match reveal: move complete map cards as a unit, then bring up a clean server card. */
+.veto-stage.is-complete .veto-map-grid{display:flex!important;justify-content:center;align-items:stretch;max-width:none!important;width:100%}
+.veto-stage.is-complete .veto-map-card.is-banned{animation:banOut 1.05s cubic-bezier(.55,0,.8,.25) both!important;pointer-events:none}
+.veto-stage.is-rearranged .veto-map-grid{justify-content:flex-start!important;gap:14px}
+.veto-stage.is-rearranged .veto-map-card.is-picked,
+.veto-stage.is-rearranged .veto-map-card.is-decider{flex:0 0 clamp(150px,15vw,190px);max-width:190px}
+.veto-column.is-gone{display:none!important}
+#resultPanel{opacity:0;transform:translateY(54px) scale(.985);animation:none!important}
+#resultPanel.is-revealed{animation:serverPanelRise 1s cubic-bezier(.16,1,.3,1) both!important}
+@keyframes serverPanelRise{0%{opacity:0;transform:translateY(54px) scale(.985);filter:blur(7px)}70%{opacity:1;filter:blur(0)}100%{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+#resultPanel .final-result-title{margin:8px 0 5px;font-size:clamp(20px,2.4vw,27px);letter-spacing:.04em}
+#resultPanel .final-result-sub{margin:0 0 18px;font-size:12px}
+#resultPanel .server-result{max-width:900px;margin:18px auto 0;padding:0;overflow:hidden;border:1px solid #6f65b5;border-radius:17px;background:linear-gradient(135deg,#182640 0%,#101a2d 52%,#0b1425 100%);box-shadow:0 24px 70px #0008,0 0 0 1px #a18bff16;text-align:left}
+#resultPanel .server-result-top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 24px;border-bottom:1px solid #ffffff12;background:linear-gradient(100deg,#25294b,#18243a)}
+#resultPanel .server-result-kicker{display:block;color:#a99bff;font-size:9px;font-weight:950;letter-spacing:.2em;margin-bottom:6px}
+#resultPanel .server-result-head h3{margin:0;font-size:clamp(20px,2.5vw,27px);letter-spacing:-.03em}
+#resultPanel .server-live{display:flex;align-items:center;gap:8px;padding:8px 11px;border:1px solid #3c876e;border-radius:999px;background:#12372f;color:#a4f0cf;font-size:9px;font-weight:900;letter-spacing:.1em;white-space:nowrap}
+#resultPanel .server-live i{width:7px;height:7px;border-radius:50%;background:#55d6a0;box-shadow:0 0 12px #55d6a0;display:block}
+#resultPanel .server-result-feature{display:grid;grid-template-columns:180px 1fr;align-items:center;gap:22px;padding:20px 24px}
+#resultPanel .server-result-feature>img{width:100%;height:118px;object-fit:contain;padding:8px;border:1px solid #344360;border-radius:11px;background:linear-gradient(145deg,#0b1425,#17243a)}
+#resultPanel .server-result-feature span,#resultPanel .server-result-password span{display:block;color:#91a0bd;font-size:9px;font-weight:900;letter-spacing:.13em}
+#resultPanel .server-result-feature b{display:block;margin:7px 0;font-size:25px;letter-spacing:-.03em}
+#resultPanel .server-result-feature small{color:#c7d2e8;font:600 12px ui-monospace,monospace;overflow-wrap:anywhere}
+#resultPanel .server-result-bottom{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:16px 24px 22px;border-top:1px solid #ffffff10;background:#0b142566}
+#resultPanel .server-result-password b{display:block;margin-top:7px;color:#e4e9f8;font:700 13px ui-monospace,monospace;overflow-wrap:anywhere}
+#resultPanel .server-result-actions{display:flex;gap:9px;margin:0;flex:0 0 auto}
+#resultPanel .server-result-actions a,#resultPanel .server-result-actions button{min-height:44px;padding:0 17px;border-radius:8px;font:900 10px Inter,system-ui,sans-serif;letter-spacing:.06em}
+#resultPanel .server-result-actions .connect-server{grid-column:auto;background:linear-gradient(110deg,#8062ed,#a58aff);border:1px solid #b09aff;box-shadow:0 8px 22px #795be744}
+#resultPanel .server-result-actions button{background:#1b2942;border:1px solid #425476;color:#e4eafa}
+@media(max-width:700px){.veto-stage.is-rearranged .veto-map-grid{gap:9px;overflow-x:auto;padding-bottom:14px}.veto-stage.is-rearranged .veto-map-card.is-picked,.veto-stage.is-rearranged .veto-map-card.is-decider{flex-basis:clamp(135px,42vw,175px)}#resultPanel .server-result-top,#resultPanel .server-result-bottom{align-items:flex-start;flex-direction:column;padding:16px}#resultPanel .server-result-feature{grid-template-columns:100px 1fr;gap:12px;padding:14px 16px}#resultPanel .server-result-feature>img{height:90px}#resultPanel .server-result-feature b{font-size:20px}#resultPanel .server-result-bottom{gap:14px}#resultPanel .server-result-actions{width:100%;display:grid;grid-template-columns:1fr 1fr}#resultPanel .server-result-actions>*{grid-column:auto!important;padding:0 8px!important;font-size:9px!important}}
+
 </style></head>
 <body><main class="shell">
 <header class="top"><div class="brand">BEAKO / MATCH VETO <span style="display:block;margin-top:7px;color:#8190ad;font-size:9px;letter-spacing:.18em;text-align:center">PUBLIC MATCH CREATOR · NO LOGIN</span></div></header>
@@ -767,10 +799,10 @@ function renderMatch(m){
      catch(e){status("vetoStatus",e.message,"error");row.querySelectorAll("button").forEach(b=>b.disabled=false)}
    }));
    const server=m.server||SERVER_LIST.main,address=server.address||"",password=server.password||"",command="password "+password+"; connect "+address,map=m.resultMaps[0]?.map||m.maps[0]||"Ancient";
-   $("resultServer").innerHTML='<div class="server-result"><div class="server-result-head"><h3>'+esc(server.name)+'</h3><span class="badge done">'+esc(server.label)+'</span></div><div class="server-result-address">'+esc(address)+'</div><div class="server-result-map"><img src="'+mapImg(map)+'" alt="'+esc(map)+'"><div><small>ELSŐ VÉGLEGES PÁLYA</small><b>'+esc(map)+'</b><small style="margin-top:7px">A teljes pályasorrend fent látható.</small></div></div><div class="server-result-stats"><div><small>SZERVER IP / PORT</small><b>'+esc(address)+'</b></div><div><small>CSATLAKOZÁSI JELSZÓ</small><b>'+esc(password)+'</b></div></div><div class="server-result-actions"><a class="connect-server" href="steam://connect/'+encodeURIComponent(address)+'/'+encodeURIComponent(password)+'">CS2 CSATLAKOZÁS</a><button type="button" id="copyServerCommand">TELJES CSATLAKOZÁSI PARANCS MÁSOLÁSA</button></div></div>';
+   $("resultServer").innerHTML='<div class="server-result"><div class="server-result-top"><div><span class="server-result-kicker">BEAKO MATCH SERVER</span><h3>'+esc(server.name)+'</h3></div><span class="server-live"><i></i>'+esc(server.label||"CS2 SERVER")+'</span></div><div class="server-result-feature"><img src="'+mapImg(map)+'" alt="'+esc(map)+'"><div><span>ELSŐ VÉGLEGES PÁLYA</span><b>'+esc(map)+'</b><small>'+esc(address)+'</small></div></div><div class="server-result-bottom"><div class="server-result-password"><span>CSATLAKOZÁSI JELSZÓ</span><b>'+esc(password)+'</b></div><div class="server-result-actions"><a class="connect-server" href="steam://connect/'+encodeURIComponent(address)+'/'+encodeURIComponent(password)+'">CS2 CSATLAKOZÁS</a><button type="button" id="copyServerCommand">PARANCS MÁSOLÁSA</button></div></div></div>';
    const copy=async()=>{const b=$("copyServerCommand");try{await navigator.clipboard.writeText(command);b.textContent="MÁSOLVA";}catch{b.textContent="MÁSOLÁS NEM SIKERÜLT"}};
    $("copyServerCommand").onclick=copy;
-   if(!completionAnimated){completionAnimated=true;setTimeout(()=>{document.querySelectorAll(".veto-column.is-banned").forEach(el=>el.classList.add("is-gone"));const grid=document.querySelector(".veto-map-grid");if(grid)grid.style.setProperty("--kept-count",String(m.resultMaps.length||1))},1700)}
+   if(!completionAnimated){completionAnimated=true;const stage=document.querySelector(".veto-stage");const reveal=()=>{const grid=stage?.querySelector(".veto-map-grid");if(!grid){$("resultPanel").classList.remove("hidden");$("resultPanel").classList.add("is-revealed");return}const kept=[...grid.querySelectorAll(".veto-map-card.is-picked,.veto-map-card.is-decider")];const before=new Map(kept.map(el=>[el,el.getBoundingClientRect()]));grid.querySelectorAll(".veto-map-card.is-banned").forEach(el=>el.classList.add("is-gone"));stage.classList.add("is-rearranged");const after=kept.map(el=>el.getBoundingClientRect());kept.forEach((el,i)=>{const a=before.get(el),b=after[i];const dx=a.left-b.left,dy=a.top-b.top;if(Math.abs(dx)+Math.abs(dy)>1){el.animate([{transform:'translate('+dx+'px,'+dy+'px) scale(.96)'},{transform:'translate(0,0) scale(1)'}],{duration:1050,delay:0,easing:'cubic-bezier(.16,1,.3,1)',fill:'both'});}});setTimeout(()=>{$("resultPanel").classList.remove("hidden");requestAnimationFrame(()=> $("resultPanel").classList.add("is-revealed"));},1050)};setTimeout(reveal,1050)}
    return;
  }
  $("resultPanel").classList.add("hidden");
