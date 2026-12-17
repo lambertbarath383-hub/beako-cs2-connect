@@ -531,12 +531,12 @@
 @keyframes holdBloom{0%{opacity:0;transform:scale(.72)}55%{opacity:.9;transform:scale(1.03)}100%{opacity:1;transform:scale(1)}}
 
 
-/* Picked maps get a distinct cool-blue completion treatment. */
-#captainView .veto-map-card.is-picked .veto-map-symbol{opacity:1;transform:translate(-50%,-50%);width:auto;height:auto;min-width:76px;padding:7px 12px;border-radius:6px;background:#17649be8;border:1px solid #8bd5ff;color:#eaf8ff;font-size:11px;font-weight:1000;letter-spacing:.13em;text-shadow:0 1px 5px #06243d;box-shadow:0 0 24px #48baff88}
-#captainView .veto-map-card.is-picked .veto-map-art img.veto-map-photo{filter:grayscale(.12) saturate(.82) brightness(.78) sepia(.08) hue-rotate(155deg)}
-#captainView .veto-map-card.is-picked .veto-map-shade{background:linear-gradient(180deg,#0b315044 0%,#124c7770 48%,#071729ed 100%)}
-#captainView .veto-map-card.is-picked .veto-map-action{background:linear-gradient(90deg,#174b70,#246b99);color:#e5f6ff;border-top:1px solid #78caff88}
-#captainView .veto-map-card.is-picked{border-color:#6bc8ff;box-shadow:0 0 0 1px #78caff66,0 12px 32px #1689c533}
+/* Picked: keep the original map artwork, add a cool border and centered status label. */
+#captainView .veto-map-card.is-picked .veto-map-symbol{opacity:1;transform:translate(-50%,-50%);width:auto;height:auto;min-width:76px;padding:7px 11px;border-radius:6px;background:#153b55dd;color:#d9f3ff;border:1px solid #78cfff;font-size:11px;font-weight:1000;letter-spacing:.13em;text-shadow:none;box-shadow:0 0 14px #48baff44}
+#captainView .veto-map-card.is-picked .veto-map-art img.veto-map-photo{filter:none}
+#captainView .veto-map-card.is-picked .veto-map-shade{background:linear-gradient(180deg,transparent 0%,transparent 48%,#071729c9 100%)}
+#captainView .veto-map-card.is-picked .veto-map-action{background:inherit;color:inherit;border-top:inherit}
+#captainView .veto-map-card.is-picked{border-color:#69bde9;box-shadow:0 0 0 1px #78caff55,0 0 18px #1689c322}
 
 </style></head>
 <body><main class="shell">
@@ -605,7 +605,7 @@ function renderMatch(m){
    const actionLabel=state==="banned"?"BANNED":state==="picked"?"PICKED":state==="decider"?"DECIDER":phase;
    const teamLabel=action?(action.team==="A"?m.teamA:m.teamB):"";
    const enabled=!m.complete&&!action&&canAct;
-   return '<button type="button" class="veto-map-card veto-column '+(state==="banned"?"is-banned":state==="picked"?"is-picked":state==="decider"?"is-decider":"")+' '+(enabled?(phase==="BAN"?"can-ban":"can-pick"):"")+' '+(!canAct&&!action?"is-waiting":"")+'" data-map="'+esc(map)+'" '+(enabled?"":"disabled aria-disabled=\"true\"")+'><span class="veto-map-art"><img class="veto-map-photo" src="'+mapPhoto(map)+'" alt="" loading="eager"><img class="veto-map-icon" src="'+mapImg(map)+'" alt="'+esc(map)+'" loading="lazy"></span><span class="veto-map-shade"></span><span class="veto-map-index">'+String(i+1).padStart(2,"0")+'</span><span class="veto-map-symbol">'+(state==="banned"?"BANNED":state==="picked"?"◆":state==="decider"?"★":phase==="PICK"?"◆":"")+'</span><span class="veto-map-name">'+esc(map)+'</span><span class="veto-map-action">'+actionLabel+(teamLabel?" · "+esc(teamLabel):"")+'</span>'+(enabled?'<span class="hold-track"><i></i></span>':"")+'</button>';
+   return '<button type="button" class="veto-map-card veto-column '+(state==="banned"?"is-banned":state==="picked"?"is-picked":state==="decider"?"is-decider":"")+' '+(enabled?(phase==="BAN"?"can-ban":"can-pick"):"")+' '+(!canAct&&!action?"is-waiting":"")+'" data-map="'+esc(map)+'" '+(enabled?"":"disabled aria-disabled=\"true\"")+'><span class="veto-map-art"><img class="veto-map-photo" src="'+mapPhoto(map)+'" alt="" loading="eager"><img class="veto-map-icon" src="'+mapImg(map)+'" alt="'+esc(map)+'" loading="lazy"></span><span class="veto-map-shade"></span><span class="veto-map-index">'+String(i+1).padStart(2,"0")+'</span><span class="veto-map-symbol">'+(state==="banned"?"BANNED":state==="picked"?"PICKED":state==="decider"?"★":phase==="PICK"?"◆":"")+'</span><span class="veto-map-name">'+esc(map)+'</span><span class="veto-map-action">'+actionLabel+(teamLabel?" · "+esc(teamLabel):"")+'</span>'+(enabled?'<span class="hold-track"><i></i></span>':"")+'</button>';
  }).join("");
  const feed=m.actions.slice().reverse().map((a,i)=>{
    const isNew=fresh&&i===0;
