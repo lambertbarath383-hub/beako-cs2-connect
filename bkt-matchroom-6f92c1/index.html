@@ -47,7 +47,7 @@ document.querySelectorAll("[data-copy]").forEach(b=>b.onclick=async()=>{try{awai
 function enterCaptain(token,id){inviteToken=token;matchId=id;$("createView").classList.add("hidden");$("captainView").classList.remove("hidden");$("fatalStatus").classList.add("hidden");document.title="Beako Match Veto";history.replaceState({captain:true},"",location.pathname+"?match="+encodeURIComponent(id)+"&invite="+encodeURIComponent(token));history.pushState({captain:true},"",location.href);addEventListener("popstate",()=>history.pushState({captain:true},"",location.href));loadMatch();poll=setInterval(loadMatch,900)}
 async function loadMatch(){try{const d=await request({action:"state"},inviteToken);renderMatch(d.match)}catch(e){status("vetoStatus",e.message,"error");if(poll){clearInterval(poll);poll=null}}}
 function renderMatch(m){
-$("matchTitle").textContent=m.teamA+" vs "+m.teamB;$("matchSub").textContent=m.format+" · "+m.maps.length+" pályás map pool;
+$("matchTitle").textContent=m.teamA+" vs "+m.teamB;$("matchSub").textContent=m.format+" · "+m.maps.length+" pályás map pool";
 $("captainA").textContent=m.teamA;$("captainB").textContent=m.teamB;
 $("captainAState").textContent="BAN: "+(m.actions.filter(x=>x.team==="A"&&x.type==="ban").map(x=>x.map).join(", ")||"még nincs");
 $("captainBState").textContent="BAN: "+(m.actions.filter(x=>x.team==="B"&&x.type==="ban").map(x=>x.map).join(", ")||"még nincs");
