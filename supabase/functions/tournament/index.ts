@@ -51,7 +51,7 @@ Deno.serve(async (req) => {
       if (!teamA || !teamB || teamA.toLocaleLowerCase("hu") === teamB.toLocaleLowerCase("hu")) {
         return reply({ error: "Adj meg két különböző csapatnevet." }, 400);
       }
-      if (!(format in MIN_MAPS) || !Array.isArray(maps) ||
+      if (!Object.prototype.hasOwnProperty.call(MIN_MAPS, format) || !Array.isArray(maps) ||
           maps.length < MIN_MAPS[format] || maps.length > 7 ||
           new Set(maps).size !== maps.length || maps.some((m: unknown) => typeof m !== "string" || !MAPS.includes(m)) ||
           !["A", "B"].includes(first)) {
