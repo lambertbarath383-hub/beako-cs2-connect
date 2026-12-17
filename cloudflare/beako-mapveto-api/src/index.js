@@ -41,16 +41,16 @@ export default {
         const limited = await limiter.fetch("https://rate.internal/check", { method: "POST" });
         if (!limited.ok) return json({ error: "Túl sok mérkőzést indítottál rövid idő alatt. Próbáld újra később." }, 429, cors);
         const id = crypto.randomUUID();
-        const captainA = randomToken(), captainB = randomToken();
+        const captainA = randomToken(), captainB = randomToken(), viewer = randomToken();
         const room = env.MATCHES.get(env.MATCHES.idFromName(id));
         const initialized = await room.fetch("https://match.internal/init", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ teamA, teamB, format, maps, first, server, captainAHash: await sha256(captainA), captainBHash: await sha256(captainB) })
+          body: JSON.stringify({ teamA, teamB, format, maps, first, server, captainAHash: await sha256(captainA), captainBHash: await sha256(captainB), viewerHash: await sha256(viewer) })
         });
         if (!initialized.ok) throw new Error("Could not initialize match.");
         const base = PUBLIC_URL + "?match=" + encodeURIComponent(id) + "&invite=";
-        return json({ id, inviteA: base + captainA, inviteB: base + captainB }, 200, cors);
+        return json({ id, inviteA: base + captainA, inviteB: base + captainB, viewer: PUBLIC_URL + "?match=" + encodeURIComponent(id) + "&watch=" + viewer }, 200, cors);
       }
       const matchId = body?.matchId;
       if (!isUuid(matchId)) return json({ error: "Hiányzó vagy érvénytelen mérkőzésazonosító." }, 400, cors);
@@ -84,7 +84,7 @@ export class MatchRoom {
         actions: [], sideSelections: [], complete: body.format === "BO1" && body.maps.length === 1,
         resultMaps: body.format === "BO1" && body.maps.length === 1 ? [{ map: body.maps[0], type: "decider", team: null }] : []
       };
-      await this.ctx.storage.put("match", { state, captainAHash: body.captainAHash, captainBHash: body.captainBHash, createdAt: Date.now() });
+      await this.ctx.storage.put("match", { state, captainAHash: body.captainAHash, captainBHash: body.captainBHash, viewerHash: body.viewerHash, createdAt: Date.now() });
       if (state.complete) await this.ctx.storage.setAlarm(Date.now() + 24 * 60 * 60 * 1000);
       return json({ ok: true });
     }
@@ -94,8 +94,13 @@ export class MatchRoom {
     const token = request.headers.get("X-Captain-Token") || "";
     const digest = await sha256(token);
     const stored = await this.ctx.storage.get("match");
-    if (!stored || (digest !== stored.captainAHash && digest !== stored.captainBHash)) return json({ error: "Érvénytelen vagy visszavont meghívólink." }, 401);
-    const team = digest === stored.captainAHash ? "A" : "B";
+    if (!stored || (digest !== stored.captainAHash && digest !== stored.captainBHash && digest !== stored.viewerHash)) return json({ error: "Érvénytelen vagy visszavont meghívólink." }, 401);
+    const isViewer = digest === stored.viewerHash;
+    const team = digest === stored.captainAHash ? "A" : digest === stored.captainBHash ? "B" : null;
+    if (isViewer) {
+      if (body.action !== "viewer-state") return json({ error: "A nézői hozzáférés csak megtekintésre jogosít." }, 403);
+      return json({ match: publicState(stored.state, null, true) });
+    }
     if (body.action === "state") return json({ match: publicState(stored.state, team) });
     const state = stored.state;
     if (body.action === "side") {
@@ -164,9 +169,9 @@ function getSideChoice(state) {
   const chooserTeam = pickerTeam === "A" ? "B" : pickerTeam === "B" ? "A" : null;
   return { map: pickedMap.map, pickerTeam, chooserTeam };
 }
-function publicState(state, team) {
+function publicState(state, team, viewer = false) {
   const next = state.complete ? null : nextMove(state);
   const choice = state.complete ? getSideChoice(state) : null;
-  const sideChoice = choice ? { ...choice, canAct: choice.chooserTeam === team } : null;
-  return { teamA: state.teamA, teamB: state.teamB, format: state.format, maps: state.maps, first: state.first, server: state.complete ? state.server : null, actions: state.actions, complete: state.complete, resultMaps: state.resultMaps, sideSelections: state.sideSelections || [], sideChoice, captainTeam: team, next: next ? { ...next, canAct: next.team === team } : null };
+  const sideChoice = choice ? { ...choice, canAct: !viewer && choice.chooserTeam === team } : null;
+  return { viewer, teamA: state.teamA, teamB: state.teamB, format: state.format, maps: state.maps, first: state.first, server: state.complete ? state.server : null, actions: state.actions, complete: state.complete, resultMaps: state.resultMaps, sideSelections: state.sideSelections || [], sideChoice, captainTeam: team, next: next ? { ...next, canAct: next.team === team } : null };
 }
