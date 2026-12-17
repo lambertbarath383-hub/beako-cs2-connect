@@ -278,6 +278,85 @@
   #createView>.panel:last-of-type .actions{margin-top:12px}
   #createMatch{width:100%;min-height:50px;border-radius:9px}
 }
+
+/* Cinematic captain veto layout */
+#captainView .hero{margin:18px 0 22px}
+#captainView .hero h1{font-size:clamp(30px,4vw,48px);margin:7px 0}
+#captainView .panel:has(#vetoSteps){padding:clamp(14px,2vw,24px);overflow:hidden}
+#captainView .panel:has(#vetoSteps)>h2,#captainView .veto-guide,#captainView .teamrow,#captainView #vetoStatus{display:none!important}
+#vetoSteps{width:100%}
+.veto-stage{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:18px;align-items:stretch;min-height:340px}
+.veto-main{min-width:0}
+.veto-stage-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin:0 0 14px}
+.veto-versus{font-size:clamp(19px,2.4vw,30px);font-weight:950;letter-spacing:-.04em;color:#f5f2ff}
+.veto-versus span{color:#a995ff;padding:0 7px;font-size:.7em}
+.veto-turn{margin-top:5px;color:#b9c5dc;font-size:12px;font-weight:800;letter-spacing:.08em}
+.veto-turn strong{color:#c3aaff}
+.veto-map-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin:0}
+.veto-map-card{height:clamp(260px,29vw,370px);min-height:240px;border-radius:8px;border-color:#43516e;background:linear-gradient(160deg,#1b2b42,#0a1222);box-shadow:0 10px 24px #0003}
+.veto-map-art{background:radial-gradient(ellipse at 50% 34%,#334b67,#111c30 65%,#080d17)}
+.veto-map-art img{width:100%;height:100%;object-fit:contain;opacity:.94;filter:drop-shadow(0 12px 12px #0008);transform:none;padding:15px}
+.veto-map-art{overflow:hidden}
+.veto-map-art img.veto-map-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.78;filter:saturate(.88) contrast(1.08);padding:0;transform:scale(1.04);transition:transform .65s cubic-bezier(.2,.8,.2,1),filter .65s}
+.veto-map-card:hover .veto-map-art img.veto-map-photo{transform:scale(1.12);filter:saturate(1.08) contrast(1.08)}
+.veto-map-art img.veto-map-icon{position:relative;z-index:1;width:58%;height:45%;object-fit:contain;padding:0;opacity:.94;filter:drop-shadow(0 8px 10px #000c)}
+.veto-map-card.is-banned .veto-map-art img.veto-map-photo{filter:grayscale(.8) brightness(.48)}
+.veto-map-card.is-picked .veto-map-art img.veto-map-photo{filter:saturate(1.15) brightness(.9)}
+
+.veto-map-shade{background:linear-gradient(180deg,#07101b08 0%,#09111d18 44%,#080d19ee 100%)}
+.veto-map-symbol{top:48%;width:36px;height:36px;border-radius:50%;font-size:21px}
+.veto-map-name{font-size:clamp(9px,.9vw,12px);padding:0 3px 8px;white-space:normal}
+.veto-map-action{font-size:9px;min-height:27px;letter-spacing:.1em;background:#1a2942}
+.veto-map-card.is-banned{border-color:#9c4c5c;filter:saturate(.6)}
+.veto-map-card.is-banned .veto-map-shade{background:linear-gradient(180deg,#210b1930,#4b132bcc)}
+.veto-map-card.is-banned .veto-map-action{background:#762d43;color:#ffe0e8}
+.veto-map-card.is-picked{border-color:#6e9dc4;box-shadow:0 0 0 1px #7bb8e8aa,0 10px 30px #0005}
+.veto-map-card.is-picked .veto-map-action{background:#244c70;color:#e3f4ff}
+.veto-map-card.is-decider{border-color:#d4b46a;box-shadow:0 0 0 1px #d4b46a88}
+.veto-map-card.is-decider .veto-map-action{background:#6e5628;color:#fff0c8}
+.veto-map-card:disabled{cursor:default;transform:none}
+.veto-map-card.is-waiting{opacity:.82}
+.veto-feed{border:1px solid #2e3b58;border-radius:10px;background:linear-gradient(180deg,#111c30,#0a1221);padding:12px;min-width:0;max-height:420px;overflow:hidden}
+.veto-feed-head{font-size:10px;font-weight:950;letter-spacing:.16em;color:#bbaaff;margin-bottom:10px}
+.veto-feed-list{display:flex;flex-direction:column;gap:8px}
+.veto-feed-item{display:grid;grid-template-columns:32px minmax(0,1fr);gap:9px;align-items:center;padding:9px;border:1px solid #2d3b56;border-radius:8px;background:#17243a}
+.veto-feed-icon{width:30px;height:38px;object-fit:contain;background:#0b1425;border-radius:5px}
+.veto-feed-item b{display:block;font-size:11px;overflow-wrap:anywhere}
+.veto-feed-item small{display:block;color:#aab8d2;font-size:9px;margin-top:3px}
+.veto-feed-item .feed-kind{font-size:9px;font-weight:950;letter-spacing:.12em;margin-top:5px;color:#ff8c9f}
+.veto-feed-item.pick .feed-kind{color:#8edbff}
+.veto-feed-item.is-new{animation:feedIn .55s cubic-bezier(.2,.8,.2,1) both}
+@keyframes feedIn{from{opacity:0;transform:translateX(42px) scale(.96)}to{opacity:1;transform:translateX(0) scale(1)}}
+@keyframes feedOut{to{opacity:0;transform:translateX(120%) scale(.94)}}
+@keyframes banOut{to{opacity:0;transform:translateY(-125%) rotate(-3deg)}}
+@keyframes keepShift{to{transform:translateX(-12px) scale(.96)}}
+.veto-stage.is-complete{grid-template-columns:minmax(0,1fr)}
+.veto-stage.is-complete .veto-feed{animation:feedOut .7s ease .1s both}
+.veto-stage.is-complete .veto-map-grid{--kept-count:3;grid-template-columns:repeat(var(--kept-count),minmax(0,150px));justify-content:start;max-width:620px}
+.veto-stage.is-complete .veto-map-card.is-banned{animation:banOut .7s ease both;pointer-events:none}
+.veto-stage.is-complete .veto-map-card.is-picked,.veto-stage.is-complete .veto-map-card.is-decider{animation:keepShift .8s ease both}
+.veto-column.is-gone{display:none!important}
+#resultPanel{opacity:0;transform:translateY(35px);animation:resultRise .8s cubic-bezier(.2,.8,.2,1) 1s forwards}
+@keyframes resultRise{to{opacity:1;transform:translateY(0)}}
+#resultPanel .server-result{max-width:880px}
+#resultPanel .server-result-actions{grid-template-columns:1fr 1fr}
+#resultPanel .server-result-actions>*:nth-child(2){grid-column:2}
+#resultPanel .server-result-actions>*:nth-child(n+3){display:none}
+@media(max-width:1050px){
+ .veto-stage{grid-template-columns:minmax(0,1fr) 210px;gap:12px}
+ .veto-map-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .veto-map-card{height:250px}
+}
+@media(max-width:700px){
+ .veto-stage{grid-template-columns:1fr}
+ .veto-stage-head{align-items:flex-start;flex-direction:column}
+ .veto-map-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .veto-map-card{height:210px;min-height:190px}
+ .veto-feed{max-height:none}
+ .veto-stage.is-complete .veto-map-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #resultPanel .server-result-actions{grid-template-columns:1fr}
+ #resultPanel .server-result-actions>*{grid-column:1!important}
+}
 </style></head>
 <body><main class="shell">
 <header class="top"><div class="brand">BEAKO / MATCH VETO <span style="display:block;margin-top:7px;color:#8190ad;font-size:9px;letter-spacing:.18em;text-align:center">PUBLIC MATCH CREATOR · NO LOGIN</span></div></header>
@@ -297,17 +376,20 @@
 <div id="inviteResults" class="hidden"><div class="team" style="margin-top:12px"><h3 id="inviteATitle">TEAM A / KAPITÁNY</h3><div class="invite" id="inviteA"></div><button class="btn secondary" data-copy="inviteA" style="margin-top:9px">TEAM A LINK MÁSOLÁSA</button></div><div class="team" style="margin-top:12px"><h3 id="inviteBTitle">TEAM B / KAPITÁNY</h3><div class="invite" id="inviteB"></div><button class="btn secondary" data-copy="inviteB" style="margin-top:9px">TEAM B LINK MÁSOLÁSA</button></div></div>
 </div></section>
 <section id="captainView" class="hidden"><div class="hero"><div class="eyebrow">PRIVATE CAPTAIN ACCESS</div><h1 id="matchTitle">MATCH VETO</h1><p id="matchSub"></p></div>
-<div class="panel"><h2>MAP VETO / ÉLŐ ÁLLAPOT</h2><div class="veto-guide hidden"><div><b>BAN</b><span>A kapitány kizár egy pályát. Az többé nem választható.</span></div><div><b>PICK</b><span>A kapitány kiválasztja a saját csapata pályáját.</span></div><div><b>DECIDER</b><span>Az utolsó megmaradt pálya automatikusan kerül a végleges listára.</span></div></div><div class="teamrow"><div class="team"><h3 id="captainA"></h3><div class="muted" id="captainAState"></div></div><div class="team"><h3 id="captainB"></h3><div class="muted" id="captainBState"></div></div></div><div id="vetoStatus" class="status"></div><div id="vetoSteps"></div></div>
+<div class="panel"><h2>MAP VETO</h2><div class="veto-guide hidden"><div><b>BAN</b><span>A kapitány kizár egy pályát. Az többé nem választható.</span></div><div><b>PICK</b><span>A kapitány kiválasztja a saját csapata pályáját.</span></div><div><b>DECIDER</b><span>Az utolsó megmaradt pálya automatikusan kerül a végleges listára.</span></div></div><div class="teamrow"><div class="team"><h3 id="captainA"></h3><div class="muted" id="captainAState"></div></div><div class="team"><h3 id="captainB"></h3><div class="muted" id="captainBState"></div></div></div><div id="vetoStatus" class="status"></div><div id="vetoSteps"></div></div>
 <div class="panel hidden" id="resultPanel"><h2 class="final-result-title">MÉRKŐZÉS KÉSZ</h2><p class="final-result-sub">A mapveto lezárult. Ezeken a pályákon játszotok, a kiválasztott szerveren.</p><div id="resultMaps"></div><div id="resultServer"></div></div>
 </section>
 <div class="status error hidden" id="fatalStatus"></div>
-<footer class="foot">BEAKO MATCH VETO · MAP RADAR IMAGES: <a href="https://cs2.gs/maps/" target="_blank" rel="noopener noreferrer" style="color:#9e8dd8">CS2.GS</a></footer></main>
+<footer class="foot">BEAKO MATCH VETO · MAP VISUALS: <a href="https://cs2.gs/maps/" target="_blank" rel="noopener noreferrer" style="color:#9e8dd8">CS2.GS</a></footer></main>
 <script>
 const MAPS=["Ancient","Anubis","Cache","Cobblestone","Dust II","Inferno","Mirage","Nuke","Overpass","Train","Vertigo"];
 const API=window.BEAKO_TOURNAMENT_API||"https://beako-mapveto-api.lambertbarath383.workers.dev";
 const SERVER_LIST={main:{name:"Fő szerver",label:"CS2 · FŐ",address:"212.73.137.7:27914"},secondary:{name:"Másodlagos szerver",label:"CS2 · SECONDARY",address:"212.73.137.40:27381"}};
 const MAP_IMAGES={"Ancient":"https://cdn.source.gs/cs2/img/map-de-ancient-cd868f.svg","Anubis":"https://cdn.source.gs/cs2/img/map-de-anubis-ba1eb2.svg","Cache":"https://cdn.source.gs/cs2/img/map-de-cache-deb533.svg","Cobblestone":"https://cdn.source.gs/cs2/img/map-de-cbble-b30ff5.svg","Dust II":"https://cdn.source.gs/cs2/img/map-de-dust2-48037e.svg","Inferno":"https://cdn.source.gs/cs2/img/map-de-inferno-2f6064.svg","Mirage":"https://cdn.source.gs/cs2/img/map-de-mirage-5b6fba.svg","Nuke":"https://cdn.source.gs/cs2/img/map-de-nuke-156e8c.svg","Overpass":"https://cdn.source.gs/cs2/img/map-de-overpass-e90cd3.svg","Train":"https://cdn.source.gs/cs2/img/map-de-train-e9de5a.svg","Vertigo":"https://cdn.source.gs/cs2/img/map-de-vertigo-d1023b.svg"};
 const mapImg=m=>MAP_IMAGES[m]||"";
+const MAP_PHOTOS={"Ancient":"https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_ancient_1_png.png","Anubis":"https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_anubis_1_png.png","Cache":"https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_cache_1_png.png","Cobblestone":"https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_cbble_png.png","Dust II":"https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_dust2_1_png.png","Inferno":"https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_inferno_1_png.png","Mirage":"https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_mirage_1_png.png","Nuke":"https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_nuke_1_png.png","Overpass":"https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_overpass_1_png.png","Train":"https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_train_1_png.png","Vertigo":"https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/thumbs/de_vertigo_1_png.png"};
+const mapPhoto=m=>MAP_PHOTOS[m]||"";
+
 const STATUS_URL="https://raw.githubusercontent.com/lambertbarath383-hub/beako-cs2-connect/live-status/status.json";
 const mapFromStatus=raw=>{const key=String(raw||"").replace("de_","").replace(/_/g," ");return key.replace(/(^|\s)\w/g,c=>c.toUpperCase())};
 async function refreshServerStatus(){try{const r=await fetch(STATUS_URL,{cache:"no-store"});if(!r.ok)throw new Error("status unavailable");const d=await r.json();for(const id of ["main","secondary"]){const s=d[id];if(!s)continue;const online=!!s.online;$(id+"Dot").className="server-dot "+(online?"online":"offline");$(id+"Online").textContent=online?"Online":"Offline";$(id+"Players").textContent=(Number(s.players)||0)+" / "+(Number(s.maxPlayers)||16);const map=mapFromStatus(s.map);$(id+"MapName").textContent=map;$(id+"MapImage").src=mapImg(map)||mapImg("Ancient");}}catch{for(const id of ["main","secondary"]){$(id+"Online").textContent="Nem elérhető";$(id+"Dot").className="server-dot offline";$(id+"Players").textContent="-- / 16";}}}
@@ -323,29 +405,54 @@ $("createMatch").onclick=async()=>{if(loading)return;const a=$("teamA").value.tr
 document.querySelectorAll("[data-copy]").forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText($(b.dataset.copy).textContent);const old=b.textContent;b.textContent="MÁSOLVA";setTimeout(()=>b.textContent=old,1300)}catch{status("createStatus","A másolás nem sikerült, jelöld ki a linket kézzel.","error")}});
 function enterCaptain(token,id){inviteToken=token;matchId=id;$("createView").classList.add("hidden");$("captainView").classList.remove("hidden");$("fatalStatus").classList.add("hidden");document.title="Beako Match Veto";history.replaceState({captain:true},"",location.pathname+"?match="+encodeURIComponent(id)+"&invite="+encodeURIComponent(token));history.pushState({captain:true},"",location.href);addEventListener("popstate",()=>history.pushState({captain:true},"",location.href));lastRenderKey="";loadMatch();poll=setInterval(loadMatch,1000)}
 async function loadMatch(){try{const d=await request({action:"state"},inviteToken);const m=d.match;const key=JSON.stringify({actions:m.actions,next:m.next,complete:m.complete,resultMaps:m.resultMaps});if(key===lastRenderKey)return;lastRenderKey=key;renderMatch(m);if(m.complete&&poll){clearInterval(poll);poll=null}}catch(e){status("vetoStatus",e.message,"error");if(poll){clearInterval(poll);poll=null}}}
+let lastActionCount=-1,completionAnimated=false;
 function renderMatch(m){
-$("matchTitle").textContent=m.teamA+" vs "+m.teamB;$("matchSub").textContent=m.format+" · "+m.maps.length+" pályás map pool";
-$("captainA").textContent=m.teamA;$("captainB").textContent=m.teamB;
-$("captainAState").textContent="BAN: "+(m.actions.filter(x=>x.team==="A"&&x.type==="ban").map(x=>x.map).join(", ")||"még nincs");
-$("captainBState").textContent="BAN: "+(m.actions.filter(x=>x.team==="B"&&x.type==="ban").map(x=>x.map).join(", ")||"még nincs");
-const history=m.actions.map((x,i)=>'<div class="history-card"><img src="'+mapImg(x.map)+'" alt="'+esc(x.map)+'"><div><b>'+esc(x.map)+'</b><small>'+esc(x.team==="A"?m.teamA:m.teamB)+' · '+(x.type==="ban"?"kizárta":"kiválasztotta")+'</small><span class="history-tag '+(x.type==="ban"?"ban":"pick")+'">'+(x.type==="ban"?"BAN":"PICK")+' · #'+(i+1)+'</span></div></div>').join("");
-if(m.complete){status("vetoStatus","A mapveto lezárult. A végleges pályák lent láthatók.","good");$("vetoSteps").innerHTML=history?'<h3 class="muted">VETO ELŐZMÉNYEK</h3><div class="veto-history">'+history+'</div>':"";$("resultPanel").classList.remove("hidden");$("resultMaps").innerHTML=m.resultMaps.map((x,i)=>'<div class="result-map"><img src="'+mapImg(x.map)+'" alt="'+esc(x.map)+'"><div><b>'+esc(x.map)+'</b><small>'+(x.type==="decider"?"DECIDER":esc(x.team==="A"?m.teamA:m.teamB)+" PICK")+'</small></div><span class="badge done">MAP '+(i+1)+'</span></div>').join("");
-const server=m.server||SERVER_LIST.main;const address=server.address||"";const password=server.password||"";const command="password "+password+"; connect "+address;const map=m.resultMaps[0]?.map||m.maps[0]||"Ancient";
-$("resultServer").innerHTML='<div class="server-result"><div class="server-result-head"><h3>'+esc(server.name)+'</h3><span class="badge done">'+esc(server.label)+'</span></div><div class="server-result-address">'+esc(address)+'</div><div class="server-result-map"><img src="'+mapImg(map)+'" alt="'+esc(map)+'"><div><small>ELSŐ VÉGLEGES PÁLYA</small><b>'+esc(map)+'</b><small style="margin-top:7px">A teljes pályasorrend fent látható.</small></div></div><div class="server-result-stats"><div><small>SZERVER IP / PORT</small><b>'+esc(address)+'</b></div><div><small>CSATLAKOZÁSI JELSZÓ</small><b>'+esc(password)+'</b></div></div><div class="server-result-actions"><a class="connect-server" href="steam://connect/'+encodeURIComponent(address)+'/'+encodeURIComponent(password)+'">CS2 CSATLAKOZÁS</a><button type="button" id="copyServerIp">IP-CÍM MÁSOLÁSA</button><button type="button" id="copyServerPassword">JELSZÓ MÁSOLÁSA</button><button type="button" id="copyServerCommand">TELJES CSATLAKOZÁSI PARANCS MÁSOLÁSA</button></div></div>';
-const copyText=async(text,id)=>{const b=$(id);try{await navigator.clipboard.writeText(text);const old=b.textContent;b.textContent="MÁSOLVA";setTimeout(()=>b.textContent=old,1400)}catch{b.textContent="MÁSOLÁS NEM SIKERÜLT"}};
-$("copyServerIp").onclick=()=>copyText(address,"copyServerIp");$("copyServerPassword").onclick=()=>copyText(password,"copyServerPassword");$("copyServerCommand").onclick=()=>copyText(command,"copyServerCommand");return}
-$("resultPanel").classList.add("hidden");const next=m.next;if(!next){status("vetoStatus","A mérkőzés állapota nem értelmezhető.","error");return}
-const team=next.team==="A"?m.teamA:m.teamB,canAct=next.canAct===true,phase=next.type==="ban"?"BAN":"PICK";status("vetoStatus",canAct?"TE KÖVETKEZEL: "+phase:"VÁRAKOZÁS: "+team+" következik · "+phase,canAct?"good":"");
-const choices=m.maps.filter(x=>!m.actions.some(a=>a.map===x));
-$("vetoSteps").innerHTML=(history?'<h3 class="muted">VETO ELŐZMÉNYEK</h3><div class="veto-history">'+history+'</div>':"")+'<div class="turn-banner"><div><strong>'+esc(team)+' · '+(phase==="BAN"?"PÁLYA KITILTÁSA":"PÁLYA KIVÁLASZTÁSA")+'</strong><small>'+(canAct?"Válassz egy pályát az alábbi kártyák közül.":"A másik kapitány lépésére várunk. A felület automatikusan frissül.")+'</small></div><span class="phase-pill '+(phase==="PICK"?"pick":"")+'">'+phase+'</span></div>'+'<div class="veto-map-grid '+(canAct?"is-active":"is-waiting")+'">'+choices.map((x,i)=>'<button type="button" class="veto-map-card '+(phase==="PICK"?"is-pick":"is-ban")+'" data-map="'+esc(x)+'" '+(canAct?"":"disabled aria-disabled=\"true\"")+' style="--map-art:url('+mapImg(x)+')"><span class="veto-map-art"><img src="'+mapImg(x)+'" alt="" loading="lazy"></span><span class="veto-map-shade"></span><span class="veto-map-index">'+String(i+1).padStart(2,"0")+'</span><span class="veto-map-symbol">'+(phase==="BAN"?"✕":"◆")+'</span><span class="veto-map-name">'+esc(x)+'</span><span class="veto-map-action">'+(canAct?(phase==="BAN"?"TARTSD NYOMVA A BAN-HEZ":"TARTSD NYOMVA A PICKHEZ"):(phase==="BAN"?"BAN":"PICK") )+'</span>'+(phase==="PICK"&&canAct?'<span class="hold-track"><i></i></span>':"")+'</button>').join("")+'</div>';
-$("vetoSteps").querySelectorAll("[data-map]").forEach(btn=>{
- if(btn.disabled)return;
- const commit=async()=>{if(btn.dataset.submitting==="1")return;btn.dataset.submitting="1";btn.disabled=true;btn.classList.add("is-confirmed");try{await request({action:"move",map:btn.dataset.map},inviteToken);await loadMatch()}catch(e){status("vetoStatus",e.message,"error");btn.disabled=false;btn.dataset.submitting="0";btn.classList.remove("is-confirmed");btn.classList.remove("is-holding")}};
- let holdTimer=null,held=false;
- const cancel=()=>{if(holdTimer)clearTimeout(holdTimer);holdTimer=null;if(!held)btn.classList.remove("is-holding")};
- btn.addEventListener("pointerdown",e=>{if(btn.disabled||e.button!==0)return;e.preventDefault();held=false;btn.classList.add("is-holding");holdTimer=setTimeout(()=>{held=true;btn.classList.remove("is-holding");commit()},720)});
- btn.addEventListener("pointerup",cancel);btn.addEventListener("pointerleave",cancel);btn.addEventListener("pointercancel",cancel);btn.addEventListener("contextmenu",e=>e.preventDefault());
-});
+ $("matchTitle").textContent=m.teamA+" vs "+m.teamB;
+ $("matchSub").textContent=m.format+" · "+m.maps.length+" pályás map pool";
+ $("captainA").textContent=m.teamA;$("captainB").textContent=m.teamB;
+ const fresh=lastActionCount>=0&&m.actions.length>lastActionCount;
+ lastActionCount=m.actions.length;
+ const next=m.next,team=next?(next.team==="A"?m.teamA:m.teamB):"";
+ const phase=next?(next.type==="ban"?"BAN":"PICK"):"KÉSZ";
+ const choices=m.maps.filter(x=>!m.actions.some(a=>a.map===x));
+ const actionByMap=new Map(m.actions.map((a,i)=>[a.map,{...a,index:i}]));
+ const resultByMap=new Map((m.resultMaps||[]).map(x=>[x.map,x]));
+ const canAct=!!next&&next.canAct===true;
+ const columns=m.maps.map((map,i)=>{
+   const action=actionByMap.get(map),result=resultByMap.get(map);
+   const state=action?(action.type==="ban"?"banned":"picked"):(result?"decider":"available");
+   const actionLabel=state==="banned"?"BAN":state==="picked"?"PICK":state==="decider"?"DECIDER":phase;
+   const teamLabel=action?(action.team==="A"?m.teamA:m.teamB):"";
+   const enabled=!m.complete&&!action&&canAct;
+   return '<button type="button" class="veto-map-card veto-column '+(state==="banned"?"is-banned":state==="picked"?"is-picked":state==="decider"?"is-decider":"")+' '+(!canAct&&!action?"is-waiting":"")+'" data-map="'+esc(map)+'" '+(enabled?"":"disabled aria-disabled=\"true\"")+'><span class="veto-map-art"><img class="veto-map-photo" src="'+mapPhoto(map)+'" alt="" loading="eager"><img class="veto-map-icon" src="'+mapImg(map)+'" alt="'+esc(map)+'" loading="lazy"></span><span class="veto-map-shade"></span><span class="veto-map-index">'+String(i+1).padStart(2,"0")+'</span><span class="veto-map-symbol">'+(state==="banned"?"✕":state==="picked"?"◆":state==="decider"?"★":phase==="BAN"?"✕":"◆")+'</span><span class="veto-map-name">'+esc(map)+'</span><span class="veto-map-action">'+actionLabel+(teamLabel?" · "+esc(teamLabel):"")+'</span>'+(enabled?'<span class="hold-track"><i></i></span>':"")+'</button>';
+ }).join("");
+ const feed=m.actions.slice().reverse().map((a,i)=>{
+   const isNew=fresh&&i===0;
+   return '<div class="veto-feed-item '+(a.type==="pick"?"pick":"ban")+(isNew?" is-new":"")+'"><img class="veto-feed-icon" src="'+mapImg(a.map)+'" alt=""><div><b>'+esc(a.map)+'</b><small>'+esc(a.team==="A"?m.teamA:m.teamB)+'</small><span class="feed-kind">'+(a.type==="ban"?"KITILTOTTA":"KIVÁLASZTOTTA")+'</span></div></div>';
+ }).join("");
+ $("vetoSteps").innerHTML='<div class="veto-stage '+(m.complete?"is-complete":"")+'"><div class="veto-main"><div class="veto-stage-head"><div><div class="veto-versus">'+esc(m.teamA)+' <span>VS</span> '+esc(m.teamB)+'</div><div class="veto-turn">'+(m.complete?"A MAPVETO LEZÁRULT":'KÖVETKEZŐ LÉPÉS: <strong>'+esc(team)+' · '+phase+'</strong>')+'</div></div><span class="phase-pill '+(phase==="PICK"?"pick":"")+'">'+phase+'</span></div><div class="veto-map-grid">'+columns+'</div></div><aside class="veto-feed"><div class="veto-feed-head">VETO ESEMÉNYEK</div><div class="veto-feed-list">'+(feed||'<div class="muted">A szavazás eseményei itt jelennek meg.</div>')+'</div></aside></div>';
+ if(m.complete){
+   status("vetoStatus","A mapveto lezárult. A végleges pályák lent láthatók.","good");
+   $("resultPanel").classList.remove("hidden");
+   $("resultMaps").innerHTML=m.resultMaps.map((x,i)=>'<div class="result-map"><img src="'+mapImg(x.map)+'" alt="'+esc(x.map)+'"><div><b>'+esc(x.map)+'</b><small>'+(x.type==="decider"?"DECIDER":esc(x.team==="A"?m.teamA:m.teamB)+" PICK")+'</small></div><span class="badge done">MAP '+(i+1)+'</span></div>').join("");
+   const server=m.server||SERVER_LIST.main,address=server.address||"",password=server.password||"",command="password "+password+"; connect "+address,map=m.resultMaps[0]?.map||m.maps[0]||"Ancient";
+   $("resultServer").innerHTML='<div class="server-result"><div class="server-result-head"><h3>'+esc(server.name)+'</h3><span class="badge done">'+esc(server.label)+'</span></div><div class="server-result-address">'+esc(address)+'</div><div class="server-result-map"><img src="'+mapImg(map)+'" alt="'+esc(map)+'"><div><small>ELSŐ VÉGLEGES PÁLYA</small><b>'+esc(map)+'</b><small style="margin-top:7px">A teljes pályasorrend fent látható.</small></div></div><div class="server-result-stats"><div><small>SZERVER IP / PORT</small><b>'+esc(address)+'</b></div><div><small>CSATLAKOZÁSI JELSZÓ</small><b>'+esc(password)+'</b></div></div><div class="server-result-actions"><a class="connect-server" href="steam://connect/'+encodeURIComponent(address)+'/'+encodeURIComponent(password)+'">CS2 CSATLAKOZÁS</a><button type="button" id="copyServerCommand">TELJES CSATLAKOZÁSI PARANCS MÁSOLÁSA</button></div></div>';
+   const copy=async()=>{const b=$("copyServerCommand");try{await navigator.clipboard.writeText(command);b.textContent="MÁSOLVA";}catch{b.textContent="MÁSOLÁS NEM SIKERÜLT"}};
+   $("copyServerCommand").onclick=copy;
+   if(!completionAnimated){completionAnimated=true;setTimeout(()=>{document.querySelectorAll(".veto-column.is-banned").forEach(el=>el.classList.add("is-gone"));const grid=document.querySelector(".veto-map-grid");if(grid)grid.style.setProperty("--kept-count",String(m.resultMaps.length||1))},850)}
+   return;
+ }
+ $("resultPanel").classList.add("hidden");
+ if(!next){status("vetoStatus","A mérkőzés állapota nem értelmezhető.","error");return}
+ status("vetoStatus",canAct?"TE KÖVETKEZEL: "+phase:"VÁRAKOZÁS: "+team+" következik · "+phase,canAct?"good":"");
+ $("vetoSteps").querySelectorAll("[data-map]").forEach(btn=>{
+   if(btn.disabled)return;
+   const commit=async()=>{if(btn.dataset.submitting==="1")return;btn.dataset.submitting="1";btn.disabled=true;btn.classList.add("is-confirmed");try{await request({action:"move",map:btn.dataset.map},inviteToken);await loadMatch()}catch(e){status("vetoStatus",e.message,"error");btn.disabled=false;btn.dataset.submitting="0";btn.classList.remove("is-confirmed");btn.classList.remove("is-holding")}};
+   let holdTimer=null,held=false;
+   const cancel=()=>{if(holdTimer)clearTimeout(holdTimer);holdTimer=null;if(!held)btn.classList.remove("is-holding")};
+   btn.addEventListener("pointerdown",e=>{if(btn.disabled||e.button!==0)return;e.preventDefault();held=false;btn.classList.add("is-holding");holdTimer=setTimeout(()=>{held=true;btn.classList.remove("is-holding");commit()},720)});
+   btn.addEventListener("pointerup",cancel);btn.addEventListener("pointerleave",cancel);btn.addEventListener("pointercancel",cancel);btn.addEventListener("contextmenu",e=>e.preventDefault());
+ });
 }
 
 const params=new URLSearchParams(location.search);const invite=params.get("invite");const match=params.get("match");
