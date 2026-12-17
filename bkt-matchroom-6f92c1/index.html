@@ -538,6 +538,21 @@
 #captainView .veto-map-card.is-picked .veto-map-action{background:inherit;color:inherit;border-top:inherit}
 #captainView .veto-map-card.is-picked{border-color:#69bde9;box-shadow:0 0 0 1px #78caff55,0 0 18px #1689c322}
 
+
+/* Starting-side choice appears only after the veto is complete. */
+.side-choice-controls,.side-choice-done,.side-choice-wait{margin-top:9px;padding:9px 10px;border:1px solid #344763;border-radius:8px;background:#0a1426;font-size:10px;line-height:1.45}
+.side-choice-controls>span{display:block;color:#b8c6df;margin-bottom:8px;font-weight:800}
+.side-choice-controls>div{display:flex;gap:7px;flex-wrap:wrap}
+.side-choice-btn{border:1px solid #60718b;border-radius:6px;padding:7px 13px;color:#f5f8ff;background:#1a2942;font-size:10px;font-weight:950;cursor:pointer;transition:transform .18s,filter .18s,border-color .18s}
+.side-choice-btn:hover{transform:translateY(-2px);filter:brightness(1.2)}
+.side-choice-btn.ct{border-color:#69b9e8;background:linear-gradient(120deg,#163d59,#245d80)}
+.side-choice-btn.t{border-color:#d6a65b;background:linear-gradient(120deg,#5b3b20,#815a2d)}
+.side-choice-done{color:#c6d5e9}
+.side-choice-done strong{display:inline-block;margin-left:5px;padding:3px 8px;border-radius:5px;font-size:11px;letter-spacing:.08em}
+.side-choice-done strong.ct{background:#164a6d;color:#c9efff;border:1px solid #66bce9}
+.side-choice-done strong.t{background:#68451f;color:#ffe1a8;border:1px solid #d5a252}
+.side-choice-wait{color:#899bb8}
+
 </style></head>
 <body><main class="shell">
 <header class="top"><div class="brand">BEAKO / MATCH VETO <span style="display:block;margin-top:7px;color:#8190ad;font-size:9px;letter-spacing:.18em;text-align:center">PUBLIC MATCH CREATOR · NO LOGIN</span></div></header>
@@ -585,7 +600,7 @@ async function request(payload,token=""){const headers={"Content-Type":"applicat
 $("createMatch").onclick=async()=>{if(loading)return;const a=$("teamA").value.trim(),b=$("teamB").value.trim(),format=$("format").value,min={BO1:1,BO3:5,BO5:7}[format];if(!a||!b||a.toLocaleLowerCase("hu")===b.toLocaleLowerCase("hu")){status("createStatus","Adj meg két különböző csapatnevet.","error");return}if(selected.size<min||selected.size>7){status("createStatus",format+" esetén legalább "+min+" és legfeljebb 7 pálya szükséges.","error");return}loading=true;$("createMatch").disabled=true;try{const d=await request({action:"create",teamA:a,teamB:b,format,maps:[...selected],first:$("first").value,serverId:document.querySelector('input[name="server"]:checked').value});$("inviteATitle").textContent=a+" / KAPITÁNY";$("inviteBTitle").textContent=b+" / KAPITÁNY";$("inviteA").textContent=d.inviteA;$("inviteB").textContent=d.inviteB;$("inviteResults").classList.remove("hidden");status("createStatus","A mérkőzés elkészült. A két külön meghívót most elküldheted a kapitányoknak.","good")}catch(e){status("createStatus",e.message,"error")}finally{loading=false;$("createMatch").disabled=false}};
 document.querySelectorAll("[data-copy]").forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText($(b.dataset.copy).textContent);const old=b.textContent;b.textContent="MÁSOLVA";setTimeout(()=>b.textContent=old,1300)}catch{status("createStatus","A másolás nem sikerült, jelöld ki a linket kézzel.","error")}});
 function enterCaptain(token,id){inviteToken=token;matchId=id;$("createView").classList.add("hidden");$("captainView").classList.remove("hidden");$("fatalStatus").classList.add("hidden");document.title="Beako Match Veto";history.replaceState({captain:true},"",location.pathname+"?match="+encodeURIComponent(id)+"&invite="+encodeURIComponent(token));history.pushState({captain:true},"",location.href);addEventListener("popstate",()=>history.pushState({captain:true},"",location.href));lastRenderKey="";loadMatch();poll=setInterval(loadMatch,1000)}
-async function loadMatch(){try{const d=await request({action:"state"},inviteToken);const m=d.match;const key=JSON.stringify({actions:m.actions,next:m.next,complete:m.complete,resultMaps:m.resultMaps});if(key===lastRenderKey)return;lastRenderKey=key;renderMatch(m);if(m.complete&&poll){clearInterval(poll);poll=null}}catch(e){status("vetoStatus",e.message,"error");if(poll){clearInterval(poll);poll=null}}}
+async function loadMatch(){try{const d=await request({action:"state"},inviteToken);const m=d.match;const key=JSON.stringify({actions:m.actions,next:m.next,complete:m.complete,resultMaps:m.resultMaps,sideSelections:m.sideSelections});if(key===lastRenderKey)return;lastRenderKey=key;renderMatch(m);const sideCount=(m.resultMaps||[]).filter(x=>x.type==="pick").length;const sidesDone=(m.sideSelections||[]).length>=sideCount;if(m.complete&&sidesDone&&poll){clearInterval(poll);poll=null}}catch(e){status("vetoStatus",e.message,"error");if(poll){clearInterval(poll);poll=null}}}
 let lastActionCount=-1,completionAnimated=false;
 function renderMatch(m){
  $("matchTitle").textContent=m.teamA+" vs "+m.teamB;
@@ -615,7 +630,25 @@ function renderMatch(m){
  if(m.complete){
    status("vetoStatus","A mapveto lezárult. A végleges pályák lent láthatók.","good");
    $("resultPanel").classList.remove("hidden");
-   $("resultMaps").innerHTML=m.resultMaps.map((x,i)=>'<div class="result-map"><img src="'+mapImg(x.map)+'" alt="'+esc(x.map)+'"><div><b>'+esc(x.map)+'</b><small>'+(x.type==="decider"?"DECIDER":esc(x.team==="A"?m.teamA:m.teamB)+" PICK")+'</small></div><span class="badge done">MAP '+(i+1)+'</span></div>').join("");
+   const sideByMap=new Map((m.sideSelections||[]).map(item=>[item.map,item]));
+   $("resultMaps").innerHTML=m.resultMaps.map((x,i)=>{
+     const picker=x.team==="A"?m.teamA:m.teamB;
+     const chooser=x.team==="A"?m.teamB:m.teamA;
+     const choice=sideByMap.get(x.map);
+     let sideUi="";
+     if(x.type==="pick"){
+       if(choice) sideUi='<div class="side-choice-done"><b>'+esc(choice.team==="A"?m.teamA:m.teamB)+'</b> kezdő oldala: <strong class="'+(choice.side==="CT"?"ct":"t")+'">'+choice.side+'</strong></div>';
+       else if(m.captainTeam!==x.team) sideUi='<div class="side-choice-controls"><span>Te választod meg a kezdő oldalt ('+esc(chooser)+')</span><div><button type="button" class="side-choice-btn ct" data-side-map="'+esc(x.map)+'" data-side="CT">CT kezdés</button><button type="button" class="side-choice-btn t" data-side-map="'+esc(x.map)+'" data-side="T">T kezdés</button></div></div>';
+       else sideUi='<div class="side-choice-wait">Az ellenfél ('+esc(chooser)+') választja ki a kezdő oldalt.</div>';
+     } else sideUi='<div class="side-choice-wait">Decider · a kezdő oldalt külön késeléses kör döntheti el.</div>';
+     return '<div class="result-map"><img src="'+mapImg(x.map)+'" alt="'+esc(x.map)+'"><div><b>'+esc(x.map)+'</b><small>'+(x.type==="decider"?"DECIDER":esc(picker)+" PICK")+'</small>'+sideUi+'</div><span class="badge done">MAP '+(i+1)+'</span></div>';
+   }).join("");
+   $("resultMaps").querySelectorAll("[data-side-map]").forEach(btn=>btn.addEventListener("click",async()=>{
+     if(btn.disabled)return;
+     const row=btn.closest(".result-map");row.querySelectorAll("button").forEach(b=>b.disabled=true);
+     try{await request({action:"side",map:btn.dataset.sideMap,side:btn.dataset.side},inviteToken);await loadMatch()}
+     catch(e){status("vetoStatus",e.message,"error");row.querySelectorAll("button").forEach(b=>b.disabled=false)}
+   }));
    const server=m.server||SERVER_LIST.main,address=server.address||"",password=server.password||"",command="password "+password+"; connect "+address,map=m.resultMaps[0]?.map||m.maps[0]||"Ancient";
    $("resultServer").innerHTML='<div class="server-result"><div class="server-result-head"><h3>'+esc(server.name)+'</h3><span class="badge done">'+esc(server.label)+'</span></div><div class="server-result-address">'+esc(address)+'</div><div class="server-result-map"><img src="'+mapImg(map)+'" alt="'+esc(map)+'"><div><small>ELSŐ VÉGLEGES PÁLYA</small><b>'+esc(map)+'</b><small style="margin-top:7px">A teljes pályasorrend fent látható.</small></div></div><div class="server-result-stats"><div><small>SZERVER IP / PORT</small><b>'+esc(address)+'</b></div><div><small>CSATLAKOZÁSI JELSZÓ</small><b>'+esc(password)+'</b></div></div><div class="server-result-actions"><a class="connect-server" href="steam://connect/'+encodeURIComponent(address)+'/'+encodeURIComponent(password)+'">CS2 CSATLAKOZÁS</a><button type="button" id="copyServerCommand">TELJES CSATLAKOZÁSI PARANCS MÁSOLÁSA</button></div></div>';
    const copy=async()=>{const b=$("copyServerCommand");try{await navigator.clipboard.writeText(command);b.textContent="MÁSOLVA";}catch{b.textContent="MÁSOLÁS NEM SIKERÜLT"}};

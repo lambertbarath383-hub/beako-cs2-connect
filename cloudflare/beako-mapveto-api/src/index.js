@@ -81,7 +81,7 @@ export class MatchRoom {
       if (existing) return json({ error: "Match already initialized." }, 409);
       const state = {
         teamA: body.teamA, teamB: body.teamB, format: body.format, maps: body.maps, first: body.first, server: body.server,
-        actions: [], complete: body.format === "BO1" && body.maps.length === 1,
+        actions: [], sideSelections: [], complete: body.format === "BO1" && body.maps.length === 1,
         resultMaps: body.format === "BO1" && body.maps.length === 1 ? [{ map: body.maps[0], type: "decider", team: null }] : []
       };
       await this.ctx.storage.put("match", { state, captainAHash: body.captainAHash, captainBHash: body.captainBHash, createdAt: Date.now() });
@@ -97,8 +97,20 @@ export class MatchRoom {
     if (!stored || (digest !== stored.captainAHash && digest !== stored.captainBHash)) return json({ error: "Érvénytelen vagy visszavont meghívólink." }, 401);
     const team = digest === stored.captainAHash ? "A" : "B";
     if (body.action === "state") return json({ match: publicState(stored.state, team) });
-    if (body.action !== "move") return json({ error: "Ismeretlen művelet." }, 400);
     const state = stored.state;
+    if (body.action === "side") {
+      if (!state.complete) return json({ error: "A kezdő oldal csak a mapveto lezárása után választható." }, 409);
+      const picked = (state.resultMaps || []).find(item => item.map === body.map && item.type === "pick");
+      if (!picked) return json({ error: "Kezdő oldalt csak pickelt pályán lehet választani." }, 400);
+      if (picked.team === team) return json({ error: "A saját csapatod által pickelt pályán az ellenfél választ kezdő oldalt." }, 403);
+      if (!["CT", "T"].includes(body.side)) return json({ error: "Válassz CT vagy T oldalt." }, 400);
+      state.sideSelections ||= [];
+      if (state.sideSelections.some(item => item.map === body.map)) return json({ error: "Ehhez a pályához már választottak kezdő oldalt." }, 409);
+      state.sideSelections.push({ map: body.map, team, side: body.side, at: new Date().toISOString() });
+      await this.ctx.storage.put("match", stored);
+      return json({ match: publicState(state, team) });
+    }
+    if (body.action !== "move") return json({ error: "Ismeretlen művelet." }, 400);
     if (state.complete) return json({ error: "A mapveto már lezárult." }, 409);
     const next = nextMove(state);
     if (!next || next.team !== team) return json({ error: "Most nem a te csapatod következik." }, 409);
@@ -143,5 +155,5 @@ function makeResult(state, decider) {
 }
 function publicState(state, team) {
   const next = state.complete ? null : nextMove(state);
-  return { teamA: state.teamA, teamB: state.teamB, format: state.format, maps: state.maps, first: state.first, server: state.complete ? state.server : null, actions: state.actions, complete: state.complete, resultMaps: state.resultMaps, next: next ? { ...next, canAct: next.team === team } : null };
+  return { teamA: state.teamA, teamB: state.teamB, format: state.format, maps: state.maps, first: state.first, server: state.complete ? state.server : null, actions: state.actions, complete: state.complete, resultMaps: state.resultMaps, sideSelections: state.sideSelections || [], captainTeam: team, next: next ? { ...next, canAct: next.team === team } : null };
 }
