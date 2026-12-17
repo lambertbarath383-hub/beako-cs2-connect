@@ -31,6 +31,8 @@ A Wrangler konfiguráció ugyanennek a beállításnak a kódbeli megfelelője. 
 - A létrehozó két külön, 256 bites véletlen kapitányi tokent kap.
 - A tokenekből csak SHA-256 hash kerül a Durable Object tárolójába.
 - A kapitányok csak a saját tokenükkel tudják lekérni és módosítani az adott mérkőzést.
+- A mérkőzés létrehozásakor külön, 256 bites nézői token is készül. A nézői link élőben mutatja a teljes mapvetót és az oldalválasztásokat, de kizárólag `viewer-state` lekérést enged; BAN, PICK és CT/T választás nem hajtható végre vele.
+- A nézői tokenből is csak SHA-256 hash kerül a Durable Object tárolójába. A linket az indító a két kapitányi meghívó mellett kapja meg, és külön másolhatja.
 - A mérkőzés létrehozása IP-hash alapján legfeljebb 8 kérés / 10 perc korlátozást kap.
 - A nyers IP-cím nem kerül tárolásra.
 - A keresőrobotok tiltást kapnak (`noindex,nofollow,noarchive`), és az oldal nincs belinkelve a publikus navigációból.
