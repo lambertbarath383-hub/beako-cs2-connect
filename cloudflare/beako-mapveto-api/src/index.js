@@ -3,8 +3,8 @@ const PUBLIC_URL = "https://connect.szamarszervers.eu/bkt-matchroom-6f92c1/";
 const MAPS = ["Ancient","Anubis","Cache","Cobblestone","Dust II","Inferno","Mirage","Nuke","Overpass","Train","Vertigo"];
 const MIN_MAPS = { BO1: 1, BO3: 5, BO5: 7 };
 const SERVERS = {
-  main: { id: "main", name: "Fő szerver", label: "CS2 · FŐ", address: "212.73.137.7:27914" },
-  secondary: { id: "secondary", name: "Másodlagos szerver", label: "CS2 · SECONDARY", address: "212.73.137.40:27381" }
+  main: { id: "main", name: "Fő szerver", label: "CS2 · FŐ", address: "212.73.137.7:27914", password: "kurvaanyatokrandomok" },
+  secondary: { id: "secondary", name: "Másodlagos szerver", label: "CS2 · SECONDARY", address: "212.73.137.40:27381", password: "asdfddsahgf" }
 };
 const encoder = new TextEncoder();
 const json = (body, status = 200, extra = {}) => new Response(JSON.stringify(body), {
@@ -141,5 +141,5 @@ function makeResult(state, decider) {
 }
 function publicState(state, team) {
   const next = state.complete ? null : nextMove(state);
-  return { teamA: state.teamA, teamB: state.teamB, format: state.format, maps: state.maps, first: state.first, server: state.server, actions: state.actions, complete: state.complete, resultMaps: state.resultMaps, next: next ? { ...next, canAct: next.team === team } : null };
+  return { teamA: state.teamA, teamB: state.teamB, format: state.format, maps: state.maps, first: state.first, server: state.complete ? state.server : null, actions: state.actions, complete: state.complete, resultMaps: state.resultMaps, next: next ? { ...next, canAct: next.team === team } : null };
 }
