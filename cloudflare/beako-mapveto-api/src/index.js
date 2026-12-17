@@ -72,6 +72,7 @@ export default {
 
 export class MatchRoom {
   constructor(ctx, env) { this.ctx = ctx; this.env = env; }
+  async alarm() { await this.ctx.storage.deleteAll(); }
   async fetch(request) {
     const url = new URL(request.url);
     if (url.pathname === "/init" && request.method === "POST") {
@@ -84,6 +85,7 @@ export class MatchRoom {
         resultMaps: body.format === "BO1" && body.maps.length === 1 ? [{ map: body.maps[0], type: "decider", team: null }] : []
       };
       await this.ctx.storage.put("match", { state, captainAHash: body.captainAHash, captainBHash: body.captainBHash, createdAt: Date.now() });
+      if (state.complete) await this.ctx.storage.setAlarm(Date.now() + 24 * 60 * 60 * 1000);
       return json({ ok: true });
     }
     if (url.pathname !== "/action" || request.method !== "POST") return json({ error: "Not found." }, 404);
@@ -103,7 +105,7 @@ export class MatchRoom {
     if (typeof body.map !== "string" || !state.maps.includes(body.map) || state.actions.some(move => move.map === body.map)) return json({ error: "Ez a pálya már nem választható." }, 409);
     state.actions.push({ team, type: next.type, map: body.map, at: new Date().toISOString() });
     const remaining = state.maps.filter(map => !state.actions.some(move => move.map === map));
-    if (remaining.length === 1) { state.complete = true; state.resultMaps = makeResult(state, remaining[0]); }
+    if (remaining.length === 1) { state.complete = true; state.resultMaps = makeResult(state, remaining[0]); await this.ctx.storage.setAlarm(Date.now() + 24 * 60 * 60 * 1000); }
     await this.ctx.storage.put("match", stored);
     return json({ match: publicState(state, team) });
     });
