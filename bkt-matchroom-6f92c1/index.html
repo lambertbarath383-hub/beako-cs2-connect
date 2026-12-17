@@ -651,23 +651,28 @@
 .veto-stage.is-complete,
 .veto-stage.is-rearranged{
   display:grid!important;
-  grid-template-columns:minmax(0,1fr) minmax(310px,390px)!important;
-  align-items:stretch!important;
-  gap:22px!important;
+  grid-template-columns:max-content minmax(320px,390px)!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:28px!important;
 }
-.veto-stage.is-complete .veto-main{min-width:0;align-self:center}
+.veto-stage.is-complete .veto-main{width:max-content;max-width:none;min-width:0;align-self:center}
 .veto-stage.is-complete .veto-map-grid,
 .veto-stage.is-rearranged .veto-map-grid{
   display:flex!important;justify-content:flex-start!important;align-items:stretch!important;
-  flex-wrap:nowrap!important;width:100%!important;max-width:none!important;gap:12px!important;
+  flex-wrap:nowrap!important;width:max-content!important;max-width:none!important;gap:12px!important;
+  overflow:visible!important;
 }
 .veto-stage.is-rearranged .veto-map-card.is-picked,
 .veto-stage.is-rearranged .veto-map-card.is-decider{
-  flex:1 1 0!important;min-width:0!important;max-width:210px!important;
+  flex:0 0 clamp(180px,13vw,220px)!important;
+  width:clamp(180px,13vw,220px)!important;
+  min-width:clamp(180px,13vw,220px)!important;
+  max-width:none!important;
 }
 .veto-stage.is-complete #resultPanel{
   display:block!important;grid-column:2;grid-row:1;align-self:center;
-  width:100%;max-width:none;margin:0!important;padding:0!important;
+  width:100%;max-width:390px;margin:0!important;padding:0!important;
   background:transparent!important;border:0!important;box-shadow:none!important;
 }
 #resultPanel .final-result-title,#resultPanel .final-result-sub,#resultPanel #resultMaps{display:none!important}
@@ -680,14 +685,16 @@
   100%{opacity:1;transform:translateY(0);filter:blur(0)}
 }
 #resultPanel .server-result{border-radius:16px}
-@media(max-width:1050px){
- .veto-stage.is-complete,.veto-stage.is-rearranged{grid-template-columns:minmax(0,1fr)!important}
- .veto-stage.is-complete #resultPanel{grid-column:1;grid-row:2;max-width:700px;margin:12px auto 0!important}
- .veto-stage.is-complete .veto-map-grid,.veto-stage.is-rearranged .veto-map-grid{justify-content:center!important}
+@media(max-width:1180px){
+ .veto-stage.is-complete,.veto-stage.is-rearranged{grid-template-columns:minmax(0,1fr)!important;gap:24px!important}
+ .veto-stage.is-complete .veto-main{width:100%;max-width:100%;overflow-x:auto;padding-bottom:8px}
+ .veto-stage.is-complete .veto-map-grid,.veto-stage.is-rearranged .veto-map-grid{width:max-content!important;max-width:none!important}
+ .veto-stage.is-complete #resultPanel{grid-column:1;grid-row:2;width:min(100%,700px);max-width:700px;margin:0 auto!important}
 }
 @media(max-width:700px){
- .veto-stage.is-complete .veto-map-grid,.veto-stage.is-rearranged .veto-map-grid{overflow-x:auto!important;justify-content:flex-start!important}
- .veto-stage.is-rearranged .veto-map-card.is-picked,.veto-stage.is-rearranged .veto-map-card.is-decider{flex:0 0 145px!important}
+ .veto-stage.is-complete .veto-main{overflow-x:auto}
+ .veto-stage.is-complete .veto-map-grid,.veto-stage.is-rearranged .veto-map-grid{overflow:visible!important;justify-content:flex-start!important}
+ .veto-stage.is-rearranged .veto-map-card.is-picked,.veto-stage.is-rearranged .veto-map-card.is-decider{flex:0 0 180px!important;width:180px!important;min-width:180px!important}
 }
 
 </style></head>
@@ -845,7 +852,7 @@ function renderMatch(m){
      catch(e){status("vetoStatus",e.message,"error");row.querySelectorAll("button").forEach(b=>b.disabled=false)}
    }));
    const server=m.server||SERVER_LIST.main,address=server.address||"",password=server.password||"",command="password "+password+"; connect "+address,map=m.resultMaps[0]?.map||m.maps[0]||"Ancient";
-   $("resultServer").innerHTML='<div class="server-result"><div class="server-result-top"><div><span class="server-result-kicker">BEAKO MATCH SERVER</span><h3>'+esc(server.name)+'</h3></div><span class="server-live"><i></i>'+esc(server.label||"CS2 SERVER")+'</span></div><div class="server-result-feature"><img src="'+mapImg(map)+'" alt="'+esc(map)+'"><div><span>ELSŐ VÉGLEGES PÁLYA</span><b>'+esc(map)+'</b><small>'+esc(address)+'</small></div></div><div class="server-result-bottom"><div class="server-result-password"><span>CSATLAKOZÁSI JELSZÓ</span><b>'+esc(password)+'</b></div><div class="server-result-actions"><a class="connect-server" href="steam://connect/'+encodeURIComponent(address)+'/'+encodeURIComponent(password)+'">CS2 CSATLAKOZÁS</a><button type="button" id="copyServerCommand">PARANCS MÁSOLÁSA</button></div></div></div>';
+   $("resultServer").innerHTML='<div class="server-result"><div class="server-result-top"><div><span class="server-result-kicker">BEAKO MATCH SERVER</span><h3>'+esc(server.name)+'</h3></div><span class="server-live"><i></i>'+esc(server.label||"CS2 SERVER")+'</span></div><div class="server-result-feature"><img src="'+mapImg(map)+'" alt="'+esc(map)+'"><div><span>ELSŐ VÉGLEGES PÁLYA</span><b>'+esc(map)+'</b><small>'+esc(address)+'</small></div></div><div class="server-result-bottom"><div class="server-result-actions"><a class="connect-server" href="steam://connect/'+encodeURIComponent(address)+'/'+encodeURIComponent(password)+'">CS2 CSATLAKOZÁS</a><button type="button" id="copyServerCommand">PARANCS MÁSOLÁSA</button></div></div></div>';
    const copy=async()=>{const b=$("copyServerCommand");try{await navigator.clipboard.writeText(command);b.textContent="MÁSOLVA";}catch{b.textContent="MÁSOLÁS NEM SIKERÜLT"}};
    $("copyServerCommand").onclick=copy;
    if(!completionAnimated){completionAnimated=true;const stage=document.querySelector(".veto-stage");const reveal=()=>{const grid=stage?.querySelector(".veto-map-grid");if(!grid){$("resultPanel").classList.remove("hidden");$("resultPanel").classList.add("is-revealed");return}const kept=[...grid.querySelectorAll(".veto-map-card.is-picked,.veto-map-card.is-decider")];const before=new Map(kept.map(el=>[el,el.getBoundingClientRect()]));grid.querySelectorAll(".veto-map-card.is-banned").forEach(el=>el.classList.add("is-gone"));stage.classList.add("is-rearranged");const after=kept.map(el=>el.getBoundingClientRect());kept.forEach((el,i)=>{const a=before.get(el),b=after[i];const dx=a.left-b.left,dy=a.top-b.top;if(Math.abs(dx)+Math.abs(dy)>1){el.animate([{transform:'translate('+dx+'px,'+dy+'px) scale(.96)'},{transform:'translate(0,0) scale(1)'}],{duration:1050,delay:0,easing:'cubic-bezier(.16,1,.3,1)',fill:'both'});}});setTimeout(()=>{$("resultPanel").classList.remove("hidden");requestAnimationFrame(()=> $("resultPanel").classList.add("is-revealed"));},1050)};setTimeout(reveal,1050)}
