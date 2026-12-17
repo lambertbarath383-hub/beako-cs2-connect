@@ -57,23 +57,78 @@
       "sections": [
         {
           "heading": "1. TANANYAG: ENVIRONMENT AND CLIMATE CHANGE",
-          "body": "A klímaváltozás (climate change) az éghajlati rendszer hosszú távú változása. A jelenlegi gyors felmelegedés fő oka az emberi tevékenységből származó üvegházhatású gázok mennyiségének növekedése. Az üvegházhatás (greenhouse effect) természetes jelenség: a légkör bizonyos gázai visszatartják a Föld felszínéről kisugárzott hő egy részét. Az emberi tevékenység ezt a természetes hatást erősíti.\n\nA legfontosabb üvegházhatású gázok közé tartozik a szén-dioxid (carbon dioxide, CO₂), a metán (methane) és a dinitrogén-oxid (nitrous oxide). A szén-dioxid főként a fosszilis tüzelőanyagok (fossil fuels: coal, oil and natural gas) elégetéséből és az erdőirtásból származik. Metán kerül a légkörbe többek között az állattenyésztés, a hulladéklerakók és a fosszilis energiahordozók kitermelése során. A mezőgazdaság és egyes ipari folyamatok szintén jelentős kibocsátók.\n\nA következmények közé tartozik az átlaghőmérséklet emelkedése (global warming), a hőhullámok gyakoribbá válása, a gleccserek olvadása, a tengerszint emelkedése (sea-level rise), a csapadékeloszlás változása és egyes szélsőséges időjárási események kockázatának növekedése. A hatások nem minden térségben azonosak: egyes helyeken aszály, máshol intenzívebb csapadék vagy áradás jelenthet nagyobb veszélyt. Az ökoszisztémák sérülése a biológiai sokféleség (biodiversity) csökkenéséhez vezethet.\n\nA mérséklés (mitigation) a kibocsátások csökkentését vagy az üvegházhatású gázok elnyelésének növelését jelenti. Eszközei lehetnek a megújuló energiaforrások (renewable energy sources), az energiahatékonyság (energy efficiency), a közösségi közlekedés, az épületek korszerűsítése, az erdők védelme és a körforgásos gazdaság (circular economy). Az alkalmazkodás (adaptation) ezzel szemben a már bekövetkező vagy elkerülhetetlen hatások kezelését jelenti, például árvízvédelemmel, városi zöldfelületekkel, víztakarékos gazdálkodással és hőségriadó-tervekkel.\n\nFontos különbség: az időjárás (weather) rövid távú légköri állapot, az éghajlat (climate) pedig egy térség időjárási jellemzőinek hosszú távú mintázata. Egyetlen hideg nap nem cáfolja a globális felmelegedés hosszú távú trendjét."
+          "body": "A klímaváltozás (climate change) az éghajlati rendszer hosszú távú változása. A jelenlegi gyors felmelegedés fő oka az emberi tevékenységből származó üvegházhatású gázok mennyiségének növekedése. Az üvegházhatás (greenhouse effect) természetes jelenség: a légkör bizonyos gázai visszatartják a Föld felszínéről kisugárzott hő egy részét. Az emberi tevékenység ezt a természetes hatást erősíti.\n\nA legfontosabb üvegházhatású gázok közé tartozik a szén-dioxid (carbon dioxide, CO₂), a metán (methane) és a dinitrogén-oxid (nitrous oxide). A szén-dioxid főként a fosszilis tüzelőanyagok (fossil fuels: coal, oil and natural gas) elégetéséből és az erdőirtásból származik. Metán kerül a légkörbe többek között az állattenyésztés, a hulladéklerakók és a fosszilis energiahordozók kitermelése során. A mezőgazdaság és egyes ipari folyamatok szintén jelentős kibocsátók.\n\nA következmények közé tartozik az átlaghőmérséklet emelkedése (global warming), a hőhullámok gyakoribbá válása, a gleccserek olvadása, a tengerszint emelkedése (sea-level rise), a csapadékeloszlás változása és egyes szélsőséges időjárási események kockázatának növekedése. A hatások nem minden térségben azonosak: egyes helyeken aszály, máshol intenzívebb csapadék vagy áradás jelenthet nagyobb veszélyt. Az ökoszisztémák sérülése a biológiai sokféleség (biodiversity) csökkenéséhez vezethet.\n\nA mérséklés (mitigation) a kibocsátások csökkentését vagy az üvegházhatású gázok elnyelésének növelését jelenti. Eszközei lehetnek a megújuló energiaforrások (renewable energy sources), az energiahatékonyság (energy efficiency), a közösségi közlekedés, az épületek korszerűsítése, az erdők védelme és a körforgásos gazdaság (circular economy). Az alkalmazkodás (adaptation) ezzel szemben a már bekövetkező vagy elkerülhetetlen hatások kezelését jelenti, például árvízvédelemmel, városi zöldfelületekkel, víztakarékos gazdálkodással és hőségriadó-tervekkel.\n\nFontos különbség: az időjárás (weather) rövid távú légköri állapot, az éghajlat (climate) pedig egy térség időjárási jellemzőinek hosszú távú mintázata. Egyetlen hideg nap nem cáfolja a globális felmelegedés hosszú távú trendjét.",
+          "check": {
+            "question": "Mi a fokozott üvegházhatás legfontosabb oka?",
+            "options": [
+              "Az emberi tevékenységből származó üvegházhatású gázok növekedése",
+              "A Hold gravitációja",
+              "A Föld forgásának leállása",
+              "Kizárólag a vulkánkitörések"
+            ],
+            "answer": 0,
+            "explanation": "A fosszilis tüzelőanyagok égetése és más emberi tevékenységek növelik az üvegházhatású gázok légköri mennyiségét."
+          }
         },
         {
           "heading": "2. EMELT SZINTŰ SZÓKINCS",
-          "body": "climate change – klímaváltozás; global warming – globális felmelegedés; greenhouse gases – üvegházhatású gázok; carbon footprint – karbonlábnyom; emissions – kibocsátások; fossil fuels – fosszilis tüzelőanyagok; renewable energy – megújuló energia; energy efficiency – energiahatékonyság; deforestation – erdőirtás; biodiversity – biológiai sokféleség; habitat loss – élőhelyvesztés; drought – aszály; heatwave – hőhullám; flood – árvíz; sea-level rise – tengerszint-emelkedés; sustainable – fenntartható; environmentally friendly – környezetbarát; to tackle an issue – kezelni egy problémát; to raise awareness – felhívni a figyelmet; to reduce emissions – csökkenteni a kibocsátást; to adapt to the impacts – alkalmazkodni a hatásokhoz.\n\nHasznos szókapcsolatok: take urgent action (sürgős lépéseket tenni); have a detrimental impact on (káros hatással van valamire); be exposed to a risk (kockázatnak van kitéve); shift towards renewable energy (átállni a megújuló energiára); strike a balance between economic growth and environmental protection (egyensúlyt teremteni a gazdasági növekedés és a környezetvédelem között)."
+          "body": "climate change – klímaváltozás; global warming – globális felmelegedés; greenhouse gases – üvegházhatású gázok; carbon footprint – karbonlábnyom; emissions – kibocsátások; fossil fuels – fosszilis tüzelőanyagok; renewable energy – megújuló energia; energy efficiency – energiahatékonyság; deforestation – erdőirtás; biodiversity – biológiai sokféleség; habitat loss – élőhelyvesztés; drought – aszály; heatwave – hőhullám; flood – árvíz; sea-level rise – tengerszint-emelkedés; sustainable – fenntartható; environmentally friendly – környezetbarát; to tackle an issue – kezelni egy problémát; to raise awareness – felhívni a figyelmet; to reduce emissions – csökkenteni a kibocsátást; to adapt to the impacts – alkalmazkodni a hatásokhoz.\n\nHasznos szókapcsolatok: take urgent action (sürgős lépéseket tenni); have a detrimental impact on (káros hatással van valamire); be exposed to a risk (kockázatnak van kitéve); shift towards renewable energy (átállni a megújuló energiára); strike a balance between economic growth and environmental protection (egyensúlyt teremteni a gazdasági növekedés és a környezetvédelem között).",
+          "check": {
+            "question": "Melyik szó jelenti azt, hogy „erdőirtás”?",
+            "options": [
+              "Biodiversity",
+              "Deforestation",
+              "Drought",
+              "Sea-level rise"
+            ],
+            "answer": 1,
+            "explanation": "A deforestation az erdők kiirtását jelenti."
+          }
         },
         {
           "heading": "3. NYELVTAN ÉS VIZSGÁN HASZNÁLHATÓ SZERKEZETEK",
-          "body": "Feltételes mondatok: If governments invest in public transport, cities will become less dependent on cars. (Ha a kormányok beruháznak a tömegközlekedésbe, a városok kevésbé függenek majd az autóktól.) Második típus: If more people used bicycles, urban air quality would improve. (Ha többen kerékpároznának, javulna a városi levegő minősége.)\n\nSzenvedő szerkezet: Large amounts of carbon dioxide are released by burning fossil fuels. (A fosszilis tüzelőanyagok elégetése nagy mennyiségű szén-dioxidot bocsát ki.) A passzív szerkezet akkor hasznos, ha a folyamat vagy az eredmény fontosabb, mint a cselekvő.\n\nEngedmény és ellentét: Although renewable energy is becoming cheaper, the transition requires investment. Despite the lower costs, some regions still lack the necessary infrastructure. Az although után teljes tagmondat, a despite után főnév vagy -ing alak következik.\n\nÓvatos, árnyalt állítások: It is widely believed that…; Evidence suggests that…; This may lead to…; To some extent…; It would be misleading to claim that… Ezekkel elkerülhető a túlzó, bizonyítatlan kijelentés."
+          "body": "Feltételes mondatok: If governments invest in public transport, cities will become less dependent on cars. (Ha a kormányok beruháznak a tömegközlekedésbe, a városok kevésbé függenek majd az autóktól.) Második típus: If more people used bicycles, urban air quality would improve. (Ha többen kerékpároznának, javulna a városi levegő minősége.)\n\nSzenvedő szerkezet: Large amounts of carbon dioxide are released by burning fossil fuels. (A fosszilis tüzelőanyagok elégetése nagy mennyiségű szén-dioxidot bocsát ki.) A passzív szerkezet akkor hasznos, ha a folyamat vagy az eredmény fontosabb, mint a cselekvő.\n\nEngedmény és ellentét: Although renewable energy is becoming cheaper, the transition requires investment. Despite the lower costs, some regions still lack the necessary infrastructure. Az although után teljes tagmondat, a despite után főnév vagy -ing alak következik.\n\nÓvatos, árnyalt állítások: It is widely believed that…; Evidence suggests that…; This may lead to…; To some extent…; It would be misleading to claim that… Ezekkel elkerülhető a túlzó, bizonyítatlan kijelentés.",
+          "check": {
+            "question": "Melyik példa mutatja a mitigation, vagyis a mérséklés eszközét?",
+            "options": [
+              "Árvízvédelmi gát építése",
+              "Hőségriadó-terv készítése",
+              "A fosszilis energia kiváltása megújuló energiával",
+              "Városi ivókutak telepítése"
+            ],
+            "answer": 2,
+            "explanation": "A kibocsátás csökkentése a klímaváltozás mérséklése. A többi példa az alkalmazkodást segíti."
+          }
         },
         {
           "heading": "4. ÉRVELŐ FOGALMAZÁS FELÉPÍTÉSE",
-          "body": "Bevezetés: mutasd be a problémát, és fogalmazd meg a saját álláspontodat. Tárgyalás: minden bekezdés egy fő érvet fejtsen ki; használj magyarázatot, példát és következményt. Lehetséges szempontok: közlekedés, energia, fogyasztás, mezőgazdaság, állami szabályozás és egyéni felelősség. Ellenérv: mutasd be a másik álláspontot, majd reagálj rá. Befejezés: foglald össze a fő gondolatot, és adj reális javaslatot.\n\nMintamondatok: One of the most pressing environmental issues is…; A major contributing factor is…; Supporters of this approach argue that…; However, this argument overlooks…; A practical solution would be to…; In the long run, the benefits are likely to outweigh the costs.\n\nMintabekezdés: Governments should make public transport more reliable and affordable. If buses and trains were frequent, clean and reasonably priced, more commuters might leave their cars at home. This would not solve every environmental problem, but it could reduce traffic-related emissions and improve air quality in densely populated areas."
+          "body": "Bevezetés: mutasd be a problémát, és fogalmazd meg a saját álláspontodat. Tárgyalás: minden bekezdés egy fő érvet fejtsen ki; használj magyarázatot, példát és következményt. Lehetséges szempontok: közlekedés, energia, fogyasztás, mezőgazdaság, állami szabályozás és egyéni felelősség. Ellenérv: mutasd be a másik álláspontot, majd reagálj rá. Befejezés: foglald össze a fő gondolatot, és adj reális javaslatot.\n\nMintamondatok: One of the most pressing environmental issues is…; A major contributing factor is…; Supporters of this approach argue that…; However, this argument overlooks…; A practical solution would be to…; In the long run, the benefits are likely to outweigh the costs.\n\nMintabekezdés: Governments should make public transport more reliable and affordable. If buses and trains were frequent, clean and reasonably priced, more commuters might leave their cars at home. This would not solve every environmental problem, but it could reduce traffic-related emissions and improve air quality in densely populated areas.",
+          "check": {
+            "question": "Melyik mondat használja helyesen az although kötőszót?",
+            "options": [
+              "Although the plan is expensive, it may work.",
+              "Despite the plan is expensive, it may work.",
+              "Although the expensive plan, it may work.",
+              "Although of the plan, it may work."
+            ],
+            "answer": 0,
+            "explanation": "Az although után teljes tagmondat áll: alany és állítmány."
+          }
         },
         {
           "heading": "5. ELLENŐRZŐ ÖSSZEFOGLALÓ",
-          "body": "Tudd elmagyarázni az üvegházhatás és az ember által fokozott üvegházhatás közötti különbséget. Tudj legalább három kibocsátási forrást és három éghajlati következményt megnevezni. Különítsd el a mitigation és adaptation fogalmát. Használd helyesen a weather és climate szavakat. Egy emelt szintű írásban ne csak felsorold az érveket: fejtsd ki az okot, a következményt, és adj konkrét példát."
+          "body": "Tudd elmagyarázni az üvegházhatás és az ember által fokozott üvegházhatás közötti különbséget. Tudj legalább három kibocsátási forrást és három éghajlati következményt megnevezni. Különítsd el a mitigation és adaptation fogalmát. Használd helyesen a weather és climate szavakat. Egy emelt szintű írásban ne csak felsorold az érveket: fejtsd ki az okot, a következményt, és adj konkrét példát.",
+          "check": {
+            "question": "Melyik állítás különbözteti meg helyesen az időjárást és az éghajlatot?",
+            "options": [
+              "Mindkettő kizárólag napi változásokat jelent.",
+              "Az időjárás rövid távú, az éghajlat hosszú távú mintázat.",
+              "Az éghajlat csak a hőmérsékletet jelenti.",
+              "Az időjárás több évtizedes átlag."
+            ],
+            "answer": 1,
+            "explanation": "A weather rövid távú légköri állapot, a climate hosszú távú éghajlati mintázat."
+          }
         },
         {
           "heading": "6. HIVATALOS VIZSGAFORRÁS, ÖNKÉNTES KIEGÉSZÍTÉS",
@@ -248,27 +303,93 @@
       "sections": [
         {
           "heading": "1. TÖRTÉNELMI HÁTTÉR: A HUNOK ÉS A BIRODALOM KIALAKULÁSA",
-          "body": "A hunok a 4. század második felében jelentek meg nagyobb erővel Európa keleti térségeiben. A Fekete-tenger északi vidékéről kiinduló terjeszkedésük hozzájárult a népvándorlás kori hatalmi viszonyok átalakulásához. A hun uralom nem modern értelemben vett, egységesen igazgatott állam volt: különböző népek és csoportok katonai-politikai szövetsége alkotta, amelyek vezetői a hun uralkodó fennhatóságát ismerték el.\n\nA hun hatalom erejét a lovas hadviselés, a gyors mozgás, a katonai nyomásgyakorlás, valamint a meghódított vagy szövetséges népektől származó erőforrások biztosították. A hun vezetők a hadjáratok mellett diplomáciát, szövetségkötést, adófizetés kikényszerítését és túszpolitikát is alkalmaztak. A birodalom központja a Kárpát-medence térségében alakult ki az 5. században."
+          "body": "A hunok a 4. század második felében jelentek meg nagyobb erővel Európa keleti térségeiben. A Fekete-tenger északi vidékéről kiinduló terjeszkedésük hozzájárult a népvándorlás kori hatalmi viszonyok átalakulásához. A hun uralom nem modern értelemben vett, egységesen igazgatott állam volt: különböző népek és csoportok katonai-politikai szövetsége alkotta, amelyek vezetői a hun uralkodó fennhatóságát ismerték el.\n\nA hun hatalom erejét a lovas hadviselés, a gyors mozgás, a katonai nyomásgyakorlás, valamint a meghódított vagy szövetséges népektől származó erőforrások biztosították. A hun vezetők a hadjáratok mellett diplomáciát, szövetségkötést, adófizetés kikényszerítését és túszpolitikát is alkalmaztak. A birodalom központja a Kárpát-medence térségében alakult ki az 5. században.",
+          "check": {
+            "question": "Milyen jellegű politikai képződmény volt a Hun Birodalom?",
+            "options": [
+              "Modern, egységes nemzetállam",
+              "Népekből és csoportokból álló katonai-politikai szövetség",
+              "Kizárólag kereskedővárosok szövetsége",
+              "A Keletrómai Birodalom tartománya"
+            ],
+            "answer": 1,
+            "explanation": "A hun uralom különböző népek és csoportok fölötti katonai-politikai fennhatóságon alapult."
+          }
         },
         {
           "heading": "2. ATTILA URALKODÁSA ÉS A RÓMAIAKKAL VALÓ KAPCSOLAT",
-          "body": "Attila és testvére, Bleda 434 körül közösen került a hunok élére. Bleda halála után, 445 körül Attila egyeduralkodóvá vált. Uralkodása alatt a Hun Birodalom hatalma a csúcspontjára jutott. A Keletrómai Birodalommal való kapcsolatot egyszerre jellemezte a katonai fenyegetés és a diplomácia: a hunok hadjáratokkal kényszerítettek ki szerződéseket és adófizetést, miközben követjárások és tárgyalások is zajlottak.\n\nA 440-es években Attila több hadjáratot vezetett a Keletrómai Birodalom ellen. 447-ben a Balkán térségében jelentős pusztítást okozott, majd a keleti császári udvar békére és súlyos fizetési feltételekre kényszerült. A diplomáciai kapcsolatok egyik fontos forrása Priszkosz görög nyelvű történetíró beszámolója, aki 449-ben követség tagjaként járt Attila udvarában. Leírása értékes információkat ad a hun vezető környezetéről, az udvari szokásokról és a diplomácia működéséről."
+          "body": "Attila és testvére, Bleda 434 körül közösen került a hunok élére. Bleda halála után, 445 körül Attila egyeduralkodóvá vált. Uralkodása alatt a Hun Birodalom hatalma a csúcspontjára jutott. A Keletrómai Birodalommal való kapcsolatot egyszerre jellemezte a katonai fenyegetés és a diplomácia: a hunok hadjáratokkal kényszerítettek ki szerződéseket és adófizetést, miközben követjárások és tárgyalások is zajlottak.\n\nA 440-es években Attila több hadjáratot vezetett a Keletrómai Birodalom ellen. 447-ben a Balkán térségében jelentős pusztítást okozott, majd a keleti császári udvar békére és súlyos fizetési feltételekre kényszerült. A diplomáciai kapcsolatok egyik fontos forrása Priszkosz görög nyelvű történetíró beszámolója, aki 449-ben követség tagjaként járt Attila udvarában. Leírása értékes információkat ad a hun vezető környezetéről, az udvari szokásokról és a diplomácia működéséről.",
+          "check": {
+            "question": "Melyik állítás írja le helyesen Attila és Bleda uralmát?",
+            "options": [
+              "434 körül közösen kerültek a hunok élére.",
+              "Bleda 453 után lett Attila társuralkodója.",
+              "Attila 410-ben lett egyeduralkodó.",
+              "Attila és Bleda a 6. században uralkodtak."
+            ],
+            "answer": 0,
+            "explanation": "Attila és Bleda közös uralma 434 körül kezdődött."
+          }
         },
         {
           "heading": "3. A NYUGATI HADJÁRATOK ÉS ATTILA HALÁLA",
-          "body": "451-ben Attila Galliába (a mai Franciaország nagy részét is magában foglaló területre) vezetett hadjáratot. A catalaunumi mezőnél vívott ütközetben a hun seregek és szövetségeseik a római Aetius vezette, több népből álló koalícióval kerültek szembe. A csata kimenetelét a történészek nem egyszerű, egyértelmű római győzelemként értékelik: Attila visszavonult, de a hun katonai erő nem semmisült meg.\n\n452-ben Attila Itáliába tört be. A hadjárat után visszavonult, majd 453-ban meghalt. Halálát követően fiai között hatalmi harc alakult ki, a korábban alávetett népek fellázadtak, és a hun birodalmi szövetség rövid idő alatt szétesett. A hun hatalom felbomlását nem egyetlen ok magyarázza: szerepet játszott az öröklési konfliktus, a függő népek önállósodása és a központi katonai-politikai összetartó erő meggyengülése."
+          "body": "451-ben Attila Galliába (a mai Franciaország nagy részét is magában foglaló területre) vezetett hadjáratot. A catalaunumi mezőnél vívott ütközetben a hun seregek és szövetségeseik a római Aetius vezette, több népből álló koalícióval kerültek szembe. A csata kimenetelét a történészek nem egyszerű, egyértelmű római győzelemként értékelik: Attila visszavonult, de a hun katonai erő nem semmisült meg.\n\n452-ben Attila Itáliába tört be. A hadjárat után visszavonult, majd 453-ban meghalt. Halálát követően fiai között hatalmi harc alakult ki, a korábban alávetett népek fellázadtak, és a hun birodalmi szövetség rövid idő alatt szétesett. A hun hatalom felbomlását nem egyetlen ok magyarázza: szerepet játszott az öröklési konfliktus, a függő népek önállósodása és a központi katonai-politikai összetartó erő meggyengülése.",
+          "check": {
+            "question": "Miért értékes Priszkosz beszámolója?",
+            "options": [
+              "Mert hun uralkodóként írta a törvényeket.",
+              "Mert 449-ben követség tagjaként járt Attila udvarában.",
+              "Mert több száz évvel később legendát írt.",
+              "Mert kizárólag katonai térképeket készített."
+            ],
+            "answer": 1,
+            "explanation": "Priszkosz diplomáciai küldöttként személyesen járt Attila udvarában, ezért fontos kortárs forrás."
+          }
         },
         {
           "heading": "4. IDŐREND ÉS KULCSFOGALMAK",
-          "body": "434 körül: Attila és Bleda közös uralma kezdődik. 445 körül: Attila egyeduralkodóvá válik. 447: jelentős hun hadjárat a Keletrómai Birodalom ellen. 449: Priszkosz követségének látogatása Attila udvarában. 451: hadjárat Galliában, catalaunumi ütközet. 452: itáliai hadjárat. 453: Attila halála.\n\nFogalmak: Hun Birodalom – különböző népekből és csoportokból álló katonai-politikai szövetség; Keletrómai Birodalom – a Római Birodalom keleti része, fővárosa Konstantinápoly; diplomácia – államok és hatalmi központok közötti tárgyalás és kapcsolattartás; adófizetés – a legyőzött vagy szerződésre kényszerített fél rendszeres fizetési kötelezettsége; forráskritika – a forrás keletkezési körülményeinek, szerzőjének, céljának és nézőpontjának vizsgálata."
+          "body": "434 körül: Attila és Bleda közös uralma kezdődik. 445 körül: Attila egyeduralkodóvá válik. 447: jelentős hun hadjárat a Keletrómai Birodalom ellen. 449: Priszkosz követségének látogatása Attila udvarában. 451: hadjárat Galliában, catalaunumi ütközet. 452: itáliai hadjárat. 453: Attila halála.\n\nFogalmak: Hun Birodalom – különböző népekből és csoportokból álló katonai-politikai szövetség; Keletrómai Birodalom – a Római Birodalom keleti része, fővárosa Konstantinápoly; diplomácia – államok és hatalmi központok közötti tárgyalás és kapcsolattartás; adófizetés – a legyőzött vagy szerződésre kényszerített fél rendszeres fizetési kötelezettsége; forráskritika – a forrás keletkezési körülményeinek, szerzőjének, céljának és nézőpontjának vizsgálata.",
+          "check": {
+            "question": "Melyik évhez kapcsolódik a catalaunumi ütközet?",
+            "options": [
+              "434",
+              "447",
+              "451",
+              "453"
+            ],
+            "answer": 2,
+            "explanation": "A catalaunumi ütközet 451-ben történt."
+          }
         },
         {
           "heading": "5. FORRÁSELEMZÉS: PRISZKOSZ BESZÁMOLÓJA",
-          "body": "Priszkosz 449-es követségi útjának leírása elsőrangú, de nem semleges forrás. A szerző a Keletrómai Birodalom diplomáciai küldöttségének tagja volt, ezért a hun udvart római nézőpontból figyelte meg. A beszámoló alkalmas az udvari környezet, a követjárás, a vendéglátás és a politikai kapcsolatok vizsgálatára, de nem tekinthető a hun társadalom minden rétegét bemutató, teljes leírásnak.\n\nForráselemzéskor válaszolj négy kérdésre: Ki írta a forrást? Mikor és milyen helyzetben keletkezett? Milyen céllal vagy nézőpontból készült? Mit bizonyít közvetlenül, és mi az, amit csak háttértudással lehet hozzákapcsolni? A forrásból kiolvasható tényt különítsd el a következtetéstől."
+          "body": "Priszkosz 449-es követségi útjának leírása elsőrangú, de nem semleges forrás. A szerző a Keletrómai Birodalom diplomáciai küldöttségének tagja volt, ezért a hun udvart római nézőpontból figyelte meg. A beszámoló alkalmas az udvari környezet, a követjárás, a vendéglátás és a politikai kapcsolatok vizsgálatára, de nem tekinthető a hun társadalom minden rétegét bemutató, teljes leírásnak.\n\nForráselemzéskor válaszolj négy kérdésre: Ki írta a forrást? Mikor és milyen helyzetben keletkezett? Milyen céllal vagy nézőpontból készült? Mit bizonyít közvetlenül, és mi az, amit csak háttértudással lehet hozzákapcsolni? A forrásból kiolvasható tényt különítsd el a következtetéstől.",
+          "check": {
+            "question": "Miért kell forráskritikát alkalmazni Priszkosz beszámolójánál?",
+            "options": [
+              "Mert minden forrás teljesen semleges.",
+              "Mert a szerző nézőpontja és diplomáciai helyzete befolyásolja a leírást.",
+              "Mert a forrás nem tartalmaz történeti információt.",
+              "Mert a forrás keletkezési ideje lényegtelen."
+            ],
+            "answer": 1,
+            "explanation": "A szerző keletrómai követként figyelte meg az eseményeket, ezért nézőpontját figyelembe kell venni."
+          }
         },
         {
           "heading": "6. OK-OKOZATI ÖSSZEFÜGGÉSEK ÉS VIZSGATECHNIKA",
-          "body": "A hun katonai fölény lehetővé tette a szomszédos hatalmak nyomás alá helyezését; a katonai fenyegetést diplomáciai megállapodások és fizetési kötelezettségek követték. Attila halála után a központi vezetés meggyengült, a függő népek fellázadtak, a szövetség pedig felbomlott.\n\nÉrettségi válaszban ne csak évszámot írj: nevezd meg az eseményt, helyezd el időben, majd magyarázd meg a jelentőségét. Forrásfeladatnál mindig hivatkozz konkrét forrásrészletre, és különítsd el a forrásból közvetlenül kiolvasható információt a saját történelmi háttértudásodtól."
+          "body": "A hun katonai fölény lehetővé tette a szomszédos hatalmak nyomás alá helyezését; a katonai fenyegetést diplomáciai megállapodások és fizetési kötelezettségek követték. Attila halála után a központi vezetés meggyengült, a függő népek fellázadtak, a szövetség pedig felbomlott.\n\nÉrettségi válaszban ne csak évszámot írj: nevezd meg az eseményt, helyezd el időben, majd magyarázd meg a jelentőségét. Forrásfeladatnál mindig hivatkozz konkrét forrásrészletre, és különítsd el a forrásból közvetlenül kiolvasható információt a saját történelmi háttértudásodtól.",
+          "check": {
+            "question": "Mi járult hozzá a Hun Birodalom felbomlásához Attila halála után?",
+            "options": [
+              "A központi hatalom megerősödése",
+              "Öröklési konfliktusok és a függő népek lázadásai",
+              "A római császár örökösödése",
+              "A hunok azonnali letelepedése mindenütt"
+            ],
+            "answer": 1,
+            "explanation": "Attila halála után meggyengült a központi vezetés, a függő népek pedig fellázadtak."
+          }
         },
         {
           "heading": "7. HIVATALOS VIZSGAFORRÁS, ÖNKÉNTES KIEGÉSZÍTÉS",
