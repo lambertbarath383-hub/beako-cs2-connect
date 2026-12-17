@@ -102,8 +102,8 @@ export class MatchRoom {
       if (!state.complete) return json({ error: "A kezdő oldal csak a mapveto lezárása után választható." }, 409);
       const picked = (state.resultMaps || []).find(item => item.map === body.map && item.type === "pick");
       if (!picked) return json({ error: "Kezdő oldalt csak pickelt pályán lehet választani." }, 400);
-      const pickedByTeam = state.actions.find(action => action.map === body.map && action.type === "pick")?.team || picked.team || null;
-      if (!pickedByTeam || pickedByTeam === team) return json({ error: "A saját csapatod által pickelt pályán az ellenfél választ kezdő oldalt." }, 403);
+      const choice = getSideChoice(state);
+      if (!choice || choice.map !== body.map || !choice.chooserTeam || choice.chooserTeam !== team) return json({ error: "Most a másik csapat kapitánya választhat kezdő oldalt." }, 403);
       state.sideSelections ||= [];
       const nextSidePick = (state.resultMaps || []).find(item => item.type === "pick" && !state.sideSelections.some(selection => selection.map === item.map));
       if (!nextSidePick || nextSidePick.map !== body.map) return json({ error: "Most a másik pickelt pálya kezdő oldalát kell előbb kiválasztani." }, 409);
@@ -155,11 +155,18 @@ function makeResult(state, decider) {
   const picks = state.actions.filter(move => move.type === "pick").map(move => ({ map: move.map, type: "pick", team: move.team }));
   return [...picks, { map: decider, type: "decider", team: null }];
 }
+function getSideChoice(state) {
+  const sideSelections = state.sideSelections || [];
+  const pickedMap = (state.resultMaps || []).find(item => item.type === "pick" && !sideSelections.some(selection => selection.map === item.map));
+  if (!pickedMap) return null;
+  const pickAction = (state.actions || []).find(action => action.type === "pick" && action.map === pickedMap.map);
+  const pickerTeam = pickAction?.team || pickedMap.team || null;
+  const chooserTeam = pickerTeam === "A" ? "B" : pickerTeam === "B" ? "A" : null;
+  return { map: pickedMap.map, pickerTeam, chooserTeam };
+}
 function publicState(state, team) {
   const next = state.complete ? null : nextMove(state);
-  const sideSelections = state.sideSelections || [];
-  const nextSidePick = (state.resultMaps || []).find(item => item.type === "pick" && !sideSelections.some(selection => selection.map === item.map));
-  const pickerTeam = nextSidePick ? (state.actions.find(action => action.map === nextSidePick.map && action.type === "pick")?.team || nextSidePick.team || null) : null;
-  const sideChoice = nextSidePick ? { map: nextSidePick.map, pickerTeam, canChoose: !!pickerTeam && pickerTeam !== team } : null;
-  return { teamA: state.teamA, teamB: state.teamB, format: state.format, maps: state.maps, first: state.first, server: state.complete ? state.server : null, actions: state.actions, complete: state.complete, resultMaps: state.resultMaps, sideSelections, sideChoice, captainTeam: team, next: next ? { ...next, canAct: next.team === team } : null };
+  const choice = state.complete ? getSideChoice(state) : null;
+  const sideChoice = choice ? { ...choice, canAct: choice.chooserTeam === team } : null;
+  return { teamA: state.teamA, teamB: state.teamB, format: state.format, maps: state.maps, first: state.first, server: state.complete ? state.server : null, actions: state.actions, complete: state.complete, resultMaps: state.resultMaps, sideSelections: state.sideSelections || [], sideChoice, captainTeam: team, next: next ? { ...next, canAct: next.team === team } : null };
 }
