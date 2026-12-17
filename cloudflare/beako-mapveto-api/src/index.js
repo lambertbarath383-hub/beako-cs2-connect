@@ -82,6 +82,7 @@ export class MatchRoom {
       return json({ ok: true });
     }
     if (url.pathname !== "/action" || request.method !== "POST") return json({ error: "Not found." }, 404);
+    return this.ctx.blockConcurrencyWhile(async () => {
     const body = await request.json();
     const token = request.headers.get("X-Captain-Token") || "";
     const digest = await sha256(token);
@@ -100,12 +101,14 @@ export class MatchRoom {
     if (remaining.length === 1) { state.complete = true; state.resultMaps = makeResult(state, remaining[0]); }
     await this.ctx.storage.put("match", stored);
     return json({ match: publicState(state, team) });
+    });
   }
 }
 
 export class RateLimiter {
   constructor(ctx, env) { this.ctx = ctx; this.env = env; }
   async fetch(request) {
+    return this.ctx.blockConcurrencyWhile(async () => {
     const now = Date.now(), windowMs = 10 * 60 * 1000, limit = 8;
     const timestamps = (await this.ctx.storage.get("timestamps")) || [];
     const recent = timestamps.filter(t => now - t < windowMs);
@@ -113,6 +116,7 @@ export class RateLimiter {
     recent.push(now);
     await this.ctx.storage.put("timestamps", recent);
     return json({ ok: true });
+    });
   }
 }
 
