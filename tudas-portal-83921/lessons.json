@@ -49,736 +49,561 @@
     {
       "id": "angol-001",
       "subject": "angol",
-      "title": "First-footing és újévi hagyományok | Komplex emelt szintű írásbeli gyakorlófeladatsor",
+      "title": "Hivatalos emelt angolérettségi: szövegértés, nyelvhelyesség, hallásértés és íráskészség",
       "date": "2026-12-14",
       "duration": 45,
-      "quizVersion": 3,
-      "intro": "Komplex, emelt szintű angol írásbeli gyakorlófeladatsor. A feladatok az olvasott szöveg értését, a részletek és következtetések felismerését, a szókincset, valamint a nyelvhelyességet gyakoroltatják. Javasolt idő: 45 perc. Először olvasd el figyelmesen a szövegeket, majd oldd meg a hozzájuk tartozó feladatokat.",
+      "quizVersion": 4,
+      "intro": "A heti angol felkészülés központi anyaga egy teljes, Oktatási Hivatal által összeállított emelt szintű írásbeli vizsga: 2025. október 16., E1919. A portál a teljes eredeti feladatlaphoz és javítási útmutatóhoz vezet; az eredeti feladatok szövegét nem rövidítjük át. A 45 perces alkalomra kijelölt vizsgarészeket időre oldd meg, majd ellenőrizd a hivatalos útmutatóval. A kiegészítő kérdések külön, saját készítésű gyakorlófeladatok.",
       "sections": [
         {
-          "heading": "TASK 1. Reading comprehension: A Scottish New Year tradition",
-          "body": "Read the text carefully.\n\nIn Scotland, the final night of the year is known as Hogmanay, and its celebrations have developed a character of their own. Among the customs associated with the occasion is first-footing. The name refers to the first person who crosses the threshold of a house after midnight. Traditionally, this visitor is expected to bring good fortune to the people living there during the year ahead.\n\nIn some parts of Scotland, a tall, dark-haired man was once considered the ideal first-footer. This preference is often linked to historical beliefs and periods when the arrival of an unfamiliar fair-haired stranger could be associated with danger. Today, however, families interpret the custom in different ways, and the identity of the visitor is usually less important than the friendly spirit of the occasion.\n\nThe first-footer may bring symbolic presents. A piece of coal represents warmth, while shortbread stands for food and hospitality. A drink can symbolise good cheer, and salt has sometimes been associated with prosperity. The gifts are generally modest. Their value lies not in their cost but in the wishes they express for the household.\n\nAlthough first-footing is not practised by everyone, it remains a recognisable part of Scottish cultural heritage. Some people continue to visit friends and neighbours just after midnight, while others prefer modern parties or public celebrations. Like many traditions, first-footing has changed over time without losing all of its original meaning.",
-          "translation": "Skóciában az év utolsó éjszakáját Hogmanaynek nevezik, és az ehhez kapcsolódó ünneplés sajátos hagyományokat alakított ki. Az egyik ilyen szokás a first-footing. A kifejezés arra az első emberre utal, aki éjfél után átlépi egy ház küszöbét. A hagyomány szerint ez a látogató szerencsét hoz a ház lakóinak az előttük álló évre.\n\nSkócia egyes részein régebben a magas, sötét hajú férfit tartották az ideális első látogatónak. Ezt a preferenciát gyakran történelmi hiedelmekkel hozzák összefüggésbe, valamint olyan időszakokkal, amikor egy ismeretlen, világos hajú idegen érkezését veszélyesnek tekinthették. Manapság azonban a családok különbözőképpen értelmezik ezt a szokást, és a látogató személye általában kevésbé fontos, mint az alkalom barátságos hangulata.\n\nAz első látogató jelképes ajándékokat hozhat. Egy darab szén a meleget jelképezi, a shortbread nevű omlós sütemény pedig az ételt és a vendégszeretetet. Egy ital a jókedvet szimbolizálhatja, a sót pedig időnként a jóléttel hozták kapcsolatba. Az ajándékok általában szerény értékűek. Jelentőségük nem az árukban rejlik, hanem azokban a jókívánságokban, amelyeket a háztartás számára kifejeznek.\n\nBár nem mindenki tartja a first-footing szokását, továbbra is felismerhető része a skót kulturális örökségnek. Vannak, akik éjfél után továbbra is meglátogatják barátaikat és szomszédaikat, mások inkább modern partikon vagy nyilvános rendezvényeken ünnepelnek. Sok más hagyományhoz hasonlóan a first-footing is változott az idők során, de eredeti jelentésének egy részét megőrizte."
+          "heading": "ELSŐDLEGES, EREDETI HIVATALOS FORRÁS",
+          "body": "Oktatási Hivatal feladatsor-archívum: https://www.oktatas.hu/kozneveles/erettsegi/feladatsorok\nKeresd: Angol nyelv, 2025. október–november, emelt szint, e_angol_25okt_fl.pdf (E1919). A javítási útmutató fájlneve: e_angol_25okt_ut.pdf; a hallásértés hanganyaga: e_angol_25okt_fl.mp3. A nyilvános archívum a vizsgafeladatlapot, a javítási útmutatót és a hanganyagot is felsorolja."
         },
         {
-          "heading": "TASK 2. Reading comprehension: New customs in a changing world",
-          "body": "Read the second text.\n\nTraditions are often described as something passed unchanged from one generation to the next. In reality, they are rarely fixed. Families adapt old customs to fit their circumstances, and communities sometimes give familiar practices new meanings. This does not necessarily mean that a tradition is disappearing. In many cases, adaptation is precisely what allows it to survive.\n\nTechnology has also changed the way people celebrate. Relatives who live far apart can now share a midnight greeting through a video call. Some families organise online quizzes or send digital invitations. These activities may look very different from celebrations held a century ago, yet they can serve a similar purpose: bringing people together and creating a sense of belonging.\n\nThere can be disagreements about what counts as an authentic tradition. Some people believe that certain details must be preserved, while others argue that participation and shared meaning matter more than strict rules. Both views reveal that traditions are not simply objects from the past. They are practices that people actively maintain, question and reshape.",
-          "translation": "A hagyományokat gyakran úgy írják le, mint amelyeket egyik nemzedék változatlan formában ad tovább a következőnek. A valóságban azonban ritkán maradnak teljesen változatlanok. A családok a saját körülményeikhez igazítják a régi szokásokat, a közösségek pedig olykor új jelentést adnak az ismerős gyakorlatoknak. Ez nem feltétlenül jelenti azt, hogy egy hagyomány eltűnőben van. Sok esetben éppen az alkalmazkodás teszi lehetővé a fennmaradását.\n\nA technológia az ünneplés módját is megváltoztatta. A távol élő rokonok ma már videóhívásban is köszönthetik egymást éjfélkor. Egyes családok online kvízeket szerveznek vagy digitális meghívókat küldenek. Ezek a tevékenységek nagyon különbözhetnek az egy évszázaddal ezelőtti ünnepléstől, mégis hasonló célt szolgálhatnak: összehozzák az embereket, és erősítik az összetartozás érzését.\n\nArról is lehetnek nézeteltérések, hogy mit tekinthetünk hiteles hagyománynak. Egyesek szerint bizonyos részleteket feltétlenül meg kell őrizni, mások viszont úgy vélik, hogy a részvétel és a közös jelentés fontosabb a szigorú szabályoknál. Mindkét nézőpont azt mutatja, hogy a hagyományok nem egyszerűen a múltból fennmaradt tárgyak. Olyan gyakorlatok, amelyeket az emberek aktívan fenntartanak, megkérdőjeleznek és újraformálnak."
+          "heading": "MAI HIVATALOS FELADATBLOKK, 45 PERC",
+          "body": "1. Olvasott szöveg értése: az I. vizsgarész 1. feladatát oldd meg a teljes eredeti feladatlapból (kb. 12 perc). 2. Nyelvhelyesség: a II. vizsgarész 1. feladatát oldd meg (kb. 10 perc). 3. Hallott szöveg értése: a III. vizsgarész 1. feladatát a hivatalos hanganyaggal oldd meg (kb. 10 perc). 4. Íráskészség: a IV. vizsgarész 1. feladatára készíts részletes vázlatot, majd írj meg egy teljes választ a következő gyakorló alkalommal (kb. 13 perc). Az eredeti feladatok teljes szövegét, utasításait és szószámkorlátait a PDF-ből használd."
         },
         {
-          "heading": "TASK 3. Use of English: Grammar and vocabulary",
-          "body": "Choose the option that best completes each sentence. Pay attention to verb forms, prepositions, linking words, word meaning and grammatical structure.\n\nRemember: after 'although' we normally use a clause; 'despite' is followed by a noun or an -ing form. In the passive voice, use the appropriate form of 'be' plus the past participle. In a conditional sentence, check whether the situation is real, hypothetical or impossible in the past."
+          "heading": "HIVATALOS JAVÍTÁS ÉS PONTOZÁS",
+          "body": "A feladatok befejezése után az e_angol_25okt_ut.pdf alapján ellenőrizd az olvasott szöveg értését, a nyelvhelyességet és a hallásértést. Az íráskészséget a hivatalos négy szempont szerint értékeld: a feladat teljesítése és a szempontok követése; szövegalkotás; szókincs és kifejezésmód; nyelvhelyesség és helyesírás. Ne nézd meg a megoldókulcsot a próbálkozás előtt."
         },
         {
-          "heading": "TASK 4. Exam technique",
-          "body": "A jó megoldáshoz ne csak kulcsszavakat keress. Olvasd el a teljes mondatot és a környezetét, különítsd el a tényt a véleménytől, és figyelj a hasonló jelentésű, de nyelvtanilag eltérően használható kötőszavakra. A feladatsor kattintós gyakorlóváltozat, ezért az íráskészség külön esszéfeladatát most nem tartalmazza."
+          "heading": "KIEGÉSZÍTŐ TANULÁSI STRATÉGIA",
+          "body": "Olvasáskor különítsd el a fő gondolatot, a konkrét részleteket és a következtetéseket. Nyelvhelyességnél a teljes mondat szerkezetéből indulj ki. Hallásértésnél először a feladatot olvasd át, és csak utána hallgasd meg a hanganyagot. Írásnál minden irányító szempontra térj ki, használj bekezdéseket és változatos kötőelemeket."
         }
       ],
       "questions": [
         {
-          "task": "Önálló szövegértés",
-          "q": "According to the first paragraph, what does the term 'first-footing' describe?",
-          "options": [
-            "The first person to leave a house after midnight",
-            "The first person to enter a house after midnight",
-            "The first meal eaten on New Year's Day",
-            "A public ceremony held in the town centre"
-          ],
-          "answer": 1,
-          "why": "A first-footing annak a hagyománya, hogy ki lép be elsőként a házba éjfél után. A válaszban a belépés és az időpont a lényeg.",
+          "q": "Melyik négy fő írásbeli vizsgarész szerepel az E1919 emelt angol vizsgában?",
           "type": "short",
           "accepted": [
-            "the first person to enter a house after midnight",
-            "the first person entering a house after midnight"
-          ]
+            "olvasott szöveg értése, nyelvhelyesség, hallott szöveg értése, íráskészség",
+            "reading, use of English, listening, writing"
+          ],
+          "why": "Az emelt angol írásbeli négy készséget mérő vizsgarészből áll."
         },
         {
-          "task": "Igaz vagy hamis",
-          "q": "The first-footer traditionally visits a home to bring good fortune for the coming year.",
+          "q": "A hallásértési feladatokhoz a feladatlap mellett hivatalos hanganyag is tartozik.",
+          "type": "truefalse",
           "options": [
             "Igaz",
             "Hamis"
           ],
           "answer": 0,
-          "why": "A szöveg szerint a látogató szerencsét hoz a ház lakóinak az előttük álló évre.",
-          "type": "truefalse"
+          "why": "Az E1919 vizsga hanganyaga külön fájlként szerepel az archívumban."
         },
         {
-          "task": "TASK 1 · Understanding reference",
-          "q": "In the first paragraph, what does 'there' refer to in 'the people living there'?",
-          "options": [
-            "Scotland",
-            "The first-footer's workplace",
-            "The house being visited",
-            "The town's main square"
+          "q": "Párosítsd a vizsgarészt az elsődlegesen mért készséggel!",
+          "type": "matching",
+          "pairs": [
+            {
+              "left": "Olvasott szöveg értése",
+              "right": "Írott szöveg megértése"
+            },
+            {
+              "left": "Nyelvhelyesség",
+              "right": "Nyelvtani és lexikai pontosság"
+            },
+            {
+              "left": "Hallott szöveg értése",
+              "right": "Beszédhangzó szöveg megértése"
+            },
+            {
+              "left": "Íráskészség",
+              "right": "Önálló, célhoz igazított szövegalkotás"
+            }
           ],
-          "answer": 2,
-          "why": "A 'there' a meglátogatott házra utal."
-        },
-        {
-          "task": "TASK 1 · Reading for inference",
-          "q": "Why might a dark-haired visitor have been preferred in some areas in the past?",
-          "options": [
-            "Dark hair was required by Scottish law.",
-            "The preference was connected with historical beliefs about danger.",
-            "Dark-haired visitors were believed to be wealthier.",
-            "They were the only people allowed to travel at night."
+          "answer": [
+            0,
+            1,
+            2,
+            3
           ],
-          "answer": 1,
-          "why": "A szöveg történelmi hiedelmekhez kapcsolja ezt a preferenciát, nem jogi vagy gyakorlati szabályhoz."
+          "why": "A vizsgarészek eltérő készségeket mérnek, ezért a felkészülésben külön is gyakorolni kell őket."
         },
         {
-          "task": "TASK 1 · Vocabulary in context",
-          "q": "Which word is closest in meaning to 'modest' as used in the third paragraph?",
+          "q": "Melyik állítás jellemzi legjobban az emelt szintű írásfeladat értékelését?",
+          "type": "mcq",
           "options": [
-            "Expensive",
-            "Unusual",
-            "Simple and not costly",
-            "Extremely large"
-          ],
-          "answer": 2,
-          "why": "A modest gifts itt szerény, nem drága ajándékokat jelent."
-        },
-        {
-          "task": "TASK 1 · Identifying information",
-          "q": "Which gift is associated with hospitality?",
-          "options": [
-            "Coal",
-            "Shortbread",
-            "Salt",
-            "A candle"
+            "Kizárólag a nyelvtani hibák számítanak.",
+            "A feladat teljesítése, a szövegalkotás, a szókincs és a nyelvhelyesség is számít.",
+            "Csak a szószámot értékelik.",
+            "A bekezdések használata tilos."
           ],
           "answer": 1,
-          "why": "A szöveg szerint a shortbread az ételt és a vendégszeretetet jelképezi."
+          "why": "A hivatalos útmutató több, egymástól elkülönülő értékelési szempontot alkalmaz."
         },
         {
-          "task": "TASK 1 · Main idea",
-          "q": "What is the main point of the final paragraph?",
-          "options": [
-            "The custom is compulsory for all Scottish families.",
-            "The tradition has disappeared completely.",
-            "The custom continues in different forms and is not followed by everyone.",
-            "Modern parties are considered harmful."
+          "q": "Miért fontos a feladatban megadott szószám betartása?",
+          "type": "short",
+          "accepted": [
+            "a terjedelem a feladat teljesítésének része; a jelentős eltérés pontlevonással járhat",
+            "a megadott szószám a feladat teljesítésének egyik feltétele"
           ],
-          "answer": 2,
-          "why": "A bekezdés kiemeli, hogy a szokás változott, és ma sem mindenki gyakorolja."
+          "why": "A vizsgautasítások és a terjedelmi korlátok betartása a feladat teljesítéséhez tartozik."
         },
         {
-          "task": "TASK 2 · Understanding the text",
-          "q": "According to the second text, why do traditions often change?",
+          "q": "Melyek segítik a koherens érvelő szöveg felépítését?",
+          "type": "multi",
           "options": [
-            "People always forget their history.",
-            "Families and communities adapt them to new circumstances.",
-            "Governments force people to replace them.",
-            "Technology makes all old customs impossible."
+            "Világos bevezetés és lezárás",
+            "Logikus bekezdésszerkezet",
+            "Kapcsolóelemek és kötőszavak tudatos használata",
+            "Egymástól független mondatok felsorolása"
           ],
-          "answer": 1,
-          "why": "A hagyományok a megváltozott élethelyzetekhez igazodnak, ettől még fennmaradhatnak."
-        },
-        {
-          "task": "TASK 2 · Reading for detail",
-          "q": "How can technology help people celebrate together?",
-          "options": [
-            "By preventing relatives from travelling",
-            "By replacing every family custom with a game",
-            "By allowing distant relatives to share greetings and activities",
-            "By making public celebrations illegal"
+          "answer": [
+            0,
+            1,
+            2
           ],
-          "answer": 2,
-          "why": "A szöveg példaként videóhívást, online kvízt és digitális meghívót említ."
+          "why": "A koherencia a gondolatok logikus elrendezéséből és a szövegösszefüggés nyelvi eszközeiből épül fel."
         },
         {
-          "task": "TASK 2 · Inference",
-          "q": "What does the writer suggest about adapting traditions?",
-          "options": [
-            "It can help traditions survive.",
-            "It always destroys their original meaning.",
-            "It should be avoided in every situation.",
-            "It is only acceptable for young people."
+          "q": "Fogalmazd meg angolul egy mondatban, mi a különbség a fact és az opinion között!",
+          "type": "short",
+          "accepted": [
+            "a fact can be checked or verified, while an opinion expresses a personal view",
+            "a fact is verifiable; an opinion is a personal belief or judgement"
           ],
-          "answer": 0,
-          "why": "A szerző szerint az alkalmazkodás sokszor éppen a hagyomány fennmaradását teszi lehetővé."
+          "why": "A szövegértésben és érvelésben fontos elkülöníteni az ellenőrizhető tényt a személyes véleménytől."
         },
         {
-          "task": "TASK 2 · Meaning in context",
-          "q": "The phrase 'a sense of belonging' is closest in meaning to...",
+          "q": "Melyik kötőszó után következik teljes tagmondat?",
+          "type": "mcq",
           "options": [
-            "a feeling of being accepted as part of a group",
-            "a desire to travel alone",
-            "a fear of unfamiliar places",
-            "a strong interest in expensive objects"
-          ],
-          "answer": 0,
-          "why": "A sense of belonging azt az érzést jelenti, hogy valaki egy közösséghez tartozik."
-        },
-        {
-          "task": "TASK 2 · Identifying the writer's view",
-          "q": "Which statement best reflects the writer's attitude towards authenticity?",
-          "options": [
-            "Only old-fashioned celebrations are authentic.",
-            "There is no possible disagreement about traditions.",
-            "People have different views about whether rules or shared meaning matter more.",
-            "Authenticity is determined by technology."
-          ],
-          "answer": 2,
-          "why": "A szöveg két eltérő álláspontot mutat be: a részletek megőrzését és a közös jelentés fontosságát."
-        },
-        {
-          "task": "TASK 3 · Passive voice",
-          "q": "Choose the correct sentence: 'People still observe the custom in some communities.'",
-          "options": [
-            "The custom is still observed in some communities.",
-            "The custom still observes in some communities.",
-            "The custom was still observe in some communities.",
-            "The custom is still observing in some communities."
-          ],
-          "answer": 0,
-          "why": "Present simple passive: is + past participle. Az observe múlt idejű melléknévi igenévi alakja observed."
-        },
-        {
-          "task": "TASK 3 · Linking words",
-          "q": "Choose the correct option: '_____ the tradition has changed, many families still value it.'",
-          "options": [
-            "Despite",
-            "Although",
-            "Because of",
-            "In spite"
+            "despite",
+            "although",
+            "in spite of",
+            "because of"
           ],
           "answer": 1,
-          "why": "Although után teljes tagmondat áll. A 'despite' és az 'in spite of' főnévi szerkezetet vagy -ing alakot kíván."
+          "why": "Az although után alanyt és állítmányt tartalmazó tagmondat áll. A despite és az in spite of főnévi szerkezetet vagy -ing alakot vonz."
         },
         {
-          "task": "TASK 3 · Verb patterns",
-          "q": "Complete the sentence: 'Some families avoid _____ the celebration too commercial.'",
-          "options": [
-            "make",
-            "to make",
-            "making",
-            "made"
+          "q": "Írj egy természetes angol mondatot a 'raise awareness' kifejezéssel!",
+          "type": "short",
+          "accepted": [
+            "The campaign aims to raise awareness of climate change.",
+            "We should raise awareness about environmental issues.",
+            "Raise awareness of a problem."
           ],
-          "answer": 2,
-          "why": "Az avoid után gerund, vagyis -ing alak következik: avoid making."
+          "why": "A kifejezés jelentése: felhívni a figyelmet valamire, tudatosságot növelni."
         },
         {
-          "task": "TASK 3 · Prepositions",
-          "q": "Choose the correct preposition: 'The custom is associated _____ good luck.'",
-          "options": [
-            "for",
-            "with",
-            "at",
-            "by"
+          "q": "Rendezd logikus sorrendbe egy írásfeladat megoldásának lépéseit!",
+          "type": "ordering",
+          "items": [
+            "Ellenőrzés és javítás",
+            "A feladatutasítás és a szempontok azonosítása",
+            "Vázlat és érvek megtervezése",
+            "A szöveg megírása"
           ],
-          "answer": 1,
-          "why": "A helyes vonzat: be associated with something."
+          "answer": [
+            1,
+            2,
+            3,
+            0
+          ],
+          "why": "Először értelmezd az utasítást, tervezz, írj, majd ellenőrizd a kész szöveget."
         },
         {
-          "task": "TASK 3 · Conditionals",
-          "q": "Choose the correct completion: 'If I _____ in Scotland, I would like to experience Hogmanay.'",
-          "options": [
-            "live",
-            "will live",
-            "lived",
-            "have lived"
+          "q": "Nevezz meg két dolgot, amit a hivatalos javítási útmutató ellenőrzésekor fel kell jegyezned!",
+          "type": "short",
+          "accepted": [
+            "hibás válaszok és a helyes válaszok indoklása",
+            "a hibák oka és a javítási útmutató szerinti helyes megoldás"
           ],
-          "answer": 2,
-          "why": "Második típusú feltételes mondat: If + past simple, would + infinitive. Hipotetikus jelenről beszélünk."
-        },
-        {
-          "task": "TASK 3 · Word formation",
-          "q": "Choose the correct form: 'The visitor's gifts have a symbolic _____.'",
-          "options": [
-            "mean",
-            "meaning",
-            "meaningful",
-            "meaningly"
-          ],
-          "answer": 1,
-          "why": "A mondatban főnév szükséges a symbolic melléknév után: meaning."
-        },
-        {
-          "task": "TASK 3 · Sentence transformation",
-          "q": "Choose the sentence closest in meaning to: 'The gifts are not valuable because they are expensive.'",
-          "options": [
-            "The gifts matter for what they represent, not for their price.",
-            "The gifts are valuable only when they cost a lot.",
-            "The gifts have no meaning at all.",
-            "The gifts are always more expensive than expected."
-          ],
-          "answer": 0,
-          "why": "A szöveg szerint az ajándékok jelentőségét a jelképes tartalmuk, nem az áruk adja."
-        },
-        {
-          "task": "TASK 3 · Collocations",
-          "q": "Which phrase is the natural collocation?",
-          "options": [
-            "Do a tradition",
-            "Make a custom",
-            "Observe a tradition",
-            "Give a celebration"
-          ],
-          "answer": 2,
-          "why": "Az observe a tradition természetes angol szókapcsolat, jelentése: megtart egy hagyományt."
-        },
-        {
-          "task": "TASK 3 · Discourse markers",
-          "q": "Choose the best connector: 'The celebration has become more modern. _____, its central purpose is still to bring people together.'",
-          "options": [
-            "Nevertheless",
-            "For example",
-            "As a result",
-            "Similarly"
-          ],
-          "answer": 0,
-          "why": "A nevertheless ellentétet jelez: a forma modernebb lett, ennek ellenére a cél hasonló maradt."
-        },
-        {
-          "task": "TASK 4 · Overall comprehension",
-          "q": "Which title best captures the two texts?",
-          "options": [
-            "Why Scotland Banned New Year Celebrations",
-            "First-footing and the Ways Traditions Adapt",
-            "The History of Modern Technology",
-            "How to Choose Expensive New Year Gifts"
-          ],
-          "answer": 1,
-          "why": "A cím mindkét szöveg fő témáját lefedi: a first-footing hagyományát és a hagyományok változását."
+          "why": "A hibák okának megértése többet ér, mint a helyes válasz puszta bemagolása."
         }
       ]
     },
     {
       "id": "tortenelem-001",
       "subject": "tortenelem",
-      "title": "Az első ipari forradalom | Emelt szintű gyakorlás",
+      "title": "Hivatalos emelt történelemérettségi: forráselemzés és történelmi gondolkodás",
       "date": "2026-12-15",
-      "duration": 40,
-      "intro": "Az első ipari forradalom a 18. század második felében Nagy-Britanniából indult ki, és alapvetően átalakította a termelést, a közlekedést és a társadalmat. A lecke az okokra, találmányokra, következményekre és az emelt szintű történelmi összefüggésekre koncentrál.",
+      "duration": 45,
+      "quizVersion": 4,
+      "intro": "A heti történelemgyakorlás alapja a 2025. október 15-i emelt szintű történelem írásbeli vizsga (E2513). A teljes eredeti feladatlap két részből áll; a mai 45 perces alkalomra az I. rész első két forrásfeladatát jelöljük ki. A kérdések között saját kiegészítő ismétlés is van, ezeket nem tüntetjük fel hivatalos vizsgafeladatként.",
       "sections": [
         {
-          "heading": "A kibontakozás feltételei",
-          "body": "Az ipari forradalom elsőként Nagy-Britanniában bontakozott ki. A mezőgazdaság fejlődése növelte az élelmiszer-termelést és munkaerőt szabadított fel. A bekerítések (enclosure) következtében sok paraszt elveszítette korábbi földhasználati lehetőségeit, és bérmunkát keresett. A gyarmati és belső piacok keresletet biztosítottak, a kereskedelemből felhalmozott tőke pedig beruházásokat tett lehetővé. A szén- és vasérckészletek fontos nyersanyag- és energiaforrást jelentettek."
+          "heading": "ELSŐDLEGES HIVATALOS FORRÁS",
+          "body": "Oktatási Hivatal feladatsor-archívum: https://www.oktatas.hu/kozneveles/erettsegi/feladatsorok\nKeresd: Történelem, 2025. október–november, emelt szint, E2513. A teljes feladatlap közvetlenül elérhető PDF-változata: https://rbkltt.hu/download/erettsegi_letoltheto_feladatok/tortenelem_emelt/e_tort_25okt_fl.pdf\nJavítási-értékelési útmutató: https://www.tortenelemtanarok.hu/media/uploads/Tortenelem_erettsegi/Emelt/e_tort_25okt_ut.pdf"
         },
         {
-          "heading": "A textilipar és a gőzgép",
-          "body": "A gépesítés egyik első központja a textilipar volt. A fonás és szövés gépesítése felgyorsította a termelést. James Watt a 18. század második felében jelentősen tökéletesítette a gőzgépet, amely egyre több ipari folyamatban biztosított energiát. A gyáriparban a termelés központosult: a munkások gépekkel, munkamegosztásban, kötöttebb időrend szerint dolgoztak."
+          "heading": "MAI HIVATALOS FELADATBLOKK, 45 PERC",
+          "body": "Oldd meg az eredeti E2513 feladatlap I. részének 1. feladatát (Hun Birodalom, Priszkosz forrása), majd a 2. feladatot (középkori szerzetesség, források és rendek párosítása). Ne másold át a forrást: a teljes eredeti szöveget és a feladatutasításokat a PDF-ben olvasd. A megoldásaidat a hivatalos útmutató megfelelő feladatsora alapján ellenőrizd."
         },
         {
-          "heading": "Közlekedés és társadalmi átalakulás",
-          "body": "A gőzerő a közlekedésben is forradalmi változásokat hozott. A vasút és a gőzhajó gyorsította az áruk és emberek szállítását, összekapcsolta a piacokat. A városok gyorsan növekedtek (urbanizáció), kialakult és megerősödött az ipari munkásság, valamint a tőkés vállalkozói réteg. A munkakörülmények gyakran nehezek voltak: hosszú munkaidő, alacsony bérek, gyermekmunka és zsúfolt városi lakhatás jellemezhette a korszakot."
+          "heading": "FORRÁSELEMZÉSI MÓDSZER",
+          "body": "Minden forrásnál különítsd el a szerzőt, a keletkezés korát, a műfajt, a nézőpontot és a közvetlenül kiolvasható információt. Ezután kapcsolj hozzá történelmi háttértudást. A forrásból nem következő állítást ne kezeld bizonyított tényként."
         },
         {
-          "heading": "Történelmi értelmezés",
-          "body": "Az ipari forradalom nem egyetlen találmány következménye volt, hanem gazdasági, társadalmi, természeti és technikai feltételek kölcsönhatásából alakult ki. Rövid távon súlyos társadalmi feszültségeket is okozott, hosszabb távon azonban növelte a termelékenységet, átalakította a munkamegosztást és megteremtette a modern ipari társadalom alapjait."
+          "heading": "KORÁBBI TÉMA ISMÉTLÉSE: AZ IPARI FORRADALOM",
+          "body": "A héten korábban tanult ipari forradalomhoz térj vissza: a mezőgazdasági átalakulás, a tőkefelhalmozás, a nyersanyag- és energiaforrások, a gépesítés és a piacbővülés egymással összefüggő feltételek voltak. A gőzgép és a textilipar gépesítése felgyorsította a termelést; a vasút és a gőzhajó átalakította a szállítást. A városiasodás társadalmi problémákkal is járt."
         }
       ],
       "questions": [
         {
-          "q": "Az első ipari forradalom Franciaországban bontakozott ki először.",
+          "q": "Melyik évszázadra utal az E2513 feladatlap 1. feladatában szereplő Attila-forrás?",
+          "type": "short",
+          "accepted": [
+            "5. század",
+            "ötödik század"
+          ],
+          "why": "Attila uralkodása és a hun diplomáciai kapcsolatok a 5. századhoz kötődnek."
+        },
+        {
+          "q": "Nevezz meg egy forrásbeli részletet, amely arra utal, hogy Attila udvarában állandó, kiépített szálláshely volt!",
+          "type": "short",
+          "accepted": [
+            "fából készült palotát és díszkerítést említ",
+            "palota és fakerítés állt a helyszínen"
+          ],
+          "why": "A palota és a díszkerítés leírása a tartósan használt központ képét mutatja."
+        },
+        {
+          "q": "Milyen minőségben érkeztek a forrás szereplői Attilához?",
+          "type": "mcq",
+          "options": [
+            "Kereskedőként",
+            "Diplomáciai követként",
+            "Zsoldosként",
+            "Földművesként"
+          ],
+          "answer": 1,
+          "why": "A szöveg a római császár és a hunok közötti viszály rendezéséről és a császár megbízásáról beszél."
+        },
+        {
+          "q": "Mi volt a Keletrómai Birodalom fővárosa?",
+          "type": "short",
+          "accepted": [
+            "Konstantinápoly",
+            "Bizánc"
+          ],
+          "why": "A Keletrómai Birodalom központja Konstantinápoly volt."
+        },
+        {
+          "q": "Párosítsd a szerzetesi hagyományokat a jellemzőkkel!",
+          "type": "matching",
+          "pairs": [
+            {
+              "left": "Bencések",
+              "right": "Szent Benedek regulája, apáti vezetés"
+            },
+            {
+              "left": "Ferencesek",
+              "right": "Assisi Szent Ferenc, szegénység és alamizsnagyűjtés"
+            },
+            {
+              "left": "Jezsuiták",
+              "right": "16. századi alapítás, oktatás és hitterjesztés"
+            },
+            {
+              "left": "Pálosok",
+              "right": "Magyar alapítású remeterend, Boldog Özséb"
+            }
+          ],
+          "answer": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "why": "A források jellegzetes fogalmai és történeti utalásai alapján azonosíthatók a rendek."
+        },
+        {
+          "q": "A forrás önmagában minden esetben teljes képet ad a történelmi eseményről.",
+          "type": "truefalse",
           "options": [
             "Igaz",
             "Hamis"
           ],
           "answer": 1,
-          "why": "Az első ipari forradalom a 18. század második felében Nagy-Britanniában indult.",
-          "type": "truefalse",
-          "task": "Állítás értékelése"
+          "why": "A forrás részleges és nézőponthoz kötött. Más forrásokkal és háttértudással kell összevetni."
         },
         {
+          "q": "Miért kell figyelembe venni Priszkosz nézőpontját a forrás értelmezésekor?",
+          "type": "short",
+          "accepted": [
+            "római/keletrómai követként saját nézőpontból számol be; a leírása nem semleges, minden részletében teljes beszámoló",
+            "a szerző diplomáciai küldött volt, ezért a nézőpontja és célja befolyásolja a leírást"
+          ],
+          "why": "A forrás szerzőjének helyzete, célja és közösségi kötődése alakítja, mit és hogyan rögzít."
+        },
+        {
+          "q": "Melyek voltak az ipari forradalom fontos feltételei? Jelöld az összes megfelelőt!",
+          "type": "multi",
+          "options": [
+            "Tőkefelhalmozás és piacbővülés",
+            "Szén és vasérc elérhetősége",
+            "Mezőgazdasági termelékenység növekedése",
+            "A gépesítés teljes tiltása"
+          ],
+          "answer": [
+            0,
+            1,
+            2
+          ],
+          "why": "Az ipari forradalom több gazdasági, társadalmi, természeti és technikai feltétel kölcsönhatásából bontakozott ki."
+        },
+        {
+          "q": "Rendezd ok-okozati láncba az ipari átalakulás néhány elemét!",
           "type": "ordering",
-          "task": "Folyamat sorrendbe rendezése",
-          "q": "Rendezd a következő ipari változásokat a kibontakozásuk egyszerűsített sorrendjébe!",
           "items": [
-            "A textilipari gépesítés korai elterjedése",
-            "A gőzgép szélesebb körű ipari alkalmazása",
-            "A gőzerő közlekedésben való elterjedése"
+            "Gyáripar és tömegtermelés terjedése",
+            "Mezőgazdasági termelékenység és munkaerő-felszabadulás",
+            "Gépesítés és energiafelhasználás növekedése",
+            "Városiasodás és ipari munkásság növekedése"
           ],
           "answer": [
-            0,
             1,
-            2
-          ],
-          "why": "A korai gépesítés a textiliparban indult, a gőzgép tovább bővítette a gyáripar energiaellátását, majd a gőzerő a közlekedésben is meghatározóvá vált. A folyamatok részben átfedték egymást, a feladat a fő fejlődési ívet kéri."
-        },
-        {
-          "q": "Mit jelentett a bekerítés (enclosure) folyamata?",
-          "options": [
-            "A városok fallal való körülvételét",
-            "A közös földek magánkézbe kerülését és elkülönítését",
-            "A gyárak állami tulajdonba vételét",
-            "A gyarmatok függetlenedését"
-          ],
-          "answer": 1,
-          "why": "A bekerítések során a korábban közösen használt földeket elkülönítették, gyakran magánbirtokként hasznosították. Ez sok vidéki embert megélhetésének átalakítására kényszerített."
-        },
-        {
-          "q": "Párosítsd a történelmi fogalmakat a meghatározásukkal!",
-          "options": [
-            "Megszüntette a városi piacokat.",
-            "Több élelmiszert termelt, és munkaerőt szabadíthatott fel az ipar számára.",
-            "Megakadályozta a népesség növekedését.",
-            "Feleslegessé tette a kereskedelmet."
-          ],
-          "answer": [
+            2,
             0,
-            1,
-            2
+            3
           ],
-          "why": "A bekerítések átalakították a földhasználatot, az urbanizáció városiasodást jelent, a gőzgép pedig a gépesített termelés egyik fontos energiaforrása lett.",
-          "type": "matching",
-          "task": "Fogalompárosítás",
-          "pairs": [
-            {
-              "left": "Bekerítések (enclosure)",
-              "right": "A közös földek elkülönítése és magánkézbe kerülése"
-            },
-            {
-              "left": "Urbanizáció",
-              "right": "A városok és a városi népesség növekedése"
-            },
-            {
-              "left": "Gőzgép",
-              "right": "A hőenergiát mechanikai munkává alakító gép"
-            }
-          ]
+          "why": "A mezőgazdasági változások munkaerőt szabadíthattak fel; a gépesítés a gyáripart erősítette, ami gyors városiasodással járt."
         },
         {
-          "q": "Melyik iparágban indult meg különösen korán a gépesítés?",
-          "options": [
-            "Textilipar",
-            "Repülőgépgyártás",
-            "Vegyipari műanyaggyártás",
-            "Autóipar"
+          "q": "Írj két különböző forráselemzési lépést, amelyet egy emelt szintű feladatnál mindig elvégzel!",
+          "type": "short",
+          "accepted": [
+            "azonosítom a szerzőt és a keletkezési körülményeket; kiolvasom az információkat és összevetem a háttértudással",
+            "forrás szerzője, kora, nézőpontja és a belőle levonható következtetés elkülönítése"
           ],
-          "answer": 0,
-          "why": "A fonás és szövés gépesítése a korai ipari forradalom egyik meghatározó folyamata volt."
+          "why": "A forráskritika és a történelmi háttértudás együtt alapvető az emelt szintű válaszhoz."
         },
         {
-          "q": "Melyik állítás kapcsolódik James Watt nevéhez?",
-          "options": [
-            "Ő találta fel a vasutat.",
-            "Jelentősen tökéletesítette a gőzgépet.",
-            "Ő építette az első automobil gyárat.",
-            "Ő vezette be a villamos energiát a háztartásokba."
+          "q": "Mi a különbség az ok és a következmény között? Adj egy példát az ipari forradalomból!",
+          "type": "short",
+          "accepted": [
+            "az ok előidézi a változást, a következmény a változás eredménye; például gépesítés → gyáripar növekedése",
+            "ok: gépesítés; következmény: gyáripar és városiasodás növekedése"
           ],
-          "answer": 1,
-          "why": "James Watt a gőzgép hatékonyságának javításával járult hozzá az ipari alkalmazás elterjedéséhez. Nem ő találta fel az első gőzgépet."
-        },
-        {
-          "q": "Melyik két nyersanyag/energiaforrás volt különösen fontos a brit iparosodásban?",
-          "options": [
-            "Arany és ezüst",
-            "Szén és vasérc",
-            "Kőolaj és urán",
-            "Só és kén"
-          ],
-          "answer": 1,
-          "why": "A szén energiaforrásként, a vasérc pedig a gépek, szerszámok és infrastruktúra előállításához volt alapvető."
-        },
-        {
-          "q": "Mit jelent az urbanizáció?",
-          "options": [
-            "A falvak teljes elnéptelenedését",
-            "A városok és a városi népesség növekedését",
-            "A mezőgazdasági területek növekedését",
-            "A gyarmati kereskedelem megszűnését"
-          ],
-          "answer": 1,
-          "why": "Az urbanizáció városiasodás: a városok növekedése és a városi népesség arányának emelkedése."
-        },
-        {
-          "q": "Melyik társadalmi csoport erősödött meg a gyáripar terjedésével?",
-          "options": [
-            "Ipari munkásság és tőkés vállalkozói réteg",
-            "Kizárólag a középkori lovagság",
-            "A rabszolgatartó patríciusok",
-            "A céhes mesterek kizárólagos csoportja"
-          ],
-          "answer": 0,
-          "why": "A gyáriparban bérmunkát végző ipari munkásság és a tőkét befektető vállalkozói réteg vált meghatározóvá."
-        },
-        {
-          "q": "Melyik volt az ipari forradalom egyik jellemző társadalmi problémája?",
-          "options": [
-            "A városok teljes megszűnése",
-            "A munkanapok rövidülése minden munkás számára",
-            "A zsúfolt lakhatás és a kedvezőtlen gyári munkakörülmények",
-            "A pénzgazdálkodás eltűnése"
-          ],
-          "answer": 2,
-          "why": "A gyors városnövekedés gyakran nem járt együtt megfelelő lakás- és közegészségügyi feltételekkel, a gyárakban pedig hosszú munkaidő és alacsony bérek is jellemzőek voltak."
-        },
-        {
-          "q": "Milyen hatással volt a vasút és a gőzhajó elterjedése a gazdaságra?",
-          "options": [
-            "Elszigetelte egymástól a piacokat.",
-            "Gyorsította az emberek és áruk szállítását, összekapcsolta a piacokat.",
-            "Megszüntette a távolsági kereskedelmet.",
-            "Csak a mezőgazdasági termelést csökkentette."
-          ],
-          "answer": 1,
-          "why": "A gőzerővel működő közlekedési eszközök csökkentették a szállítási időt és költséget, így bővítették a piacokat."
-        },
-        {
-          "q": "Melyik magyarázat ragadja meg legpontosabban az ipari forradalom okait?",
-          "options": [
-            "Egyetlen feltaláló egyetlen találmánya indította el.",
-            "Kizárólag a gyarmatok léte okozta.",
-            "Több gazdasági, társadalmi, természeti és technikai feltétel kölcsönhatása vezetett hozzá.",
-            "Kizárólag a népesség csökkenése idézte elő."
-          ],
-          "answer": 2,
-          "why": "A történelmi folyamatot több tényező együttesen magyarázza: tőke, piacok, nyersanyagok, munkaerő, mezőgazdasági változások és technikai újítások."
+          "why": "Az ok-okozati kapcsolatot időrenddel és történelmi magyarázattal kell alátámasztani."
         }
-      ],
-      "quizVersion": 2
+      ]
     },
     {
       "id": "matematika-20261216",
       "subject": "matematika",
-      "title": "Százalékszámítás, százalékos változás és összetett feladatok",
+      "title": "Hivatalos középszintű matematikaérettségi: teljes feladattípusok és önálló számolás",
       "date": "2026-12-16",
-      "duration": 40,
-      "intro": "A százalék a századrészt jelenti. A témakör érettségi feladataiban az alap, a százalékláb és a százalékérték felismerése mellett a százalékos növekedést, csökkenést és az egymást követő változásokat is számolni kell.",
+      "duration": 45,
+      "quizVersion": 4,
+      "intro": "A mai matematikaanyag alapja a 2025. október 14-i középszintű írásbeli érettségi (K2512). Az eredeti vizsga I. része 45 perces, ezért a feladatlap első részének megoldása önálló, időre végzett vizsgagyakorlat. A portálon található kiegészítő számolási kérdések saját készítésűek, nem hivatalos feladatok.",
       "sections": [
         {
-          "heading": "Alapfogalmak és alapképlet",
-          "body": "Az alap az a mennyiség, amelynek a százalékát keressük. A százalékérték = alap × százalékláb / 100. Például 360-nak a 25%-a 360 × 0,25 = 90."
+          "heading": "ELSŐDLEGES HIVATALOS FORRÁS",
+          "body": "Oktatási Hivatal feladatsor-archívum: https://www.oktatas.hu/kozneveles/erettsegi/feladatsorok\nKeresd: Matematika, 2025. október–november, középszint, K2512, k_mat_25okt_fl.pdf és k_mat_25okt_ut.pdf. A feladatsor I. részének böngészhető másolata és a 2. rész is megtalálható itt: https://matek.jimdofree.com/k%C3%B6z%C3%A9pszint%C5%B1-%C3%A9retts%C3%A9gi-feladatok/"
         },
         {
-          "heading": "Százalékos növekedés és csökkenés",
-          "body": "A p%-os növekedés szorzótényezője 1 + p/100, a p%-os csökkenésé 1 − p/100. A százalékos változást az eredeti értékhez viszonyítjuk: (új − régi) / régi × 100%."
+          "heading": "MAI HIVATALOS FELADATBLOKK, 45 PERC",
+          "body": "Az eredeti K2512 feladatlap I. részét oldd meg teljes egészében, az eredeti 45 perces időkeretben. A feladatok többek között egyenletmegoldást, képletátrendezést, logikai állításokat, gráfot, hatványozást, kombinatorikát, halmazműveletet, trigonometriai számítást, függvényt, kúpfelszínt, statisztikát és valószínűséget mérnek. A feladatok szövegét és adatait a PDF-ből vedd át, ne a portál rövidített kérdéseiből dolgozz."
         },
         {
-          "heading": "Egymást követő százalékos változások",
-          "body": "A változások szorzótényezőit egymás után alkalmazzuk. Például 20%-os növekedés, majd 20%-os csökkenés: 1,2 × 0,8 = 0,96, vagyis összességében 4%-os csökkenés."
+          "heading": "HIVATALOS JAVÍTÁS ÉS LEVEZETÉS",
+          "body": "A k_mat_25okt_ut.pdf alapján ellenőrizd a válaszaidat. Ne csak a végeredményt nézd: hasonlítsd össze a levezetésedet, a képletek alkalmazását, a mértékegységeket és a kerekítést is. Ahol részpont jár, jelöld, melyik gondolati lépést teljesítetted."
         },
         {
-          "heading": "Érettségi stratégia",
-          "body": "Szöveges feladatban először azonosítsd az eredeti alapot. Minden újabb változásnál az aktuális értékből indulj ki. A végén ellenőrizd a mértékegységet, a kerekítést és azt, hogy az eredmény nagyságrendileg reális-e."
+          "heading": "KIEGÉSZÍTŐ TANULÁSI MÓDSZER",
+          "body": "Számolási feladatnál írd le az adatokat, a keresett mennyiséget, a képletet, a behelyettesítést és a végeredményt. Valószínűségnél számold meg az összes lehetséges és a kedvező esetet. Statisztikánál különítsd el az átlagot és a szórást. A kiegészítő teszt az eredeti vizsgafeladatokhoz hasonló készségeket gyakoroltat."
         }
       ],
       "questions": [
         {
-          "q": "Mennyi 360-nak a 25%-a?",
-          "type": "numeric",
-          "answer": 90,
-          "why": "A 25% = 0,25, ezért 360 × 0,25 = 90."
+          "q": "Oldd meg önállóan: x² − 5x + 6 = 0. Add meg mindkét gyököt!",
+          "type": "short",
+          "accepted": [
+            "x=2 és x=3",
+            "2; 3",
+            "2 és 3"
+          ],
+          "why": "A szorzattá alakítás: (x−2)(x−3)=0, ezért x=2 vagy x=3."
         },
         {
-          "q": "Egy 8000 Ft-os termék árát 15%-kal csökkentik. Az új ár 6800 Ft.",
+          "q": "Egyenlet: 11 = 5 + 2t. Mennyi t?",
+          "type": "numeric",
+          "answer": 3,
+          "why": "11−5=2t, tehát 6=2t, így t=3."
+        },
+        {
+          "q": "Ha egy gráfban 7 csúcs mindegyikének fokszáma 4, akkor a gráfnak 14 éle van.",
           "type": "truefalse",
           "options": [
             "Igaz",
             "Hamis"
           ],
           "answer": 0,
-          "why": "A csökkentés 8000 × 0,15 = 1200 Ft. Az új ár 8000 − 1200 = 6800 Ft."
+          "why": "A fokszámok összege 7·4=28. Minden él két végpont fokszámához járul hozzá, ezért az élek száma 28/2=14."
         },
         {
-          "q": "Egy termék ára 12 000 Ft-ról 15 000 Ft-ra emelkedett. Hány százalékos volt az emelkedés?",
-          "type": "short",
-          "accepted": [
-            "25%",
-            "25 százalék",
-            "25 százalékos növekedés"
-          ],
-          "why": "A növekedés 3000 Ft. Az eredeti árhoz viszonyítunk: 3000 / 12000 × 100 = 25%."
-        },
-        {
-          "q": "Párosítsd a változást a szorzótényezővel!",
-          "type": "matching",
-          "pairs": [
-            {
-              "left": "30%-os növekedés",
-              "right": "1,30"
-            },
-            {
-              "left": "25%-os csökkenés",
-              "right": "0,75"
-            },
-            {
-              "left": "10%-os csökkenés",
-              "right": "0,90"
-            },
-            {
-              "left": "5%-os növekedés",
-              "right": "1,05"
-            }
-          ],
-          "answer": [
-            0,
-            1,
-            2,
-            3
-          ],
-          "why": "Növekedéskor 1-hez hozzáadjuk a százalék tizedes tört alakját, csökkenéskor kivonjuk belőle."
-        },
-        {
-          "q": "Mely állítások igazak?",
-          "type": "multi",
-          "options": [
-            "200-nak a 20%-a 40.",
-            "100-nak a 150%-a 150.",
-            "400-nak az 5%-a 40.",
-            "80-nak a 125%-a 100."
-          ],
-          "answer": [
-            0,
-            1,
-            3
-          ],
-          "why": "200 × 0,2 = 40; 100 × 1,5 = 150; 400 × 0,05 = 20, nem 40; 80 × 1,25 = 100."
-        },
-        {
-          "q": "Rendezd növekvő sorrendbe a százalékértékeket: (A) 150-nek a 20%-a; (B) 100-nak a 25%-a; (C) 200-nak a 10%-a; (D) 80-nak az 50%-a.",
-          "type": "ordering",
-          "items": [
-            "150-nek a 20%-a",
-            "100-nak a 25%-a",
-            "200-nak a 10%-a",
-            "80-nak az 50%-a"
-          ],
-          "answer": [
-            2,
-            1,
-            0,
-            3
-          ],
-          "why": "Az értékek rendre 30, 25, 20 és 40. Növekvő sorrendben: 20, 25, 30, 40, tehát C, B, A, D."
-        },
-        {
-          "q": "Egy 24 000 Ft-os ruhadarabot először 20%-kal, majd az új árat további 10%-kal csökkentik. Mennyi a végső ár?",
-          "type": "numeric",
-          "answer": 17280,
-          "why": "Első lépés: 24 000 × 0,8 = 19 200 Ft. Második lépés: 19 200 × 0,9 = 17 280 Ft. A második csökkentést már az új árból kell számolni."
-        },
-        {
-          "q": "Egy érték 60-ról 75-re változik. Hány százalékos a növekedés, és mi a viszonyítási alap?",
-          "type": "short",
-          "accepted": [
-            "25%, az eredeti 60",
-            "25 százalék, 60",
-            "25%-os növekedés, a viszonyítási alap 60"
-          ],
-          "why": "A növekedés 15. A százalékos változás 15 / 60 × 100 = 25%. A viszonyítási alap mindig az eredeti érték, itt 60."
-        },
-        {
-          "q": "Egy 5000 Ft-os termék árát 20%-kal megemelik, majd az új árból 20%-ot engednek. Mennyi lesz a végső ár?",
+          "q": "Melyik kifejezés egyenlő b^(2/3)-dal, ha b pozitív?",
           "type": "mcq",
           "options": [
-            "4800 Ft",
-            "5000 Ft",
-            "5200 Ft",
-            "6000 Ft"
+            "(2/3)b",
+            "b^(-3/2)",
+            "köbgyök alatt b²",
+            "b²/b³"
           ],
-          "answer": 0,
-          "why": "5000 × 1,2 = 6000 Ft, majd 6000 × 0,8 = 4800 Ft. A két azonos százalékos változás nem oltja ki egymást, mert más az alap."
+          "answer": 2,
+          "why": "A törtkitevős hatvány definíciója szerint b^(2/3)=∛(b²)."
         },
         {
-          "q": "Egy osztályban 32 tanuló van. A tanulók 75%-a sikeresen teljesített egy dolgozatot. Hány tanuló teljesítette sikeresen?",
+          "q": "Négy ember közül egy tanárnak elsőként vagy utolsóként kell belépnie. Hány sorrend lehetséges?",
           "type": "numeric",
-          "answer": 24,
-          "why": "32 × 0,75 = 24, tehát 24 tanuló érte el a sikeres eredményt."
+          "answer": 12,
+          "why": "A tanárnak 2 lehetséges helye van, a három diák 3!=6 sorrendben állhat: 2·6=12."
         },
         {
-          "q": "Ha egy termék ára 50%-kal nő, majd 50%-kal csökken, visszatér az eredeti árhoz.",
-          "type": "truefalse",
-          "options": [
-            "Igaz",
-            "Hamis"
-          ],
-          "answer": 1,
-          "why": "Például 10 000 Ft × 1,5 = 15 000 Ft, majd 15 000 × 0,5 = 7500 Ft. A végső ár az eredeti 75%-a, vagyis 25%-kal kisebb."
-        },
-        {
-          "q": "Egy laptop eredeti ára 240 000 Ft. Először 15% kedvezményt kap, majd a kedvezményes árból további 5%-ot engednek. Add meg a végső árat, a teljes megtakarítást és annak az eredeti árhoz viszonyított százalékát!",
+          "q": "Az A={1,2,3,5,7}, B={1,3,5,7,9}, C={1,4,9} halmazokkal add meg A∪B és (A∩B)\\C elemeit!",
           "type": "short",
           "accepted": [
-            "193800 Ft; 46200 Ft; 19,25%",
-            "193 800 Ft, 46 200 Ft, 19,25 százalék",
-            "193800; 46200; 19.25%"
+            "A∪B={1,2,3,5,7,9}; (A∩B)\\C={3,5,7}",
+            "{1,2,3,5,7,9}; {3,5,7}"
           ],
-          "why": "Az első kedvezmény után 240 000 × 0,85 = 204 000 Ft. A második után 204 000 × 0,95 = 193 800 Ft. A megtakarítás 240 000 − 193 800 = 46 200 Ft, ami 46 200 / 240 000 × 100 = 19,25%."
+          "why": "Az unióban minden elem szerepel, amely legalább az egyik halmazban benne van. A metszetből elhagyjuk a C-ben is szereplő elemeket."
+        },
+        {
+          "q": "Egy derékszögű háromszög befogói 5 cm és 12 cm. Mekkora az átfogó?",
+          "type": "numeric",
+          "answer": 13,
+          "why": "A Pitagorasz-tétel szerint c=√(5²+12²)=√169=13 cm."
+        },
+        {
+          "q": "Egy függvény hozzárendelése f(x)=2x+3. Mennyi f(7)?",
+          "type": "numeric",
+          "answer": 17,
+          "why": "f(7)=2·7+3=17."
+        },
+        {
+          "q": "Egy forgáskúp sugara 3 cm, magassága 4 cm. Add meg a felszínét π segítségével!",
+          "type": "short",
+          "accepted": [
+            "24π cm²",
+            "24π",
+            "75,4 cm²",
+            "75.4 cm2"
+          ],
+          "why": "Az alkotó 5 cm. A teljes felszín πr²+πra=9π+15π=24π cm²."
+        },
+        {
+          "q": "A 0, 1, 1, 2, 3, 5 adatsor átlaga mennyi?",
+          "type": "numeric",
+          "answer": 2,
+          "why": "Az adatok összege 12, az elemszám 6, így az átlag 12/6=2."
+        },
+        {
+          "q": "Két szabályos dobókockával dobunk. Mennyi a valószínűsége, hogy az összeg osztható 6-tal?",
+          "type": "short",
+          "accepted": [
+            "1/6",
+            "1/6 vagy 16,67%",
+            "0,1667",
+            "16,7%"
+          ],
+          "why": "A kedvező összegek 6 és 12. Összeg 6: öt eset; összeg 12: egy eset. A valószínűség 6/36=1/6."
         }
-      ],
-      "quizVersion": 3
+      ]
     },
     {
       "id": "magyar-nyelv-001",
       "subject": "magyar-nyelv",
-      "title": "A szóelemek, a toldalékok és a szófaj-mondatrész különbsége | Érettségi gyakorló",
+      "title": "Hivatalos középszintű magyar nyelv: szövegértés és nyelvi feladatsor",
       "date": "2026-12-17",
       "duration": 40,
-      "intro": "A lecke a magyar szavak belső felépítését, a morfémák és toldalékok szerepét, valamint a szófaj és a mondatrész megkülönböztetését gyakoroltatja. Olvasd el a rövid összefoglalót, majd oldd meg a 12 változatos feladatot. Javasolt idő: 40 perc.",
+      "quizVersion": 4,
+      "intro": "A mai magyar nyelvi felkészülés alapja a 2025. október 13-i középszintű magyar nyelv és irodalom írásbeli vizsga (K2511) I. szövegértési-nyelvi feladatsora. Az eredeti vizsgafeladat szövege Csorba László Brassai Sámuelről szóló ismeretterjesztő írása. A portálon lévő kérdések kiegészítő, saját készítésű ellenőrző feladatok; a hivatalos szöveget és kérdéseket a PDF-ben oldd meg.",
       "sections": [
         {
-          "heading": "A morféma és a szóelemek",
-          "body": "A morféma a nyelv legkisebb jelentéssel vagy nyelvtani funkcióval rendelkező egysége. A szótő hordozza az alapszótári jelentést. A toldalékok három fő csoportja a képző, a jel és a rag. A képző új szót hoz létre, gyakran a szófajt is megváltoztatja (tanul → tanuló). A jel nyelvtani jelentést fejez ki (ház-ak, szép-ebb). A rag a szó mondatbeli viszonyát jelöli (ház-ban, könyv-et)."
+          "heading": "ELSŐDLEGES HIVATALOS FORRÁS",
+          "body": "Oktatási Hivatal feladatsor-archívum: https://www.oktatas.hu/kozneveles/erettsegi/feladatsorok\nKeresd: Magyar nyelv és irodalom, 2025. október–november, középszint, K2511, k_magyir_25okt_fl.pdf. A teljes feladatlap: https://www.irodalomtanarok.hu/media/uploads/Magyar_nyelv_es_irodalom_erettsegi/Kozep/k_magyir_25okt_fl.pdf\nJavítási-értékelési útmutató: https://www.irodalomtanarok.hu/media/uploads/Magyar_nyelv_es_irodalom_erettsegi/Kozep/k_magyir_25okt_ut.pdf"
         },
         {
-          "heading": "A toldalékok sorrendje",
-          "body": "A magyar szóalakok tipikus felépítése: szótő + képző + jel + rag. Például: kert-ész-ek-nek. A kert a szótő, az -ész képző, az -ek többes számjel, a -nek rag. Nem minden szóalak tartalmazza mind a négy elemet, és egy szóban több képző vagy jel is előfordulhat."
+          "heading": "MAI HIVATALOS FELADATBLOKK, 40 PERC",
+          "body": "A K2511 feladatlap I. részében olvasd el a Csorba László: Brassai Sámuel című szöveget, majd oldd meg a hozzá tartozó teljes szövegértési-nyelvi feladatsort. A vizsgalap a szövegértési-nyelvi feladatsorra 40 pontot, az irodalmi feladatlapra 20 pontot ad; az eredeti vizsga teljes időkerete 90 perc. A mostani 40 perces alkalommal a szövegértési részre koncentrálj, a feladatok eredeti megfogalmazását és sorrendjét tartsd meg."
         },
         {
-          "heading": "Szófaj és mondatrész",
-          "body": "A szófaj a szó nyelvtani kategóriája, a mondatrész pedig a mondatban betöltött szerepe. Például a gyorsan határozószó, és a mondatban módhatározó lehet. A két elemzési szintet mindig külön kell megnevezni."
+          "heading": "HIVATALOS ÉRTÉKELÉS",
+          "body": "A k_magyir_25okt_ut.pdf alapján ellenőrizd a válaszokat. Figyeld meg, hogy a javítókulcs mely válaszelemeket fogadja el, és mikor fogadható el más megfogalmazás. A helyesírás, a pontos fogalomhasználat és a szövegből igazolható válasz különösen fontos."
         },
         {
-          "heading": "Érettségi elemzési stratégia",
-          "body": "Szóelemzéskor először keresd meg a szótövet, majd haladj kifelé a toldalékokon. Minden toldaléknál azt vizsgáld, hogy új szót hoz-e létre, nyelvtani jelentést fejez-e ki, vagy mondatbeli viszonyt jelöl. Mondatban különítsd el a szófaji és mondatrészi kérdést."
+          "heading": "KIEGÉSZÍTŐ TANULÁSI MÓDSZER",
+          "body": "Szövegértéskor különítsd el a szövegben szereplő tényt, a szerző értékelését és az ezekből levonható következtetést. Rövid válasznál csak a kérdésre válaszolj, de a szükséges információt pontosan nevezd meg. A hét korábbi morféma- és toldaléktani anyagát röviden ismételd át a kiegészítő kérdésekkel."
         }
       ],
       "questions": [
         {
-          "q": "Bontsd szóelemekre a „házakban” szóalakot, és nevezd meg az elemek funkcióját!",
+          "q": "Milyen szövegtípusba sorolható egy tudós életútját és munkásságát bemutató ismeretterjesztő írás?",
           "type": "short",
           "accepted": [
-            "ház + -ak + -ban; ház: szótő, -ak: többes szám jele, -ban: belső helyviszonyt kifejező rag",
-            "ház szótő, -ak többes számjel, -ban rag",
-            "ház/-ak/-ban; szótő, jel, rag"
+            "ismeretterjesztő szöveg",
+            "életrajzi-ismeretterjesztő szöveg",
+            "ismeretterjesztő életrajz"
           ],
-          "why": "A ház hordozza az alapszótári jelentést. Az -ak a többes számot jelöli, a -ban pedig azt fejezi ki, hogy valami a ház belsejében van."
+          "why": "A szöveg célja a tájékoztatás és az ismeretközlés, életrajzi adatokkal és magyarázatokkal."
         },
         {
-          "q": "Melyik állítás írja le helyesen a képző szerepét?",
+          "q": "Mi jellemzi leginkább a polihisztort?",
           "type": "mcq",
           "options": [
-            "Mindig mondatragként működik.",
-            "Új szót hoz létre, és gyakran a szófajt is megváltoztatja.",
-            "Kizárólag a többes számot jelöli.",
-            "Mindig a szó legvégén álló rag."
+            "Egyetlen szűk szakterület specialistája",
+            "Több tudományterületen jártas tudós",
+            "Kizárólag művészeti tevékenységet végző ember",
+            "Ismeretlen szerző"
           ],
           "answer": 1,
-          "why": "A képző szóképző toldalék. Például a tanul igéből az -ó képzővel tanuló főnév vagy melléknév jöhet létre a használattól függően."
+          "why": "A polihisztor több tudományterületen széles körű ismeretekkel és alkotó tevékenységgel rendelkezik."
         },
         {
-          "q": "A -ban/-ben a többes szám jele.",
+          "q": "Nevezz meg két tudományterületet, amelyekkel Brassai Sámuel a szöveg szerint foglalkozott!",
+          "type": "short",
+          "accepted": [
+            "matematika és botanika",
+            "történelem és földrajz",
+            "bármely két, a szövegben felsorolt tudományterület"
+          ],
+          "why": "A szöveg többek között a matematikát, botanikát, történelmet, földrajzot és bölcseletet említi."
+        },
+        {
+          "q": "A szöveg szerint Brassai egyetemi tanulmányait anyagi okokból nem tudta elvégezni.",
           "type": "truefalse",
           "options": [
             "Igaz",
             "Hamis"
           ],
-          "answer": 1,
-          "why": "Hamis. A -ban/-ben belső helyviszonyt kifejező rag. A többes szám jele általában a -k, például ház-ak."
+          "answer": 0,
+          "why": "A szöveg azt írja, hogy az egyetemet nem bírta el a családi kassza, ezért autodidakta módon gyarapította tudását."
         },
         {
-          "q": "Párosítsd a toldalékokat a funkciójukkal! A jobb oldali meghatározások sorrendje eltérhet.",
+          "q": "Mit jelent az autodidakta szó?",
+          "type": "short",
+          "accepted": [
+            "önképző",
+            "önállóan, tanári irányítás nélkül tanuló",
+            "önálló tanulással ismereteket szerző"
+          ],
+          "why": "Az autodidakta saját maga, önálló tanulással szerzi meg ismereteit."
+        },
+        {
+          "q": "Párosítsd a szövegértési műveletet a leírással!",
           "type": "matching",
           "pairs": [
             {
-              "left": "-ság/-ség",
-              "right": "Főnévképző"
+              "left": "Információ-visszakeresés",
+              "right": "A szövegben kifejezetten szereplő adat megkeresése"
             },
             {
-              "left": "-k",
-              "right": "Többes szám jele"
+              "left": "Következtetés",
+              "right": "Több információból új megállapítás levonása"
             },
             {
-              "left": "-ban/-ben",
-              "right": "Belső helyviszony ragja"
+              "left": "Értelmezés",
+              "right": "A közlés jelentésének és összefüggésének feltárása"
             },
             {
-              "left": "-bb",
-              "right": "Középfok jele"
+              "left": "Véleményalkotás",
+              "right": "Saját álláspont indoklása"
             }
           ],
           "answer": [
@@ -787,170 +612,416 @@
             2,
             3
           ],
-          "why": "A -ság/-ség főnevet képez, a -k többes számot jelöl, a -ban/-ben helyviszonyt fejez ki, a -bb pedig a melléknév középfokának jele."
+          "why": "A szövegértés több műveletből áll: adatkeresésből, következtetésből, értelmezésből és értékelésből."
         },
         {
-          "q": "Rendezd helyes sorrendbe a szóalak tipikus felépítésének elemeit!",
-          "type": "ordering",
-          "items": [
-            "rag",
-            "szótő",
-            "jel",
-            "képző"
-          ],
-          "answer": [
-            1,
-            3,
-            2,
-            0
-          ],
-          "why": "A tipikus sorrend: szótő + képző + jel + rag. A toldalékok a szótő után ebben a sorrendben kapcsolódnak."
-        },
-        {
-          "q": "A „legszebb” szóban melyik elem jelöli a középfokot, és melyik a felsőfokot?",
+          "q": "Mi a különbség a tény és a vélemény között?",
           "type": "short",
           "accepted": [
-            "-bb a középfok jele, a leg- a felsőfok jele",
-            "a -bb középfokjel, a leg- felsőfokjel"
+            "a tény ellenőrizhető, a vélemény személyes értékelés vagy álláspont",
+            "a tény igazolható adat, a vélemény szubjektív megítélés"
           ],
-          "why": "A melléknevek középfokának jele a -bb, a felsőfok kifejezésére a leg- előtagot használjuk."
+          "why": "A tény ellenőrizhető, míg a vélemény a beszélő vagy szerző álláspontját fejezi ki."
         },
         {
-          "q": "Jelöld meg az összes képzett szót!",
-          "type": "multi",
-          "options": [
-            "asztal",
-            "olvasó",
-            "barátság",
-            "házban",
-            "futás"
-          ],
-          "answer": [
-            1,
-            2,
-            4
-          ],
-          "why": "Az olvasó, a barátság és a futás képzett szó. Az asztal egyszerű szó, a házban pedig a ház szótő ragos alakja."
-        },
-        {
-          "q": "Magyarázd meg saját szavaiddal, miért nem azonos a szófaj és a mondatrész! Írj egy példát is!",
+          "q": "Bontsd szóelemekre a „házakban” alakot, és nevezd meg a toldalékokat!",
           "type": "short",
           "accepted": [
-            "A szófaj a szó nyelvtani kategóriája, a mondatrész a mondatbeli szerepe; például a gyorsan határozószó és módhatározó.",
-            "A szófaj azt mutatja meg, milyen fajta szó, a mondatrész pedig a mondatban betöltött szerepét; gyorsan: határozószó, módhatározó."
+            "ház + -ak + -ban; szótő, többes szám jele, helyhatározórag",
+            "ház szótő, -ak jel, -ban rag"
           ],
-          "why": "A szófaj a szó tulajdonsága, a mondatrész a mondatban betöltött funkciója. Egy határozószó például módhatározóként szerepelhet."
+          "why": "A -k a többes szám jele, a -ban belső helyviszonyt kifejező rag."
         },
         {
-          "q": "A „A diák gondosan kijavította a dolgozatát” mondatban milyen szófajú a „gondosan”, és milyen mondatrész?",
-          "type": "short",
-          "accepted": [
-            "határozószó, módhatározó",
-            "módhatározó szerepű határozószó"
-          ],
-          "why": "A gondosan a cselekvés módját fejezi ki. Szófaja határozószó, mondatrészi szerepe módhatározó."
-        },
-        {
-          "q": "Melyik elemzés helyes a „könyveinkből” szóalakra?",
+          "q": "Melyik állítás igaz a képzőre?",
           "type": "mcq",
           "options": [
-            "könyv + -eink + -ből: birtokos személyjel és elativusi rag",
-            "könyv + -ből + -eink: rag, majd képző",
-            "könyv + -einkből: egyetlen képző",
-            "könyv + -ek + -ből: kizárólag többes számjel és rag"
+            "Új szót hoz létre, gyakran szófajváltással.",
+            "Mindig a mondat tárgyát jelöli.",
+            "A többes szám kötelező jele.",
+            "Csak a szó végén állhat ragként."
           ],
           "answer": 0,
-          "why": "A -eink a többes szám első személyű birtokos alakot fejezi ki: a mi könyveink. A -ből rag a valamiből való kikerülés, eredet viszonyát jelöli."
+          "why": "A képző szóképző toldalék, például tanul → tanuló."
         },
         {
-          "q": "Miért hibás az állítás: „A házban szóban a -ban képző, mert új jelentést ad”?",
+          "q": "Miért kell a rövid szövegértési válasznak a forrásszövegre támaszkodnia?",
           "type": "short",
           "accepted": [
-            "A -ban rag, mert helyviszonyt jelöl, nem új szót hoz létre; a ház szófaja nem változik.",
-            "A -ban rag, a szó mondatbeli viszonyát/helyviszonyát fejezi ki, nem képző."
+            "mert a választ a szöveg információival kell igazolni, nem külső feltételezéssel",
+            "a szövegértésben a szöveg egészéből vagy kijelölt részéből kell válaszolni"
           ],
-          "why": "Nem minden jelentéstöbbletet hordozó toldalék képző. A rag a szó mondatbeli viszonyát jelöli, és nem hoz létre új szót."
-        },
-        {
-          "q": "Olvasd el a két mondatot: „A városban új park nyílt. Ez a zöld terület sok családnak kínál pihenési lehetőséget.” Mire utal az „Ez” névmás, és mi a szerepe a szövegben?",
-          "type": "short",
-          "accepted": [
-            "Az előző mondatban említett új parkra utal; visszautaló elem, amely összekapcsolja a mondatokat.",
-            "Az új parkra utal, és a szövegkohéziót biztosítja.",
-            "A parkra utal; visszautalás."
-          ],
-          "why": "Az Ez az előző mondatban szereplő új parkra utal vissza. A névmási visszautalás a szövegkohézió egyik eszköze, mert kapcsolatot teremt a mondatok között."
+          "why": "A javítási útmutató a szöveg alapján igazolható válaszelemeket értékeli."
         }
       ]
     },
     {
       "id": "irodalom-001",
       "subject": "irodalom",
-      "title": "A romantika fő jellemzői",
+      "title": "Hivatalos középszintű irodalmi feladatlap: szerzők, művek, műfajok és műértelmezés",
       "date": "2026-12-18",
-      "duration": 35,
-      "intro": "A romantika a 18. század végén és a 19. században kibontakozó művészeti és irodalmi irányzat. Középpontjában gyakran az érzelem, a képzelet és az egyéniség áll.",
+      "duration": 40,
+      "quizVersion": 4,
+      "intro": "A pénteki irodalomgyakorlás alapja a 2025. október 13-i középszintű magyar nyelv és irodalom írásbeli vizsga (K2511) irodalmi feladatlapja. Az eredeti feladatsor a szerzők, művek, műfajok, korszakok és irodalmi fogalmak felismerését kéri. A portál kiegészítő kérdései saját készítésűek, az eredeti vizsgafeladatokat a PDF-ben oldd meg.",
       "sections": [
         {
-          "heading": "A romantika jellemzői",
-          "body": "Fontos az erős érzelmi világ, a szabadságvágy, a természet szerepe, a nemzeti múlt iránti érdeklődés és a különleges, szélsőséges helyzetek bemutatása."
+          "heading": "ELSŐDLEGES HIVATALOS FORRÁS",
+          "body": "Oktatási Hivatal feladatsor-archívum: https://www.oktatas.hu/kozneveles/erettsegi/feladatsorok\nKeresd: Magyar nyelv és irodalom, 2025. október–november, középszint, K2511, k_magyir_25okt_fl.pdf. Teljes eredeti feladatlap: https://www.irodalomtanarok.hu/media/uploads/Magyar_nyelv_es_irodalom_erettsegi/Kozep/k_magyir_25okt_fl.pdf\nHivatalos javítási-értékelési útmutató: https://www.irodalomtanarok.hu/media/uploads/Magyar_nyelv_es_irodalom_erettsegi/Kozep/k_magyir_25okt_ut.pdf"
         },
         {
-          "heading": "A romantikus hős",
-          "body": "Gyakran magányos, lázadó, kivételes személyiség, aki konfliktusba kerül a társadalommal vagy a saját korával."
+          "heading": "MAI HIVATALOS FELADATBLOKK, 40 PERC",
+          "body": "A K2511 feladatlap irodalmi részében oldd meg az 1. feladatot, amely hibás állítások javítását kéri, majd a 2. feladatot, amely szerzők, művek és műfajok összekapcsolását gyakoroltatja. Ezután válassz egy további irodalmi feladatot a feladatlapból. Az eredeti állításokat, táblázatokat és utasításokat a PDF-ből használd, ne rövidített átiratból."
         },
         {
-          "heading": "Magyar romantika",
-          "body": "A magyar romantika meghatározó alkotói közé tartozik például Vörösmarty Mihály, Petőfi Sándor és Jókai Mór."
+          "heading": "HIVATALOS JAVÍTÁS",
+          "body": "A K2511 hivatalos javítási-értékelési útmutatójával ellenőrizd a javításokat és párosításokat. A hibás állításoknál pontosan nevezd meg a téves információt és a helyes változatot. A szerző-mű-műfaj feladatoknál a teljes összefüggést ellenőrizd, ne csak a szerző nevét."
+        },
+        {
+          "heading": "KIEGÉSZÍTŐ TANULÁSI MÓDSZER",
+          "body": "Minden szerzőhöz készíts három kapaszkodót: korszak, műfaj és egy meghatározó mű vagy motívum. Műértelmezésnél a cím, a beszédhelyzet, a motívumok és a hangnem kapcsolatát vizsgáld. A romantikáról szóló korábbi anyagot is használd ismétlésként, de ne tekintsd a mostani hivatalos feladatlap témájának."
         }
       ],
       "questions": [
         {
-          "q": "Mely állítások jellemzőek a romantikára? Jelöld meg az összes helyes választ!",
+          "q": "Ki írta a Hetedik ecloga című verset?",
+          "type": "short",
+          "accepted": [
+            "Radnóti Miklós",
+            "Radnóti"
+          ],
+          "why": "A Hetedik ecloga Radnóti Miklós bori versei közé tartozik."
+        },
+        {
+          "q": "Melyik mű szerzője Petőfi Sándor: A helység kalapácsa vagy Tragédia?",
+          "type": "short",
+          "accepted": [
+            "A helység kalapácsa"
+          ],
+          "why": "A helység kalapácsa Petőfi eposzparódiája; a Tragédia Móricz Zsigmond novellája."
+        },
+        {
+          "q": "Melyik műfaj jellemző A helység kalapácsára?",
+          "type": "mcq",
           "options": [
-            "Az érzelmek és a képzelet hangsúlya",
-            "A szabadságvágy és az egyéniség kiemelt szerepe",
-            "Az érzelmek teljes háttérbe szorítása",
-            "Kizárólag tárgyilagos, technikai leírások használata"
+            "Eposzparódia",
+            "Elégia",
+            "Episztola",
+            "Dráma"
+          ],
+          "answer": 0,
+          "why": "Petőfi műve a klasszikus eposzi kellékeket komikus-parodisztikus módon alkalmazza."
+        },
+        {
+          "q": "Párosítsd a szerzőt a művel!",
+          "type": "matching",
+          "pairs": [
+            {
+              "left": "Arany János",
+              "right": "Letészem a lantot"
+            },
+            {
+              "left": "Jókai Mór",
+              "right": "Az arany ember"
+            },
+            {
+              "left": "Móricz Zsigmond",
+              "right": "Tragédia"
+            },
+            {
+              "left": "Petőfi Sándor",
+              "right": "A helység kalapácsa"
+            }
           ],
           "answer": [
             0,
-            1
+            1,
+            2,
+            3
           ],
-          "why": "A romantika hangsúlyozza az érzelmeket, a képzeletet, a szabadságvágyat és az egyéniséget. A másik két állítás inkább ellentétes ezzel a szemlélettel.",
-          "type": "multi",
-          "task": "Több helyes válasz"
+          "why": "A szerző és mű összekapcsolása alapvető érettségi feladattípus."
         },
         {
-          "q": "Nevezz meg egy jelentős magyar romantikus költőt a tananyagból!",
+          "q": "A romantika irodalmában gyakori a szabadságvágy és az erős érzelmi világ hangsúlyozása.",
+          "type": "truefalse",
           "options": [
-            "Janus Pannonius",
-            "Vörösmarty Mihály",
-            "Mikes Kelemen",
-            "Apáczai Csere János"
+            "Igaz",
+            "Hamis"
           ],
-          "answer": 1,
-          "why": "Vörösmarty Mihály és Petőfi Sándor is a magyar romantika meghatározó alkotói közé tartozik.",
-          "type": "short",
-          "task": "Szerző önálló felidézése",
-          "accepted": [
-            "vörösmarty mihály",
-            "petőfi sándor"
-          ]
+          "answer": 0,
+          "why": "A romantika fontos jellemzője az érzelmek, a képzelet, az egyéniség és a szabadságvágy kiemelése."
         },
         {
-          "q": "A romantikus hős mindig átlagos, konfliktusmentes személyiség.",
+          "q": "Mi a ballada egyik fontos műfaji sajátossága?",
+          "type": "short",
+          "accepted": [
+            "sűrített cselekmény, drámai párbeszéd és lírai elemek; gyakran kihagyásos szerkesztés",
+            "lírai, epikai és drámai elemek ötvözése, balladai homály"
+          ],
+          "why": "A ballada műnemeket ötvöző, sűrített műfaj, amelyben a kihagyásos szerkesztés és a balladai homály gyakori."
+        },
+        {
+          "q": "Melyek lehetnek egy irodalmi mű értelmezésének fontos szempontjai?",
+          "type": "multi",
+          "options": [
+            "Cím és címértelmezés",
+            "Beszédhelyzet és hangnem",
+            "Motívumok és szimbólumok",
+            "A szerző cipőmérete"
+          ],
+          "answer": [
+            0,
+            1,
+            2
+          ],
+          "why": "A műelemzés a szöveg jelentését és poétikai eszközeit vizsgálja, nem a műhöz nem kapcsolódó életrajzi adatokat."
+        },
+        {
+          "q": "Mi a motívum szerepe egy irodalmi műben?",
+          "type": "short",
+          "accepted": [
+            "visszatérő kép, tárgy, gondolat vagy jelenség, amely jelentést szervez és mélyít",
+            "visszatérő jelentéshordozó elem, amely összekapcsolhatja a mű részeit"
+          ],
+          "why": "A motívum ismétlődő jelentéshordozó elem, amely a mű egészének értelmezéséhez járul hozzá."
+        },
+        {
+          "q": "Rendezd logikus sorrendbe egy rövid műelemzés lépéseit!",
+          "type": "ordering",
+          "items": [
+            "A motívumok és nyelvi eszközök értelmezése",
+            "A mű és szerző azonosítása, a műfaj megnevezése",
+            "A fő gondolat és a beszédhelyzet megfogalmazása",
+            "Összegzés, a részletek összekapcsolása"
+          ],
+          "answer": [
+            1,
+            2,
+            0,
+            3
+          ],
+          "why": "Először azonosítsd a művet, majd értelmezd a központi jelentést, a részleteket, végül foglald össze az összefüggéseket."
+        },
+        {
+          "q": "Nevezz meg két romantikus vonást, amelyet egy regényben vizsgálni lehet!",
+          "type": "short",
+          "accepted": [
+            "szabadságvágy, erős érzelmek",
+            "kivételes hős, természetmotívum, nemzeti múlt, képzelet"
+          ],
+          "why": "A romantikus regényekben gyakori a szélsőséges érzelmi helyzet, a kivételes hős, a természet és a nemzeti múlt hangsúlya."
+        }
+      ]
+    },
+    {
+      "id": "ismetles-20261219",
+      "subject": "ismetles",
+      "title": "Heti vegyes próbavizsga: öt tantárgy, hivatalos feladatlapok alapján",
+      "date": "2026-12-19",
+      "duration": 60,
+      "quizVersion": 1,
+      "intro": "60 perces heti ismétlő alkalom mind az öt tantárgyból. Elsődlegesen a hét során megnyitott, teljes eredeti Oktatási Hivatalos vizsgafeladatokból dolgozz. A forrásokhoz rendelt kiegészítő kérdések saját készítésűek, és a vizsgakészségek ellenőrzését szolgálják. A hivatalos feladatokat az eredeti PDF-ben, az eredeti utasítások szerint oldd meg.",
+      "sections": [
+        {
+          "heading": "IDŐBEOSZTÁS, 60 PERC",
+          "body": "Angol emelt: 10 perc. Történelem emelt: 12 perc. Matematika közép: 15 perc. Magyar nyelv közép: 10 perc. Irodalom közép: 10 perc. Hibajegyzet és heti önértékelés: 3 perc. Tantárgyanként egy kijelölt eredeti feladatrészt oldj meg; a teljes feladatlapot ne rövidítsd át, a PDF-ben válaszd ki az itt megadott feladatot."
+        },
+        {
+          "heading": "ANGOL EMELT, E1919, 2025. OKTÓBER 16.",
+          "body": "Oktatási Hivatal archívum: https://www.oktatas.hu/kozneveles/erettsegi/feladatsorok\nKeresd az e_angol_25okt_fl.pdf, e_angol_25okt_ut.pdf és e_angol_25okt_fl.mp3 fájlokat. A heti angol feladatból válassz egy olvasott szövegértési vagy hallásértési feladatot, és ellenőrizd a hivatalos útmutatóval."
+        },
+        {
+          "heading": "TÖRTÉNELEM EMELT, E2513, 2025. OKTÓBER 15.",
+          "body": "Eredeti vizsga: https://rbkltt.hu/download/erettsegi_letoltheto_feladatok/tortenelem_emelt/e_tort_25okt_fl.pdf\nJavítási útmutató: https://www.tortenelemtanarok.hu/media/uploads/Tortenelem_erettsegi/Emelt/e_tort_25okt_ut.pdf\nOldd meg az 1. forráselemző feladatot vagy a 2. szerzetességgel kapcsolatos forrásfeladatot."
+        },
+        {
+          "heading": "MATEMATIKA KÖZÉP, K2512, 2025. OKTÓBER 14.",
+          "body": "Oktatási Hivatal archívum: https://www.oktatas.hu/kozneveles/erettsegi/feladatsorok\nKeresd a k_mat_25okt_fl.pdf és k_mat_25okt_ut.pdf fájlokat. Az I. rész egyik számolási feladatát teljes levezetéssel oldd meg, és a hivatalos útmutatóval ellenőrizd."
+        },
+        {
+          "heading": "MAGYAR NYELV ÉS IRODALOM KÖZÉP, K2511, 2025. OKTÓBER 13.",
+          "body": "Eredeti feladatlap: https://www.irodalomtanarok.hu/media/uploads/Magyar_nyelv_es_irodalom_erettsegi/Kozep/k_magyir_25okt_fl.pdf\nJavítási útmutató: https://www.irodalomtanarok.hu/media/uploads/Magyar_nyelv_es_irodalom_erettsegi/Kozep/k_magyir_25okt_ut.pdf\nA szövegértési-nyelvi részből válassz egy kérdést, az irodalmi részből pedig egy szerző-mű-műfaj vagy műértelmezési feladatot."
+        },
+        {
+          "heading": "HETI HIBAJEGYZET",
+          "body": "Minden tantárgyból írj fel egy hibát vagy bizonytalanságot, és mellé egy konkrét javítási lépést. A következő heti csomagokban ezek a témák visszatérő ismétlőkérdésként jelenjenek meg."
+        }
+      ],
+      "questions": [
+        {
+          "q": "Angol: nevezd meg az emelt írásbeli négy vizsgarészét!",
+          "type": "short",
+          "accepted": [
+            "olvasott szöveg értése, nyelvhelyesség, hallott szöveg értése, íráskészség",
+            "reading, use of English, listening, writing"
+          ],
+          "why": "Az angol írásbeli négy külön készséget mér."
+        },
+        {
+          "q": "Történelem: miért szükséges a forrás szerzőjének nézőpontját figyelembe venni?",
+          "type": "short",
+          "accepted": [
+            "mert a szerző helyzete és célja befolyásolja a leírást; a forrás részleges nézőpontot tükröz",
+            "a forrás nem semleges és nem teljes"
+          ],
+          "why": "A forráskritika része a szerző, a cél és a keletkezési körülmény vizsgálata."
+        },
+        {
+          "q": "Matematika: oldd meg a 2x+3=17 egyenletet!",
+          "type": "numeric",
+          "answer": 7,
+          "why": "2x=14, ezért x=7."
+        },
+        {
+          "q": "Magyar nyelv: a szófaj és a mondatrész ugyanazt a nyelvtani szintet jelöli.",
+          "type": "truefalse",
           "options": [
             "Igaz",
             "Hamis"
           ],
           "answer": 1,
-          "why": "A romantikus hős gyakran magányos, lázadó, kivételes személyiség, aki konfliktusba kerül a társadalommal vagy a saját korával.",
-          "type": "truefalse",
-          "task": "Állítás értékelése"
+          "why": "A szófaj a szó kategóriája, a mondatrész a mondatbeli szerepe."
+        },
+        {
+          "q": "Irodalom: mit jelent az eposzparódia?",
+          "type": "short",
+          "accepted": [
+            "az eposz műfaji kellékeit komikus vagy ironikus céllal utánzó mű",
+            "az eposzi hagyomány parodisztikus utánzata"
+          ],
+          "why": "A paródia felismerhetően utánozza egy műfaj vagy mű jellegzetességeit, de komikus vagy kritikai hatást kelt."
+        },
+        {
+          "q": "Párosítsd a tantárgyat a legfontosabb vizsgakészséggel!",
+          "type": "matching",
+          "pairs": [
+            {
+              "left": "Angol",
+              "right": "Szövegértés és nyelvhasználat"
+            },
+            {
+              "left": "Történelem",
+              "right": "Forráselemzés és történelmi érvelés"
+            },
+            {
+              "left": "Matematika",
+              "right": "Önálló számolás és levezetés"
+            },
+            {
+              "left": "Magyar nyelv",
+              "right": "Nyelvi és szövegértési elemzés"
+            },
+            {
+              "left": "Irodalom",
+              "right": "Mű- és motívumértelmezés"
+            }
+          ],
+          "answer": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "why": "A vizsgatárgyak eltérő készségeket mérnek, ezért a gyakorlási módot is hozzájuk kell igazítani."
+        },
+        {
+          "q": "Melyik három szempontot ellenőrizd minden hivatalos feladat megoldása után?",
+          "type": "multi",
+          "options": [
+            "A válasz megfelel-e az utasításnak",
+            "A javítási útmutató mely válaszelemeket fogadja el",
+            "A hibám oka és a javítás módja",
+            "A feladat címének hossza"
+          ],
+          "answer": [
+            0,
+            1,
+            2
+          ],
+          "why": "A vizsgafelkészülés része az önellenőrzés és a hibák okának megértése."
+        },
+        {
+          "q": "Történelem: nevezz meg egy ok-okozati kapcsolatot az ipari forradalom témájából!",
+          "type": "short",
+          "accepted": [
+            "gépesítés → gyáripar növekedése",
+            "mezőgazdasági termelékenység növekedése → munkaerő felszabadulása",
+            "vasút fejlődése → piacok összekapcsolódása"
+          ],
+          "why": "A történelmi magyarázatban az okot és következményt világosan össze kell kapcsolni."
+        },
+        {
+          "q": "Matematika: egy 8000 Ft-os termék árát 15%-kal csökkentik. Mennyi az új ár?",
+          "type": "short",
+          "accepted": [
+            "6800 Ft",
+            "6800"
+          ],
+          "why": "A csökkentés 1200 Ft, ezért 8000−1200=6800 Ft."
+        },
+        {
+          "q": "Magyar nyelv: bontsd fel a „házakban” szóalakot szótőre, jelre és ragra!",
+          "type": "short",
+          "accepted": [
+            "ház + -ak + -ban",
+            "ház szótő, -ak többes számjel, -ban rag"
+          ],
+          "why": "A -ak a többes szám jele, a -ban belső helyviszonyt kifejező rag."
+        },
+        {
+          "q": "Irodalom: nevezz meg két szempontot, amely segít egy vers motívumainak értelmezésében!",
+          "type": "short",
+          "accepted": [
+            "a motívum ismétlődése és jelentése; kapcsolata a címhez vagy a vers hangulatához",
+            "ismétlődés, szimbólum, beszédhelyzet, hangnem"
+          ],
+          "why": "A motívum jelentését a szövegkörnyezet és a mű egészével való kapcsolata adja."
+        },
+        {
+          "q": "Rendezd sorrendbe a hivatalos vizsgafeladat feldolgozásának lépéseit!",
+          "type": "ordering",
+          "items": [
+            "Önálló megoldás időre",
+            "Hivatalos javítási útmutatóval ellenőrzés",
+            "Hibák okának rögzítése",
+            "Hibás témakör ismétlése"
+          ],
+          "answer": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "why": "Előbb önállóan dolgozz, utána javíts, elemezd a hibát, végül ismételd át a gyenge pontot."
+        },
+        {
+          "q": "Milyen információkat jegyezz fel egy hibás válasz mellé, hogy később valóban tanulj belőle?",
+          "type": "short",
+          "accepted": [
+            "a helyes megoldást, a hiba okát és azt, hogyan kerülöm el legközelebb",
+            "helyes válasz, hiba oka, javítási stratégia"
+          ],
+          "why": "A hibajegyzet akkor hasznos, ha nemcsak a helyes választ, hanem a gondolkodási hibát is rögzíti."
+        },
+        {
+          "q": "Angol: írj egy angol mondatot, amelyben természetesen használod az 'although' kötőszót!",
+          "type": "short",
+          "accepted": [
+            "Although it was raining, we went for a walk.",
+            "Although the task was difficult, I completed it."
+          ],
+          "why": "Az although után teljes tagmondat áll, és ellentétet fejez ki."
+        },
+        {
+          "q": "Történelem: mi a különbség a forrásból közvetlenül kiolvasható tény és a következtetés között?",
+          "type": "short",
+          "accepted": [
+            "a tény közvetlenül szerepel a forrásban, a következtetés több adat értelmezéséből származik",
+            "közvetlen adat versus értelmezéssel levont megállapítás"
+          ],
+          "why": "A történelmi gondolkodásban világosan el kell különíteni a forrás állítását és a belőle levont következtetést."
         }
-      ],
-      "quizVersion": 2
+      ]
     }
   ]
 }
