@@ -96,6 +96,48 @@
 @media(min-width:1200px){.veto-map-grid{gap:10px}.veto-map-card{height:clamp(300px,27vw,410px)}.veto-map-symbol{width:50px;height:50px;font-size:27px}}
 @media(min-width:701px) and (max-width:1199px){.veto-map-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.veto-map-card{height:290px}}
 @media(max-width:700px){.veto-map-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.veto-map-card{height:230px}.veto-map-name{font-size:12px}}
+
+/* Captain view: remove redundant explainer blocks and make the live veto feel focused. */
+#captainView .hero{margin:12px auto 18px}
+#captainView .hero .eyebrow{margin-bottom:7px}
+#captainView>.panel{padding:clamp(14px,2vw,24px);border-radius:16px;background:linear-gradient(145deg,#141d35ed,#0b1427f5);box-shadow:0 18px 55px #0005}
+#captainView>.panel>h2{display:none}
+#captainView .veto-guide{display:none!important}
+#captainView .teamrow{gap:12px;margin:0 0 14px}
+#captainView .teamrow .team{padding:12px 15px;border-radius:10px;background:#0a1325;border:1px solid #293b59;transition:border-color .2s,background .2s}
+#captainView .teamrow .team h3{margin:0 0 5px;font-size:14px}
+#captainView .teamrow .muted{font-size:12px;line-height:1.5}
+#captainView #vetoStatus{padding:11px 14px;border-radius:10px;background:#17233a;border:1px solid #354969;margin:10px 0 14px;font-weight:700;letter-spacing:.02em}
+#captainView #vetoStatus.good{background:#18352f;border-color:#347e69;color:#a8f0d4}
+#captainView .turn-banner{border-radius:12px;background:linear-gradient(110deg,#35235d,#182d4c);border:1px solid #8066d4;padding:15px 18px;margin:12px 0 16px;box-shadow:0 8px 28px #0003}
+#captainView .turn-banner strong{font-size:16px}
+#captainView .turn-banner small{font-size:12px;line-height:1.5}
+#captainView .veto-history{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:9px;margin:9px 0 15px}
+#captainView .history-card{border-radius:10px;background:#0a1325;border:1px solid #2a3a56;overflow:hidden;transition:transform .2s,border-color .2s}
+#captainView .history-card:hover{transform:translateY(-2px);border-color:#8066d4}
+#captainView .veto-map-grid{gap:clamp(7px,1vw,13px);margin-top:14px}
+#captainView .veto-map-card{height:clamp(250px,28vw,390px);border-radius:9px;box-shadow:0 12px 30px #0004;transition:transform .22s,border-color .22s,box-shadow .22s,filter .22s}
+#captainView .veto-map-card:not(:disabled):hover{transform:translateY(-5px) scale(1.015);box-shadow:0 18px 38px #0007}
+#captainView .veto-map-card:disabled{cursor:not-allowed;opacity:.76;filter:saturate(.7)}
+#captainView .veto-map-grid.is-waiting .veto-map-card:disabled{opacity:.68}
+#captainView .veto-map-card:disabled .veto-map-action{background:#253149;color:#b8c5d9}
+#captainView .veto-map-card .veto-map-art img{transition:transform .6s cubic-bezier(.2,.8,.2,1),filter .3s}
+#captainView .veto-map-card:not(:disabled):hover .veto-map-art img{transform:scale(1.2);filter:saturate(1.15) contrast(1.12)}
+#captainView .veto-map-card .veto-map-symbol{transition:transform .25s,box-shadow .25s}
+#captainView .veto-map-card.is-holding .veto-map-symbol{transform:translate(-50%,-50%) scale(1.18);box-shadow:0 0 28px #a88aff88}
+#captainView .veto-map-card .hold-track{position:absolute;left:8px;right:8px;bottom:40px;height:4px;border-radius:9px;background:#ffffff35;overflow:hidden}
+#captainView .veto-map-card .hold-track i{display:block;width:100%;height:100%;background:#c9b5ff;transform:scaleX(0);transform-origin:left;opacity:.95}
+#captainView .veto-map-card.is-holding .hold-track i{transform:scaleX(1);transition:transform .72s linear}
+#captainView .veto-map-card.is-confirmed{animation:vetoConfirm .35s ease-out}
+#captainView .phase-pill{animation:phasePulse 2.2s ease-in-out infinite}
+#captainView .turn-banner{animation:bannerEnter .35s ease-out both}
+#captainView .history-card{animation:historyIn .35s ease-out both}
+@keyframes vetoConfirm{0%{transform:scale(1)}55%{transform:scale(.96);filter:brightness(1.5)}100%{transform:scale(1);filter:brightness(1)}}
+@keyframes phasePulse{0%,100%{box-shadow:0 0 0 #9d7aff00}50%{box-shadow:0 0 16px #9d7aff35}}
+@keyframes bannerEnter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes historyIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){#captainView *,#captainView *:before,#captainView *:after{animation:none!important;transition:none!important}}
+@media(max-width:700px){#captainView .veto-map-card{height:225px}#captainView .teamrow{grid-template-columns:1fr}}
 </style></head>
 <body><main class="shell">
 <header class="top"><div class="brand">BEAKO / MATCH VETO <span style="display:block;margin-top:7px;color:#8190ad;font-size:9px;letter-spacing:.18em;text-align:center">PUBLIC MATCH CREATOR · NO LOGIN</span></div></header>
@@ -115,7 +157,7 @@
 <div id="inviteResults" class="hidden"><div class="team" style="margin-top:12px"><h3 id="inviteATitle">TEAM A / KAPITÁNY</h3><div class="invite" id="inviteA"></div><button class="btn secondary" data-copy="inviteA" style="margin-top:9px">TEAM A LINK MÁSOLÁSA</button></div><div class="team" style="margin-top:12px"><h3 id="inviteBTitle">TEAM B / KAPITÁNY</h3><div class="invite" id="inviteB"></div><button class="btn secondary" data-copy="inviteB" style="margin-top:9px">TEAM B LINK MÁSOLÁSA</button></div></div>
 </div></section>
 <section id="captainView" class="hidden"><div class="hero"><div class="eyebrow">PRIVATE CAPTAIN ACCESS</div><h1 id="matchTitle">MATCH VETO</h1><p id="matchSub"></p></div>
-<div class="panel"><h2>MAP VETO / ÉLŐ ÁLLAPOT</h2><div class="veto-guide"><div><b>BAN</b><span>A kapitány kizár egy pályát. Az többé nem választható.</span></div><div><b>PICK</b><span>A kapitány kiválasztja a saját csapata pályáját.</span></div><div><b>DECIDER</b><span>Az utolsó megmaradt pálya automatikusan kerül a végleges listára.</span></div></div><div class="teamrow"><div class="team"><h3 id="captainA"></h3><div class="muted" id="captainAState"></div></div><div class="team"><h3 id="captainB"></h3><div class="muted" id="captainBState"></div></div></div><div id="vetoStatus" class="status"></div><div id="vetoSteps"></div></div>
+<div class="panel"><h2>MAP VETO / ÉLŐ ÁLLAPOT</h2><div class="veto-guide hidden"><div><b>BAN</b><span>A kapitány kizár egy pályát. Az többé nem választható.</span></div><div><b>PICK</b><span>A kapitány kiválasztja a saját csapata pályáját.</span></div><div><b>DECIDER</b><span>Az utolsó megmaradt pálya automatikusan kerül a végleges listára.</span></div></div><div class="teamrow"><div class="team"><h3 id="captainA"></h3><div class="muted" id="captainAState"></div></div><div class="team"><h3 id="captainB"></h3><div class="muted" id="captainBState"></div></div></div><div id="vetoStatus" class="status"></div><div id="vetoSteps"></div></div>
 <div class="panel hidden" id="resultPanel"><h2 class="final-result-title">MÉRKŐZÉS KÉSZ</h2><p class="final-result-sub">A mapveto lezárult. Ezeken a pályákon játszotok, a kiválasztott szerveren.</p><div id="resultMaps"></div><div id="resultServer"></div></div>
 </section>
 <div class="status error hidden" id="fatalStatus"></div>
@@ -155,8 +197,16 @@ $("copyServerIp").onclick=()=>copyText(address,"copyServerIp");$("copyServerPass
 $("resultPanel").classList.add("hidden");const next=m.next;if(!next){status("vetoStatus","A mérkőzés állapota nem értelmezhető.","error");return}
 const team=next.team==="A"?m.teamA:m.teamB,canAct=next.canAct===true,phase=next.type==="ban"?"BAN":"PICK";status("vetoStatus",canAct?"TE KÖVETKEZEL: "+phase:"VÁRAKOZÁS: "+team+" következik · "+phase,canAct?"good":"");
 const choices=m.maps.filter(x=>!m.actions.some(a=>a.map===x));
-$("vetoSteps").innerHTML=(history?'<h3 class="muted">VETO ELŐZMÉNYEK</h3><div class="veto-history">'+history+'</div>':"")+'<div class="turn-banner"><div><strong>'+esc(team)+' · '+(phase==="BAN"?"PÁLYA KITILTÁSA":"PÁLYA KIVÁLASZTÁSA")+'</strong><small>'+(canAct?"Válassz egy pályát az alábbi kártyák közül.":"A másik kapitány lépésére várunk. A felület automatikusan frissül.")+'</small></div><span class="phase-pill '+(phase==="PICK"?"pick":"")+'">'+phase+'</span></div>'+(canAct?'<div class="veto-map-grid">'+choices.map((x,i)=>'<button class="veto-map-card '+(phase==="PICK"?"is-pick":"is-ban")+'" data-map="'+esc(x)+'" style="--map-art:url('+mapImg(x)+')"><span class="veto-map-art"><img src="'+mapImg(x)+'" alt="" loading="lazy"></span><span class="veto-map-shade"></span><span class="veto-map-index">'+String(i+1).padStart(2,"0")+'</span><span class="veto-map-symbol">'+(phase==="BAN"?"✕":"◆")+'</span><span class="veto-map-name">'+esc(x)+'</span><span class="veto-map-action">'+(phase==="BAN"?"BAN":"PICK")+'</span></button>').join("")+'</div>':"");
-$("vetoSteps").querySelectorAll("[data-map]").forEach(btn=>btn.onclick=async()=>{btn.disabled=true;try{await request({action:"move",map:btn.dataset.map},inviteToken);await loadMatch()}catch(e){status("vetoStatus",e.message,"error");btn.disabled=false}});
+$("vetoSteps").innerHTML=(history?'<h3 class="muted">VETO ELŐZMÉNYEK</h3><div class="veto-history">'+history+'</div>':"")+'<div class="turn-banner"><div><strong>'+esc(team)+' · '+(phase==="BAN"?"PÁLYA KITILTÁSA":"PÁLYA KIVÁLASZTÁSA")+'</strong><small>'+(canAct?"Válassz egy pályát az alábbi kártyák közül.":"A másik kapitány lépésére várunk. A felület automatikusan frissül.")+'</small></div><span class="phase-pill '+(phase==="PICK"?"pick":"")+'">'+phase+'</span></div>'+'<div class="veto-map-grid '+(canAct?"is-active":"is-waiting")+'">'+choices.map((x,i)=>'<button type="button" class="veto-map-card '+(phase==="PICK"?"is-pick":"is-ban")+'" data-map="'+esc(x)+'" '+(canAct?"":"disabled aria-disabled=\"true\"")+' style="--map-art:url('+mapImg(x)+')"><span class="veto-map-art"><img src="'+mapImg(x)+'" alt="" loading="lazy"></span><span class="veto-map-shade"></span><span class="veto-map-index">'+String(i+1).padStart(2,"0")+'</span><span class="veto-map-symbol">'+(phase==="BAN"?"✕":"◆")+'</span><span class="veto-map-name">'+esc(x)+'</span><span class="veto-map-action">'+(canAct?(phase==="BAN"?"KATTINTS A BAN-HEZ":"TARTSD NYOMVA A PICKHEZ"):(phase==="BAN"?"BAN":"PICK") )+'</span>'+(phase==="PICK"&&canAct?'<span class="hold-track"><i></i></span>':"")+'</button>').join("")+'</div>';
+$("vetoSteps").querySelectorAll("[data-map]").forEach(btn=>{
+ if(btn.disabled)return;
+ const commit=async()=>{if(btn.dataset.submitting==="1")return;btn.dataset.submitting="1";btn.disabled=true;btn.classList.add("is-confirmed");try{await request({action:"move",map:btn.dataset.map},inviteToken);await loadMatch()}catch(e){status("vetoStatus",e.message,"error");btn.disabled=false;btn.dataset.submitting="0";btn.classList.remove("is-confirmed");btn.classList.remove("is-holding")}};
+ if(phase==="BAN"){btn.addEventListener("click",commit);return}
+ let holdTimer=null,held=false;
+ const cancel=()=>{if(holdTimer)clearTimeout(holdTimer);holdTimer=null;if(!held)btn.classList.remove("is-holding")};
+ btn.addEventListener("pointerdown",e=>{if(btn.disabled||e.button!==0)return;e.preventDefault();held=false;btn.classList.add("is-holding");holdTimer=setTimeout(()=>{held=true;btn.classList.remove("is-holding");commit()},720)});
+ btn.addEventListener("pointerup",cancel);btn.addEventListener("pointerleave",cancel);btn.addEventListener("pointercancel",cancel);btn.addEventListener("contextmenu",e=>e.preventDefault());
+});
 }
 
 const params=new URLSearchParams(location.search);const invite=params.get("invite");const match=params.get("match");
