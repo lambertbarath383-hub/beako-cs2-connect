@@ -1,35 +1,58 @@
-# Beako Tournament setup
+# Beako Match Veto
 
-The static portal is intentionally published at the unlisted path:
+A felület külön, nem linkelt útvonalon fut:
+
 `https://connect.szamarszervers.eu/bkt-matchroom-6f92c1/`
 
-It is not linked from the public homepage and sends `noindex,nofollow,noarchive` to crawlers. Captain URLs contain independent 256-bit random tokens. Only SHA-256 token hashes are stored in the database. To invalidate both links for a match, delete its row from `tournament_matches`.
+A főoldalhoz, a MIX rendszerhez, a Discord bothoz és a CS2 szerverekhez nincs kapcsolata. Kizárólag a mapveto folyamatot jeleníti meg.
 
-## Supabase deployment (required for live synchronization)
+## Hozzáférés és adatvédelem
 
-1. Create/use a Supabase project.
-2. Run `supabase/tournament-schema.sql` in the SQL Editor.
-3. In `bkt-matchroom-6f92c1/index.html`, replace `YOUR_SUPABASE_PROJECT` in `BEAKO_TOURNAMENT_API` with the project ref, e.g. `https://PROJECT_REF.supabase.co/functions/v1/tournament`, and set `window.BEAKO_TOURNAMENT_ANON_KEY` to the project's public anon key in the same page.
-4. Set Edge Function secrets:
+- Nincs adminfiók, adminjogosultság, emailes vagy Steam-bejelentkezés.
+- Bárki indíthat mérkőzést a rejtett útvonal ismeretében.
+- A létrehozó két külön, 256 bites véletlen kapitányi tokent kap.
+- A tokenekből csak SHA-256 hash kerül az adatbázisba.
+- A kapitányok csak a saját tokenükkel tudják lekérni és módosítani az adott mérkőzést.
+- A nyers tokenek nem kerülnek adatbázisba vagy naplóba.
+- A keresőrobotok tiltást kapnak (`noindex,nofollow,noarchive`), és az oldal nincs belinkelve a publikus navigációból.
+- A háttér API nyilvános címe önmagában nem ad hozzáférést egy mérkőzéshez. A mérkőzésállapot és a lépések kapitányi tokenhez kötöttek.
+- A mérkőzésindítás IP-hash alapján korlátozott: legfeljebb 8 létrehozási kérés / 10 perc / IP-hash. A nyers IP-cím nem kerül tárolásra.
+
+A rejtett útvonal nem helyettesíti a tokenes jogosultság-ellenőrzést. A biztonságot a szerveroldali tokenhash-ellenőrzés és a korlátozott adatbázis-hozzáférés adja.
+
+## Supabase telepítés
+
+1. Hozz létre vagy válassz egy Supabase projektet.
+2. Futtasd le a `supabase/tournament-schema.sql` teljes tartalmát a Supabase SQL Editorban. A script a korábbi prototípus `admin_key_hash` oszlopát is eltávolítja.
+3. A statikus oldal konfigurációjában állítsd be:
+   - `window.BEAKO_TOURNAMENT_API = "https://PROJECT_REF.supabase.co/functions/v1/tournament"`
+   - Opcionálisan `window.BEAKO_TOURNAMENT_ANON_KEY` a Supabase publikus anon kulcsával, ha a projekt gateway beállítása megköveteli.
+   
+   Ezek publikus kliensbeállítások, nem titkok. A service role kulcsot soha ne tedd a HTML-be.
+4. Állítsd be az Edge Function titkait:
    - `SUPABASE_URL`
    - `SUPABASE_SERVICE_ROLE_KEY`
-   - `TOURNAMENT_ADMIN_KEY` (long random secret shared only with tournament admins)
    - `TOURNAMENT_PUBLIC_URL=https://connect.szamarszervers.eu`
-   - `SERVER_1_NAME`, `SERVER_1_CONNECT`
-   - `SERVER_2_NAME`, `SERVER_2_CONNECT`
-5. Deploy `supabase/functions/tournament` with `supabase functions deploy tournament`. The included config disables Supabase JWT verification because this endpoint validates its own admin/captain tokens.
-6. Merge this branch into `main` to publish the static portal through GitHub Pages.
+5. Deployold az Edge Functiont:
+   `supabase functions deploy tournament`
+6. A statikus oldalt a GitHub Pages publikálja a külön útvonalon.
 
-The portal polls the shared match state every 650 ms, so both captains see each completed action without refreshing. The Edge Function validates each turn and performs a compare-and-swap update to prevent two simultaneous actions from overwriting one another.
+A Supabase Edge Function JWT-ellenőrzése ki van kapcsolva, mert a funkció saját, véletlen kapitányi tokeneket ellenőriz. Az adatbázis elérése kizárólag a szerveroldali service role kulccsal történik.
 
-## Veto rules
+## Mapveto szabályok
 
-- BO1: alternating bans until one map remains.
-- BO3: two alternating bans, two alternating picks, then alternating bans until one map remains.
-- BO5: two alternating bans, then four alternating picks, leaving the decider.
-- Minimum pool: BO1 1 map, BO3 5 maps, BO5 7 maps. Maximum: 7 maps.
-- Current map selector: Ancient, Anubis, Cache, Cobblestone, Dust II, Inferno, Mirage, Nuke, Overpass, Train, Vertigo.
+- BO1: a csapatok felváltva bannolnak, amíg egy pálya marad.
+- BO3: 2 pick és a végső decider marad; nagyobb poolnál a szükséges további banokkal.
+- BO5: 4 pick és a végső decider marad.
+- Minimum pályaszám: BO1 1, BO3 5, BO5 7.
+- Maximum pályaszám: 7.
+- Map pool: Ancient, Anubis, Cache, Cobblestone, Dust II, Inferno, Mirage, Nuke, Overpass, Train, Vertigo.
 
-## Important
+A kapitányok állapota 900 ms-onként frissül. Az adatbázis-módosítás atomi, így két párhuzamos kattintás nem írhatja felül egymást.
 
-The GitHub Pages portal alone is not a backend. Until the Supabase project, secrets, and the two server connect addresses are configured and the Edge Function is deployed, creating matches and live captain sessions will not work. The existing homepage and MIX files are not changed by this feature.
+## Tudatosan nem része
+
+- Nincs szerverválasztás, szerver IP vagy CS2 csatlakozás.
+- Nincs bot, Discord vagy játékszerver integráció.
+- Nincs adminfelület vagy adminjogosultság.
+- Nincs mérkőzéslista vagy publikus böngészhető gyűjtemény.
