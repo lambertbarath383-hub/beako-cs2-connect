@@ -2,6 +2,10 @@ const ALLOWED_ORIGIN = "https://connect.szamarszervers.eu";
 const PUBLIC_URL = "https://connect.szamarszervers.eu/bkt-matchroom-6f92c1/";
 const MAPS = ["Ancient","Anubis","Cache","Cobblestone","Dust II","Inferno","Mirage","Nuke","Overpass","Train","Vertigo"];
 const MIN_MAPS = { BO1: 1, BO3: 5, BO5: 7 };
+const SERVERS = {
+  main: { id: "main", name: "Fő szerver", label: "CS2 · FŐ", address: "212.73.137.7:27914", password: "kurvaanyatokrandomok" },
+  secondary: { id: "secondary", name: "Másodlagos szerver", label: "CS2 · SECONDARY", address: "212.73.137.40:27381", password: "asdfddsahgf" }
+};
 const encoder = new TextEncoder();
 const json = (body, status = 200, extra = {}) => new Response(JSON.stringify(body), {
   status,
@@ -28,8 +32,9 @@ export default {
         const format = body.format;
         const maps = body.maps;
         const first = body.first;
+        const server = SERVERS[body.serverId];
         if (!teamA || !teamB || teamA.toLocaleLowerCase("hu") === teamB.toLocaleLowerCase("hu")) return json({ error: "Adj meg két különböző csapatnevet." }, 400, cors);
-        if (!Object.hasOwn(MIN_MAPS, format) || !Array.isArray(maps) || maps.length < MIN_MAPS[format] || maps.length > 7 || new Set(maps).size !== maps.length || maps.some(m => typeof m !== "string" || !MAPS.includes(m)) || !["A","B"].includes(first)) return json({ error: "Érvénytelen formátum, kezdő csapat vagy pályakészlet." }, 400, cors);
+        if (!Object.hasOwn(MIN_MAPS, format) || !Array.isArray(maps) || maps.length < MIN_MAPS[format] || maps.length > 7 || new Set(maps).size !== maps.length || maps.some(m => typeof m !== "string" || !MAPS.includes(m)) || !["A","B"].includes(first) || !server) return json({ error: "Érvénytelen formátum, kezdő csapat, szerver vagy pályakészlet." }, 400, cors);
         const ip = request.headers.get("CF-Connecting-IP") || "unknown";
         const ipHash = await sha256(ip);
         const limiter = env.RATE_LIMITER.get(env.RATE_LIMITER.idFromName(ipHash));
@@ -41,7 +46,7 @@ export default {
         const initialized = await room.fetch("https://match.internal/init", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ teamA, teamB, format, maps, first, captainAHash: await sha256(captainA), captainBHash: await sha256(captainB) })
+          body: JSON.stringify({ teamA, teamB, format, maps, first, server, captainAHash: await sha256(captainA), captainBHash: await sha256(captainB) })
         });
         if (!initialized.ok) throw new Error("Could not initialize match.");
         const base = PUBLIC_URL + "?match=" + encodeURIComponent(id) + "&invite=";
@@ -74,7 +79,7 @@ export class MatchRoom {
       const existing = await this.ctx.storage.get("match");
       if (existing) return json({ error: "Match already initialized." }, 409);
       const state = {
-        teamA: body.teamA, teamB: body.teamB, format: body.format, maps: body.maps, first: body.first,
+        teamA: body.teamA, teamB: body.teamB, format: body.format, maps: body.maps, first: body.first, server: body.server,
         actions: [], complete: body.format === "BO1" && body.maps.length === 1,
         resultMaps: body.format === "BO1" && body.maps.length === 1 ? [{ map: body.maps[0], type: "decider", team: null }] : []
       };
@@ -136,5 +141,5 @@ function makeResult(state, decider) {
 }
 function publicState(state, team) {
   const next = state.complete ? null : nextMove(state);
-  return { teamA: state.teamA, teamB: state.teamB, format: state.format, maps: state.maps, first: state.first, actions: state.actions, complete: state.complete, resultMaps: state.resultMaps, next: next ? { ...next, canAct: next.team === team } : null };
+  return { teamA: state.teamA, teamB: state.teamB, format: state.format, maps: state.maps, first: state.first, server: state.complete ? state.server : null, actions: state.actions, complete: state.complete, resultMaps: state.resultMaps, next: next ? { ...next, canAct: next.team === team } : null };
 }

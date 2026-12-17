@@ -13,3 +13,13 @@ class_name = "RateLimiter"
 [[migrations]]
 tag = "v1"
 new_sqlite_classes = ["MatchRoom", "RateLimiter"]
+
+[previews]
+
+[[previews.durable_objects.bindings]]
+name = "MATCHES"
+class_name = "MatchRoom"
+
+[[previews.durable_objects.bindings]]
+name = "RATE_LIMITER"
+class_name = "RateLimiter"
