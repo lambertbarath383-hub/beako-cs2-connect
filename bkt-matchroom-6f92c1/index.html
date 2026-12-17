@@ -709,10 +709,12 @@
 .veto-stage.is-rearranged .veto-map-card{flex-shrink:0!important}
 @media(max-width:1180px){.veto-stage.is-rearranged .veto-main{width:100%!important;max-width:100%!important;overflow-x:auto!important}.veto-stage.is-rearranged .veto-map-grid{width:max-content!important}}
 
-/* Completed veto: preserve full-size map pillars; center the row without flex-shrinking. */
-.veto-stage.is-complete:not(.is-rearranged) .veto-main{width:100%!important;max-width:100%!important;overflow-x:auto!important;overflow-y:visible!important}
-.veto-stage.is-complete:not(.is-rearranged) .veto-map-grid{display:flex!important;flex-wrap:nowrap!important;align-items:stretch!important;justify-content:flex-start!important;width:max-content!important;max-width:none!important;margin:0 auto!important;gap:12px!important;overflow:visible!important;padding:10px 8px 24px!important}
+/* Completed veto: safe centering keeps the first map visible; final row anchors at the left. */
+.veto-stage.is-complete .veto-main{width:100%!important;max-width:100%!important;overflow-x:visible!important;overflow-y:visible!important}
+.veto-stage.is-complete:not(.is-rearranged) .veto-map-grid{display:flex!important;flex-wrap:nowrap!important;align-items:stretch!important;justify-content:safe center!important;width:100%!important;max-width:1500px!important;margin:0 auto!important;gap:12px!important;overflow:visible!important;padding:10px 8px 24px!important}
 .veto-stage.is-complete:not(.is-rearranged) .veto-map-card{flex:0 0 clamp(180px,13vw,220px)!important;width:clamp(180px,13vw,220px)!important;min-width:clamp(180px,13vw,220px)!important;max-width:none!important}
+.veto-stage.is-rearranged .veto-main{width:100%!important;max-width:100%!important;overflow:visible!important}
+.veto-stage.is-rearranged .veto-map-grid{width:max-content!important;max-width:none!important;margin-left:0!important;margin-right:auto!important;justify-content:flex-start!important}
 .veto-stage.is-rearranged .veto-map-grid{display:flex!important;flex-wrap:nowrap!important;align-items:stretch!important;justify-content:flex-start!important;width:max-content!important;max-width:none!important;gap:12px!important;overflow:visible!important}
 .veto-stage.is-rearranged .veto-map-card{flex:0 0 clamp(180px,13vw,220px)!important;width:clamp(180px,13vw,220px)!important;min-width:clamp(180px,13vw,220px)!important;max-width:none!important}
 .veto-stage.is-rearranged .veto-map-card.is-banned,.veto-map-card.is-gone{display:none!important;visibility:hidden!important;pointer-events:none!important}
