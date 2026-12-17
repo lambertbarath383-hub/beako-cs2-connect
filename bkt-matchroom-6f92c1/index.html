@@ -553,6 +553,47 @@
 .side-choice-done strong.t{background:#68451f;color:#ffe1a8;border:1px solid #d5a252}
 .side-choice-wait{color:#899bb8}
 
+
+.side-choice-overlay{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 35%,#26395bd9,#050914f2 72%);backdrop-filter:blur(13px);animation:sideOverlayIn 1.05s cubic-bezier(.18,.8,.2,1) both}
+.side-choice-modal{width:min(760px,94vw);display:grid;grid-template-columns:minmax(220px,.9fr) minmax(0,1.1fr);overflow:hidden;border:1px solid #718eb7;border-radius:20px;background:linear-gradient(145deg,#172844,#0a1324 72%);box-shadow:0 35px 110px #000b,0 0 55px #6aaee833;animation:sideModalIn 1.25s cubic-bezier(.16,.85,.2,1) both}
+.side-choice-art{position:relative;min-height:360px;overflow:hidden;background:radial-gradient(ellipse at center,#36516d,#0b1528 72%)}
+.side-choice-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.72;filter:saturate(.88) brightness(.78);transform:scale(1.08)}
+.side-choice-art:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#08101b22,#0a1427b8),linear-gradient(0deg,#07101ee8,transparent 58%)}
+.side-choice-logo{position:absolute;z-index:1;left:50%;top:50%;width:58%;height:58%;object-fit:contain;transform:translate(-50%,-50%);filter:drop-shadow(0 12px 25px #000b)}
+.side-choice-copy{align-self:center;padding:clamp(24px,4vw,42px)}
+.side-choice-kicker{grid-column:1/-1;padding:15px 20px;background:#a88bff18;border-bottom:1px solid #a88bff35;color:#c5b5ff;font-size:10px;font-weight:950;letter-spacing:.2em}
+.side-choice-team{display:inline-block;padding:6px 10px;border:1px solid #8e7ae6;border-radius:20px;background:#8b6cf326;color:#d9ceff;font-size:10px;font-weight:950;letter-spacing:.1em}
+.side-choice-copy h2{margin:15px 0 9px;color:#f4f7ff;font-size:clamp(23px,3vw,34px);line-height:1.08;letter-spacing:-.04em}
+.side-choice-copy p{margin:0;color:#aabbd4;font-size:13px;line-height:1.65}
+.side-choice-copy p strong{color:#fff}
+.side-choice-mapname{margin-top:15px;color:#9bdcff;font-size:12px;font-weight:950;letter-spacing:.18em;text-transform:uppercase}
+.side-choice-buttons{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.side-choice-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:72px;border:1px solid;border-radius:11px;color:white;cursor:pointer;transition:transform .28s,filter .28s,box-shadow .28s;animation:sideButtonIn .75s ease both}
+.side-choice-btn b{font-size:20px;letter-spacing:.12em}
+.side-choice-btn span{font-size:10px;opacity:.85}
+.side-choice-btn.ct{border-color:#65c6f4;background:linear-gradient(135deg,#205d7e,#163b60);box-shadow:inset 0 1px #ffffff22}
+.side-choice-btn.t{border-color:#e4b66a;background:linear-gradient(135deg,#805725,#503719);box-shadow:inset 0 1px #ffffff22}
+.side-choice-btn:hover{transform:translateY(-4px) scale(1.025);filter:brightness(1.18);box-shadow:0 12px 30px #0006}
+.side-choice-modal.is-submitting{filter:brightness(1.2);transform:scale(.985);transition:transform .4s,filter .4s}
+.side-choice-waiting{grid-template-columns:240px minmax(0,1fr)}
+.side-choice-waiting .side-choice-art{min-height:280px}
+.side-choice-wait-pulse{display:inline-block;margin-top:22px;color:#a9c5e8;font-size:11px;font-weight:900;letter-spacing:.12em;animation:waitPulse 2.6s ease-in-out infinite}
+@keyframes sideOverlayIn{from{opacity:0}to{opacity:1}}
+@keyframes sideModalIn{from{opacity:0;transform:translateY(38px) scale(.94);filter:blur(9px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+@keyframes sideButtonIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes waitPulse{0%,100%{opacity:.55}50%{opacity:1}}
+.veto-stage.is-complete .veto-feed{animation:feedOut 1.45s cubic-bezier(.55,0,.2,1) .25s both}
+.veto-stage.is-complete .veto-map-card.is-banned{animation:banOut 1.55s cubic-bezier(.55,0,.2,1) .15s both}
+.veto-stage.is-complete .veto-map-card.is-picked,.veto-stage.is-complete .veto-map-card.is-decider{animation:keepShift 1.65s cubic-bezier(.2,.8,.2,1) .35s both}
+.veto-stage.is-complete .veto-map-grid{transition:grid-template-columns 1.5s cubic-bezier(.2,.8,.2,1),max-width 1.5s,gap 1.5s}
+#resultPanel{animation:resultRise 1.35s cubic-bezier(.16,.85,.2,1) 2.25s both}
+@keyframes feedOut{to{opacity:0;transform:translateX(135%) scale(.92);filter:blur(4px)}}
+@keyframes banOut{to{opacity:0;transform:translateY(-145%) rotate(-4deg) scale(.88);filter:blur(5px)}}
+@keyframes keepShift{to{transform:translateX(-22px) scale(.96)}}
+@keyframes resultRise{from{opacity:0;transform:translateY(75px);filter:blur(8px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+@media(max-width:700px){.side-choice-overlay{padding:12px}.side-choice-modal,.side-choice-waiting{grid-template-columns:1fr}.side-choice-art,.side-choice-waiting .side-choice-art{min-height:190px;max-height:210px}.side-choice-copy{padding:22px}.side-choice-copy h2{font-size:25px}}
+@media(prefers-reduced-motion:reduce){.side-choice-overlay,.side-choice-modal,.side-choice-btn,.side-choice-wait-pulse,#resultPanel,.veto-stage.is-complete .veto-feed,.veto-stage.is-complete .veto-map-card{animation:none!important;transition:none!important}}
+
 </style></head>
 <body><main class="shell">
 <header class="top"><div class="brand">BEAKO / MATCH VETO <span style="display:block;margin-top:7px;color:#8190ad;font-size:9px;letter-spacing:.18em;text-align:center">PUBLIC MATCH CREATOR · NO LOGIN</span></div></header>
@@ -614,6 +655,9 @@ function renderMatch(m){
  const actionByMap=new Map(m.actions.map((a,i)=>[a.map,{...a,index:i}]));
  const resultByMap=new Map((m.resultMaps||[]).map(x=>[x.map,x]));
  const canAct=!!next&&next.canAct===true;
+ const sideCount=(m.resultMaps||[]).filter(x=>x.type==="pick").length;
+ const sidesDone=(m.sideSelections||[]).length>=sideCount;
+ const revealComplete=!!m.complete&&sidesDone;
  const columns=m.maps.map((map,i)=>{
    const action=actionByMap.get(map),result=resultByMap.get(map);
    const state=action?(action.type==="ban"?"banned":"picked"):(result?"decider":"available");
@@ -626,7 +670,28 @@ function renderMatch(m){
    const isNew=fresh&&i===0;
    return '<div class="veto-feed-item '+(a.type==="pick"?"pick":"ban")+(isNew?" is-new":"")+'"><img class="veto-feed-icon" src="'+mapImg(a.map)+'" alt=""><div><b>'+esc(a.map)+'</b><small>'+esc(a.team==="A"?m.teamA:m.teamB)+'</small><span class="feed-kind">'+(a.type==="ban"?"KITILTOTTA":"KIVÁLASZTOTTA")+'</span></div></div>';
  }).join("");
- $("vetoSteps").innerHTML='<div class="veto-stage '+(m.complete?"is-complete":"")+'"><div class="veto-main"><div class="veto-stage-head"><div><div class="veto-versus">'+esc(m.teamA)+' <span>VS</span> '+esc(m.teamB)+'</div><div class="veto-turn">'+(m.complete?"A MAPVETO LEZÁRULT":'KÖVETKEZŐ LÉPÉS: <strong>'+esc(team)+' · '+phase+'</strong>')+'</div></div><span class="phase-pill '+(phase==="PICK"?"pick":"")+'">'+phase+'</span></div><div class="veto-map-grid">'+columns+'</div></div><aside class="veto-feed"><div class="veto-feed-head">VETO ESEMÉNYEK</div><div class="veto-feed-list">'+(feed||'<div class="muted">A szavazás eseményei itt jelennek meg.</div>')+'</div></aside></div>';
+ $("vetoSteps").innerHTML='<div class="veto-stage '+(revealComplete?"is-complete":"")+'"><div class="veto-main"><div class="veto-stage-head"><div><div class="veto-versus">'+esc(m.teamA)+' <span>VS</span> '+esc(m.teamB)+'</div><div class="veto-turn">'+(m.complete?"A MAPVETO LEZÁRULT":'KÖVETKEZŐ LÉPÉS: <strong>'+esc(team)+' · '+phase+'</strong>')+'</div></div><span class="phase-pill '+(phase==="PICK"?"pick":"")+'">'+phase+'</span></div><div class="veto-map-grid">'+columns+'</div></div><aside class="veto-feed"><div class="veto-feed-head">VETO ESEMÉNYEK</div><div class="veto-feed-list">'+(feed||'<div class="muted">A szavazás eseményei itt jelennek meg.</div>')+'</div></aside></div>';
+
+ if(m.complete&&!sidesDone){
+   $("resultPanel").classList.add("hidden");
+   const sideByMap=new Map((m.sideSelections||[]).map(item=>[item.map,item]));
+   const pending=(m.resultMaps||[]).find(item=>item.type==="pick"&&!sideByMap.has(item.map)&&item.team!==m.captainTeam);
+   const waitingFor=(m.resultMaps||[]).find(item=>item.type==="pick"&&!sideByMap.has(item.map)&&item.team===m.captainTeam);
+   const pickedBy=pending?(pending.team==="A"?m.teamA:m.teamB):"";
+   const prompt=pending
+     ? '<div class="side-choice-overlay"><div class="side-choice-modal"><div class="side-choice-kicker">MAP VETO · OLDALVÁLASZTÁS</div><div class="side-choice-art"><img class="side-choice-photo" src="'+mapPhoto(pending.map)+'" alt=""><img class="side-choice-logo" src="'+mapImg(pending.map)+'" alt="'+esc(pending.map)+'"></div><div class="side-choice-copy"><span class="side-choice-team">'+esc(m.captainTeam==="A"?m.teamA:m.teamB)+'</span><h2>Melyik oldalon kezdjetek?</h2><p><strong>'+esc(pickedBy)+'</strong> ezt a pályát választotta. Most te döntesz a kezdő oldalról.</p><div class="side-choice-mapname">'+esc(pending.map)+'</div><div class="side-choice-buttons"><button type="button" class="side-choice-btn ct" data-side-map="'+esc(pending.map)+'" data-side="CT"><b>CT</b><span>Védekező oldal</span></button><button type="button" class="side-choice-btn t" data-side-map="'+esc(pending.map)+'" data-side="T"><b>T</b><span>Támadó oldal</span></button></div></div></div></div>'
+     : '<div class="side-choice-overlay"><div class="side-choice-modal side-choice-waiting"><div class="side-choice-kicker">MAP VETO · OLDALVÁLASZTÁS</div><div class="side-choice-art"><img class="side-choice-logo" src="'+mapImg(waitingFor?.map||m.resultMaps[0]?.map||"Ancient")+'" alt=""></div><div class="side-choice-copy"><h2>Az ellenfél választ</h2><p>A pályát a te csapatod pickelte, ezért a másik kapitány döntheti el, hogy CT vagy T oldalon kezdjen.</p><span class="side-choice-wait-pulse">Várakozás a másik kapitányra…</span></div></div></div>';
+   $("vetoSteps").insertAdjacentHTML("beforeend",prompt);
+   $("vetoSteps").querySelectorAll("[data-side-map]").forEach(btn=>btn.addEventListener("click",async()=>{
+     if(btn.disabled)return;
+     btn.disabled=true;
+     btn.closest(".side-choice-modal").classList.add("is-submitting");
+     try{await request({action:"side",map:btn.dataset.sideMap,side:btn.dataset.side},inviteToken);lastRenderKey="";await loadMatch()}
+     catch(e){status("vetoStatus",e.message,"error");btn.disabled=false;btn.closest(".side-choice-modal").classList.remove("is-submitting")}
+   }));
+   status("vetoStatus",pending?"Válaszd ki a kezdő oldalt a másik csapat által pickelt pályán.":"Az ellenfél kapitányának oldalválasztására vártok.","good");
+   return;
+ }
  if(m.complete){
    status("vetoStatus","A mapveto lezárult. A végleges pályák lent láthatók.","good");
    $("resultPanel").classList.remove("hidden");
@@ -653,7 +718,7 @@ function renderMatch(m){
    $("resultServer").innerHTML='<div class="server-result"><div class="server-result-head"><h3>'+esc(server.name)+'</h3><span class="badge done">'+esc(server.label)+'</span></div><div class="server-result-address">'+esc(address)+'</div><div class="server-result-map"><img src="'+mapImg(map)+'" alt="'+esc(map)+'"><div><small>ELSŐ VÉGLEGES PÁLYA</small><b>'+esc(map)+'</b><small style="margin-top:7px">A teljes pályasorrend fent látható.</small></div></div><div class="server-result-stats"><div><small>SZERVER IP / PORT</small><b>'+esc(address)+'</b></div><div><small>CSATLAKOZÁSI JELSZÓ</small><b>'+esc(password)+'</b></div></div><div class="server-result-actions"><a class="connect-server" href="steam://connect/'+encodeURIComponent(address)+'/'+encodeURIComponent(password)+'">CS2 CSATLAKOZÁS</a><button type="button" id="copyServerCommand">TELJES CSATLAKOZÁSI PARANCS MÁSOLÁSA</button></div></div>';
    const copy=async()=>{const b=$("copyServerCommand");try{await navigator.clipboard.writeText(command);b.textContent="MÁSOLVA";}catch{b.textContent="MÁSOLÁS NEM SIKERÜLT"}};
    $("copyServerCommand").onclick=copy;
-   if(!completionAnimated){completionAnimated=true;setTimeout(()=>{document.querySelectorAll(".veto-column.is-banned").forEach(el=>el.classList.add("is-gone"));const grid=document.querySelector(".veto-map-grid");if(grid)grid.style.setProperty("--kept-count",String(m.resultMaps.length||1))},850)}
+   if(!completionAnimated){completionAnimated=true;setTimeout(()=>{document.querySelectorAll(".veto-column.is-banned").forEach(el=>el.classList.add("is-gone"));const grid=document.querySelector(".veto-map-grid");if(grid)grid.style.setProperty("--kept-count",String(m.resultMaps.length||1))},1700)}
    return;
  }
  $("resultPanel").classList.add("hidden");
