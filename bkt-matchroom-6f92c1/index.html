@@ -1161,48 +1161,6 @@
 @media(prefers-reduced-motion:reduce){#resultPanel .result-server-card,#resultPanel .result-server-actions a,#resultPanel .result-server-actions button{transition:none!important}}
 
 
-/* Reserve enough room for the portal-style server card without shrinking the map columns. */
-@media(min-width:1101px){.veto-stage.is-complete,.veto-stage.is-rearranged{grid-template-columns:max-content minmax(360px,440px)!important}}
-
-
-/* Final alignment: the server card matches the map columns' height and sits on their baseline. */
-@media(min-width:1181px){
- .veto-stage.is-complete,.veto-stage.is-rearranged{
-   grid-template-columns:max-content minmax(420px,480px)!important;
-   align-items:center!important;
-   gap:30px!important;
- }
- .veto-stage.is-complete #resultPanel{
-   width:100%!important;
-   max-width:480px!important;
-   align-self:center!important;
-   margin:10px 0 24px!important;
- }
- #resultPanel .result-server-card{
-   width:100%!important;
-   max-width:none!important;
-   height:clamp(370px,39vw,510px)!important;
-   min-height:370px!important;
-   box-sizing:border-box!important;
-   display:flex!important;
-   flex-direction:column!important;
-   justify-content:space-between!important;
-   margin:0!important;
- }
- #resultPanel .result-server-map{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
- #resultPanel .result-server-map img{flex:1 1 auto;min-height:120px;height:auto!important}
- #resultPanel .result-server-actions{margin-top:12px}
-}
-@media(max-width:1180px){
- #resultPanel .result-server-card{height:auto!important;min-height:0!important}
-}
-@media(max-width:700px){
-}
-@media(max-width:1180px){
-}
-@media(max-width:700px){
-}
-
 /* Captain match view: keep the page fixed to the viewport on desktop. */
 @media(min-width:761px){
   html:has(body.match-view-active){height:100%;overflow:hidden}
@@ -1227,16 +1185,6 @@
     min-height:360px!important;max-height:700px!important;
   }
   body.match-view-active .foot{flex:0 0 auto;margin:5px 0 0!important}
-}
-#resultPanel .result-server-card{
-  height:var(--veto-card-height)!important;
-  min-height:var(--veto-card-height)!important;max-height:var(--veto-card-height)!important;
-}
-@media(min-width:1181px){
-  #resultPanel .result-server-card{width:100%!important;max-width:none!important}
-}
-@media(max-width:1180px){
-  #resultPanel .result-server-card{height:auto!important;min-height:0!important;max-height:none!important}
 }
 @media(max-width:760px){
   body.match-view-active{overflow-y:auto!important;height:auto;min-height:100vh}
