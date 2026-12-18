@@ -1283,6 +1283,9 @@
 @media(max-width:700px){#resultPanel .result-server-card{padding:16px}#resultPanel .result-server-map img{height:135px}#resultPanel .result-server-actions{grid-template-columns:1fr}#resultPanel .result-server-skin{grid-column:1}}
 @media(prefers-reduced-motion:reduce){#resultPanel .result-server-card,#resultPanel .result-server-actions a,#resultPanel .result-server-actions button{transition:none!important}}
 
+
+/* Reserve enough room for the portal-style server card without shrinking the map columns. */
+@media(min-width:1101px){.veto-stage.is-complete,.veto-stage.is-rearranged{grid-template-columns:max-content minmax(360px,440px)!important}}
 </style></head>
 <body><main class="shell">
 <header class="top"><div class="brand">BEAKO / MATCH VETO <span style="display:block;margin-top:7px;color:#8190ad;font-size:9px;letter-spacing:.18em;text-align:center">PUBLIC MATCH CREATOR · NO LOGIN</span></div></header>
