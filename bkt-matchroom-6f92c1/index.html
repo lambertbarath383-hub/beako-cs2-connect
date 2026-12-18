@@ -338,7 +338,7 @@
 @keyframes banOut{to{opacity:0;transform:translateY(-125%) rotate(-3deg)}}
 @keyframes keepShift{to{transform:translateX(-12px) scale(.96)}}
 .veto-stage.is-complete{grid-template-columns:minmax(0,1fr)}
-/* Event rail exit is synchronized by the completion sequence. */
+.veto-stage.is-complete .veto-feed{animation:feedOut .7s ease .1s both}
 .veto-stage.is-complete .veto-map-grid{--kept-count:3;grid-template-columns:repeat(var(--kept-count),minmax(0,150px));justify-content:start;max-width:620px}
 .veto-stage.is-complete .veto-map-card.is-banned{animation:banOut .7s ease both;pointer-events:none}
 .veto-stage.is-complete .veto-map-card.is-picked,.veto-stage.is-complete .veto-map-card.is-decider{animation:keepShift .8s ease both}
@@ -1412,6 +1412,7 @@
 .veto-stage.is-complete.is-rearranged{
   align-items:start!important;
 }
+.veto-stage.is-complete.is-rearranged .veto-feed{display:none!important}
 .veto-stage.is-complete.is-rearranged .veto-map-grid{
   padding:0!important;margin:0!important;align-items:stretch!important;
 }
@@ -1456,7 +1457,6 @@
   body.match-view-active .shell{height:auto;max-height:none;overflow:visible}
   .veto-stage.is-complete .veto-stage-head{display:none!important}
 }
-
 
 </style></head>
 <body><main class="shell">
@@ -1639,83 +1639,27 @@ function renderMatch(m){
      if(!grid){$("resultPanel").classList.remove("hidden");$("resultPanel").classList.add("is-revealed");return}
      const banned=[...grid.querySelectorAll(".veto-map-card.is-banned")];
      const kept=[...grid.querySelectorAll(".veto-map-card.is-picked,.veto-map-card.is-decider")];
-     const allCards=[...grid.querySelectorAll(".veto-map-card")];
-     const initial=new Map(allCards.map(el=>[el,el.getBoundingClientRect()]));
-     const feed=stage.querySelector(".veto-feed");
-     const firstRect=initial.get(kept[0]);
-     if(!firstRect){$("resultPanel").classList.remove("hidden");$("resultPanel").classList.add("is-revealed");return}
-
-     // Put exact visual copies over the live cards. The real layout can now
-     // change underneath without a single frame of blank space or flex collapse.
-     const layer=document.createElement("div");
-     layer.setAttribute("aria-hidden","true");
-     layer.style.cssText="position:fixed;inset:0;z-index:99999;pointer-events:none;overflow:visible";
-     const clones=new Map();
-     allCards.forEach(el=>{
-       const r=initial.get(el),clone=el.cloneNode(true);
-       clone.removeAttribute("id");
-       clone.style.cssText+=";position:fixed!important;left:"+r.left+"px!important;top:"+r.top+"px!important;width:"+r.width+"px!important;height:"+r.height+"px!important;min-width:"+r.width+"px!important;max-width:"+r.width+"px!important;min-height:"+r.height+"px!important;max-height:"+r.height+"px!important;flex:none!important;margin:0!important;transform:none!important;transform-origin:top left!important;transition:none!important;animation:none!important;z-index:100000!important;pointer-events:none!important;visibility:visible!important";
-       layer.appendChild(clone);clones.set(el,clone);
-       el.style.visibility="hidden";
-     });
-     document.body.appendChild(layer);
-
-     stage.style.setProperty("--veto-card-width",firstRect.width+"px");
-     stage.style.setProperty("--veto-card-height",firstRect.height+"px");
-     kept.forEach(el=>{
-       const r=initial.get(el);
-       el.style.setProperty("--veto-card-width",r.width+"px");
-       el.style.setProperty("--veto-card-height",r.height+"px");
-     });
-
-     // Remove banned cards only under the overlay, then measure the exact
-     // final three-card layout before animating the copies into those slots.
+     const before=new Map(kept.map(el=>[el,el.getBoundingClientRect()]));
+     stage.classList.add("is-revealing");
+     await Promise.all(banned.map(el=>{const animation=el.animate([{opacity:1,transform:"translateY(0) scale(1)",filter:"grayscale(.55)"},{opacity:0,transform:"translateY(-125%) scale(.88)",filter:"blur(5px) grayscale(1)"}],{duration:1350,easing:"cubic-bezier(.55,0,.2,1)",fill:"forwards"});return animation.finished.catch(()=>{});}));
      banned.forEach(el=>el.remove());
+     const first=before.get(kept[0]);
+     if(first){
+       stage.style.setProperty("--veto-card-width",first.width+"px");
+       stage.style.setProperty("--veto-card-height",first.height+"px");
+       kept.forEach(el=>{el.style.setProperty("--veto-card-width",before.get(el).width+"px");el.style.setProperty("--veto-card-height",before.get(el).height+"px");});
+     }
      stage.classList.add("is-complete","is-rearranged");
-     const targets=new Map(kept.map(el=>[el,el.getBoundingClientRect()]));
-
-     const bannedAnimations=banned.map(el=>{
-       const clone=clones.get(el);
-       if(!clone)return Promise.resolve();
-       const animation=clone.animate(
-         [{opacity:1,transform:"translate3d(0,0,0) scale(1)",filter:"grayscale(.55)"},{opacity:0,transform:"translate3d(0,-135%,0) scale(.9)",filter:"blur(5px) grayscale(1)"}],
-         {duration:1250,easing:"cubic-bezier(.55,0,.2,1)",fill:"forwards"}
-       );
-       return animation.finished.catch(()=>{});
+     const after=kept.map(el=>el.getBoundingClientRect());
+     kept.forEach((el,i)=>{
+       const a=before.get(el),b=after[i],dx=a.left-b.left,dy=a.top-b.top;
+       if(Math.abs(dx)+Math.abs(dy)>1){
+         el.style.transform="translate("+dx+"px,"+dy+"px)";
+         el.animate([{transform:"translate("+dx+"px,"+dy+"px)"},{transform:"translate(0,0)"}],{duration:1450,easing:"cubic-bezier(.16,1,.3,1)",fill:"both"});
+       }
      });
-     const feedAnimation=feed?feed.animate(
-       [{opacity:1,transform:"translate3d(0,0,0) scale(1)"},{opacity:0,transform:"translate3d(115%,0,0) scale(.96)"}],
-       {duration:1050,delay:100,easing:"cubic-bezier(.55,0,.2,1)",fill:"forwards"}
-     ):null;
-     await Promise.all([...bannedAnimations,feedAnimation?feedAnimation.finished.catch(()=>{}):Promise.resolve()]);
-     if(feed)feed.style.display="none";
-
-     // The survivors first gather into their final compact row, then the
-     // server panel rises only after the map movement has fully completed.
-     const survivorAnimations=kept.map((el,index)=>{
-       const clone=clones.get(el),from=initial.get(el),to=targets.get(el);
-       if(!clone||!from||!to)return Promise.resolve();
-       const dx=to.left-from.left,dy=to.top-from.top;
-       const sx=to.width/from.width,sy=to.height/from.height;
-       const nudge=Math.abs(dx)<1&&Math.abs(dy)<1?18:0;
-       const animation=clone.animate(
-         [
-           {opacity:1,transform:"translate3d(0,0,0) scale(1)"},
-           {opacity:1,transform:"translate3d("+(dx+nudge)+"px,"+dy+"px,0) scale("+sx+","+sy+")"}
-         ],
-         {duration:1450,delay:index*45,easing:"cubic-bezier(.16,1,.3,1)",fill:"forwards"}
-       );
-       return animation.finished.catch(()=>{});
-     });
-     await Promise.all(survivorAnimations);
-
-     // Reveal the real cards exactly underneath their finished visual copies.
-     kept.forEach(el=>{el.style.visibility="";el.style.transform="none"});
-     layer.remove();
-     setTimeout(()=>{
-       $("resultPanel").classList.remove("hidden");
-       requestAnimationFrame(()=> $("resultPanel").classList.add("is-revealed"));
-     },220);
+     $("resultPanel").style.height=first?first.height+"px":"";
+     setTimeout(()=>{$("resultPanel").classList.remove("hidden");requestAnimationFrame(()=> $("resultPanel").classList.add("is-revealed"));},1450);
    };setTimeout(reveal,1050)}
    return;
  }
