@@ -1753,8 +1753,25 @@ function renderMatch(m){
 
        /* 3. Move the compact map group left. Do not start the server panel yet. */
        const beforeFinal=new Map(kept.map(card=>[card,card.getBoundingClientRect()]));
+       /* Lock the compact card geometry before changing the stage layout.
+          The legacy completion CSS has several broad selectors; inline
+          important dimensions prevent any later rule from stretching cards. */
+       const compactSizes=new Map(kept.map(card=>{
+         const rect=card.getBoundingClientRect();
+         return [card,{width:rect.width,height:rect.height}];
+       }));
        stage.classList.remove("is-compacting");
-       stage.classList.add("is-complete");
+       stage.classList.add("is-complete","is-rearranged");
+       compactSizes.forEach((size,card)=>{
+         card.style.setProperty("box-sizing","border-box","important");
+         card.style.setProperty("flex","0 0 "+size.width+"px","important");
+         card.style.setProperty("width",size.width+"px","important");
+         card.style.setProperty("min-width",size.width+"px","important");
+         card.style.setProperty("max-width",size.width+"px","important");
+         card.style.setProperty("height",size.height+"px","important");
+         card.style.setProperty("min-height",size.height+"px","important");
+         card.style.setProperty("max-height",size.height+"px","important");
+       });
        const finalRects=new Map(kept.map(card=>[card,card.getBoundingClientRect()]));
        const finalMoves=flip(kept,beforeFinal,finalRects,980,65);
        await waitForAnimations(finalMoves);
