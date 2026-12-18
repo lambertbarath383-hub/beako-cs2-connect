@@ -1686,8 +1686,37 @@ function renderMatch(m){
          settle(exits);
        }
 
-       /* 2. Remove only exited elements. The survivors FLIP into a compact group. */
+       /* 2. Pin the completion heading in its original viewport position.
+          A hidden in-flow clone preserves its layout slot while the maps
+          compact and the final two-column layout is prepared. */
        const heading=stage.querySelector('.veto-stage-head');
+       let headingPlaceholder=null,headingOriginalStyle=null,headingStartRect=null;
+       if(heading){
+         headingStartRect=heading.getBoundingClientRect();
+         headingOriginalStyle=heading.getAttribute("style");
+         headingPlaceholder=heading.cloneNode(true);
+         headingPlaceholder.removeAttribute("id");
+         headingPlaceholder.setAttribute("aria-hidden","true");
+         headingPlaceholder.style.setProperty("visibility","hidden","important");
+         headingPlaceholder.style.setProperty("pointer-events","none","important");
+         headingPlaceholder.style.setProperty("animation","none","important");
+         headingPlaceholder.style.setProperty("transition","none","important");
+         heading.after(headingPlaceholder);
+         /* Detach the real heading from every moving/transformed layout ancestor.
+            A fixed element inside a transformed ancestor is not viewport-fixed. */
+         document.body.appendChild(heading);
+         heading.style.setProperty("position","fixed","important");
+         heading.style.setProperty("left",headingStartRect.left+"px","important");
+         heading.style.setProperty("top",headingStartRect.top+"px","important");
+         heading.style.setProperty("width",headingStartRect.width+"px","important");
+         heading.style.setProperty("height",headingStartRect.height+"px","important");
+         heading.style.setProperty("margin","0","important");
+         heading.style.setProperty("z-index","50","important");
+         heading.style.setProperty("pointer-events","none","important");
+         heading.style.setProperty("transform","none");
+         heading.style.setProperty("transition","none","important");
+         heading.style.setProperty("animation","none","important");
+       }
        const originalRects=new Map(kept.map(card=>[card,card.getBoundingClientRect()]));
        banned.forEach(card=>card.remove());
        feed?.remove();
@@ -1700,7 +1729,6 @@ function renderMatch(m){
 
        /* 3. Move the compact map group left. Do not start the server panel yet. */
        const beforeFinal=new Map(kept.map(card=>[card,card.getBoundingClientRect()]));
-       const headingBeforeFinal=heading?.getBoundingClientRect();
        /* Lock the compact card geometry before changing the stage layout.
           The legacy completion CSS has several broad selectors; inline
           important dimensions prevent any later rule from stretching cards. */
@@ -1713,15 +1741,33 @@ function renderMatch(m){
        panel.classList.add("is-preparing");
        panel.classList.remove("is-revealed");
        const finalRects=new Map(kept.map(card=>[card,card.getBoundingClientRect()]));
-       const headingFinal=heading?.getBoundingClientRect();
+       const headingFinal=headingPlaceholder?.getBoundingClientRect();
        const finalMoves=flip(kept,beforeFinal,finalRects,980,65);
-       const headingMove=heading&&headingBeforeFinal&&headingFinal
-         ?flip([heading],new Map([[heading,headingBeforeFinal]]),new Map([[heading,headingFinal]]),980,0):[];
-       const allFinalMoves=[...finalMoves,...headingMove];
+       let headingMove=null;
+       if(heading&&headingStartRect&&headingFinal&&!reduceMotion){
+         const dx=headingFinal.left-headingStartRect.left;
+         const dy=headingFinal.top-headingStartRect.top;
+         headingMove=heading.animate(
+           [{transform:"translate3d(0,0,0)"},{transform:"translate3d("+dx+"px,"+dy+"px,0)"}],
+           {duration:980,easing:"cubic-bezier(.16,1,.3,1)",fill:"both"}
+         );
+       }
+       const allFinalMoves=headingMove?[...finalMoves,headingMove]:finalMoves;
        await waitForAnimations(allFinalMoves);
        settle(allFinalMoves);
        kept.forEach(card=>{card.style.transform='';});
-       if(heading)heading.style.transform='';
+       if(headingPlaceholder&&heading){
+         /* Put the same heading node back into its original flow position only
+            after its one direct animation has completely finished. */
+         headingPlaceholder.before(heading);
+         headingPlaceholder.remove();
+       }else if(headingPlaceholder){
+         headingPlaceholder.remove();
+       }
+       if(heading){
+         if(headingOriginalStyle===null)heading.removeAttribute("style");
+         else heading.setAttribute("style",headingOriginalStyle);
+       }
 
        /* 4. Only after every map has reached its final left-side position,
              slide the server panel up from below. No overlap between phases. */
