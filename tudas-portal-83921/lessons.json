@@ -825,78 +825,170 @@
     {
       "id": "irodalom-001",
       "subject": "irodalom",
-      "title": "Hivatalos középszintű irodalmi feladatlap: szerzők, művek, műfajok és műértelmezés",
+      "title": "Középszintű irodalom: műfajok, romantika és műértelmezés",
       "date": "2026-12-18",
       "duration": 40,
-      "quizVersion": 4,
-      "intro": "A pénteki irodalomgyakorlás alapja a 2025. október 13-i középszintű magyar nyelv és irodalom írásbeli vizsga (K2511) irodalmi feladatlapja. Az eredeti feladatsor a szerzők, művek, műfajok, korszakok és irodalmi fogalmak felismerését kéri. A portál kiegészítő kérdései saját készítésűek, az eredeti vizsgafeladatokat a PDF-ben oldd meg.",
+      "quizVersion": 5,
+      "intro": "A mai tananyag három, az érettségin is hasznos területet kapcsol össze: a romantika alapvető jellemzőit, az eposzparódia és a ballada műfaji sajátosságait, valamint a lírai művek értelmezésének módszerét. Két konkrét művön gyakorolunk: Petőfi Sándor A helység kalapácsa című eposzparódiáján és Radnóti Miklós Hetedik ecloga című versén. Először tanuld meg az alábbi anyagot, a blokkok után ellenőrizd a megértésedet, majd oldd meg a gyakorlótesztet. A teszt saját készítésű, érettségi szintű gyakorlás.",
       "sections": [
         {
-          "heading": "ELSŐDLEGES HIVATALOS FORRÁS",
-          "body": "Oktatási Hivatal feladatsor-archívum: https://www.oktatas.hu/kozneveles/erettsegi/feladatsorok\nKeresd: Magyar nyelv és irodalom, 2025. október–november, középszint, K2511, k_magyir_25okt_fl.pdf. Teljes eredeti feladatlap: https://www.irodalomtanarok.hu/media/uploads/Magyar_nyelv_es_irodalom_erettsegi/Kozep/k_magyir_25okt_fl.pdf\nHivatalos javítási-értékelési útmutató: https://www.irodalomtanarok.hu/media/uploads/Magyar_nyelv_es_irodalom_erettsegi/Kozep/k_magyir_25okt_ut.pdf"
+          "heading": "1. A ROMANTIKA: KORSZAK ÉS ALAPVETŐ JELLEMZŐK",
+          "body": "A romantika a 18. század végén kibontakozó, a 19. században meghatározóvá váló művészeti és irodalmi irányzat. A klasszicizmus szabályosságával és mértéktartásával szemben nagyobb teret adott az érzelmeknek, a képzeletnek, az egyéniségnek és a szabadságvágy kifejezésének. A romantikus művekben gyakori a rendkívüli, kivételes hős, a szélsőséges élethelyzet, a titokzatosság, a múlt, a történelem és a természet hangsúlyos szerepe.\n\nA romantika nem egyetlen kötelező témát vagy stílust jelent. Egy műben több jellemző is megjelenhet: például a nemzeti múlt iránti érdeklődés, a szabadság eszménye, az erős érzelmi ellentét, a képzelet és a valóság határának elmosódása. Magyar irodalmi példaként Petőfi Sándor, Vörösmarty Mihály, Jókai Mór és a romantikához kapcsolódóan Arany János egyes művei említhetők.\n\nÉrettségi feladatban ne elégedj meg a korszak megnevezésével. Mindig mutass rá a szöveg konkrét elemére: például a szabadságvágyat kifejező megszólalásra, a rendkívüli hősre, a történelmi témára vagy a természet jelképes szerepére.",
+          "check": {
+            "question": "Melyik állítás illik leginkább a romantika irodalmára?",
+            "options": [
+              "Az érzelmek, a képzelet és az egyéniség hangsúlyozása",
+              "A személytelenség és a szigorú műfaji szabályok kizárólagossága",
+              "A hétköznapi nyelv teljes tiltása",
+              "A történelmi témák következetes kerülése"
+            ],
+            "answer": 0,
+            "explanation": "A romantika az érzelmeknek, a képzeletnek, az egyéniségnek és gyakran a szabadságvágynak ad nagy szerepet."
+          }
         },
         {
-          "heading": "MAI HIVATALOS FELADATBLOKK, 40 PERC",
-          "body": "A K2511 feladatlap irodalmi részében oldd meg az 1. feladatot, amely hibás állítások javítását kéri, majd a 2. feladatot, amely szerzők, művek és műfajok összekapcsolását gyakoroltatja. Ezután válassz egy további irodalmi feladatot a feladatlapból. Az eredeti állításokat, táblázatokat és utasításokat a PDF-ből használd, ne rövidített átiratból."
+          "heading": "2. PETŐFI SÁNDOR: A HELYSÉG KALAPÁCSA",
+          "body": "A helység kalapácsa 1844-ben megjelent komikus eposz, pontosabban eposzparódia. Petőfi a klasszikus hősi eposzok jellegzetes kellékeit használja fel, de a magasztos hangnemet jelentéktelennek vagy hétköznapinak látszó eseményekkel ütközteti. A mű komikuma éppen ebből a feszültségből születik: a szereplők és konfliktusok leírása időnként hősi, ünnepélyes, miközben a történet egy falusi kocsmai összetűzés körül forog.\n\nAz eposz hagyományos kellékei közé tartozhat a témamegjelölés, a segélykérés vagy invokáció, a seregszemle, a késleltetés, a részletes hasonlat és a hősi jelző. A paródia ezeket felismerhetően utánozza, de eltúlzott vagy oda nem illő alkalmazásukkal nevetségessé teszi a hősi pátoszt. A mű elbeszélője gyakran választékos, emelkedett vagy túlzó stílusban beszél a hétköznapi történésekről.\n\nMűelemzéskor különítsd el a formai mintát és a komikus tartalmat. Ne csak azt írd, hogy „vicces”: nevezd meg, milyen eposzi kellék jelenik meg, és hogyan kerül ellentétbe a szereplőkkel vagy az eseménnyel.",
+          "check": {
+            "question": "Mitől eposzparódia A helység kalapácsa?",
+            "options": [
+              "A klasszikus eposzi kellékeket komikus, hétköznapi történetben alkalmazza",
+              "Nem tartalmaz elbeszélőt vagy cselekményt",
+              "Kizárólag tragikus szerelmi történetet mutat be",
+              "A mű teljesen elutasít minden eposzi formát"
+            ],
+            "answer": 0,
+            "explanation": "A mű felismerhetően használ eposzi eszközöket, de a hősi hangnem és a hétköznapi cselekmény ellentéte parodisztikus hatást kelt."
+          }
         },
         {
-          "heading": "HIVATALOS JAVÍTÁS",
-          "body": "A K2511 hivatalos javítási-értékelési útmutatójával ellenőrizd a javításokat és párosításokat. A hibás állításoknál pontosan nevezd meg a téves információt és a helyes változatot. A szerző-mű-műfaj feladatoknál a teljes összefüggést ellenőrizd, ne csak a szerző nevét."
+          "heading": "3. RADNÓTI MIKLÓS: HETEDIK ECLOGA",
+          "body": "A Hetedik ecloga 1944-ben, Radnóti Miklós bori kényszermunkatáborban töltött időszakában keletkezett. Az ecloga eredetileg pásztori témájú, gyakran párbeszédes költemény, amely az antik irodalmi hagyományhoz, különösen Vergilius műveihez kapcsolódik. Radnóti a hagyományos műfaji formát modern, történelmi tapasztalattal tölti meg: a versben a tábori lét, a bezártság, a fenyegetettség és az otthon utáni vágy jelenik meg.\n\nA vers megszólítottja a távol lévő feleség, Fanni. A levélszerű megszólalás személyessé teszi a szöveget: a beszélő a tábor valóságát és a szeretett személyhez fűződő kapcsolatot egyszerre idézi fel. A versben erős ellentét feszül a raboskodás sivár, fenyegető környezete és az otthon, a szerelem, az emlékezés bensőséges világa között.\n\nAz ecloga hagyományának felidézése és a modern történelmi helyzet közötti feszültség különösen fontos értelmezési szempont. A vers nem egyszerűen idilli pásztorköltemény: a műfaji hagyomány és a háborús valóság összeütközése adja megrendítő erejét. A művet ezért a személyes vallomás, a történelmi dokumentumérték és a klasszikus forma újraértelmezése felől is lehet olvasni.",
+          "check": {
+            "question": "Milyen ellentét szervezi a Hetedik ecloga egyik központi jelentésrétegét?",
+            "options": [
+              "A tábor fenyegető valósága és az otthon, a szerelem emléke",
+              "A városi élet és a technikai fejlődés",
+              "Két uralkodó politikai vitája",
+              "A természet és a sport ellentéte"
+            ],
+            "answer": 0,
+            "explanation": "A vers a kényszermunkatábor embertelen valóságát állítja szembe az otthon és a feleség emlékével."
+          }
         },
         {
-          "heading": "KIEGÉSZÍTŐ TANULÁSI MÓDSZER",
-          "body": "Minden szerzőhöz készíts három kapaszkodót: korszak, műfaj és egy meghatározó mű vagy motívum. Műértelmezésnél a cím, a beszédhelyzet, a motívumok és a hangnem kapcsolatát vizsgáld. A romantikáról szóló korábbi anyagot is használd ismétlésként, de ne tekintsd a mostani hivatalos feladatlap témájának."
+          "heading": "4. A BALLADA: LÍRAI, EPIKAI ÉS DRÁMAI ELEMEK",
+          "body": "A ballada olyan műfaj, amelyben lírai, epikai és drámai elemek kapcsolódnak össze. Van története és szereplői, ugyanakkor erős érzelmi hatásra törekszik, és gyakran párbeszédes, jelenetszerű formában bontakozik ki. A ballada egyik jellegzetes eljárása a sűrítés: a történetből fontos események kimaradhatnak, az olvasónak kell kikövetkeztetnie a hiányzó kapcsolatokat. Ezt nevezzük kihagyásos szerkesztésnek, illetve a hatás egyik formáját balladai homálynak.\n\nArany János balladái különösen fontosak a magyar irodalomban. Az Ágnes asszony a bűn, a lelkiismeret és az őrület kérdését állítja középpontba; a V. László a történelmi félelem és a bűntudat légkörét teremti meg; a Tengeri-hántás pedig a közösségi elbeszélés és a tragikus történet összekapcsolásával hat.\n\nA ballada elemzésekor figyeld a történetből kihagyott részeket, az ismétléseket, a párbeszédeket, a hangulatváltásokat és a visszatérő motívumokat. A balladai homály nem feltétlenül „érthetetlenség”: tudatos szerkesztési mód, amely aktív olvasói következtetést kíván.",
+          "check": {
+            "question": "Melyik három műnem elemei kapcsolódnak össze a balladában?",
+            "options": [
+              "Líra, epika és dráma",
+              "Epika, esszé és tudomány",
+              "Dráma, értekezés és napló",
+              "Líra, útleírás és tankönyv"
+            ],
+            "answer": 0,
+            "explanation": "A ballada történetet mond el, érzelmi hatásra törekszik, és gyakran párbeszédes, jelenetszerű."
+          }
+        },
+        {
+          "heading": "5. MŰELEMZÉS: BESZÉDHELYZET, MOTÍVUM, HANGNEM",
+          "body": "A műelemzés nem a történet vagy a vers tartalmának egyszerű újramondása. Azt kell megmutatnod, hogyan hozza létre a szöveg a jelentését. Először azonosítsd a beszélőt és a megszólítottat: ki beszél, kihez, milyen helyzetben? Ezután vizsgáld a hangnemet: lehet például emelkedett, ironikus, elégikus, tragikus vagy játékos.\n\nA motívum visszatérő, jelentéshordozó elem: lehet tárgy, természeti kép, szín, helyszín, szó vagy cselekvés. Jelentése a szöveg összefüggésében alakul ki. A Hetedik ecloga értelmezésében például az otthon és a tábor ellentéte, az éjszakai környezet és a megszólított feleség emléke fontos értelmezési kapaszkodó. A helység kalapácsában a hősi eposz nyelvi kellékei a komikumot erősítik.\n\nEgy jól felépített válasz állítást tesz, szövegbeli részletre vagy pontos példára hivatkozik, majd megmagyarázza, hogyan támasztja alá a példa az értelmezést. Hasznos szerkezet: „A műben … jelenik meg. Ezt a … motívum / hangnem / beszédhelyzet erősíti, mert …”.",
+          "check": {
+            "question": "Mi a motívum az irodalmi mű értelmezésében?",
+            "options": [
+              "Visszatérő, jelentéshordozó elem",
+              "A mű kiadásának pontos ára",
+              "A szerző teljes életrajza",
+              "Kizárólag a verssorok száma"
+            ],
+            "answer": 0,
+            "explanation": "A motívum visszatérő kép, tárgy, gondolat vagy jelenség, amely a mű jelentésének kialakításában vesz részt."
+          }
+        },
+        {
+          "heading": "6. ÉRETTSÉGI VÁLASZ: HOGYAN ÉPÍTS FEL EGY RÖVID ELEMZÉST?",
+          "body": "1. Azonosítsd a művet és a szerzőt, majd nevezd meg a műfajt vagy a releváns műfaji hagyományt. 2. Fogalmazd meg a központi témát vagy konfliktust egy világos mondatban. 3. Válassz két-három konkrét szövegbeli elemet: motívumot, képet, ellentétet, ismétlést, beszédhelyzetet vagy hangnemi sajátosságot. 4. Magyarázd meg, hogyan kapcsolódnak ezek a központi gondolathoz. 5. Zárásként foglald össze, milyen hatást vagy jelentést hoznak létre együtt.\n\nKerüld az általánosságokat: a „szép képeket használ” vagy „szomorú a vers” önmagában nem elemzés. Helyette nevezd meg a képet vagy a hangulati ellentétet, és magyarázd meg a szerepét. Ha nem tudsz szó szerinti idézetet pontosan felidézni, inkább utalj a jelenetre vagy motívumra, ne találj ki idézetet.\n\nMai tanulási ellenőrzés: képes vagy-e megmagyarázni, miért paródia Petőfi műve, hogyan kapcsolja össze Radnóti a klasszikus ecloga hagyományát a háborús tapasztalattal, és mitől sűrített műfaj a ballada?",
+          "check": {
+            "question": "Melyik a legerősebb műelemző válasz?",
+            "options": [
+              "A vers nagyon szép és szomorú.",
+              "A műben az otthon és a tábor ellentéte a beszélő személyes megszólalásán keresztül mutatja meg a szabadság és a bezártság feszültségét.",
+              "A szerző biztosan erre gondolt, mert ezt olvastam valahol.",
+              "A versben sok szó van."
+            ],
+            "answer": 1,
+            "explanation": "A jó elemzés konkrét szövegbeli jelenséget nevez meg, és megmagyarázza annak jelentését. Nem puszta véleményt vagy bizonyítatlan szerzői szándékot közöl."
+          }
+        },
+        {
+          "heading": "7. HIVATALOS VIZSGAFORRÁS ÉS KIEGÉSZÍTŐ GYAKORLÁS",
+          "body": "A 2025. október 13-i középszintű magyar nyelv és irodalom K2511 feladatlap irodalmi része hivatalos vizsgafeladatokkal gyakoroltatja a műveltségi, szerzőismereti és műértelmezési készségeket. A teljes eredeti feladatlap és a javítási-értékelési útmutató itt érhető el:\nOktatási Hivatal feladatsor-archívum: https://www.oktatas.hu/kozneveles/erettsegi/feladatsorok\nFeladatlap PDF: https://www.irodalomtanarok.hu/media/uploads/Magyar_nyelv_es_irodalom_erettsegi/Kozep/k_magyir_25okt_fl.pdf\nJavítási útmutató: https://www.irodalomtanarok.hu/media/uploads/Magyar_nyelv_es_irodalom_erettsegi/Kozep/k_magyir_25okt_ut.pdf\nA fenti hat tananyagrész saját készítésű magyarázat. Az utánuk következő rövid blokkellenőrzések és a gyakorlóteszt is saját készítésű, érettségi készségeket fejlesztő feladatok; nem az eredeti hivatalos feladatok szó szerinti másolatai."
         }
       ],
       "questions": [
         {
-          "q": "Ki írta a Hetedik ecloga című verset?",
-          "type": "short",
-          "accepted": [
-            "Radnóti Miklós",
-            "Radnóti"
-          ],
-          "why": "A Hetedik ecloga Radnóti Miklós bori versei közé tartozik."
-        },
-        {
-          "q": "Melyik mű szerzője Petőfi Sándor: A helység kalapácsa vagy Tragédia?",
-          "type": "short",
-          "accepted": [
-            "A helység kalapácsa"
-          ],
-          "why": "A helység kalapácsa Petőfi eposzparódiája; a Tragédia Móricz Zsigmond novellája."
-        },
-        {
-          "q": "Melyik műfaj jellemző A helység kalapácsára?",
+          "q": "Melyik állítás írja le legpontosabban a romantika egyik meghatározó jellemzőjét?",
           "type": "mcq",
           "options": [
-            "Eposzparódia",
-            "Elégia",
-            "Episztola",
-            "Dráma"
+            "Az érzelmek, a képzelet és az egyéniség hangsúlyozása",
+            "A művészi szabályok változatlan követése",
+            "A személyes nézőpont teljes kizárása",
+            "A történelmi és nemzeti témák kerülése"
           ],
           "answer": 0,
-          "why": "Petőfi műve a klasszikus eposzi kellékeket komikus-parodisztikus módon alkalmazza."
+          "why": "A romantika nagy teret ad az érzelmeknek, a képzeletnek, az egyéniségnek és gyakran a szabadságvágynak."
         },
         {
-          "q": "Párosítsd a szerzőt a művel!",
+          "q": "Miért tekinthető A helység kalapácsa eposzparódiának? Fogalmazd meg saját szavaiddal!",
+          "type": "short",
+          "accepted": [
+            "A klasszikus eposzi kellékeket komikus, hétköznapi történetben alkalmazza, így a hősi pátosz és a cselekmény ellentéte nevetséges hatást kelt.",
+            "Eposzi formát és emelkedett hangnemet utánoz, de hétköznapi falusi konfliktust mutat be."
+          ],
+          "why": "A paródia a felismerhető eposzi kellékek és a hétköznapi történet közötti stílusbeli ellentétből születik."
+        },
+        {
+          "q": "Melyik műfaji hagyományhoz kapcsolódik Radnóti Miklós Hetedik ecloga című verse?",
+          "type": "mcq",
+          "options": [
+            "Ecloga, antik pásztori költészeti hagyomány",
+            "Lovagregény",
+            "Hősi eposz",
+            "Bohózat"
+          ],
+          "answer": 0,
+          "why": "Az ecloga antik eredetű, gyakran párbeszédes pásztori költészeti műfaj; Radnóti modern történelmi tapasztalattal alakítja át."
+        },
+        {
+          "q": "Igaz vagy hamis? A Hetedik ecloga 1944-ben, Radnóti bori kényszermunkatábori időszakában keletkezett.",
+          "type": "truefalse",
+          "options": [
+            "Igaz",
+            "Hamis"
+          ],
+          "answer": 0,
+          "why": "A vers 1944-ben, a bori munkatáborban töltött időszakhoz kötődik."
+        },
+        {
+          "q": "Párosítsd a művet a szerzővel vagy a műfaji meghatározással!",
           "type": "matching",
           "pairs": [
             {
-              "left": "Arany János",
-              "right": "Letészem a lantot"
+              "left": "A helység kalapácsa",
+              "right": "Petőfi Sándor, eposzparódia"
             },
             {
-              "left": "Jókai Mór",
-              "right": "Az arany ember"
+              "left": "Hetedik ecloga",
+              "right": "Radnóti Miklós, ecloga"
             },
             {
-              "left": "Móricz Zsigmond",
-              "right": "Tragédia"
+              "left": "Ágnes asszony",
+              "right": "Arany János, ballada"
             },
             {
-              "left": "Petőfi Sándor",
-              "right": "A helység kalapácsa"
+              "left": "Az arany ember",
+              "right": "Jókai Mór, regény"
             }
           ],
           "answer": [
@@ -905,60 +997,50 @@
             2,
             3
           ],
-          "why": "A szerző és mű összekapcsolása alapvető érettségi feladattípus."
+          "why": "A párosítás a szerzőismeretet és a műfaji tájékozottságot egyszerre ellenőrzi."
         },
         {
-          "q": "A romantika irodalmában gyakori a szabadságvágy és az erős érzelmi világ hangsúlyozása.",
-          "type": "truefalse",
-          "options": [
-            "Igaz",
-            "Hamis"
-          ],
-          "answer": 0,
-          "why": "A romantika fontos jellemzője az érzelmek, a képzelet, az egyéniség és a szabadságvágy kiemelése."
-        },
-        {
-          "q": "Mi a ballada egyik fontos műfaji sajátossága?",
+          "q": "Nevezz meg két olyan ellentétet vagy jelentésréteget, amely fontos a Hetedik ecloga értelmezésében!",
           "type": "short",
           "accepted": [
-            "sűrített cselekmény, drámai párbeszéd és lírai elemek; gyakran kihagyásos szerkesztés",
-            "lírai, epikai és drámai elemek ötvözése, balladai homály"
+            "a tábori bezártság és az otthon szabadsága; a fenyegető jelen és a szeretett feleség emléke",
+            "a kényszermunka sivár valósága és a szerelem, otthon bensőséges emléke"
           ],
-          "why": "A ballada műnemeket ötvöző, sűrített műfaj, amelyben a kihagyásos szerkesztés és a balladai homály gyakori."
+          "why": "A vers egyik fő feszültsége a tábori jelen és az otthon, a személyes kötődés emléke közötti ellentét."
         },
         {
-          "q": "Melyek lehetnek egy irodalmi mű értelmezésének fontos szempontjai?",
+          "q": "Melyik három műnem elemei kapcsolódnak össze a balladában?",
           "type": "multi",
           "options": [
-            "Cím és címértelmezés",
-            "Beszédhelyzet és hangnem",
-            "Motívumok és szimbólumok",
-            "A szerző cipőmérete"
+            "Líra",
+            "Epika",
+            "Dráma",
+            "Értekezés"
           ],
           "answer": [
             0,
             1,
             2
           ],
-          "why": "A műelemzés a szöveg jelentését és poétikai eszközeit vizsgálja, nem a műhöz nem kapcsolódó életrajzi adatokat."
+          "why": "A ballada történetet mond el, érzelmi hatásra törekszik, és gyakran párbeszédes, jelenetszerű."
         },
         {
-          "q": "Mi a motívum szerepe egy irodalmi műben?",
+          "q": "Mit jelent a balladai homály? Fogalmazz meg egy pontos meghatározást!",
           "type": "short",
           "accepted": [
-            "visszatérő kép, tárgy, gondolat vagy jelenség, amely jelentést szervez és mélyít",
-            "visszatérő jelentéshordozó elem, amely összekapcsolhatja a mű részeit"
+            "A történet fontos részei nincsenek teljesen elbeszélve; az olvasónak kell kikövetkeztetnie a hiányzó összefüggéseket.",
+            "Kihagyásos, sűrítő szerkesztés, amely szándékosan nem közöl minden eseményt."
           ],
-          "why": "A motívum ismétlődő jelentéshordozó elem, amely a mű egészének értelmezéséhez járul hozzá."
+          "why": "A balladai homály tudatos kihagyásos szerkesztés: az olvasó következtetésekkel egészíti ki a történetet."
         },
         {
           "q": "Rendezd logikus sorrendbe egy rövid műelemzés lépéseit!",
           "type": "ordering",
           "items": [
-            "A motívumok és nyelvi eszközök értelmezése",
-            "A mű és szerző azonosítása, a műfaj megnevezése",
-            "A fő gondolat és a beszédhelyzet megfogalmazása",
-            "Összegzés, a részletek összekapcsolása"
+            "Konkrét motívumok és nyelvi eszközök értelmezése",
+            "A szerző, a mű és a műfaj azonosítása",
+            "A központi téma vagy konfliktus megfogalmazása",
+            "Összegzés: a részletek jelentésének összekapcsolása"
           ],
           "answer": [
             1,
@@ -966,16 +1048,37 @@
             0,
             3
           ],
-          "why": "Először azonosítsd a művet, majd értelmezd a központi jelentést, a részleteket, végül foglald össze az összefüggéseket."
+          "why": "Az azonosítás után a központi gondolatot kell megfogalmazni, majd konkrét szövegelemekkel alátámasztani és összefoglalni."
         },
         {
-          "q": "Nevezz meg két romantikus vonást, amelyet egy regényben vizsgálni lehet!",
+          "q": "Egy versben a visszatérő ablakmotívum egyszerre jelzi a bezártságot és a külvilág utáni vágyat. Miért nevezhető motívumnak, és hogyan segíti az értelmezést?",
           "type": "short",
           "accepted": [
-            "szabadságvágy, erős érzelmek",
-            "kivételes hős, természetmotívum, nemzeti múlt, képzelet"
+            "Mert visszatérő jelentéshordozó elem, amely a bezártság és a külvilág utáni vágy ellentétét szervezi.",
+            "A visszatérő ablak kép jelentést hordoz, és összekapcsolja a vers bezártságról, illetve szabadságvágyról szóló gondolatait."
           ],
-          "why": "A romantikus regényekben gyakori a szélsőséges érzelmi helyzet, a kivételes hős, a természet és a nemzeti múlt hangsúlya."
+          "why": "A motívum visszatérő jelentéshordozó elem; nemcsak díszítő kép, hanem a mű gondolati szerkezetének része."
+        },
+        {
+          "q": "Melyik válasz mutat valódi műelemző gondolkodást?",
+          "type": "mcq",
+          "options": [
+            "A mű szép és érdekes.",
+            "A szerző biztosan ezt akarta mondani, de nincs rá szövegbeli bizonyíték.",
+            "A visszatérő ellentét a szereplő helyzetét és a mű központi konfliktusát is megvilágítja.",
+            "A versben sok a sor."
+          ],
+          "answer": 2,
+          "why": "Az értelmező válasz konkrét szövegbeli jelenséget nevez meg, és megmagyarázza annak jelentését."
+        },
+        {
+          "q": "Nevezz meg egy eposzi kelléket, amelyet Petőfi parodisztikusan használhat, és magyarázd meg a szerepét!",
+          "type": "short",
+          "accepted": [
+            "Az invokáció vagy segélykérés az eposzi hagyományt idézi, de a hétköznapi történettel együtt komikus hatást kelt.",
+            "A hősi jelző vagy a seregszemle a magasztos eposzi hangnemet utánozza, és a prózai eseményekkel ellentétet alkot."
+          ],
+          "why": "A válasz akkor teljes, ha megnevez egy eposzi kelléket és megmagyarázza, hogyan járul hozzá a paródiához."
         }
       ]
     },
