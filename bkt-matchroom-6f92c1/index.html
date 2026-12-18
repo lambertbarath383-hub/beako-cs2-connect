@@ -290,6 +290,7 @@
 #captainView .hero{margin:18px 0 22px}
 #captainView .hero h1{font-size:clamp(30px,4vw,48px);margin:7px 0}
 #captainView .panel:has(#vetoSteps){padding:clamp(14px,2vw,24px);overflow:hidden}
+.veto-complete-status{margin:8px 0 0;color:#c5d0e5;font-size:12px;font-weight:900;letter-spacing:.1em;text-align:center}
 #captainView .panel:has(#vetoSteps)>h2,#captainView .veto-guide,#captainView .teamrow,#captainView #vetoStatus{display:none!important}
 #vetoSteps{width:100%}
 .veto-stage{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:18px;align-items:stretch;min-height:340px}
@@ -1451,7 +1452,7 @@
 <div class="panel"><h2>KAPITÁNYI MEGHÍVÓK</h2><p class="muted invite-note">A létrehozás után külön linket kapsz mindkét kapitányhoz.</p><div class="actions"><button class="btn" id="createMatch">MÉRKŐZÉS LÉTREHOZÁSA</button></div><div class="status" id="createStatus"></div>
 <div id="inviteResults" class="hidden"><div class="team invite-team"><h3 id="inviteATitle">TEAM A / KAPITÁNY</h3><div class="invite" id="inviteA"></div><button class="btn secondary" data-copy="inviteA">TEAM A LINK MÁSOLÁSA</button></div><div class="team invite-team"><h3 id="inviteBTitle">TEAM B / KAPITÁNY</h3><div class="invite" id="inviteB"></div><button class="btn secondary" data-copy="inviteB">TEAM B LINK MÁSOLÁSA</button></div><div class="team invite-team spectator-invite"><h3>NÉZŐI LINK · ADMIN</h3><p class="muted">Élő, csak olvasható nézet. A link birtokosa követheti a bannolást, pickelést és az oldalválasztást, de nem avatkozhat be.</p><div class="invite" id="inviteViewer"></div><button class="btn secondary" data-copy="inviteViewer">NÉZŐI LINK MÁSOLÁSA</button></div></div>
 </div></section>
-<section id="captainView" class="hidden"><div class="hero"><div class="eyebrow">PRIVATE CAPTAIN ACCESS</div><h1 id="matchTitle">MATCH VETO</h1><p id="matchSub"></p></div>
+<section id="captainView" class="hidden"><div class="hero"><div class="eyebrow">PRIVATE CAPTAIN ACCESS</div><h1 id="matchTitle">MATCH VETO</h1><p id="matchSub"></p><div id="vetoCompleteStatus" class="veto-complete-status hidden">A MAPVETO LEZÁRULT</div></div>
 <div class="panel"><h2>MAP VETO</h2><div class="veto-guide hidden"><div><b>BAN</b><span>A kapitány kizár egy pályát. Az többé nem választható.</span></div><div><b>PICK</b><span>A kapitány kiválasztja a saját csapata pályáját.</span></div><div><b>DECIDER</b><span>Az utolsó megmaradt pálya automatikusan kerül a végleges listára.</span></div></div><div class="teamrow"><div class="team"><h3 id="captainA"></h3><div class="muted" id="captainAState"></div></div><div class="team"><h3 id="captainB"></h3><div class="muted" id="captainBState"></div></div></div><div id="vetoStatus" class="status"></div><div id="vetoSteps"></div></div>
 <div class="panel hidden" id="resultPanel"><h2 class="final-result-title">MÉRKŐZÉS KÉSZ</h2><p class="final-result-sub">A mapveto lezárult. Ezeken a pályákon játszotok, a kiválasztott szerveren.</p><div id="resultMaps"></div><div id="resultServer"></div></div>
 </section>
@@ -1499,6 +1500,7 @@ function renderMatch(m){
  const sideCount=(m.resultMaps||[]).filter(x=>x.type==="pick").length;
  const sidesDone=(m.sideSelections||[]).length>=sideCount;
  const revealComplete=!!m.complete&&sidesDone;
+ $("vetoCompleteStatus").classList.toggle("hidden",!revealComplete);
  const showAllForExit=revealComplete&&!completionAnimated;const displayMaps=revealComplete&&!showAllForExit?m.maps.filter(map=>resultByMap.has(map)):m.maps;const columns=displayMaps.map((map)=>{const i=m.maps.indexOf(map);
    const action=actionByMap.get(map),result=resultByMap.get(map);
    const state=action?(action.type==="ban"?"banned":"picked"):(result?"decider":"available");
@@ -1516,7 +1518,7 @@ function renderMatch(m){
    return '<div class="veto-feed-item '+(a.type==="pick"?"pick":"ban")+(isNew?" is-new":"")+'"><img class="veto-feed-icon" src="'+mapImg(a.map)+'" alt=""><div><b>'+esc(a.map)+'</b><small>'+esc(a.team==="A"?m.teamA:m.teamB)+'</small><span class="feed-kind">'+(a.type==="ban"?"KITILTOTTA":"KIVÁLASZTOTTA")+'</span></div></div>';
  }).join("");
  const preservedFinalGrid=showAllForExit?$("vetoSteps").querySelector(".veto-map-grid"):null;
- $("vetoSteps").innerHTML='<div class="veto-stage '+(revealComplete&&!showAllForExit?"is-complete":"")+(showAllForExit?" is-revealing":"")+(m.viewer?" is-viewer":"")+'">'+(m.viewer?'<div class="viewer-ribbon"><span>LIVE SPECTATOR</span><b>CSAK MEGTEKINTÉS · NINCS BEAVATKOZÁS</b></div>':"")+'<div class="veto-main"><div class="veto-stage-head"><div><div class="veto-versus">'+esc(m.teamA)+' <span>VS</span> '+esc(m.teamB)+'</div><div class="veto-turn">'+(m.complete?"A MAPVETO LEZÁRULT":'KÖVETKEZŐ LÉPÉS: <strong>'+esc(team)+' · '+phase+'</strong>')+'</div></div><span class="phase-pill '+(phase==="PICK"?"pick":"")+'">'+phase+'</span></div><div class="veto-map-grid">'+columns+'</div></div><aside class="veto-feed"><div class="veto-feed-head">VETO ESEMÉNYEK</div><div class="veto-feed-list">'+(feed||'<div class="muted">A szavazás eseményei itt jelennek meg.</div>')+'</div></aside></div>';
+ $("vetoSteps").innerHTML='<div class="veto-stage '+(revealComplete&&!showAllForExit?"is-complete":"")+(showAllForExit?" is-revealing":"")+(m.viewer?" is-viewer":"")+'">'+(m.viewer?'<div class="viewer-ribbon"><span>LIVE SPECTATOR</span><b>CSAK MEGTEKINTÉS · NINCS BEAVATKOZÁS</b></div>':"")+'<div class="veto-main"><div class="veto-stage-head"><div><div class="veto-versus">'+esc(m.teamA)+' <span>VS</span> '+esc(m.teamB)+'</div><div class="veto-turn">'+(m.complete?"":'KÖVETKEZŐ LÉPÉS: <strong>'+esc(team)+' · '+phase+'</strong>')+'</div></div><span class="phase-pill '+(phase==="PICK"?"pick":"")+'">'+phase+'</span></div><div class="veto-map-grid">'+columns+'</div></div><aside class="veto-feed"><div class="veto-feed-head">VETO ESEMÉNYEK</div><div class="veto-feed-list">'+(feed||'<div class="muted">A szavazás eseményei itt jelennek meg.</div>')+'</div></aside></div>';
  if(preservedFinalGrid){
    const freshGrid=$("vetoSteps").querySelector(".veto-map-grid");
    if(freshGrid){freshGrid.replaceWith(preservedFinalGrid);
@@ -1686,41 +1688,8 @@ function renderMatch(m){
          settle(exits);
        }
 
-       /* 2. Pin the completion heading in its original viewport position.
-          A hidden in-flow clone preserves its layout slot while the maps
-          compact and the final two-column layout is prepared. */
-       const heading=stage.querySelector('.veto-stage-head');
-       let headingPlaceholder=null,headingOriginalStyle=null,headingStartRect=null;
-       if(heading){
-         headingStartRect=heading.getBoundingClientRect();
-         headingOriginalStyle=heading.getAttribute("style");
-         headingPlaceholder=heading.cloneNode(true);
-         headingPlaceholder.removeAttribute("id");
-         headingPlaceholder.setAttribute("aria-hidden","true");
-         headingPlaceholder.style.setProperty("visibility","hidden","important");
-         headingPlaceholder.style.setProperty("pointer-events","none","important");
-         headingPlaceholder.style.setProperty("animation","none","important");
-         headingPlaceholder.style.setProperty("transition","none","important");
-         heading.after(headingPlaceholder);
-         /* Detach the real heading from every moving/transformed layout ancestor.
-            A fixed element inside a transformed ancestor is not viewport-fixed. */
-         /* Keep the heading inside #captainView while detaching it from the
-            transforming veto stage. This preserves all captain-scoped CSS
-            (notably the hidden phase pill) during its single viewport move. */
-         const captainRoot=document.getElementById("captainView");
-         (captainRoot||document.body).appendChild(heading);
-         heading.style.setProperty("position","fixed","important");
-         heading.style.setProperty("left",headingStartRect.left+"px","important");
-         heading.style.setProperty("top",headingStartRect.top+"px","important");
-         heading.style.setProperty("width",headingStartRect.width+"px","important");
-         heading.style.setProperty("height",headingStartRect.height+"px","important");
-         heading.style.setProperty("margin","0","important");
-         heading.style.setProperty("z-index","50","important");
-         heading.style.setProperty("pointer-events","none","important");
-         heading.style.setProperty("transform","none");
-         heading.style.setProperty("transition","none","important");
-         heading.style.setProperty("animation","none","important");
-       }
+       /* 2. Remove banned maps and compact the survivors. The completion
+          status now lives in the match hero and never enters this animation. */
        const originalRects=new Map(kept.map(card=>[card,card.getBoundingClientRect()]));
        banned.forEach(card=>card.remove());
        feed?.remove();
@@ -1745,33 +1714,10 @@ function renderMatch(m){
        panel.classList.add("is-preparing");
        panel.classList.remove("is-revealed");
        const finalRects=new Map(kept.map(card=>[card,card.getBoundingClientRect()]));
-       const headingFinal=headingPlaceholder?.getBoundingClientRect();
        const finalMoves=flip(kept,beforeFinal,finalRects,980,65);
-       let headingMove=null;
-       if(heading&&headingStartRect&&headingFinal&&!reduceMotion){
-         const dx=headingFinal.left-headingStartRect.left;
-         const dy=headingFinal.top-headingStartRect.top;
-         headingMove=heading.animate(
-           [{transform:"translate3d(0,0,0)"},{transform:"translate3d("+dx+"px,"+dy+"px,0)"}],
-           {duration:980,easing:"cubic-bezier(.16,1,.3,1)",fill:"both"}
-         );
-       }
-       const allFinalMoves=headingMove?[...finalMoves,headingMove]:finalMoves;
-       await waitForAnimations(allFinalMoves);
-       settle(allFinalMoves);
+       await waitForAnimations(finalMoves);
+       settle(finalMoves);
        kept.forEach(card=>{card.style.transform='';});
-       if(headingPlaceholder&&heading){
-         /* Put the same heading node back into its original flow position only
-            after its one direct animation has completely finished. */
-         headingPlaceholder.before(heading);
-         headingPlaceholder.remove();
-       }else if(headingPlaceholder){
-         headingPlaceholder.remove();
-       }
-       if(heading){
-         if(headingOriginalStyle===null)heading.removeAttribute("style");
-         else heading.setAttribute("style",headingOriginalStyle);
-       }
 
        /* 4. Only after every map has reached its final left-side position,
              slide the server panel up from below. No overlap between phases. */
