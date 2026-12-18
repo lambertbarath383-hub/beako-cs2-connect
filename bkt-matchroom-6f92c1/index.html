@@ -300,6 +300,7 @@
 .veto-versus span{color:#a995ff;padding:0 7px;font-size:.7em}
 .veto-turn{margin-top:5px;color:#b9c5dc;font-size:12px;font-weight:800;letter-spacing:.08em}
 .veto-turn strong{color:#c3aaff}
+.veto-hold-hint{margin:-8px auto 16px;text-align:center;color:#c5cfe3;font-size:12px;font-weight:700;letter-spacing:.025em}.veto-hold-hint strong{color:#c5b3ff}@media(max-width:760px){.veto-hold-hint{margin:-6px 0 12px;font-size:11px;line-height:1.5}}
 .veto-map-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin:0}
 .veto-map-card{height:clamp(260px,29vw,370px);min-height:240px;border-radius:8px;border-color:#43516e;background:linear-gradient(160deg,#1b2b42,#0a1222);box-shadow:0 10px 24px #0003}
 .veto-map-art{background:radial-gradient(ellipse at 50% 34%,#334b67,#111c30 65%,#080d17)}
@@ -1518,7 +1519,7 @@ function renderMatch(m){
    return '<div class="veto-feed-item '+(a.type==="pick"?"pick":"ban")+(isNew?" is-new":"")+'"><img class="veto-feed-icon" src="'+mapImg(a.map)+'" alt=""><div><b>'+esc(a.map)+'</b><small>'+esc(a.team==="A"?m.teamA:m.teamB)+'</small><span class="feed-kind">'+(a.type==="ban"?"KITILTOTTA":"KIVÁLASZTOTTA")+'</span></div></div>';
  }).join("");
  const preservedFinalGrid=showAllForExit?$("vetoSteps").querySelector(".veto-map-grid"):null;
- $("vetoSteps").innerHTML='<div class="veto-stage '+(revealComplete&&!showAllForExit?"is-complete":"")+(showAllForExit?" is-revealing":"")+(m.viewer?" is-viewer":"")+'">'+(m.viewer?'<div class="viewer-ribbon"><span>LIVE SPECTATOR</span><b>CSAK MEGTEKINTÉS · NINCS BEAVATKOZÁS</b></div>':"")+'<div class="veto-main"><div class="veto-stage-head"><div><div class="veto-versus">'+esc(m.teamA)+' <span>VS</span> '+esc(m.teamB)+'</div><div class="veto-turn">'+(m.complete?"":'KÖVETKEZŐ LÉPÉS: <strong>'+esc(team)+' · '+phase+'</strong>')+'</div></div><span class="phase-pill '+(phase==="PICK"?"pick":"")+'">'+phase+'</span></div><div class="veto-map-grid">'+columns+'</div></div><aside class="veto-feed"><div class="veto-feed-head">VETO ESEMÉNYEK</div><div class="veto-feed-list">'+(feed||'<div class="muted">A szavazás eseményei itt jelennek meg.</div>')+'</div></aside></div>';
+ $("vetoSteps").innerHTML='<div class="veto-stage '+(revealComplete&&!showAllForExit?"is-complete":"")+(showAllForExit?" is-revealing":"")+(m.viewer?" is-viewer":"")+'">'+(m.viewer?'<div class="viewer-ribbon"><span>LIVE SPECTATOR</span><b>CSAK MEGTEKINTÉS · NINCS BEAVATKOZÁS</b></div>':"")+'<div class="veto-main"><div class="veto-stage-head"><div><div class="veto-versus">'+esc(m.teamA)+' <span>VS</span> '+esc(m.teamB)+'</div><div class="veto-turn">'+(m.complete?"":'KÖVETKEZŐ LÉPÉS: <strong>'+esc(team)+' · '+phase+'</strong>')+'</div></div><span class="phase-pill '+(phase==="PICK"?"pick":"")+'">'+phase+'</span></div>'+(m.viewer||m.complete?"":'<div class="veto-hold-hint">A <strong>BAN</strong> vagy <strong>PICK</strong> végrehajtásához tartsd nyomva a pályakártyát.</div>')+'<div class="veto-map-grid">'+columns+'</div></div><aside class="veto-feed"><div class="veto-feed-head">VETO ESEMÉNYEK</div><div class="veto-feed-list">'+(feed||'<div class="muted">A szavazás eseményei itt jelennek meg.</div>')+'</div></aside></div>';
  if(preservedFinalGrid){
    const freshGrid=$("vetoSteps").querySelector(".veto-map-grid");
    if(freshGrid){freshGrid.replaceWith(preservedFinalGrid);
