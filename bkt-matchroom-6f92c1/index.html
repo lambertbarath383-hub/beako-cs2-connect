@@ -1585,7 +1585,11 @@ function renderMatch(m){
  if(m.complete){
    status("vetoStatus","A mapveto lezárult. A végleges pályák lent láthatók.","good");
    const finalStage=$("vetoSteps").querySelector(".veto-stage");
-   $("resultPanel").classList.remove("hidden");
+   /* Keep the server panel fully display:none during the completed-veto
+      layout. It is populated below, but only revealed after the final grid
+      has reserved its column and the map movement is ready to start. */
+   $("resultPanel").classList.add("hidden");
+   $("resultPanel").classList.remove("is-preparing","is-revealed");
    if(finalStage&&!finalStage.contains($("resultPanel")))finalStage.appendChild($("resultPanel"));
    const sideByMap=new Map((m.sideSelections||[]).map(item=>[item.map,item]));
    $("resultMaps").innerHTML=m.resultMaps.map((x,i)=>{
