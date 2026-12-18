@@ -1624,6 +1624,23 @@ function renderMatch(m){
        const grid=stage.querySelector(".veto-map-grid");
        if(!grid){panel.classList.remove("hidden");panel.classList.add("is-revealed");return}
 
+       /* The desktop match view vertically centers its content. When the veto
+          rail and banned cards are removed, the content's measured height
+          changes and flex centering nudges the hero and map columns downward.
+          Preserve the hero's current viewport position, then keep the captain
+          content top-anchored for the completed layout. */
+       if(window.matchMedia("(min-width:761px)").matches){
+         const captainRoot=$("captainView");
+         const hero=captainRoot?.querySelector(".hero");
+         if(captainRoot&&hero&&!captainRoot.dataset.vetoOutroTopLocked){
+           const captainRect=captainRoot.getBoundingClientRect();
+           const heroRect=hero.getBoundingClientRect();
+           captainRoot.style.setProperty("justify-content","flex-start","important");
+           hero.style.setProperty("margin-top",Math.max(0,heroRect.top-captainRect.top)+"px","important");
+           captainRoot.dataset.vetoOutroTopLocked="1";
+         }
+       }
+
        /* The final result list is authoritative for every format.
           BO1 can leave unacted pool cards without an is-banned class; treating
           only explicitly banned cards as exits leaves those cards behind and
