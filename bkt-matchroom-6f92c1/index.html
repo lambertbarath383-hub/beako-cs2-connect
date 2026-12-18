@@ -1205,7 +1205,7 @@
 .veto-stage.is-compacting .veto-map-grid{
   display:flex!important;
   flex-wrap:nowrap!important;
-  justify-content:center!important;
+  justify-content:flex-start!important;
   align-items:stretch!important;
   gap:12px!important;
   width:100%!important;
@@ -1230,7 +1230,7 @@
   display:grid!important;
   grid-template-columns:max-content minmax(360px,440px)!important;
   align-items:center!important;
-  justify-content:center!important;
+  justify-content:start!important;
   gap:28px!important;
   width:max-content!important;
   max-width:calc(100vw - 36px)!important;
@@ -1285,8 +1285,9 @@
   border:0!important;
   box-shadow:none!important;
 }
-#resultPanel{opacity:1!important;transform:none!important;filter:none!important;animation:none!important}
-#resultPanel.is-revealed{opacity:1!important;transform:none!important;filter:none!important;animation:none!important}
+#resultPanel{opacity:1;transform:none;filter:none}
+#resultPanel.is-preparing{visibility:hidden!important;opacity:0;pointer-events:none}
+#resultPanel.is-revealed{visibility:visible;opacity:1;transform:none;filter:none}
 @media(max-width:1180px){
   .veto-stage.is-complete.is-rearranged{
     grid-template-columns:minmax(0,1fr)!important;
@@ -1346,6 +1347,15 @@
 .veto-stage.is-complete.is-rearranged .veto-side-badge,
 .veto-side-badge.is-settled{
   animation:none!important;opacity:1!important;transform:none!important;filter:none!important;
+}
+
+/* Completion layout: keep the survivor group at the left edge from its first
+   compact frame; reserve the server column before the final map movement. */
+.veto-stage.is-compacting .veto-map-grid{justify-content:flex-start!important}
+.veto-stage.is-complete.is-rearranged{justify-content:start!important}
+.veto-stage.is-complete.is-rearranged #resultPanel{display:block!important}
+.veto-stage.is-complete.is-rearranged #resultPanel.is-preparing{
+  visibility:hidden!important;opacity:0!important;pointer-events:none!important;
 }
 </style></head>
 <body><main class="shell">
@@ -1611,6 +1621,12 @@ function renderMatch(m){
           important dimensions prevent any later rule from stretching cards. */
        stage.classList.remove("is-compacting");
        stage.classList.add("is-complete","is-rearranged");
+
+       /* Reserve the server panel's real grid column before measuring the
+          destination of the maps. It stays invisible but occupies its space. */
+       panel.classList.remove("hidden");
+       panel.classList.add("is-preparing");
+       panel.classList.remove("is-revealed");
        const finalRects=new Map(kept.map(card=>[card,card.getBoundingClientRect()]));
        const finalMoves=flip(kept,beforeFinal,finalRects,980,65);
        await waitForAnimations(finalMoves);
@@ -1619,7 +1635,7 @@ function renderMatch(m){
 
        /* 4. Only after every map has reached its final left-side position,
              slide the server panel up from below. No overlap between phases. */
-       panel.classList.remove("hidden");
+       panel.classList.remove("is-preparing");
        panel.classList.add("is-revealed");
        if(!reduceMotion){
          const panelEntrance=panel.animate(
