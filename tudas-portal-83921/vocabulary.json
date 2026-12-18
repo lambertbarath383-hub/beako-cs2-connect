@@ -1306,6 +1306,406 @@
         "veszélyeztetett"
       ],
       "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-20261218-01",
+      "word": "commute",
+      "meanings": [
+        "ingázik; munkába vagy iskolába jár"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261218-02",
+      "word": "to put off",
+      "meanings": [
+        "elhalaszt"
+      ],
+      "partOfSpeech": "phrasal verb"
+    },
+    {
+      "id": "vocab-20261218-03",
+      "word": "affordable",
+      "meanings": [
+        "megfizethető"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-20261218-04",
+      "word": "to figure out",
+      "meanings": [
+        "rájön; megért; kiderít"
+      ],
+      "partOfSpeech": "phrasal verb"
+    },
+    {
+      "id": "vocab-20261218-05",
+      "word": "to apply for",
+      "meanings": [
+        "jelentkezik valamire; pályázik valamire"
+      ],
+      "partOfSpeech": "phrasal verb"
+    },
+    {
+      "id": "vocab-20261218-06",
+      "word": "peer",
+      "meanings": [
+        "kortárs; egyenrangú társ"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261218-07",
+      "word": "to run out of",
+      "meanings": [
+        "kifogy valamiből"
+      ],
+      "partOfSpeech": "phrasal verb"
+    },
+    {
+      "id": "vocab-20261218-08",
+      "word": "to encourage",
+      "meanings": [
+        "bátorít; ösztönöz"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261218-09",
+      "word": "facility",
+      "meanings": [
+        "létesítmény; intézmény; szolgáltatás"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261218-10",
+      "word": "to prevent",
+      "meanings": [
+        "megelőz; megakadályoz"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261218-11",
+      "word": "consumption",
+      "meanings": [
+        "fogyasztás"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261218-12",
+      "word": "likely",
+      "meanings": [
+        "valószínű; valószínűleg"
+      ],
+      "partOfSpeech": "adjective/adverb"
+    },
+    {
+      "id": "vocab-20261218-13",
+      "word": "to point out",
+      "meanings": [
+        "rámutat; kiemel"
+      ],
+      "partOfSpeech": "phrasal verb"
+    },
+    {
+      "id": "vocab-20261218-14",
+      "word": "impact",
+      "meanings": [
+        "hatás; befolyás"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261218-15",
+      "word": "to involve",
+      "meanings": [
+        "magában foglal; bevon"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261218-16",
+      "word": "requirement",
+      "meanings": [
+        "követelmény; feltétel"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261218-17",
+      "word": "to deal with",
+      "meanings": [
+        "foglalkozik valamivel; kezel"
+      ],
+      "partOfSpeech": "phrasal verb"
+    },
+    {
+      "id": "vocab-20261218-18",
+      "word": "independent",
+      "meanings": [
+        "független; önálló"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-20261218-19",
+      "word": "to contribute to",
+      "meanings": [
+        "hozzájárul valamihez"
+      ],
+      "partOfSpeech": "phrasal verb"
+    },
+    {
+      "id": "vocab-20261218-20",
+      "word": "attitude",
+      "meanings": [
+        "hozzáállás; magatartás"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261218-21",
+      "word": "deserve",
+      "meanings": [
+        "megérdemel"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261218-22",
+      "word": "perspective",
+      "meanings": [
+        "nézőpont; perspektíva"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261218-23",
+      "word": "to maintain",
+      "meanings": [
+        "fenntart; karbantart; megőriz"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261218-24",
+      "word": "to enhance",
+      "meanings": [
+        "fokoz; javít; növel"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261218-25",
+      "word": "to reduce",
+      "meanings": [
+        "csökkent"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261218-26",
+      "word": "beneficial",
+      "meanings": [
+        "előnyös; hasznos"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-20261218-27",
+      "word": "income",
+      "meanings": [
+        "jövedelem; bevétel"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261218-28",
+      "word": "to improve",
+      "meanings": [
+        "javít; fejleszt; javul"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261218-29",
+      "word": "concern",
+      "meanings": [
+        "aggodalom; ügy; érintettség"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261218-30",
+      "word": "to carry out",
+      "meanings": [
+        "végrehajt; elvégez"
+      ],
+      "partOfSpeech": "phrasal verb"
+    },
+    {
+      "id": "vocab-20261218-31",
+      "word": "appointment",
+      "meanings": [
+        "időpont; találkozó"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261218-32",
+      "word": "budget",
+      "meanings": [
+        "költségvetés; keretösszeg"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261218-33",
+      "word": "campaign",
+      "meanings": [
+        "kampány; hadjárat"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261218-34",
+      "word": "disaster",
+      "meanings": [
+        "katasztrófa; szerencsétlenség"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261218-35",
+      "word": "employment",
+      "meanings": [
+        "foglalkoztatás; munkaviszony"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261218-36",
+      "word": "feedback",
+      "meanings": [
+        "visszajelzés"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261218-37",
+      "word": "gesture",
+      "meanings": [
+        "gesztus; kézmozdulat"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261218-38",
+      "word": "harmful",
+      "meanings": [
+        "káros; ártalmas"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-20261218-39",
+      "word": "incentive",
+      "meanings": [
+        "ösztönző; motiváló tényező"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261218-40",
+      "word": "journey",
+      "meanings": [
+        "utazás; út"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261218-41",
+      "word": "knowledge",
+      "meanings": [
+        "tudás; ismeret"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261218-42",
+      "word": "legislation",
+      "meanings": [
+        "törvényhozás; jogszabályok összessége"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261218-43",
+      "word": "measurement",
+      "meanings": [
+        "mérés; mérőszám"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261218-44",
+      "word": "narrow",
+      "meanings": [
+        "keskeny; szűk; leszűkít"
+      ],
+      "partOfSpeech": "adjective/verb"
+    },
+    {
+      "id": "vocab-20261218-45",
+      "word": "obstacle",
+      "meanings": [
+        "akadály; nehézség"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261218-46",
+      "word": "participate in",
+      "meanings": [
+        "részt vesz valamiben"
+      ],
+      "partOfSpeech": "phrasal verb"
+    },
+    {
+      "id": "vocab-20261218-47",
+      "word": "qualification",
+      "meanings": [
+        "képesítés; végzettség; minősítés"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261218-48",
+      "word": "research",
+      "meanings": [
+        "kutatás; kutat"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261218-49",
+      "word": "voluntary",
+      "meanings": [
+        "önkéntes"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-20261218-50",
+      "word": "sufficient",
+      "meanings": [
+        "elegendő; megfelelő"
+      ],
+      "partOfSpeech": "adjective"
     }
   ]
 }
