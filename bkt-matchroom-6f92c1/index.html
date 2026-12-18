@@ -1624,8 +1624,14 @@ function renderMatch(m){
        const grid=stage.querySelector(".veto-map-grid");
        if(!grid){panel.classList.remove("hidden");panel.classList.add("is-revealed");return}
 
-       const banned=[...grid.querySelectorAll(".veto-map-card.is-banned")];
-       const kept=[...grid.querySelectorAll(".veto-map-card.is-picked,.veto-map-card.is-decider")];
+       /* The final result list is authoritative for every format.
+          BO1 can leave unacted pool cards without an is-banned class; treating
+          only explicitly banned cards as exits leaves those cards behind and
+          flex-shrinks them into narrow slivers beside the real map. */
+       const finalMapNames=new Set((m.resultMaps||[]).map(item=>item.map));
+       const allCards=[...grid.querySelectorAll(".veto-map-card")];
+       const kept=allCards.filter(card=>finalMapNames.has(card.dataset.map));
+       const banned=allCards.filter(card=>!finalMapNames.has(card.dataset.map));
        const feed=stage.querySelector(".veto-feed");
        const reduceMotion=window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
        const waitForAnimations=async animations=>Promise.all(animations.map(a=>a.finished.catch(()=>{})));
