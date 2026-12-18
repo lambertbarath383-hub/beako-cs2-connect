@@ -1458,6 +1458,20 @@
   .veto-stage.is-complete .veto-stage-head{display:none!important}
 }
 
+
+/* Calm final reveal: no vertical launch, zoom or inherited entrance animations. */
+.veto-stage.is-complete .veto-map-card.is-picked,
+.veto-stage.is-complete .veto-map-card.is-decider,
+.veto-stage.is-rearranged .veto-map-card.is-picked,
+.veto-stage.is-rearranged .veto-map-card.is-decider{
+  animation:none!important;
+  transition:none!important;
+}
+.veto-stage.is-complete .veto-feed{animation:none!important}
+#resultPanel{transform:none!important;filter:none!important}
+#resultPanel.is-revealed{animation:serverPanelFade .55s ease-out both!important}
+@keyframes serverPanelFade{from{opacity:0}to{opacity:1}}
+
 </style></head>
 <body><main class="shell">
 <header class="top"><div class="brand">BEAKO / MATCH VETO <span style="display:block;margin-top:7px;color:#8190ad;font-size:9px;letter-spacing:.18em;text-align:center">PUBLIC MATCH CREATOR · NO LOGIN</span></div></header>
@@ -1652,11 +1666,11 @@ function renderMatch(m){
      stage.classList.add("is-complete","is-rearranged");
      const after=kept.map(el=>el.getBoundingClientRect());
      kept.forEach((el,i)=>{
-       const a=before.get(el),b=after[i],dx=a.left-b.left,dy=a.top-b.top;
-       if(Math.abs(dx)+Math.abs(dy)>1){
-         el.style.transform="translate("+dx+"px,"+dy+"px)";
-         el.animate([{transform:"translate("+dx+"px,"+dy+"px)"},{transform:"translate(0,0)"}],{duration:1450,easing:"cubic-bezier(.16,1,.3,1)",fill:"both"});
-       }
+       const a=before.get(el),b=after[i],dx=a.left-b.left;
+       if(Math.abs(dx)>1){
+         el.style.transform="translateX("+dx+"px)";
+         el.animate([{transform:"translateX("+dx+"px)"},{transform:"translateX(0)"}],{duration:1050,easing:"cubic-bezier(.22,.75,.25,1)",fill:"both"});
+       }else{el.style.transform="none"}
      });
      $("resultPanel").style.height=first?first.height+"px":"";
      setTimeout(()=>{$("resultPanel").classList.remove("hidden");requestAnimationFrame(()=> $("resultPanel").classList.add("is-revealed"));},1450);
