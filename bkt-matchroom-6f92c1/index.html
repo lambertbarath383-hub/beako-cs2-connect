@@ -1329,6 +1329,24 @@
   }
 }
 
+
+/* Completion motion must not compete with card hover or side-badge entrance effects. */
+.veto-stage.is-revealing .veto-map-card,
+.veto-stage.is-compacting .veto-map-card,
+.veto-stage.is-complete.is-rearranged .veto-map-card{
+  transition:none!important;animation:none!important;flex-shrink:0!important;
+}
+.veto-stage.is-revealing .veto-map-card:hover,
+.veto-stage.is-compacting .veto-map-card:hover,
+.veto-stage.is-complete.is-rearranged .veto-map-card:hover{
+  transform:none!important;filter:none!important;
+}
+.veto-stage.is-revealing .veto-side-badge,
+.veto-stage.is-compacting .veto-side-badge,
+.veto-stage.is-complete.is-rearranged .veto-side-badge,
+.veto-side-badge.is-settled{
+  animation:none!important;opacity:1!important;transform:none!important;filter:none!important;
+}
 </style></head>
 <body><main class="shell">
 <header class="top"><div class="brand">BEAKO / MATCH VETO <span style="display:block;margin-top:7px;color:#8190ad;font-size:9px;letter-spacing:.18em;text-align:center">PUBLIC MATCH CREATOR · NO LOGIN</span></div></header>
@@ -1403,7 +1421,7 @@ function renderMatch(m){
    const sideSelection=(m.sideSelections||[]).find(x=>x.map===map);
    const sideTeam=sideSelection?(sideSelection.team==="A"?m.teamA:m.teamB):"";
    const sideLogo=sideSelection?(sideSelection.side==="CT"?CT_SIDE_LOGO:T_SIDE_LOGO):"";
-   const sideBadge=sideSelection?'<div class="veto-side-badge is-entering"><span class="veto-side-team">'+esc(sideTeam)+' <b>→</b></span><img src="'+sideLogo+'" alt="'+esc(sideSelection.side)+'"><strong>'+esc(sideSelection.side)+'</strong></div>':"";
+   const sideBadge=sideSelection?'<div class="veto-side-badge '+(revealComplete?'is-settled':'is-entering')+'"><span class="veto-side-team">'+esc(sideTeam)+' <b>→</b></span><img src="'+sideLogo+'" alt="'+esc(sideSelection.side)+'"><strong>'+esc(sideSelection.side)+'</strong></div>':"";
    const enabled=!m.complete&&!action&&canAct;
    return '<button type="button" class="veto-map-card veto-column '+(state==="banned"?"is-banned":state==="picked"?"is-picked":state==="decider"?"is-decider":"")+' '+(enabled?(phase==="BAN"?"can-ban":"can-pick"):"")+' '+(!canAct&&!action?"is-waiting":"")+'" data-map="'+esc(map)+'" '+(enabled?"":"disabled aria-disabled=\"true\"")+'><span class="veto-map-art"><img class="veto-map-photo" src="'+mapPhoto(map)+'" alt="" loading="eager"><img class="veto-map-icon" src="'+mapImg(map)+'" alt="'+esc(map)+'" loading="lazy"></span><span class="veto-map-shade"></span><span class="veto-map-index">'+String(i+1).padStart(2,"0")+'</span><span class="veto-map-symbol">'+(state==="banned"?"BANNED":state==="picked"?"PICKED":state==="decider"?"★":phase==="PICK"?"◆":"")+'</span><span class="veto-map-name">'+esc(map)+'</span><span class="veto-map-action">'+actionLabel+(teamLabel?" · "+esc(teamLabel):"")+'</span>'+sideBadge+''+(enabled?'<span class="hold-track"><i></i></span>':"")+'</button>';
  }).join("");
@@ -1422,7 +1440,7 @@ function renderMatch(m){
        const side=sidesByMap.get(card.dataset.map);if(!side)return;
        const sideTeam=side.team==="A"?m.teamA:m.teamB;
        const sideLogo=side.side==="CT"?CT_SIDE_LOGO:T_SIDE_LOGO;
-       card.insertAdjacentHTML("beforeend",'<div class="veto-side-badge is-entering"><span class="veto-side-team">'+esc(sideTeam)+' <b>→</b></span><img src="'+sideLogo+'" alt="'+esc(side.side)+'"><strong>'+esc(side.side)+'</strong></div>');
+       card.insertAdjacentHTML("beforeend",'<div class="veto-side-badge is-settled"><span class="veto-side-team">'+esc(sideTeam)+' <b>→</b></span><img src="'+sideLogo+'" alt="'+esc(side.side)+'"><strong>'+esc(side.side)+'</strong></div>');
      });
    }
  }
@@ -1519,19 +1537,35 @@ function renderMatch(m){
        const feed=stage.querySelector(".veto-feed");
        const reduceMotion=window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
        const waitForAnimations=async animations=>Promise.all(animations.map(a=>a.finished.catch(()=>{})));
+       /* Freeze exact live-veto dimensions before the first completion frame. */
+       const cardSizes=new Map(kept.map(card=>{
+         const rect=card.getBoundingClientRect();
+         return [card,{width:rect.width,height:rect.height}];
+       }));
+       cardSizes.forEach((size,card)=>{
+         card.style.setProperty("box-sizing","border-box","important");
+         card.style.setProperty("flex","0 0 "+size.width+"px","important");
+         card.style.setProperty("width",size.width+"px","important");
+         card.style.setProperty("min-width",size.width+"px","important");
+         card.style.setProperty("max-width",size.width+"px","important");
+         card.style.setProperty("height",size.height+"px","important");
+         card.style.setProperty("min-height",size.height+"px","important");
+         card.style.setProperty("max-height",size.height+"px","important");
+         card.style.setProperty("flex-shrink","0","important");
+         card.style.setProperty("transition","none","important");
+         card.style.setProperty("animation","none","important");
+         card.style.setProperty("will-change","transform,opacity","important");
+       });
+       /* Translation-only FLIP: card geometry is locked and never scaled. */
        const flip=(elements,fromRects,toRects,duration,delayStep=0)=>{
          const animations=[];
          elements.forEach((element,index)=>{
            const from=fromRects.get(element),to=toRects.get(element);
            if(!from||!to||to.width<=0||to.height<=0||reduceMotion)return;
            const dx=from.left-to.left,dy=from.top-to.top;
-           const sx=from.width/to.width,sy=from.height/to.height;
-           if(Math.abs(dx)+Math.abs(dy)+Math.abs(sx-1)+Math.abs(sy-1)<.002)return;
+           if(Math.abs(dx)+Math.abs(dy)<.5)return;
            animations.push(element.animate(
-             [
-               {transformOrigin:"top left",transform:"translate3d("+dx+"px,"+dy+"px,0) scale("+sx+","+sy+")"},
-               {transformOrigin:"top left",transform:"translate3d(0,0,0) scale(1,1)"}
-             ],
+             [{transform:"translate3d("+dx+"px,"+dy+"px,0)"},{transform:"translate3d(0,0,0)"}],
              {duration,delay:index*delayStep,easing:"cubic-bezier(.16,1,.3,1)",fill:"both"}
            ));
          });
@@ -1546,8 +1580,8 @@ function renderMatch(m){
        if(!reduceMotion){
          const exits=banned.map(card=>card.animate(
            [
-             {opacity:1,transform:"translate3d(0,0,0) scale(1)",filter:"grayscale(.55)"},
-             {opacity:0,transform:"translate3d(0,-115%,0) scale(.92)",filter:"blur(4px) grayscale(1)"}
+             {opacity:1,transform:"translate3d(0,0,0)"},
+             {opacity:0,transform:"translate3d(0,-115%,0)"}
            ],
            {duration:1050,easing:"cubic-bezier(.55,0,.2,1)",fill:"forwards"}
          ));
@@ -1575,22 +1609,8 @@ function renderMatch(m){
        /* Lock the compact card geometry before changing the stage layout.
           The legacy completion CSS has several broad selectors; inline
           important dimensions prevent any later rule from stretching cards. */
-       const compactSizes=new Map(kept.map(card=>{
-         const rect=card.getBoundingClientRect();
-         return [card,{width:rect.width,height:rect.height}];
-       }));
        stage.classList.remove("is-compacting");
        stage.classList.add("is-complete","is-rearranged");
-       compactSizes.forEach((size,card)=>{
-         card.style.setProperty("box-sizing","border-box","important");
-         card.style.setProperty("flex","0 0 "+size.width+"px","important");
-         card.style.setProperty("width",size.width+"px","important");
-         card.style.setProperty("min-width",size.width+"px","important");
-         card.style.setProperty("max-width",size.width+"px","important");
-         card.style.setProperty("height",size.height+"px","important");
-         card.style.setProperty("min-height",size.height+"px","important");
-         card.style.setProperty("max-height",size.height+"px","important");
-       });
        const finalRects=new Map(kept.map(card=>[card,card.getBoundingClientRect()]));
        const finalMoves=flip(kept,beforeFinal,finalRects,980,65);
        await waitForAnimations(finalMoves);
@@ -1615,7 +1635,7 @@ function renderMatch(m){
        panel.style.transform="";
        panel.style.opacity="";
      };
-     window.setTimeout(()=>{reveal().catch(error=>{
+     requestAnimationFrame(()=>requestAnimationFrame(()=>{reveal().catch(error=>{
        console.error("Veto completion reveal failed:",error);
        const stage=$("vetoSteps").querySelector(".veto-stage");
        stage?.classList.remove("is-revealing","is-compacting");
@@ -1624,7 +1644,7 @@ function renderMatch(m){
        $("vetoSteps").querySelectorAll(".veto-map-card.is-banned").forEach(card=>card.remove());
        $("resultPanel").classList.remove("hidden");
        $("resultPanel").classList.add("is-revealed");
-     });},450);
+     });}));
    }
    return;
  }
