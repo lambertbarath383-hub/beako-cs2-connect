@@ -1504,7 +1504,7 @@ function renderMatch(m){
  const showAllForExit=revealComplete&&!completionAnimated;const displayMaps=revealComplete&&!showAllForExit?m.maps.filter(map=>resultByMap.has(map)):m.maps;const columns=displayMaps.map((map)=>{const i=m.maps.indexOf(map);
    const action=actionByMap.get(map),result=resultByMap.get(map);
    const state=action?(action.type==="ban"?"banned":"picked"):(result?"decider":"available");
-   const actionLabel=state==="banned"?"BANNED":state==="picked"?"PICKED":state==="decider"?"DECIDER":phase;
+   const actionLabel=state==="banned"?"BANNED":state==="picked"?"PICKED":state==="decider"?"VÉGSŐ PÁLYA":phase;
    const teamLabel=action?(action.team==="A"?m.teamA:m.teamB):"";
    const sideSelection=(m.sideSelections||[]).find(x=>x.map===map);
    const sideTeam=sideSelection?(sideSelection.team==="A"?m.teamA:m.teamB):"";
