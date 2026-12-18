@@ -1321,6 +1321,57 @@
  #resultPanel .result-server-card{height:auto!important;min-height:0!important}
 }
 
+
+/* Stable final reveal: keep the live veto card geometry until the actual movement starts. */
+.veto-stage.is-complete:not(.is-rearranged){
+  display:block!important;width:100%!important;max-width:none!important;margin:0!important;
+}
+.veto-stage.is-complete:not(.is-rearranged) .veto-main{width:100%!important;max-width:none!important}
+.veto-stage.is-complete:not(.is-rearranged) .veto-map-grid{
+  display:flex!important;justify-content:center!important;align-items:stretch!important;
+  flex-wrap:nowrap!important;width:min(100%,1500px)!important;max-width:1500px!important;
+}
+.veto-stage.is-complete:not(.is-rearranged) .veto-map-card{
+  flex:1 1 0!important;width:auto!important;min-width:0!important;max-width:190px!important;
+  height:clamp(500px,62vh,700px)!important;min-height:500px!important;
+  animation:none!important;transform:none;
+}
+.veto-stage.is-complete.is-rearranged{
+  display:grid!important;grid-template-columns:max-content minmax(320px,390px)!important;
+  align-items:center!important;justify-content:center!important;gap:28px!important;
+  width:fit-content!important;max-width:calc(100vw - 48px)!important;margin:0 auto!important;
+}
+.veto-stage.is-rearranged .veto-main{width:max-content!important;max-width:none!important;min-width:0!important}
+.veto-stage.is-rearranged .veto-map-grid{
+  display:flex!important;justify-content:flex-start!important;align-items:stretch!important;
+  flex-wrap:nowrap!important;width:max-content!important;max-width:none!important;gap:12px!important;
+  margin:0!important;padding:10px 4px 24px!important;overflow:visible!important;
+}
+.veto-stage.is-rearranged .veto-map-card.is-picked,
+.veto-stage.is-rearranged .veto-map-card.is-decider{
+  flex:0 0 var(--veto-card-width)!important;width:var(--veto-card-width)!important;
+  min-width:var(--veto-card-width)!important;max-width:var(--veto-card-width)!important;
+  height:var(--veto-card-height)!important;min-height:var(--veto-card-height)!important;
+  animation:none!important;transition:none!important;transform:none;
+}
+.veto-stage.is-rearranged .veto-map-card.is-picked:hover,
+.veto-stage.is-rearranged .veto-map-card.is-decider:hover{transform:none!important}
+.veto-stage.is-complete #resultPanel{
+  display:block!important;grid-column:2;grid-row:1;align-self:stretch!important;
+  width:100%;height:var(--veto-card-height);max-width:390px;margin:0!important;padding:0!important;
+  background:transparent!important;border:0!important;box-shadow:none!important;
+}
+#resultPanel .server-result{height:100%;min-height:0;display:flex;flex-direction:column}
+#resultPanel .server-result-feature{flex:1 1 auto;min-height:0}
+#resultPanel .server-result-top,#resultPanel .server-result-bottom{flex:0 0 auto}
+@media(max-width:1180px){
+  .veto-stage.is-complete.is-rearranged{grid-template-columns:minmax(0,1fr)!important;gap:22px!important;width:100%!important;max-width:100%!important}
+  .veto-stage.is-complete.is-rearranged .veto-main{width:100%!important;overflow-x:auto;padding-bottom:8px}
+  .veto-stage.is-complete.is-rearranged .veto-map-grid{width:max-content!important;max-width:none!important}
+  .veto-stage.is-complete #resultPanel{grid-column:1;grid-row:2;width:min(100%,700px);height:auto!important;min-height:0;margin:0 auto!important}
+  #resultPanel .server-result{height:auto;min-height:0}
+}
+
 </style></head>
 <body><main class="shell">
 <header class="top"><div class="brand">BEAKO / MATCH VETO <span style="display:block;margin-top:7px;color:#8190ad;font-size:9px;letter-spacing:.18em;text-align:center">PUBLIC MATCH CREATOR · NO LOGIN</span></div></header>
@@ -1497,7 +1548,33 @@ function renderMatch(m){
    const refreshResultServer=async()=>{try{const response=await fetch(serverStatusUrl+"?v="+Date.now(),{cache:"no-store"});if(!response.ok)throw new Error("status");const data=await response.json();const s=data&&data[serverKey]||{};const online=s.online===true,busy=s.busy===true,count=Number(s.players),max=Number(s.maxPlayers);$("resultServerState").textContent=busy?"Foglalt":online?"Online":s.online===false?"Offline":"Ismeretlen";$("resultServerDot").className="result-server-dot "+(busy||s.online===false?"offline":online?"online":"");$("resultServerPlayers").textContent=Number.isFinite(count)&&count>=0?Math.floor(count)+" / "+(Number.isFinite(max)&&max>0?Math.floor(max):16):"-- / "+(Number.isFinite(max)&&max>0?Math.floor(max):16);const raw=String(s.map||"").trim().toLowerCase();const radarMap=/^[a-z0-9_]+$/.test(raw)?(raw.startsWith("de_")?raw:"de_"+raw):"";if(radarMap){$("resultServerMapName").textContent=radarMap.slice(3).replace(/_/g," ").replace(/\b\w/g,x=>x.toUpperCase());$("resultServerMapImage").src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/radars/"+radarMap+"_radar_psd.png";$("resultServerMapImage").onerror=()=>{$("resultServerMapImage").onerror=null;$("resultServerMapImage").src=mapImg(fallbackMap)}}}catch{$("resultServerState").textContent="Nem elérhető";$("resultServerDot").className="result-server-dot offline";$("resultServerPlayers").textContent="-- / 16"}};
    refreshResultServer();if(window.resultServerStatusTimer)clearInterval(window.resultServerStatusTimer);window.resultServerStatusTimer=setInterval(refreshResultServer,15000);
    const copy=async()=>{const b=$("copyServerCommand");try{await navigator.clipboard.writeText(command);b.textContent="MÁSOLVA";}catch{b.textContent="MÁSOLÁS NEM SIKERÜLT"}};$("copyServerCommand").onclick=copy;
-   if(!completionAnimated){completionAnimated=true;const stage=document.querySelector(".veto-stage");const reveal=async()=>{const grid=stage?.querySelector(".veto-map-grid");if(!grid){$("resultPanel").classList.remove("hidden");$("resultPanel").classList.add("is-revealed");return}const banned=[...grid.querySelectorAll(".veto-map-card.is-banned")];const kept=[...grid.querySelectorAll(".veto-map-card.is-picked,.veto-map-card.is-decider")];const before=new Map(kept.map(el=>[el,el.getBoundingClientRect()]));stage.classList.add("is-revealing");await Promise.all(banned.map(el=>{const animation=el.animate([{opacity:1,transform:"translateY(0) scale(1)",filter:"grayscale(.55)"},{opacity:0,transform:"translateY(-125%) scale(.88)",filter:"blur(5px) grayscale(1)"}],{duration:1350,easing:"cubic-bezier(.55,0,.2,1)",fill:"forwards"});return animation.finished.catch(()=>{});}));banned.forEach(el=>{el.classList.add("is-gone");el.style.setProperty("display","none","important");el.remove();});stage.classList.add("is-complete","is-rearranged");await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));const after=kept.map(el=>el.getBoundingClientRect());kept.forEach((el,i)=>{const a=before.get(el),b=after[i];const dx=a.left-b.left,dy=a.top-b.top;if(Math.abs(dx)+Math.abs(dy)>1){el.animate([{transform:"translate("+dx+"px,"+dy+"px)"},{transform:"translate(0,0)"}],{duration:1250,easing:"cubic-bezier(.16,1,.3,1)",fill:"both"});}});setTimeout(()=>{$("resultPanel").classList.remove("hidden");requestAnimationFrame(()=> $("resultPanel").classList.add("is-revealed"));},1250)};setTimeout(reveal,1050)}
+   if(!completionAnimated){completionAnimated=true;const stage=document.querySelector(".veto-stage");const reveal=async()=>{
+     const grid=stage?.querySelector(".veto-map-grid");
+     if(!grid){$("resultPanel").classList.remove("hidden");$("resultPanel").classList.add("is-revealed");return}
+     const banned=[...grid.querySelectorAll(".veto-map-card.is-banned")];
+     const kept=[...grid.querySelectorAll(".veto-map-card.is-picked,.veto-map-card.is-decider")];
+     const before=new Map(kept.map(el=>[el,el.getBoundingClientRect()]));
+     stage.classList.add("is-revealing");
+     await Promise.all(banned.map(el=>{const animation=el.animate([{opacity:1,transform:"translateY(0) scale(1)",filter:"grayscale(.55)"},{opacity:0,transform:"translateY(-125%) scale(.88)",filter:"blur(5px) grayscale(1)"}],{duration:1350,easing:"cubic-bezier(.55,0,.2,1)",fill:"forwards"});return animation.finished.catch(()=>{});}));
+     banned.forEach(el=>el.remove());
+     const first=before.get(kept[0]);
+     if(first){
+       stage.style.setProperty("--veto-card-width",first.width+"px");
+       stage.style.setProperty("--veto-card-height",first.height+"px");
+       kept.forEach(el=>{el.style.setProperty("--veto-card-width",before.get(el).width+"px");el.style.setProperty("--veto-card-height",before.get(el).height+"px");});
+     }
+     stage.classList.add("is-complete","is-rearranged");
+     const after=kept.map(el=>el.getBoundingClientRect());
+     kept.forEach((el,i)=>{
+       const a=before.get(el),b=after[i],dx=a.left-b.left,dy=a.top-b.top;
+       if(Math.abs(dx)+Math.abs(dy)>1){
+         el.style.transform="translate("+dx+"px,"+dy+"px)";
+         el.animate([{transform:"translate("+dx+"px,"+dy+"px)"},{transform:"translate(0,0)"}],{duration:1450,easing:"cubic-bezier(.16,1,.3,1)",fill:"both"});
+       }
+     });
+     $("resultPanel").style.height=first?first.height+"px":"";
+     setTimeout(()=>{$("resultPanel").classList.remove("hidden");requestAnimationFrame(()=> $("resultPanel").classList.add("is-revealed"));},1450);
+   };setTimeout(reveal,1050)}
    return;
  }
  $("resultPanel").classList.add("hidden");
