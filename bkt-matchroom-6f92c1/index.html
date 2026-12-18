@@ -338,7 +338,7 @@
 @keyframes banOut{to{opacity:0;transform:translateY(-125%) rotate(-3deg)}}
 @keyframes keepShift{to{transform:translateX(-12px) scale(.96)}}
 .veto-stage.is-complete{grid-template-columns:minmax(0,1fr)}
-.veto-stage.is-complete .veto-feed{animation:feedOut .7s ease .1s both}
+/* The event rail is animated out in sync by the completion sequence. */
 .veto-stage.is-complete .veto-map-grid{--kept-count:3;grid-template-columns:repeat(var(--kept-count),minmax(0,150px));justify-content:start;max-width:620px}
 .veto-stage.is-complete .veto-map-card.is-banned{animation:banOut .7s ease both;pointer-events:none}
 .veto-stage.is-complete .veto-map-card.is-picked,.veto-stage.is-complete .veto-map-card.is-decider{animation:keepShift .8s ease both}
@@ -1412,7 +1412,6 @@
 .veto-stage.is-complete.is-rearranged{
   align-items:start!important;
 }
-.veto-stage.is-complete.is-rearranged .veto-feed{display:none!important}
 .veto-stage.is-complete.is-rearranged .veto-map-grid{
   padding:0!important;margin:0!important;align-items:stretch!important;
 }
@@ -1641,8 +1640,24 @@ function renderMatch(m){
      const banned=[...grid.querySelectorAll(".veto-map-card.is-banned")];
      const kept=[...grid.querySelectorAll(".veto-map-card.is-picked,.veto-map-card.is-decider")];
      const before=new Map(kept.map(el=>[el,el.getBoundingClientRect()]));
+     const feed=stage.querySelector(".veto-feed");
      stage.classList.add("is-revealing");
-     await Promise.all(banned.map(el=>{const animation=el.animate([{opacity:1,transform:"translateY(0) scale(1)",filter:"grayscale(.55)"},{opacity:0,transform:"translateY(-125%) scale(.88)",filter:"blur(5px) grayscale(1)"}],{duration:1350,easing:"cubic-bezier(.55,0,.2,1)",fill:"forwards"});return animation.finished.catch(()=>{});}));
+     const exitAnimations=banned.map(el=>{
+       const animation=el.animate(
+         [{opacity:1,transform:"translateY(0) scale(1)",filter:"grayscale(.55)"},{opacity:0,transform:"translateY(-125%) scale(.88)",filter:"blur(5px) grayscale(1)"}],
+         {duration:1350,easing:"cubic-bezier(.55,0,.2,1)",fill:"forwards"}
+       );
+       return animation.finished.catch(()=>{});
+     });
+     if(feed){
+       const feedExit=feed.animate(
+         [{opacity:1,transform:"translateX(0) scale(1)"},{opacity:0,transform:"translateX(115%) scale(.96)"}],
+         {duration:1050,delay:120,easing:"cubic-bezier(.55,0,.2,1)",fill:"forwards"}
+       );
+       exitAnimations.push(feedExit.finished.catch(()=>{}));
+     }
+     await Promise.all(exitAnimations);
+     if(feed)feed.style.display="none";
      banned.forEach(el=>el.remove());
      const first=before.get(kept[0]);
      if(first){
