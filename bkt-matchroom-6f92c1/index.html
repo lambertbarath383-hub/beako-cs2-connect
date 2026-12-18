@@ -1376,6 +1376,88 @@
   #resultPanel .result-server-card{height:auto;min-height:0;max-height:none}
 }
 
+
+/* Captain match view: keep the page fixed to the viewport on desktop. */
+@media(min-width:761px){
+  html:has(body.match-view-active){height:100%;overflow:hidden}
+  body.match-view-active{
+    height:100vh;height:100dvh;min-height:0;overflow:hidden!important;
+    padding:8px 18px!important;background-attachment:fixed!important;
+  }
+  body.match-view-active .shell{
+    height:100%;min-height:0;max-height:100%;display:flex;flex-direction:column;
+    justify-content:center;overflow:hidden;
+  }
+  body.match-view-active #captainView{
+    flex:1 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:center;
+    overflow:visible;
+  }
+  body.match-view-active #captainView .hero{margin:5px 0 12px!important;flex:0 0 auto}
+  body.match-view-active #captainView .hero h1{margin:4px 0!important}
+  body.match-view-active #captainView .hero p{margin:4px 0!important}
+  body.match-view-active #captainView .panel:has(#vetoSteps){margin:0!important}
+  body.match-view-active .veto-map-card{
+    height:min(62vh,calc(100dvh - 300px))!important;
+    min-height:360px!important;max-height:700px!important;
+  }
+  body.match-view-active .foot{flex:0 0 auto;margin:5px 0 0!important}
+}
+/* Do not switch to the completed layout before the ban animation has finished. */
+.veto-stage.is-revealing:not(.is-rearranged) .veto-stage-head,
+.veto-stage.is-revealing:not(.is-rearranged) .veto-map-grid,
+.veto-stage.is-revealing:not(.is-rearranged) .veto-map-card{
+  animation:none!important;
+}
+.veto-stage.is-complete .veto-stage-head{display:none!important}
+.veto-stage.is-complete.is-rearranged{
+  align-items:start!important;
+}
+.veto-stage.is-complete.is-rearranged .veto-feed{display:none!important}
+.veto-stage.is-complete.is-rearranged .veto-map-grid{
+  padding:0!important;margin:0!important;align-items:stretch!important;
+}
+.veto-stage.is-complete.is-rearranged .veto-main{
+  align-self:start!important;display:block!important;
+}
+.veto-stage.is-complete.is-rearranged .veto-map-card.is-picked,
+.veto-stage.is-complete.is-rearranged .veto-map-card.is-decider{
+  width:var(--veto-card-width)!important;min-width:var(--veto-card-width)!important;
+  max-width:var(--veto-card-width)!important;flex:0 0 var(--veto-card-width)!important;
+  height:var(--veto-card-height)!important;min-height:var(--veto-card-height)!important;
+}
+.veto-stage.is-complete #resultPanel{
+  align-self:start!important;height:var(--veto-card-height)!important;
+  min-height:var(--veto-card-height)!important;margin:0!important;
+}
+#resultPanel .result-server-card{
+  height:var(--veto-card-height)!important;
+  min-height:var(--veto-card-height)!important;max-height:var(--veto-card-height)!important;
+}
+@media(min-width:1181px){
+  .veto-stage.is-complete.is-rearranged{
+    grid-template-columns:max-content minmax(390px,440px)!important;
+    align-items:start!important;gap:28px!important;
+    width:max-content!important;max-width:calc(100vw - 36px)!important;
+    margin:0 auto!important;
+  }
+  .veto-stage.is-complete.is-rearranged .veto-main{width:max-content!important}
+  .veto-stage.is-complete #resultPanel{
+    grid-column:2!important;grid-row:1!important;
+    width:100%!important;max-width:440px!important;
+  }
+  #resultPanel .result-server-card{width:100%!important;max-width:none!important}
+}
+@media(max-width:1180px){
+  .veto-stage.is-complete.is-rearranged{align-items:start!important}
+  .veto-stage.is-complete #resultPanel{height:auto!important;min-height:0!important}
+  #resultPanel .result-server-card{height:auto!important;min-height:0!important;max-height:none!important}
+}
+@media(max-width:760px){
+  body.match-view-active{overflow-y:auto!important;height:auto;min-height:100vh}
+  body.match-view-active .shell{height:auto;max-height:none;overflow:visible}
+  .veto-stage.is-complete .veto-stage-head{display:none!important}
+}
+
 </style></head>
 <body><main class="shell">
 <header class="top"><div class="brand">BEAKO / MATCH VETO <span style="display:block;margin-top:7px;color:#8190ad;font-size:9px;letter-spacing:.18em;text-align:center">PUBLIC MATCH CREATOR · NO LOGIN</span></div></header>
@@ -1424,7 +1506,7 @@ renderMaps();refreshServerStatus();$("format").onchange=updateMapCount;
 async function request(payload,token=""){const headers={"Content-Type":"application/json"};if(token)headers.Authorization="Bearer "+token;const body={...payload};if(matchId)body.matchId=matchId;const r=await fetch(API,{method:"POST",headers,body:JSON.stringify(body),cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer"});const d=await r.json().catch(()=>({error:"Érvénytelen szerverválasz."}));if(!r.ok||d.error)throw new Error(d.error||"HTTP "+r.status);return d}
 $("createMatch").onclick=async()=>{if(loading)return;const a=$("teamA").value.trim(),b=$("teamB").value.trim(),format=$("format").value,min={BO1:1,BO3:5,BO5:7}[format];if(!a||!b||a.toLocaleLowerCase("hu")===b.toLocaleLowerCase("hu")){status("createStatus","Adj meg két különböző csapatnevet.","error");return}if(selected.size<min||selected.size>7){status("createStatus",format+" esetén legalább "+min+" és legfeljebb 7 pálya szükséges.","error");return}loading=true;$("createMatch").disabled=true;try{const d=await request({action:"create",teamA:a,teamB:b,format,maps:[...selected],first:$("first").value,serverId:document.querySelector('input[name="server"]:checked').value});$("inviteATitle").textContent=a+" / KAPITÁNY";$("inviteBTitle").textContent=b+" / KAPITÁNY";$("inviteA").textContent=d.inviteA;$("inviteB").textContent=d.inviteB;const viewerReady=typeof d.viewer==="string"&&d.viewer.startsWith("https://")&&d.viewer.includes("&watch=");$("inviteViewer").textContent=viewerReady?d.viewer:"A nézői linkhez frissíteni kell a Cloudflare Worker verzióját.";const viewerCopy=$("inviteResults").querySelector('[data-copy="inviteViewer"]');viewerCopy.disabled=!viewerReady;viewerCopy.title=viewerReady?"Nézői link másolása":"A Worker frissítése után új mérkőzést kell létrehozni."; $("inviteResults").classList.remove("hidden");status("createStatus",viewerReady?"A mérkőzés elkészült. A kapitányi meghívókat és a külön nézői linket is kimásolhatod.":"A mérkőzés elkészült, de a nézői linket a jelenlegi Worker még nem adta vissza. Deployold a friss Worker-kódot, majd hozz létre új mérkőzést.","good")}catch(e){status("createStatus",e.message,"error")}finally{loading=false;$("createMatch").disabled=false}};
 document.querySelectorAll("[data-copy]").forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText($(b.dataset.copy).textContent);const old=b.textContent;b.textContent="MÁSOLVA";setTimeout(()=>b.textContent=old,1300)}catch{status("createStatus","A másolás nem sikerült, jelöld ki a linket kézzel.","error")}});
-function enterCaptain(token,id,isViewer=false){inviteToken=token;matchId=id;viewerMode=isViewer;$("createView").classList.add("hidden");$("captainView").classList.remove("hidden");$("fatalStatus").classList.add("hidden");document.title=isViewer?"Beako Match Veto · Néző":"Beako Match Veto";const eyebrow=document.querySelector("#captainView .eyebrow");if(eyebrow)eyebrow.textContent=isViewer?"LIVE SPECTATOR":"PRIVATE CAPTAIN ACCESS";history.replaceState({captain:!isViewer,viewer:isViewer},"",location.pathname+"?match="+encodeURIComponent(id)+(isViewer?"&watch=":"&invite=")+encodeURIComponent(token));history.pushState({captain:!isViewer,viewer:isViewer},"",location.href);addEventListener("popstate",()=>history.pushState({captain:!isViewer,viewer:isViewer},"",location.href));lastRenderKey="";loadMatch();poll=setInterval(loadMatch,1000)}
+function enterCaptain(token,id,isViewer=false){document.body.classList.add("match-view-active");inviteToken=token;matchId=id;viewerMode=isViewer;$("createView").classList.add("hidden");$("captainView").classList.remove("hidden");$("fatalStatus").classList.add("hidden");document.title=isViewer?"Beako Match Veto · Néző":"Beako Match Veto";const eyebrow=document.querySelector("#captainView .eyebrow");if(eyebrow)eyebrow.textContent=isViewer?"LIVE SPECTATOR":"PRIVATE CAPTAIN ACCESS";history.replaceState({captain:!isViewer,viewer:isViewer},"",location.pathname+"?match="+encodeURIComponent(id)+(isViewer?"&watch=":"&invite=")+encodeURIComponent(token));history.pushState({captain:!isViewer,viewer:isViewer},"",location.href);addEventListener("popstate",()=>history.pushState({captain:!isViewer,viewer:isViewer},"",location.href));lastRenderKey="";loadMatch();poll=setInterval(loadMatch,1000)}
 async function loadMatch(){try{const d=await request({action:viewerMode?"viewer-state":"state"},inviteToken);const m=d.match;const key=JSON.stringify({actions:m.actions,next:m.next,complete:m.complete,resultMaps:m.resultMaps,sideSelections:m.sideSelections,captainTeam:m.captainTeam,sideChoice:m.sideChoice});if(key===lastRenderKey)return;lastRenderKey=key;renderMatch(m);const sideCount=(m.resultMaps||[]).filter(x=>x.type==="pick").length;const sidesDone=(m.sideSelections||[]).length>=sideCount;if(m.complete&&sidesDone&&poll){clearInterval(poll);poll=null}}catch(e){status("vetoStatus",e.message,"error");if(poll){clearInterval(poll);poll=null}}}
 let lastActionCount=-1,completionAnimated=false;
 function renderMatch(m){
@@ -1459,7 +1541,7 @@ function renderMatch(m){
    return '<div class="veto-feed-item '+(a.type==="pick"?"pick":"ban")+(isNew?" is-new":"")+'"><img class="veto-feed-icon" src="'+mapImg(a.map)+'" alt=""><div><b>'+esc(a.map)+'</b><small>'+esc(a.team==="A"?m.teamA:m.teamB)+'</small><span class="feed-kind">'+(a.type==="ban"?"KITILTOTTA":"KIVÁLASZTOTTA")+'</span></div></div>';
  }).join("");
  const preservedFinalGrid=showAllForExit?$("vetoSteps").querySelector(".veto-map-grid"):null;
- $("vetoSteps").innerHTML='<div class="veto-stage '+(revealComplete?"is-complete":"")+(showAllForExit?" is-revealing":"")+(m.viewer?" is-viewer":"")+'">'+(m.viewer?'<div class="viewer-ribbon"><span>LIVE SPECTATOR</span><b>CSAK MEGTEKINTÉS · NINCS BEAVATKOZÁS</b></div>':"")+'<div class="veto-main"><div class="veto-stage-head"><div><div class="veto-versus">'+esc(m.teamA)+' <span>VS</span> '+esc(m.teamB)+'</div><div class="veto-turn">'+(m.complete?"A MAPVETO LEZÁRULT":'KÖVETKEZŐ LÉPÉS: <strong>'+esc(team)+' · '+phase+'</strong>')+'</div></div><span class="phase-pill '+(phase==="PICK"?"pick":"")+'">'+phase+'</span></div><div class="veto-map-grid">'+columns+'</div></div><aside class="veto-feed"><div class="veto-feed-head">VETO ESEMÉNYEK</div><div class="veto-feed-list">'+(feed||'<div class="muted">A szavazás eseményei itt jelennek meg.</div>')+'</div></aside></div>';
+ $("vetoSteps").innerHTML='<div class="veto-stage '+(revealComplete&&!showAllForExit?"is-complete":"")+(showAllForExit?" is-revealing":"")+(m.viewer?" is-viewer":"")+'">'+(m.viewer?'<div class="viewer-ribbon"><span>LIVE SPECTATOR</span><b>CSAK MEGTEKINTÉS · NINCS BEAVATKOZÁS</b></div>':"")+'<div class="veto-main"><div class="veto-stage-head"><div><div class="veto-versus">'+esc(m.teamA)+' <span>VS</span> '+esc(m.teamB)+'</div><div class="veto-turn">'+(m.complete?"A MAPVETO LEZÁRULT":'KÖVETKEZŐ LÉPÉS: <strong>'+esc(team)+' · '+phase+'</strong>')+'</div></div><span class="phase-pill '+(phase==="PICK"?"pick":"")+'">'+phase+'</span></div><div class="veto-map-grid">'+columns+'</div></div><aside class="veto-feed"><div class="veto-feed-head">VETO ESEMÉNYEK</div><div class="veto-feed-list">'+(feed||'<div class="muted">A szavazás eseményei itt jelennek meg.</div>')+'</div></aside></div>';
  if(preservedFinalGrid){
    const freshGrid=$("vetoSteps").querySelector(".veto-map-grid");
    if(freshGrid){freshGrid.replaceWith(preservedFinalGrid);
