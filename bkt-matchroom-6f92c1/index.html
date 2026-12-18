@@ -1322,6 +1322,38 @@
 }
 
 
+/* First destination: survivors gather into a compact three-card group. */
+.veto-stage.is-compacting{
+  display:block!important;width:100%!important;max-width:none!important;margin:0!important;
+}
+.veto-stage.is-compacting .veto-stage-head{display:none!important}
+.veto-stage.is-compacting .veto-main{width:100%!important;max-width:none!important}
+.veto-stage.is-compacting .veto-map-grid{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,190px))!important;
+  justify-content:center!important;align-items:stretch!important;
+  gap:12px!important;width:100%!important;max-width:none!important;
+  margin:0!important;padding:0!important;overflow:visible!important;
+}
+.veto-stage.is-compacting .veto-map-card.is-picked,
+.veto-stage.is-compacting .veto-map-card.is-decider{
+  display:flex!important;width:100%!important;min-width:0!important;
+  max-width:190px!important;height:clamp(360px,54vh,620px)!important;
+  min-height:360px!important;max-height:620px!important;flex:1 1 0!important;
+  margin:0!important;opacity:1!important;transform:none!important;
+  animation:none!important;transition:none!important;
+}
+@media(max-width:700px){
+  .veto-stage.is-compacting .veto-map-grid{
+    grid-template-columns:repeat(3,148px)!important;
+    justify-content:start!important;overflow-x:auto!important;
+  }
+  .veto-stage.is-compacting .veto-map-card.is-picked,
+  .veto-stage.is-compacting .veto-map-card.is-decider{
+    width:148px!important;min-width:148px!important;max-width:148px!important;
+    height:340px!important;min-height:340px!important;
+  }
+}
 /* Post-veto destination layout. Live veto layout remains unchanged until completion. */
 .veto-stage.is-complete{
   display:grid!important;
@@ -1659,93 +1691,89 @@ function renderMatch(m){
      const stage=$("vetoSteps").querySelector(".veto-stage");
      const reveal=async()=>{
        const panel=$("resultPanel");
-       if(!stage?.isConnected){
-         panel.classList.remove("hidden");
-         panel.classList.add("is-revealed");
-         return;
-       }
+       if(!stage?.isConnected){panel.classList.remove("hidden");panel.classList.add("is-revealed");return}
        const grid=stage.querySelector(".veto-map-grid");
-       if(!grid){
-         panel.classList.remove("hidden");
-         panel.classList.add("is-revealed");
-         return;
-       }
+       if(!grid){panel.classList.remove("hidden");panel.classList.add("is-revealed");return}
 
        const banned=[...grid.querySelectorAll(".veto-map-card.is-banned")];
        const kept=[...grid.querySelectorAll(".veto-map-card.is-picked,.veto-map-card.is-decider")];
        const feed=stage.querySelector(".veto-feed");
        const reduceMotion=window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+       const waitForAnimations=async animations=>Promise.all(animations.map(a=>a.finished.catch(()=>{})));
+       const flip=(elements,fromRects,toRects,duration,delayStep=0)=>{
+         const animations=[];
+         elements.forEach((element,index)=>{
+           const from=fromRects.get(element),to=toRects.get(element);
+           if(!from||!to||to.width<=0||to.height<=0||reduceMotion)return;
+           const dx=from.left-to.left,dy=from.top-to.top;
+           const sx=from.width/to.width,sy=from.height/to.height;
+           if(Math.abs(dx)+Math.abs(dy)+Math.abs(sx-1)+Math.abs(sy-1)<.002)return;
+           animations.push(element.animate(
+             [
+               {transformOrigin:"top left",transform:"translate3d("+dx+"px,"+dy+"px,0) scale("+sx+","+sy+")"},
+               {transformOrigin:"top left",transform:"translate3d(0,0,0) scale(1,1)"}
+             ],
+             {duration,delay:index*delayStep,easing:"cubic-bezier(.16,1,.3,1)",fill:"both"}
+           ));
+         });
+         return animations;
+       };
+       const settle=animations=>animations.forEach(animation=>animation.cancel());
 
-       /* Keep the result panel out of the live veto layout until its entrance. */
        panel.classList.add("hidden");
        stage.classList.add("is-revealing");
 
-       /* Phase 1: the banned maps rise out while the event rail exits right. */
+       /* 1. Ban cards rise away; the event rail exits to the right at the same time. */
        if(!reduceMotion){
-         const exits=banned.map(card=>{
-           const animation=card.animate(
-             [
-               {opacity:1,transform:"translate3d(0,0,0) scale(1)",filter:"grayscale(.55)"},
-               {opacity:0,transform:"translate3d(0,-115%,0) scale(.92)",filter:"blur(4px) grayscale(1)"}
-             ],
-             {duration:1050,easing:"cubic-bezier(.55,0,.2,1)",fill:"forwards"}
-           );
-           return animation.finished.catch(()=>{});
-         });
-         if(feed){
-           const railExit=feed.animate(
-             [
-               {opacity:1,transform:"translate3d(0,0,0)"},
-               {opacity:0,transform:"translate3d(115%,0,0)"}
-             ],
-             {duration:850,easing:"cubic-bezier(.55,0,.2,1)",fill:"forwards"}
-           );
-           exits.push(railExit.finished.catch(()=>{}));
-         }
-         await Promise.all(exits);
+         const exits=banned.map(card=>card.animate(
+           [
+             {opacity:1,transform:"translate3d(0,0,0) scale(1)",filter:"grayscale(.55)"},
+             {opacity:0,transform:"translate3d(0,-115%,0) scale(.92)",filter:"blur(4px) grayscale(1)"}
+           ],
+           {duration:1050,easing:"cubic-bezier(.55,0,.2,1)",fill:"forwards"}
+         ));
+         if(feed)exits.push(feed.animate(
+           [{opacity:1,transform:"translate3d(0,0,0)"},{opacity:0,transform:"translate3d(115%,0,0)"}],
+           {duration:850,easing:"cubic-bezier(.55,0,.2,1)",fill:"forwards"}
+         ));
+         await waitForAnimations(exits);
+         settle(exits);
        }
 
-       /* Phase 2: measure the current survivor geometry, then apply the final layout
-          in the same task. FLIP animates from the exact old rectangles to new ones. */
-       const fromRects=new Map(kept.map(card=>[card,card.getBoundingClientRect()]));
+       /* 2. Remove only exited elements. The survivors FLIP into a compact group. */
+       const originalRects=new Map(kept.map(card=>[card,card.getBoundingClientRect()]));
        banned.forEach(card=>card.remove());
        feed?.remove();
-       stage.classList.add("is-complete");
        stage.classList.remove("is-revealing");
+       stage.classList.add("is-compacting");
+       const compactRects=new Map(kept.map(card=>[card,card.getBoundingClientRect()]));
+       const compactMoves=flip(kept,originalRects,compactRects,760,55);
+       await waitForAnimations(compactMoves);
+       settle(compactMoves);
 
-       const toRects=new Map(kept.map(card=>[card,card.getBoundingClientRect()]));
-       const mapMoves=[];
-       kept.forEach((card,index)=>{
-         const from=fromRects.get(card),to=toRects.get(card);
-         if(!from||!to||to.width<=0||to.height<=0)return;
-         const dx=from.left-to.left,dy=from.top-to.top;
-         const sx=from.width/to.width,sy=from.height/to.height;
-         if(reduceMotion)return;
-         const animation=card.animate(
-           [
-             {transformOrigin:"top left",transform:"translate3d("+dx+"px,"+dy+"px,0) scale("+sx+","+sy+")"},
-             {transformOrigin:"top left",transform:"translate3d(0,0,0) scale(1,1)"}
-           ],
-           {duration:1050,delay:index*75,easing:"cubic-bezier(.16,1,.3,1)",fill:"both"}
-         );
-         mapMoves.push(animation.finished.catch(()=>{}));
-       });
+       /* 3. The compact group glides left into its final column, opening room
+             for the server panel. The panel rises from below in this same phase. */
+       const beforeFinal=new Map(kept.map(card=>[card,card.getBoundingClientRect()]));
+       stage.classList.remove("is-compacting");
+       stage.classList.add("is-complete");
+       const finalRects=new Map(kept.map(card=>[card,card.getBoundingClientRect()]));
+       const finalMoves=flip(kept,beforeFinal,finalRects,980,65);
 
-       /* Phase 3: the server panel rises from below into its reserved final column. */
        panel.classList.remove("hidden");
        panel.classList.add("is-revealed");
+       let panelEntrance=null;
        if(!reduceMotion){
-         const serverEntrance=panel.animate(
+         panelEntrance=panel.animate(
            [
              {opacity:0,transform:"translate3d(0,"+Math.max(260,Math.round(window.innerHeight*.72))+"px,0)"},
              {opacity:1,transform:"translate3d(0,0,0)"}
            ],
            {duration:1050,easing:"cubic-bezier(.16,1,.3,1)",fill:"both"}
          );
-         mapMoves.push(serverEntrance.finished.catch(()=>{}));
        }
-       await Promise.all(mapMoves);
-       /* Commit the final visual state after WAAPI finishes. */
+       await waitForAnimations(panelEntrance?[...finalMoves,panelEntrance]:finalMoves);
+       settle(finalMoves);
+       if(panelEntrance)panelEntrance.cancel();
        kept.forEach(card=>{card.style.transform="";});
        panel.style.transform="";
        panel.style.opacity="";
@@ -1753,7 +1781,7 @@ function renderMatch(m){
      window.setTimeout(()=>{reveal().catch(error=>{
        console.error("Veto completion reveal failed:",error);
        const stage=$("vetoSteps").querySelector(".veto-stage");
-       stage?.classList.remove("is-revealing");
+       stage?.classList.remove("is-revealing","is-compacting");
        stage?.classList.add("is-complete");
        $("vetoSteps").querySelector(".veto-feed")?.remove();
        $("vetoSteps").querySelectorAll(".veto-map-card.is-banned").forEach(card=>card.remove());
