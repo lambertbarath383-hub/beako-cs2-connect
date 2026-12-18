@@ -1704,7 +1704,11 @@ function renderMatch(m){
          heading.after(headingPlaceholder);
          /* Detach the real heading from every moving/transformed layout ancestor.
             A fixed element inside a transformed ancestor is not viewport-fixed. */
-         document.body.appendChild(heading);
+         /* Keep the heading inside #captainView while detaching it from the
+            transforming veto stage. This preserves all captain-scoped CSS
+            (notably the hidden phase pill) during its single viewport move. */
+         const captainRoot=document.getElementById("captainView");
+         (captainRoot||document.body).appendChild(heading);
          heading.style.setProperty("position","fixed","important");
          heading.style.setProperty("left",headingStartRect.left+"px","important");
          heading.style.setProperty("top",headingStartRect.top+"px","important");
