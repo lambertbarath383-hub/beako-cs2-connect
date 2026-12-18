@@ -1322,60 +1322,144 @@
 }
 
 
-/* Stable final reveal: no card geometry changes until the columns begin moving. */
-.veto-stage.is-complete:not(.is-rearranged){
-  display:block!important;width:100%!important;max-width:none!important;margin:0!important;
+/* Stable post-veto layout. Keep the existing live veto geometry untouched. */
+.veto-stage.is-complete{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) minmax(320px,440px)!important;
+  align-items:start!important;
+  justify-content:center!important;
+  gap:28px!important;
+  width:100%!important;
+  max-width:1440px!important;
+  margin:0 auto!important;
 }
-.veto-stage.is-complete:not(.is-rearranged) .veto-main{width:100%!important;max-width:none!important}
-.veto-stage.is-complete:not(.is-rearranged) .veto-map-grid{
-  display:flex!important;justify-content:center!important;align-items:stretch!important;
-  flex-wrap:nowrap!important;width:min(100%,1500px)!important;max-width:1500px!important;
+.veto-stage.is-complete .veto-main{
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:none!important;
+  align-self:start!important;
 }
-.veto-stage.is-complete:not(.is-rearranged) .veto-map-card{
-  flex:1 1 0!important;width:auto!important;min-width:0!important;max-width:190px!important;
-  height:clamp(500px,62vh,700px)!important;min-height:500px!important;
-  animation:none!important;transform:none;
+.veto-stage.is-complete .veto-map-grid{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  align-items:stretch!important;
+  justify-content:stretch!important;
+  gap:12px!important;
+  width:100%!important;
+  max-width:none!important;
+  margin:0!important;
+  padding:0!important;
+  overflow:visible!important;
 }
-.veto-stage.is-complete.is-rearranged{
-  display:grid!important;grid-template-columns:max-content minmax(320px,390px)!important;
-  align-items:center!important;justify-content:center!important;gap:28px!important;
-  width:fit-content!important;max-width:calc(100vw - 48px)!important;margin:0 auto!important;
+.veto-stage.is-complete .veto-map-card.is-picked,
+.veto-stage.is-complete .veto-map-card.is-decider{
+  display:flex!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:none!important;
+  height:clamp(360px,54vh,620px)!important;
+  min-height:360px!important;
+  max-height:620px!important;
+  flex:1 1 0!important;
+  margin:0!important;
+  opacity:1!important;
+  transform:none!important;
+  animation:none!important;
+  transition:none!important;
 }
-.veto-stage.is-rearranged .veto-main{width:max-content!important;max-width:none!important;min-width:0!important}
-.veto-stage.is-rearranged .veto-map-grid{
-  display:flex!important;justify-content:flex-start!important;align-items:stretch!important;
-  flex-wrap:nowrap!important;width:max-content!important;max-width:none!important;gap:12px!important;
-  margin:0!important;padding:10px 4px 24px!important;overflow:visible!important;
-}
-.veto-stage.is-rearranged .veto-map-card.is-picked,
-.veto-stage.is-rearranged .veto-map-card.is-decider{
-  flex:0 0 var(--veto-card-width)!important;width:var(--veto-card-width)!important;
-  min-width:var(--veto-card-width)!important;max-width:var(--veto-card-width)!important;
-  height:var(--veto-card-height)!important;min-height:var(--veto-card-height)!important;
-  animation:none!important;transition:none!important;transform:none;
-}
-.veto-stage.is-rearranged .veto-map-card.is-picked:hover,
-.veto-stage.is-rearranged .veto-map-card.is-decider:hover{transform:none!important}
 .veto-stage.is-complete #resultPanel{
-  display:block!important;grid-column:2;grid-row:1;align-self:stretch!important;
-  width:100%;height:var(--veto-card-height);max-width:390px;margin:0!important;padding:0!important;
-  background:transparent!important;border:0!important;box-shadow:none!important;
+  display:block!important;
+  grid-column:2!important;
+  grid-row:1!important;
+  align-self:start!important;
+  width:100%!important;
+  max-width:440px!important;
+  height:auto!important;
+  min-height:0!important;
+  margin:0!important;
+  padding:0!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
 }
-#resultPanel .result-server-card{
-  height:100%;min-height:0;max-height:100%;box-sizing:border-box;
-  display:flex;flex-direction:column;justify-content:space-between;margin:0!important;
+.veto-stage.is-complete #resultPanel .result-server-card{
+  width:100%!important;
+  max-width:none!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  box-sizing:border-box!important;
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:flex-start!important;
+  margin:0!important;
 }
-#resultPanel .result-server-map{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
-#resultPanel .result-server-map img{flex:1 1 auto;min-height:90px;height:auto!important}
-#resultPanel .result-server-actions{margin-top:12px}
+.veto-stage.is-complete #resultPanel .result-server-map{
+  flex:0 0 auto!important;
+  min-height:0!important;
+}
+.veto-stage.is-complete #resultPanel .result-server-map img{
+  height:160px!important;
+  min-height:0!important;
+}
 @media(max-width:1180px){
-  .veto-stage.is-complete.is-rearranged{grid-template-columns:minmax(0,1fr)!important;gap:22px!important;width:100%!important;max-width:100%!important}
-  .veto-stage.is-complete.is-rearranged .veto-main{width:100%!important;overflow-x:auto;padding-bottom:8px}
-  .veto-stage.is-complete.is-rearranged .veto-map-grid{width:max-content!important;max-width:none!important}
-  .veto-stage.is-complete #resultPanel{grid-column:1;grid-row:2;width:min(100%,700px);height:auto!important;min-height:0;margin:0 auto!important}
-  #resultPanel .result-server-card{height:auto;min-height:0;max-height:none}
+  .veto-stage.is-complete{
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:22px!important;
+    width:100%!important;
+    max-width:100%!important;
+  }
+  .veto-stage.is-complete .veto-main{
+    width:100%!important;
+    max-width:100%!important;
+    overflow:visible!important;
+  }
+  .veto-stage.is-complete .veto-map-grid{
+    display:flex!important;
+    justify-content:flex-start!important;
+    width:100%!important;
+    max-width:100%!important;
+    overflow-x:auto!important;
+    padding:0 0 8px!important;
+  }
+  .veto-stage.is-complete .veto-map-card.is-picked,
+  .veto-stage.is-complete .veto-map-card.is-decider{
+    flex:0 0 min(28vw,190px)!important;
+    width:min(28vw,190px)!important;
+    min-width:min(28vw,190px)!important;
+    max-width:min(28vw,190px)!important;
+    height:clamp(320px,48vh,520px)!important;
+    min-height:320px!important;
+  }
+  .veto-stage.is-complete #resultPanel{
+    grid-column:1!important;
+    grid-row:2!important;
+    width:min(100%,700px)!important;
+    max-width:700px!important;
+    margin:0 auto!important;
+  }
 }
-
+@media(max-width:700px){
+  .veto-stage.is-complete .veto-map-card.is-picked,
+  .veto-stage.is-complete .veto-map-card.is-decider{
+    flex-basis:148px!important;
+    width:148px!important;
+    min-width:148px!important;
+    max-width:148px!important;
+    height:340px!important;
+    min-height:340px!important;
+  }
+  .veto-stage.is-complete #resultPanel .result-server-card{
+    padding:16px!important;
+  }
+  .veto-stage.is-complete #resultPanel .result-server-actions{
+    grid-template-columns:1fr!important;
+  }
+  .veto-stage.is-complete #resultPanel .result-server-skin{
+    grid-column:1!important;
+  }
+}
 
 /* Captain match view: keep the page fixed to the viewport on desktop. */
 @media(min-width:761px){
@@ -1634,33 +1718,73 @@ function renderMatch(m){
    const refreshResultServer=async()=>{try{const response=await fetch(serverStatusUrl+"?v="+Date.now(),{cache:"no-store"});if(!response.ok)throw new Error("status");const data=await response.json();const s=data&&data[serverKey]||{};const online=s.online===true,busy=s.busy===true,count=Number(s.players),max=Number(s.maxPlayers);$("resultServerState").textContent=busy?"Foglalt":online?"Online":s.online===false?"Offline":"Ismeretlen";$("resultServerDot").className="result-server-dot "+(busy||s.online===false?"offline":online?"online":"");$("resultServerPlayers").textContent=Number.isFinite(count)&&count>=0?Math.floor(count)+" / "+(Number.isFinite(max)&&max>0?Math.floor(max):16):"-- / "+(Number.isFinite(max)&&max>0?Math.floor(max):16);const raw=String(s.map||"").trim().toLowerCase();const radarMap=/^[a-z0-9_]+$/.test(raw)?(raw.startsWith("de_")?raw:"de_"+raw):"";if(radarMap){$("resultServerMapName").textContent=radarMap.slice(3).replace(/_/g," ").replace(/\b\w/g,x=>x.toUpperCase());$("resultServerMapImage").src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/radars/"+radarMap+"_radar_psd.png";$("resultServerMapImage").onerror=()=>{$("resultServerMapImage").onerror=null;$("resultServerMapImage").src=mapImg(fallbackMap)}}}catch{$("resultServerState").textContent="Nem elérhető";$("resultServerDot").className="result-server-dot offline";$("resultServerPlayers").textContent="-- / 16"}};
    refreshResultServer();if(window.resultServerStatusTimer)clearInterval(window.resultServerStatusTimer);window.resultServerStatusTimer=setInterval(refreshResultServer,15000);
    const copy=async()=>{const b=$("copyServerCommand");try{await navigator.clipboard.writeText(command);b.textContent="MÁSOLVA";}catch{b.textContent="MÁSOLÁS NEM SIKERÜLT"}};$("copyServerCommand").onclick=copy;
-   if(!completionAnimated){completionAnimated=true;const stage=document.querySelector(".veto-stage");const reveal=async()=>{
-     const grid=stage?.querySelector(".veto-map-grid");
-     if(!grid){$("resultPanel").classList.remove("hidden");$("resultPanel").classList.add("is-revealed");return}
-     const banned=[...grid.querySelectorAll(".veto-map-card.is-banned")];
-     const kept=[...grid.querySelectorAll(".veto-map-card.is-picked,.veto-map-card.is-decider")];
-     const before=new Map(kept.map(el=>[el,el.getBoundingClientRect()]));
-     stage.classList.add("is-revealing");
-     await Promise.all(banned.map(el=>{const animation=el.animate([{opacity:1,transform:"translateY(0) scale(1)",filter:"grayscale(.55)"},{opacity:0,transform:"translateY(-125%) scale(.88)",filter:"blur(5px) grayscale(1)"}],{duration:1350,easing:"cubic-bezier(.55,0,.2,1)",fill:"forwards"});return animation.finished.catch(()=>{});}));
-     banned.forEach(el=>el.remove());
-     const first=before.get(kept[0]);
-     if(first){
-       stage.style.setProperty("--veto-card-width",first.width+"px");
-       stage.style.setProperty("--veto-card-height",first.height+"px");
-       kept.forEach(el=>{el.style.setProperty("--veto-card-width",before.get(el).width+"px");el.style.setProperty("--veto-card-height",before.get(el).height+"px");});
-     }
-     stage.classList.add("is-complete","is-rearranged");
-     const after=kept.map(el=>el.getBoundingClientRect());
-     kept.forEach((el,i)=>{
-       const a=before.get(el),b=after[i],dx=a.left-b.left,dy=a.top-b.top;
-       if(Math.abs(dx)+Math.abs(dy)>1){
-         el.style.transform="translate("+dx+"px,"+dy+"px)";
-         el.animate([{transform:"translate("+dx+"px,"+dy+"px)"},{transform:"translate(0,0)"}],{duration:1450,easing:"cubic-bezier(.16,1,.3,1)",fill:"both"});
+   if(!completionAnimated){
+     completionAnimated=true;
+     const stage=$("vetoSteps").querySelector(".veto-stage");
+     const reveal=async()=>{
+       if(!stage?.isConnected){
+         $("resultPanel").classList.remove("hidden");
+         $("resultPanel").classList.add("is-revealed");
+         return;
        }
-     });
-     $("resultPanel").style.height=first?first.height+"px":"";
-     setTimeout(()=>{$("resultPanel").classList.remove("hidden");requestAnimationFrame(()=> $("resultPanel").classList.add("is-revealed"));},1450);
-   };setTimeout(reveal,1050)}
+       const grid=stage.querySelector(".veto-map-grid");
+       if(!grid){
+         $("resultPanel").classList.remove("hidden");
+         $("resultPanel").classList.add("is-revealed");
+         return;
+       }
+
+       /* Capture visual positions only. No cloned overlay, no layout mutation mid-flight. */
+       const banned=[...grid.querySelectorAll(".veto-map-card.is-banned")];
+       const kept=[...grid.querySelectorAll(".veto-map-card.is-picked,.veto-map-card.is-decider")];
+
+       stage.classList.add("is-revealing");
+       const reduceMotion=window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+       if(!reduceMotion && banned.length){
+         await Promise.all(banned.map(card=>{
+           const animation=card.animate(
+             [
+               {opacity:1,transform:"translate3d(0,0,0) scale(1)",filter:"grayscale(.55)"},
+               {opacity:0,transform:"translate3d(0,-110%,0) scale(.92)",filter:"blur(4px) grayscale(1)"}
+             ],
+             {duration:850,easing:"cubic-bezier(.55,0,.2,1)",fill:"forwards"}
+           );
+           return animation.finished.catch(()=>{});
+         }));
+       }
+
+       /* Keep the columns mounted. Only the completed view's CSS changes their layout. */
+       banned.forEach(card=>card.remove());
+       stage.classList.add("is-complete");
+       stage.classList.remove("is-revealing");
+
+       const finalCards=[...grid.querySelectorAll(".veto-map-card.is-picked,.veto-map-card.is-decider")];
+       if(!reduceMotion && finalCards.length){
+         finalCards.forEach((card,index)=>{
+           card.animate(
+             [
+               {opacity:.72,transform:"translate3d(0,10px,0)"},
+               {opacity:1,transform:"translate3d(0,0,0)"}
+             ],
+             {duration:420,delay:index*65,easing:"cubic-bezier(.16,1,.3,1)",fill:"both"}
+           );
+         });
+       }
+
+       $("resultPanel").style.height="";
+       $("resultPanel").classList.remove("hidden");
+       requestAnimationFrame(()=> $("resultPanel").classList.add("is-revealed"));
+     };
+     window.setTimeout(()=>{reveal().catch(error=>{
+       console.error("Veto completion reveal failed:",error);
+       const stage=$("vetoSteps").querySelector(".veto-stage");
+       stage?.classList.remove("is-revealing");
+       stage?.classList.add("is-complete");
+       $("resultPanel").style.height="";
+       $("resultPanel").classList.remove("hidden");
+       $("resultPanel").classList.add("is-revealed");
+     });},650);
+   }
    return;
  }
  $("resultPanel").classList.add("hidden");
