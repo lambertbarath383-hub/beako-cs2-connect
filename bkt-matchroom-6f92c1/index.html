@@ -1253,6 +1253,39 @@
 .veto-stage.is-viewer .veto-map-card:disabled{opacity:1}
 @media(max-width:700px){.viewer-ribbon{align-items:flex-start;flex-direction:column}}
 
+
+
+/* Match the final server card to the live server cards on the main portal. */
+#resultPanel .result-server-card{width:100%;max-width:440px;margin:18px auto 0;padding:20px;min-width:0;border:1px solid rgba(220,228,255,.42);border-top-color:rgba(255,255,255,.58);border-radius:0;background:linear-gradient(145deg,rgba(30,35,51,.24),rgba(17,20,31,.18) 75%);box-shadow:0 18px 55px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.12);text-align:left}
+#resultPanel .result-server-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+#resultPanel .result-server-head h3{margin:0;font-size:19px;font-weight:800;letter-spacing:-.02em}
+#resultPanel .result-server-address{margin-top:9px;color:#c4c9ff;font:13px ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere}
+#resultPanel .result-server-pill{font-size:10px;font-weight:850;letter-spacing:.09em;color:#d6dcff;background:#333b5c;border:1px solid #424c75;padding:7px 9px;white-space:nowrap}
+#resultPanel .result-server-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 0}
+#resultPanel .result-server-stat{padding:12px 13px;background:#151823;border:1px solid #2b3042;min-width:0}
+#resultPanel .result-server-stat small{display:block;font-size:11px;color:#a9b0c7;margin-bottom:6px}
+#resultPanel .result-server-stat strong{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:800;overflow-wrap:anywhere}
+#resultPanel .result-server-dot{width:8px;height:8px;border-radius:50%;background:#8a90a4;flex:none}
+#resultPanel .result-server-dot.online{background:#57d6a0;box-shadow:0 0 10px #57d6a055}
+#resultPanel .result-server-dot.offline{background:#ff7d89}
+#resultPanel .result-server-map{position:relative;margin-top:13px;border:1px solid #343a50;overflow:hidden;background:#151823}
+#resultPanel .result-server-map img{display:block;width:100%;height:160px;object-fit:contain;padding:8px;background:linear-gradient(145deg,#171a26,#1b2030)}
+#resultPanel .result-server-mapfoot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 13px;border-top:1px solid #2c3143}
+#resultPanel .result-server-mapfoot b{font-size:14px;font-weight:800}
+#resultPanel .result-server-mapfoot span{font-size:10px;letter-spacing:.08em;color:#a9b0c7}
+#resultPanel .result-server-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
+#resultPanel .result-server-actions a,#resultPanel .result-server-actions button{appearance:none;display:flex;align-items:center;justify-content:center;min-height:43px;padding:0 12px;border:1px solid transparent;text-decoration:none;text-align:center;cursor:pointer;font:750 11px Inter,system-ui,sans-serif;letter-spacing:.025em}
+#resultPanel .result-server-join{background:#7888ff;color:#fff}
+#resultPanel .result-server-join:hover{background:#8997ff}
+#resultPanel .result-server-actions button{background:#30364a;color:#edf0ff;border-color:#414862}
+#resultPanel .result-server-skin{grid-column:1/-1;background:#1a1d29;color:#dce0ff;border-color:#343a50!important}
+#resultPanel .result-server-skin:hover{border-color:#6c79d8!important;background:#22283a}
+@media(max-width:700px){#resultPanel .result-server-card{padding:16px}#resultPanel .result-server-map img{height:135px}#resultPanel .result-server-actions{grid-template-columns:1fr}#resultPanel .result-server-skin{grid-column:1}}
+@media(prefers-reduced-motion:reduce){#resultPanel .result-server-card,#resultPanel .result-server-actions a,#resultPanel .result-server-actions button{transition:none!important}}
+
+
+/* Reserve enough room for the portal-style server card without shrinking the map columns. */
+@media(min-width:1101px){.veto-stage.is-complete,.veto-stage.is-rearranged{grid-template-columns:max-content minmax(360px,440px)!important}}
 </style></head>
 <body><main class="shell">
 <header class="top"><div class="brand">BEAKO / MATCH VETO <span style="display:block;margin-top:7px;color:#8190ad;font-size:9px;letter-spacing:.18em;text-align:center">PUBLIC MATCH CREATOR · NO LOGIN</span></div></header>
@@ -1422,9 +1455,13 @@ function renderMatch(m){
      catch(e){status("vetoStatus",e.message,"error");row.querySelectorAll("button").forEach(b=>b.disabled=false)}
    }));
    const server=m.server||SERVER_LIST.main,address=server.address||"",password=server.password||"",command="password "+password+"; connect "+address,map=m.resultMaps[0]?.map||m.maps[0]||"Ancient";
-   $("resultServer").innerHTML='<div class="server-result"><div class="server-result-top"><div><span class="server-result-kicker">BEAKO MATCH SERVER</span><h3>'+esc(server.name)+'</h3></div><span class="server-live"><i></i>'+esc(server.label||"CS2 SERVER")+'</span></div><div class="server-result-feature"><img src="'+mapImg(map)+'" alt="'+esc(map)+'"><div><span>ELSŐ VÉGLEGES PÁLYA</span><b>'+esc(map)+'</b><small>'+esc(address)+'</small></div></div><div class="server-result-bottom"><div class="server-result-actions"><a class="connect-server" href="steam://connect/'+encodeURIComponent(address)+'/'+encodeURIComponent(password)+'">CS2 CSATLAKOZÁS</a><button type="button" id="copyServerCommand">PARANCS MÁSOLÁSA</button></div></div></div>';
-   const copy=async()=>{const b=$("copyServerCommand");try{await navigator.clipboard.writeText(command);b.textContent="MÁSOLVA";}catch{b.textContent="MÁSOLÁS NEM SIKERÜLT"}};
-   $("copyServerCommand").onclick=copy;
+   const serverKey=address.includes("212.73.137.40")?"secondary":"main";
+   const fallbackMap=map;
+   const serverStatusUrl="https://raw.githubusercontent.com/lambertbarath383-hub/beako-cs2-connect/live-status/status.json";
+   $("resultServer").innerHTML='<section class="result-server-card" aria-label="CS2 szerver"><div class="result-server-head"><div><h3>'+esc(server.name)+'</h3><div class="result-server-address">'+esc(address)+'</div></div><span class="result-server-pill">'+esc(server.label||"CS2 SERVER")+'</span></div><div class="result-server-stats"><div class="result-server-stat"><small>ÁLLAPOT</small><strong><i class="result-server-dot" id="resultServerDot"></i><span id="resultServerState">Ellenőrzés...</span></strong></div><div class="result-server-stat"><small>JÁTÉKOSOK</small><strong id="resultServerPlayers">-- / 16</strong></div></div><div class="result-server-map"><img id="resultServerMapImage" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/radars/de_mirage_radar_psd.png" alt="A szerver aktuális pályájának radarképe"><div class="result-server-mapfoot"><b id="resultServerMapName">'+esc(fallbackMap)+'</b><span>AKTUÁLIS PÁLYA</span></div></div><div class="result-server-actions"><a class="result-server-join" href="steam://connect/'+encodeURIComponent(address)+'/'+encodeURIComponent(password)+'">CS2 CSATLAKOZÁS</a><button type="button" id="copyServerCommand">CSATLAKOZÁSI PARANCS MÁSOLÁSA</button><a class="result-server-skin" href="https://inventory.cstrike.app/" target="_blank" rel="noopener noreferrer">SKIN BEÁLLÍTÁSA ↗</a></div></section>';
+   const refreshResultServer=async()=>{try{const response=await fetch(serverStatusUrl+"?v="+Date.now(),{cache:"no-store"});if(!response.ok)throw new Error("status");const data=await response.json();const s=data&&data[serverKey]||{};const online=s.online===true,busy=s.busy===true,count=Number(s.players),max=Number(s.maxPlayers);$("resultServerState").textContent=busy?"Foglalt":online?"Online":s.online===false?"Offline":"Ismeretlen";$("resultServerDot").className="result-server-dot "+(busy||s.online===false?"offline":online?"online":"");$("resultServerPlayers").textContent=Number.isFinite(count)&&count>=0?Math.floor(count)+" / "+(Number.isFinite(max)&&max>0?Math.floor(max):16):"-- / "+(Number.isFinite(max)&&max>0?Math.floor(max):16);const raw=String(s.map||"").trim().toLowerCase();const radarMap=/^[a-z0-9_]+$/.test(raw)?(raw.startsWith("de_")?raw:"de_"+raw):"";if(radarMap){$("resultServerMapName").textContent=radarMap.slice(3).replace(/_/g," ").replace(/\b\w/g,x=>x.toUpperCase());$("resultServerMapImage").src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/radars/"+radarMap+"_radar_psd.png";$("resultServerMapImage").onerror=()=>{$("resultServerMapImage").onerror=null;$("resultServerMapImage").src=mapImg(fallbackMap)}}}catch{$("resultServerState").textContent="Nem elérhető";$("resultServerDot").className="result-server-dot offline";$("resultServerPlayers").textContent="-- / 16"}};
+   refreshResultServer();if(window.resultServerStatusTimer)clearInterval(window.resultServerStatusTimer);window.resultServerStatusTimer=setInterval(refreshResultServer,15000);
+   const copy=async()=>{const b=$("copyServerCommand");try{await navigator.clipboard.writeText(command);b.textContent="MÁSOLVA";}catch{b.textContent="MÁSOLÁS NEM SIKERÜLT"}};$("copyServerCommand").onclick=copy;
    if(!completionAnimated){completionAnimated=true;const stage=document.querySelector(".veto-stage");const reveal=async()=>{const grid=stage?.querySelector(".veto-map-grid");if(!grid){$("resultPanel").classList.remove("hidden");$("resultPanel").classList.add("is-revealed");return}const banned=[...grid.querySelectorAll(".veto-map-card.is-banned")];const kept=[...grid.querySelectorAll(".veto-map-card.is-picked,.veto-map-card.is-decider")];const before=new Map(kept.map(el=>[el,el.getBoundingClientRect()]));stage.classList.add("is-revealing");await Promise.all(banned.map(el=>{const animation=el.animate([{opacity:1,transform:"translateY(0) scale(1)",filter:"grayscale(.55)"},{opacity:0,transform:"translateY(-125%) scale(.88)",filter:"blur(5px) grayscale(1)"}],{duration:1350,easing:"cubic-bezier(.55,0,.2,1)",fill:"forwards"});return animation.finished.catch(()=>{});}));banned.forEach(el=>{el.classList.add("is-gone");el.style.setProperty("display","none","important");el.remove();});stage.classList.add("is-rearranged");await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));const after=kept.map(el=>el.getBoundingClientRect());kept.forEach((el,i)=>{const a=before.get(el),b=after[i];const dx=a.left-b.left,dy=a.top-b.top;if(Math.abs(dx)+Math.abs(dy)>1){el.animate([{transform:"translate("+dx+"px,"+dy+"px)"},{transform:"translate(0,0)"}],{duration:1250,easing:"cubic-bezier(.16,1,.3,1)",fill:"both"});}});setTimeout(()=>{$("resultPanel").classList.remove("hidden");requestAnimationFrame(()=> $("resultPanel").classList.add("is-revealed"));},1250)};setTimeout(reveal,1050)}
    return;
  }
