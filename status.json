@@ -1,0 +1,21 @@
+{
+  "updatedAt": "2026-12-19T12:50:33.840Z",
+  "main": {
+    "online": true,
+    "busy": false,
+    "players": 0,
+    "maxPlayers": 16,
+    "map": "de_ancient",
+    "updatedAt": "2026-12-19T12:50:33.830Z",
+    "playerEventAt": "2026-12-19T12:36:40.653Z"
+  },
+  "secondary": {
+    "online": true,
+    "busy": false,
+    "players": 0,
+    "maxPlayers": 16,
+    "map": "de_ancient",
+    "updatedAt": "2026-12-19T12:50:33.840Z",
+    "playerEventAt": null
+  }
+}
