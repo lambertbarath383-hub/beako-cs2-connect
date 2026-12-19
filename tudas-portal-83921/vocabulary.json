@@ -1706,6 +1706,435 @@
         "elegendő; megfelelő"
       ],
       "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-20261219-01",
+      "word": "adaptable",
+      "meanings": [
+        "alkalmazkodóképes"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-20261219-02",
+      "word": "barrier",
+      "meanings": [
+        "akadály",
+        "korlát"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261219-03",
+      "word": "compromise",
+      "meanings": [
+        "kompromisszum",
+        "kompromisszumot köt"
+      ],
+      "partOfSpeech": "noun/verb"
+    },
+    {
+      "id": "vocab-20261219-04",
+      "word": "diverse",
+      "meanings": [
+        "sokféle",
+        "változatos"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-20261219-05",
+      "word": "emphasise",
+      "meanings": [
+        "hangsúlyoz",
+        "kiemel"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261219-06",
+      "word": "flexible",
+      "meanings": [
+        "rugalmas"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-20261219-07",
+      "word": "gradually",
+      "meanings": [
+        "fokozatosan"
+      ],
+      "partOfSpeech": "adverb"
+    },
+    {
+      "id": "vocab-20261219-08",
+      "word": "highlight",
+      "meanings": [
+        "kiemel",
+        "hangsúlyoz"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261219-09",
+      "word": "in the long run",
+      "meanings": [
+        "hosszú távon"
+      ],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "vocab-20261219-10",
+      "word": "likelihood",
+      "meanings": [
+        "valószínűség"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261219-11",
+      "word": "moreover",
+      "meanings": [
+        "ráadásul",
+        "továbbá"
+      ],
+      "partOfSpeech": "adverb"
+    },
+    {
+      "id": "vocab-20261219-12",
+      "word": "notion",
+      "meanings": [
+        "fogalom",
+        "elképzelés"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261219-13",
+      "word": "obtain",
+      "meanings": [
+        "megszerez",
+        "hozzájut"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261219-14",
+      "word": "persuasive",
+      "meanings": [
+        "meggyőző"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-20261219-15",
+      "word": "quality of life",
+      "meanings": [
+        "életminőség"
+      ],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "vocab-20261219-16",
+      "word": "rapidly",
+      "meanings": [
+        "gyorsan"
+      ],
+      "partOfSpeech": "adverb"
+    },
+    {
+      "id": "vocab-20261219-17",
+      "word": "shortcoming",
+      "meanings": [
+        "hiányosság"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261219-18",
+      "word": "thorough",
+      "meanings": [
+        "alapos",
+        "körültekintő"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-20261219-19",
+      "word": "via",
+      "meanings": [
+        "valamin keresztül",
+        "útján"
+      ],
+      "partOfSpeech": "preposition"
+    },
+    {
+      "id": "vocab-20261219-20",
+      "word": "zone",
+      "meanings": [
+        "övezet",
+        "zóna"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261219-21",
+      "word": "to break down",
+      "meanings": [
+        "elromlik",
+        "részekre bont"
+      ],
+      "partOfSpeech": "phrasal verb"
+    },
+    {
+      "id": "vocab-20261219-22",
+      "word": "to come across",
+      "meanings": [
+        "véletlenül találkozik",
+        "rábukkan"
+      ],
+      "partOfSpeech": "phrasal verb"
+    },
+    {
+      "id": "vocab-20261219-23",
+      "word": "to draw attention to",
+      "meanings": [
+        "felhívja a figyelmet valamire"
+      ],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "vocab-20261219-24",
+      "word": "to fall behind",
+      "meanings": [
+        "lemarad"
+      ],
+      "partOfSpeech": "phrasal verb"
+    },
+    {
+      "id": "vocab-20261219-25",
+      "word": "to get rid of",
+      "meanings": [
+        "megszabadul valamitől"
+      ],
+      "partOfSpeech": "phrasal verb"
+    },
+    {
+      "id": "vocab-20261219-26",
+      "word": "to look into",
+      "meanings": [
+        "utánanéz",
+        "kivizsgál"
+      ],
+      "partOfSpeech": "phrasal verb"
+    },
+    {
+      "id": "vocab-20261219-27",
+      "word": "to make a difference",
+      "meanings": [
+        "változást/hatást elér"
+      ],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "vocab-20261219-28",
+      "word": "to run a risk",
+      "meanings": [
+        "kockázatot vállal"
+      ],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "vocab-20261219-29",
+      "word": "to stand out",
+      "meanings": [
+        "kitűnik"
+      ],
+      "partOfSpeech": "phrasal verb"
+    },
+    {
+      "id": "vocab-20261219-30",
+      "word": "to take measures",
+      "meanings": [
+        "intézkedéseket tesz"
+      ],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "vocab-20261219-31",
+      "word": "unemployment",
+      "meanings": [
+        "munkanélküliség"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261219-32",
+      "word": "valuable",
+      "meanings": [
+        "értékes",
+        "hasznos"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-20261219-33",
+      "word": "well-being",
+      "meanings": [
+        "jóllét",
+        "jólét"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261219-34",
+      "word": "youth",
+      "meanings": [
+        "fiatalság",
+        "fiatalok"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261219-35",
+      "word": "zero-emission",
+      "meanings": [
+        "nulla kibocsátású"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-20261219-36",
+      "word": "at first glance",
+      "meanings": [
+        "első pillantásra"
+      ],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "vocab-20261219-37",
+      "word": "abundance",
+      "meanings": [
+        "bőség",
+        "nagy mennyiség"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261219-38",
+      "word": "awareness",
+      "meanings": [
+        "tudatosság",
+        "ismeret"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261219-39",
+      "word": "citizenship",
+      "meanings": [
+        "állampolgárság",
+        "polgári szerepvállalás"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261219-40",
+      "word": "distribute",
+      "meanings": [
+        "eloszt",
+        "terjeszt"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261219-41",
+      "word": "entrepreneur",
+      "meanings": [
+        "vállalkozó"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261219-42",
+      "word": "frustrated",
+      "meanings": [
+        "frusztrált",
+        "csalódott"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-20261219-43",
+      "word": "generation",
+      "meanings": [
+        "nemzedék",
+        "generáció"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261219-44",
+      "word": "heritage",
+      "meanings": [
+        "örökség",
+        "kulturális örökség"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261219-45",
+      "word": "jointly",
+      "meanings": [
+        "közösen",
+        "együttesen"
+      ],
+      "partOfSpeech": "adverb"
+    },
+    {
+      "id": "vocab-20261219-46",
+      "word": "knowledgeable",
+      "meanings": [
+        "tájékozott",
+        "hozzáértő"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-20261219-47",
+      "word": "long-term",
+      "meanings": [
+        "hosszú távú"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-20261219-48",
+      "word": "motivation",
+      "meanings": [
+        "motiváció",
+        "ösztönzés"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261219-49",
+      "word": "nutrition",
+      "meanings": [
+        "táplálkozás",
+        "tápanyagellátás"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261219-50",
+      "word": "opportunity",
+      "meanings": [
+        "lehetőség",
+        "alkalom"
+      ],
+      "partOfSpeech": "noun"
     }
   ]
 }
