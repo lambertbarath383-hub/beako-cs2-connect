@@ -2135,6 +2135,406 @@
         "alkalom"
       ],
       "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261220-01",
+      "word": "articulate",
+      "meanings": [
+        "világosan megfogalmaz; kifejező"
+      ],
+      "partOfSpeech": "verb/adjective"
+    },
+    {
+      "id": "vocab-20261220-02",
+      "word": "bystander",
+      "meanings": [
+        "szemtanú; kívülálló"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261220-03",
+      "word": "coherent",
+      "meanings": [
+        "összefüggő; logikus"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-20261220-04",
+      "word": "deteriorate",
+      "meanings": [
+        "romlik; rosszabbodik"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261220-05",
+      "word": "eligible",
+      "meanings": [
+        "jogosult; alkalmas valamire"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-20261220-06",
+      "word": "fluctuate",
+      "meanings": [
+        "ingadozik; változik"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261220-07",
+      "word": "genuine",
+      "meanings": [
+        "őszinte; valódi"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-20261220-08",
+      "word": "coincide",
+      "meanings": [
+        "egybeesik; megegyezik"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261220-09",
+      "word": "implement",
+      "meanings": [
+        "megvalósít; végrehajt"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261220-10",
+      "word": "jeopardise",
+      "meanings": [
+        "veszélyeztet"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261220-11",
+      "word": "keen on",
+      "meanings": [
+        "lelkesedik valamiért; kedveli"
+      ],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "vocab-20261220-12",
+      "word": "livelihood",
+      "meanings": [
+        "megélhetés; létfenntartás"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261220-13",
+      "word": "misleading",
+      "meanings": [
+        "félrevezető"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-20261220-14",
+      "word": "devise",
+      "meanings": [
+        "kidolgoz; kitalál; megtervez"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261220-15",
+      "word": "exert",
+      "meanings": [
+        "kifejt; gyakorol (hatást/nyomást)"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261220-16",
+      "word": "prolong",
+      "meanings": [
+        "meghosszabbít"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261220-17",
+      "word": "qualify",
+      "meanings": [
+        "képesítést szerez; jogosulttá tesz"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261220-18",
+      "word": "retain",
+      "meanings": [
+        "megtart; megőriz"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261220-19",
+      "word": "hamper",
+      "meanings": [
+        "akadályoz; hátráltat"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261220-20",
+      "word": "turn down",
+      "meanings": [
+        "visszautasít; lehalkít"
+      ],
+      "partOfSpeech": "phrasal verb"
+    },
+    {
+      "id": "vocab-20261220-21",
+      "word": "undergo",
+      "meanings": [
+        "átél; keresztülmegy valamin"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261220-22",
+      "word": "foster",
+      "meanings": [
+        "elősegít; támogat; ösztönöz"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261220-23",
+      "word": "coexist",
+      "meanings": [
+        "együtt létezik; megfér egymás mellett"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261220-24",
+      "word": "yield to",
+      "meanings": [
+        "enged valaminek; meghátrál"
+      ],
+      "partOfSpeech": "phrasal verb"
+    },
+    {
+      "id": "vocab-20261220-25",
+      "word": "admittedly",
+      "meanings": [
+        "elismerhetően; kétségtelenül"
+      ],
+      "partOfSpeech": "adverb"
+    },
+    {
+      "id": "vocab-20261220-26",
+      "word": "breakthrough",
+      "meanings": [
+        "áttörés; jelentős felfedezés"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261220-27",
+      "word": "comply with",
+      "meanings": [
+        "megfelel valaminek; betart"
+      ],
+      "partOfSpeech": "phrasal verb"
+    },
+    {
+      "id": "vocab-20261220-28",
+      "word": "deficiency",
+      "meanings": [
+        "hiány; hiányosság"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261220-29",
+      "word": "entrepreneurial",
+      "meanings": [
+        "vállalkozói; vállalkozó szellemű"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-20261220-30",
+      "word": "feasible",
+      "meanings": [
+        "megvalósítható; kivitelezhető"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-20261220-31",
+      "word": "grasp",
+      "meanings": [
+        "megért; megragad"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261220-32",
+      "word": "infrastructure",
+      "meanings": [
+        "infrastruktúra; alapvető létesítményrendszer"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261220-33",
+      "word": "mediate",
+      "meanings": [
+        "közvetít; közbenjár"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261220-34",
+      "word": "likewise",
+      "meanings": [
+        "hasonlóképpen; ugyanígy"
+      ],
+      "partOfSpeech": "adverb"
+    },
+    {
+      "id": "vocab-20261220-35",
+      "word": "mutual",
+      "meanings": [
+        "kölcsönös; közös"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-20261220-36",
+      "word": "notwithstanding",
+      "meanings": [
+        "annak ellenére; ellenére"
+      ],
+      "partOfSpeech": "preposition/adverb"
+    },
+    {
+      "id": "vocab-20261220-37",
+      "word": "ongoing",
+      "meanings": [
+        "folyamatban lévő; folyamatos"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-20261220-38",
+      "word": "priority",
+      "meanings": [
+        "elsőbbség; prioritás"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261220-39",
+      "word": "offset",
+      "meanings": [
+        "ellensúlyoz; kiegyenlít"
+      ],
+      "partOfSpeech": "verb/noun"
+    },
+    {
+      "id": "vocab-20261220-40",
+      "word": "subsequent",
+      "meanings": [
+        "következő; későbbi"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-20261220-41",
+      "word": "tackle",
+      "meanings": [
+        "megbirkózik valamivel; kezel egy problémát"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261220-42",
+      "word": "unprecedented",
+      "meanings": [
+        "példátlan; előzmény nélküli"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-20261220-43",
+      "word": "versatile",
+      "meanings": [
+        "sokoldalú; sokféleképpen használható"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-20261220-44",
+      "word": "withstand",
+      "meanings": [
+        "ellenáll; elvisel"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261220-45",
+      "word": "account for",
+      "meanings": [
+        "magyarázatot ad valamire; kitesz valamekkora részt"
+      ],
+      "partOfSpeech": "phrasal verb"
+    },
+    {
+      "id": "vocab-20261220-46",
+      "word": "by no means",
+      "meanings": [
+        "semmiképpen sem; korántsem"
+      ],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "vocab-20261220-47",
+      "word": "come up with",
+      "meanings": [
+        "előáll valamivel; kitalál"
+      ],
+      "partOfSpeech": "phrasal verb"
+    },
+    {
+      "id": "vocab-20261220-48",
+      "word": "in light of",
+      "meanings": [
+        "valaminek a fényében; tekintettel valamire"
+      ],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "vocab-20261220-49",
+      "word": "take for granted",
+      "meanings": [
+        "magától értetődőnek vesz; természetesnek tekint"
+      ],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "vocab-20261220-50",
+      "word": "reinforce",
+      "meanings": [
+        "megerősít; fokoz"
+      ],
+      "partOfSpeech": "verb"
     }
   ]
 }
