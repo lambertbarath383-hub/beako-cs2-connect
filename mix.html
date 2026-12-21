@@ -90,6 +90,122 @@ body{padding:28px 34px 28px 250px}
 .queue-indicator-icon{width:13px;height:13px;border:1.5px dashed #aebbd3;border-radius:50%!important;display:inline-block;opacity:.9}
 .search-time{font-variant-numeric:tabular-nums;letter-spacing:.08em}
 
+
+/* V6: restrained carbon-fibre finish. Visual-only overrides; application logic is unchanged. */
+:root{
+ color-scheme:dark;
+ background:#080b0e;
+ color:#edf0f2;
+ --panel:#151a1e;
+ --panel2:#101519;
+ --line:#303a40;
+ --muted:#9aa5aa;
+ --purple:#d39a43;
+ --purple2:#edb85f;
+ --green:#58c99a;
+ --red:#e87979;
+}
+html{min-height:100%;background:#080b0e}
+body{
+ position:relative;
+ isolation:isolate;
+ background:
+   radial-gradient(ellipse at 50% -22%,rgba(190,139,62,.10),transparent 48%),
+   linear-gradient(145deg,#090d10 0%,#101619 52%,#090d10 100%);
+ color:#edf0f2;
+}
+body::before{
+ content:"";
+ position:fixed;
+ inset:0;
+ z-index:-1;
+ pointer-events:none;
+ opacity:.24;
+ background-color:#11171a;
+ background-image:
+   linear-gradient(45deg,rgba(255,255,255,.035) 25%,transparent 25%,transparent 75%,rgba(255,255,255,.035) 75%),
+   linear-gradient(45deg,rgba(0,0,0,.42) 25%,transparent 25%,transparent 75%,rgba(0,0,0,.42) 75%),
+   linear-gradient(135deg,rgba(255,255,255,.018) 25%,transparent 25%,transparent 75%,rgba(255,255,255,.018) 75%);
+ background-position:0 0,9px 9px,0 0;
+ background-size:18px 18px,18px 18px,36px 36px;
+}
+.shell{position:relative;z-index:1}
+.brand{color:#e8edf0}
+.brand span{color:#d39a43}
+.sidebar{
+ background:linear-gradient(180deg,rgba(16,23,27,.98),rgba(10,15,18,.98));
+ border-right:1px solid #303a40;
+ box-shadow:12px 0 34px rgba(0,0,0,.22);
+}
+.nav button{
+ background:linear-gradient(110deg,rgba(28,36,40,.94),rgba(17,24,28,.94));
+ border-color:#303a40;
+ color:#aeb8bc;
+}
+.nav button:hover{border-color:#9c7439;color:#f5f2eb;transform:translateX(2px)}
+.nav button.active{
+ background:linear-gradient(110deg,#3b3020,#25251f);
+ border-color:#bd8b42;
+ color:#f2d5a1;
+ box-shadow:inset 3px 0 #d39a43,0 8px 24px rgba(0,0,0,.22);
+}
+.panel,.profile-mini{
+ background:linear-gradient(145deg,rgba(25,32,36,.97),rgba(15,21,24,.98));
+ border:1px solid #354047;
+ box-shadow:0 22px 58px rgba(0,0,0,.34),inset 0 1px rgba(255,255,255,.025);
+}
+.panel-title,.eyebrow,.rule-no,.found{color:#d7a24e}
+.avatar{
+ background:linear-gradient(145deg,#8f642b,#d9a64e);
+ color:#16130e;
+ box-shadow:0 10px 28px rgba(0,0,0,.34);
+}
+.queue-count{color:#e2b568}
+.bar{background:#080d10}
+.bar i{background:linear-gradient(90deg,#9d7135,#e1b45f)}
+.btn{
+ background:linear-gradient(135deg,#9c7137,#c7964b);
+ color:#17130d;
+ border-color:#d0a45f;
+}
+.btn:hover{filter:brightness(1.09)}
+.btn.secondary{
+ background:#242d31;
+ border-color:#465158;
+ color:#e0e5e6;
+}
+.btn.ghost{
+ background:rgba(17,24,28,.65);
+ border-color:#465158;
+ color:#d5dcde;
+}
+.btn.danger{background:#3a2022;border-color:#704044;color:#f4c6c6}
+.field input,.captain-controls input,.captain-controls select{
+ background:#0b1114;
+ border-color:#3a454b;
+ color:#edf0f2;
+}
+.field input:focus{border-color:#c29249;box-shadow:0 0 0 3px rgba(211,154,67,.14)}
+.rule{border-color:#303a40}
+.team{background:#11191d;border-color:#344047}
+.team h3{color:#ddb36f}
+.modal-card{
+ background:linear-gradient(145deg,#20282c,#11181c);
+ border-color:#8e6a39;
+ box-shadow:0 24px 100px rgba(0,0,0,.72);
+}
+.accept-btn{background:linear-gradient(135deg,#d5a04d,#efc16e);color:#17130d}
+.queue-indicator{color:#aeb8bc}
+.queue-indicator-icon{border-color:#c49a5d}
+.home{border-color:#3a454b;color:#d4dcdf}
+.home:hover{border-color:#c29249}
+.foot{color:#748087}
+.profile-mini{background:linear-gradient(145deg,rgba(25,32,36,.97),rgba(15,21,24,.98))}
+@media(max-width:720px){
+ body::before{opacity:.18;background-size:16px 16px,16px 16px,32px 32px}
+ .sidebar{background:rgba(12,18,21,.98);border-right-color:#303a40}
+}
+
 </style>
 </head>
 <body>
