@@ -484,14 +484,18 @@ body{
   color:var(--text);
   background-color:#101214;
   background-image:
-    linear-gradient(135deg,rgba(0,0,0,.40),rgba(8,10,12,.76)),
-    repeating-linear-gradient(45deg,rgba(255,255,255,.025) 0 1px,transparent 1px 4px),
-    repeating-linear-gradient(-45deg,rgba(0,0,0,.22) 0 1px,transparent 1px 4px),
-    linear-gradient(145deg,#202427 0%,#111416 48%,#1b1f22 100%);
+    linear-gradient(135deg,rgba(0,0,0,.20),rgba(8,10,12,.48)),
+    repeating-linear-gradient(45deg,rgba(255,255,255,.055) 0 2px,transparent 2px 14px),
+    repeating-linear-gradient(-45deg,rgba(0,0,0,.34) 0 2px,transparent 2px 14px),
+    linear-gradient(145deg,#292e31 0%,#15191b 48%,#252a2d 100%);
   background-attachment:fixed;
-  background-size:auto,8px 8px,8px 8px,auto;
+  background-size:auto,28px 28px,28px 28px,auto;
 }
-#snowfall-back,#snowfall,#christmas-lights{display:none!important}
+/* Keep the original snowfall in front of the page, but omit the holiday garland. */
+#snowfall-back,#snowfall{display:block!important;position:fixed;inset:0;pointer-events:none}
+#snowfall-back{z-index:0}
+#snowfall{z-index:2}
+#christmas-lights{display:none!important}
 .wrap{
   width:min(1080px,100%);min-height:0;margin:0 auto;
   display:flex;flex-direction:column;justify-content:flex-start;gap:26px;
@@ -622,7 +626,7 @@ h1{
 <div id="snowfall" aria-hidden="true"></div>
 <div id="christmas-lights" aria-hidden="true"></div>
 <main class="wrap">
-  <header class="top"><div><div class="brand">BEAKO COMMUNITY · COUNTER-STRIKE 2</div><h1>CS2 szerverek</h1><p class="home-intro">Szerverállapot, pályainformációk és közvetlen csatlakozás.</p></div><nav class="header-actions" aria-label="Külső hivatkozások"><a class="skin discord-link" href="https://discord.gg/NK3gEzp8Sq" target="_blank" rel="noopener noreferrer" aria-label="Csatlakozás a Discord szerverhez"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M19.7 5.3A18.3 18.3 0 0 0 15.2 4l-.6 1.2a16.8 16.8 0 0 0-5.2 0L8.8 4a18.2 18.2 0 0 0-4.5 1.3C1.5 9.5.7 13.6 1.1 17.6a18.5 18.5 0 0 0 5.5 2.8l1.2-2a11.9 11.9 0 0 1-1.9-.9l.5-.4a13.2 13.2 0 0 0 11.2 0l.5.4a12 12 0 0 1-1.9.9l1.2 2a18.4 18.4 0 0 0 5.5-2.8c.5-4.6-.8-8.7-3.2-12.3ZM8.7 14.9c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm6.6 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></svg>Discord szerver ↗</a><a class="skin" href="mix.html">Játék · MIX</a><a class="skin portal-link" href="https://tournament.szamarszervers.eu/" target="_blank" rel="noopener noreferrer">HMTV · Tournament ↗</a><a class="skin portal-link" href="/bkt-matchroom-6f92c1/" target="_blank" rel="noopener noreferrer">Match Veto ↗</a><a class="skin" href="#demos" id="openDemos">Demos</a><a class="skin" href="https://inventory.cstrike.app/" target="_blank" rel="noopener noreferrer">Skin beállítása ↗</a></nav></header>
+  <header class="top"><div><div class="brand">BEAKO MANAGER · CS2</div><h1>CS2 szerverek</h1></div><nav class="header-actions" aria-label="Külső hivatkozások"><a class="skin discord-link" href="https://discord.gg/NK3gEzp8Sq" target="_blank" rel="noopener noreferrer" aria-label="Csatlakozás a Discord szerverhez"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M19.7 5.3A18.3 18.3 0 0 0 15.2 4l-.6 1.2a16.8 16.8 0 0 0-5.2 0L8.8 4a18.2 18.2 0 0 0-4.5 1.3C1.5 9.5.7 13.6 1.1 17.6a18.5 18.5 0 0 0 5.5 2.8l1.2-2a11.9 11.9 0 0 1-1.9-.9l.5-.4a13.2 13.2 0 0 0 11.2 0l.5.4a12 12 0 0 1-1.9.9l1.2 2a18.4 18.4 0 0 0 5.5-2.8c.5-4.6-.8-8.7-3.2-12.3ZM8.7 14.9c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm6.6 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></svg>Discord szerver ↗</a><a class="skin" href="mix.html">Játék · MIX</a><a class="skin portal-link" href="https://tournament.szamarszervers.eu/" target="_blank" rel="noopener noreferrer">HMTV · Tournament ↗</a><a class="skin portal-link" href="/bkt-matchroom-6f92c1/" target="_blank" rel="noopener noreferrer">Match Veto ↗</a><a class="skin" href="#demos" id="openDemos">Demos</a><a class="skin" href="https://inventory.cstrike.app/" target="_blank" rel="noopener noreferrer">Skin beállítása ↗</a></nav></header>
   <div class="servers">
     <section class="server" id="mainCard" aria-labelledby="mainTitle">
       <div class="server-head"><h2 id="mainTitle">Fő szerver</h2><span class="pill">CS2 · FŐ</span></div>
