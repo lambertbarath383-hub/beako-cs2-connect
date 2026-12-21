@@ -470,13 +470,159 @@ input, textarea, [contenteditable="true"] {
 }
 </style>
 
+
+<style id="beako-carbon-fiber-refresh">
+/* Restrained, practical server directory. Keep all existing server and demo logic intact. */
+:root{
+  --bg:#111315;--panel:#191c1f;--card:#202428;--line:#3a4146;
+  --muted:#aeb6ba;--text:#f0f2f1;--accent:#8a79dc;--green:#61c69a;
+}
+html,body{min-height:100%;width:100%}
+body{
+  min-height:100svh;overflow-x:hidden;overflow-y:auto;
+  padding:clamp(24px,5vh,58px) 20px 34px;
+  color:var(--text);
+  background-color:#101214;
+  background-image:
+    linear-gradient(135deg,rgba(0,0,0,.40),rgba(8,10,12,.76)),
+    repeating-linear-gradient(45deg,rgba(255,255,255,.025) 0 1px,transparent 1px 4px),
+    repeating-linear-gradient(-45deg,rgba(0,0,0,.22) 0 1px,transparent 1px 4px),
+    linear-gradient(145deg,#202427 0%,#111416 48%,#1b1f22 100%);
+  background-attachment:fixed;
+  background-size:auto,8px 8px,8px 8px,auto;
+}
+#snowfall-back,#snowfall,#christmas-lights{display:none!important}
+.wrap{
+  width:min(1080px,100%);min-height:0;margin:0 auto;
+  display:flex;flex-direction:column;justify-content:flex-start;gap:26px;
+  position:relative;z-index:1;transform:none!important;
+}
+.top{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:20px;margin:0 0 4px;text-align:center;
+}
+.top>div{width:auto;text-align:center}
+.brand{
+  color:#c2c8c8;font-size:10px;font-weight:750;
+  letter-spacing:.19em;text-transform:uppercase;
+}
+h1{
+  margin:8px 0 0;color:#f4f5f3;
+  font-size:clamp(30px,4vw,42px);font-weight:760;
+  letter-spacing:-.035em;line-height:1.12;
+}
+.home-intro{
+  margin:10px 0 0;color:#aeb5b7;font-size:14px;line-height:1.55;
+}
+.header-actions{
+  width:100%;display:flex;flex-flow:row wrap;align-items:center;
+  justify-content:center;gap:8px;
+}
+.header-actions>a{
+  flex:0 1 auto;min-height:40px;padding:0 15px;
+  border:1px solid #42494d;border-radius:5px!important;
+  background:rgba(28,32,35,.88);color:#e2e6e4;
+  box-shadow:none;font-size:12px;font-weight:650;
+  text-decoration:none;transition:background .16s,border-color .16s,color .16s;
+}
+.header-actions>a:hover{
+  transform:none;border-color:#8b7cda;background:#292b34;color:#fff;
+  box-shadow:none;
+}
+.header-actions .portal-link{
+  background:rgba(31,34,39,.92);border-color:#555b60;box-shadow:none;
+}
+.servers{
+  width:min(100%,1000px);margin:0 auto;
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:18px;align-items:stretch;
+}
+.server{
+  min-width:0;padding:20px;border:1px solid #41484c;
+  border-radius:7px!important;
+  background:linear-gradient(145deg,rgba(31,35,38,.97),rgba(23,27,29,.98));
+  box-shadow:0 12px 30px rgba(0,0,0,.25),inset 0 1px rgba(255,255,255,.035);
+  transition:border-color .16s,background .16s;
+}
+.server:hover,.server:focus-within{
+  transform:none;border-color:#7771a4;
+  background:linear-gradient(145deg,rgba(34,38,41,.99),rgba(24,28,30,.99));
+  box-shadow:0 14px 34px rgba(0,0,0,.29),inset 0 1px rgba(255,255,255,.04);
+}
+.server h2{color:#f0f2ef;font-size:18px;font-weight:730;letter-spacing:-.015em}
+.pill{
+  padding:6px 9px;border:1px solid #51585d;border-radius:4px!important;
+  background:#292e32;color:#d4dad8;font-size:9px;letter-spacing:.07em;
+}
+.address{margin:11px 0 15px;color:#c3c9c7;font-size:12px}
+.stats{gap:9px}
+.stat{
+  padding:12px;border:1px solid #3a4145;border-radius:5px!important;
+  background:#171b1e;
+}
+.label{color:#aeb6b5;font-size:11px}
+.value{color:#f0f2ef;font-size:15px}
+.dot.online{background:#61c69a;box-shadow:0 0 0 3px rgba(97,198,154,.10)}
+.map{
+  margin-top:11px;border:1px solid #3a4145;border-radius:5px!important;
+  background:#15191b;
+}
+.map img{
+  height:155px;padding:10px;background:#171c1f;
+  filter:saturate(.82);
+}
+.mapfoot{
+  padding:10px 12px;border-top:1px solid #343b3f;background:#1b2023;
+}
+.mapname{color:#edf0ed;font-size:13px}
+.maplabel{color:#aab2b0;font-size:9px}
+.actions{gap:8px;margin-top:12px}
+.btn{
+  min-height:42px;padding:0 13px;border-radius:5px!important;
+  font-size:12px;font-weight:700;box-shadow:none;
+}
+.join{flex:1;background:#7465bd;color:#fff}
+.join:hover{background:#8273ca}
+.copy{border:1px solid #4b5358;background:#2a3034;color:#e5e9e6}
+.copy:hover{background:#343c40;border-color:#687176}
+.bottom{justify-content:center;margin-top:0}
+.error{text-align:center}
+.toast{border-radius:5px!important;background:#22282b;border-color:#596267}
+.demo-view{
+  background:rgba(15,18,20,.985);
+  backdrop-filter:none;
+}
+.demo-back,.demo-tab,.demo-action{
+  border-radius:4px!important;background:#252b2e;border-color:#485155;
+}
+.demo-tab.active,.demo-action.primary{background:#7465bd;border-color:#8c7bd7}
+.demo-library{border-radius:6px!important}
+@media(max-width:760px){
+  body{padding:24px 13px 28px;background-attachment:scroll}
+  .wrap{gap:20px}
+  .top{gap:16px}
+  .header-actions{gap:7px}
+  .header-actions>a{flex:1 1 145px;justify-content:center;white-space:normal;text-align:center;padding:0 9px}
+  .servers{grid-template-columns:minmax(0,1fr);max-width:560px;gap:14px}
+  .server{padding:16px}
+  .map img{height:140px}
+}
+@media(max-width:420px){
+  .actions{flex-direction:column}
+  .actions .btn{width:100%;min-height:43px}
+}
+@media(prefers-reduced-motion:reduce){
+  .header-actions>a,.server{transition:none!important}
+}
+</style>
+
 </head>
 <body>
 <div id="snowfall-back" aria-hidden="true"></div>
 <div id="snowfall" aria-hidden="true"></div>
 <div id="christmas-lights" aria-hidden="true"></div>
 <main class="wrap">
-  <header class="top"><div><div class="brand">BEAKO MANAGER · CS2</div><h1>Szerverek</h1></div><nav class="header-actions" aria-label="Külső hivatkozások"><a class="skin discord-link" href="https://discord.gg/NK3gEzp8Sq" target="_blank" rel="noopener noreferrer" aria-label="Csatlakozás a Discord szerverhez"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M19.7 5.3A18.3 18.3 0 0 0 15.2 4l-.6 1.2a16.8 16.8 0 0 0-5.2 0L8.8 4a18.2 18.2 0 0 0-4.5 1.3C1.5 9.5.7 13.6 1.1 17.6a18.5 18.5 0 0 0 5.5 2.8l1.2-2a11.9 11.9 0 0 1-1.9-.9l.5-.4a13.2 13.2 0 0 0 11.2 0l.5.4a12 12 0 0 1-1.9.9l1.2 2a18.4 18.4 0 0 0 5.5-2.8c.5-4.6-.8-8.7-3.2-12.3ZM8.7 14.9c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm6.6 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></svg>Discord szerver ↗</a><a class="skin" href="mix.html">Játék · MIX</a><a class="skin portal-link" href="https://tournament.szamarszervers.eu/" target="_blank" rel="noopener noreferrer">HMTV · Tournament ↗</a><a class="skin portal-link" href="/bkt-matchroom-6f92c1/" target="_blank" rel="noopener noreferrer">Match Veto ↗</a><a class="skin" href="#demos" id="openDemos">Demos</a><a class="skin" href="https://inventory.cstrike.app/" target="_blank" rel="noopener noreferrer">Skin beállítása ↗</a></nav></header>
+  <header class="top"><div><div class="brand">BEAKO COMMUNITY · COUNTER-STRIKE 2</div><h1>CS2 szerverek</h1><p class="home-intro">Szerverállapot, pályainformációk és közvetlen csatlakozás.</p></div><nav class="header-actions" aria-label="Külső hivatkozások"><a class="skin discord-link" href="https://discord.gg/NK3gEzp8Sq" target="_blank" rel="noopener noreferrer" aria-label="Csatlakozás a Discord szerverhez"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M19.7 5.3A18.3 18.3 0 0 0 15.2 4l-.6 1.2a16.8 16.8 0 0 0-5.2 0L8.8 4a18.2 18.2 0 0 0-4.5 1.3C1.5 9.5.7 13.6 1.1 17.6a18.5 18.5 0 0 0 5.5 2.8l1.2-2a11.9 11.9 0 0 1-1.9-.9l.5-.4a13.2 13.2 0 0 0 11.2 0l.5.4a12 12 0 0 1-1.9.9l1.2 2a18.4 18.4 0 0 0 5.5-2.8c.5-4.6-.8-8.7-3.2-12.3ZM8.7 14.9c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm6.6 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></svg>Discord szerver ↗</a><a class="skin" href="mix.html">Játék · MIX</a><a class="skin portal-link" href="https://tournament.szamarszervers.eu/" target="_blank" rel="noopener noreferrer">HMTV · Tournament ↗</a><a class="skin portal-link" href="/bkt-matchroom-6f92c1/" target="_blank" rel="noopener noreferrer">Match Veto ↗</a><a class="skin" href="#demos" id="openDemos">Demos</a><a class="skin" href="https://inventory.cstrike.app/" target="_blank" rel="noopener noreferrer">Skin beállítása ↗</a></nav></header>
   <div class="servers">
     <section class="server" id="mainCard" aria-labelledby="mainTitle">
       <div class="server-head"><h2 id="mainTitle">Fő szerver</h2><span class="pill">CS2 · FŐ</span></div>
