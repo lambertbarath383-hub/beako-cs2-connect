@@ -33,7 +33,7 @@ if (url.pathname === "/api/banned-players" && request.method === "GET") {
   }
 
   const publicEntries = entries
-    .filter(item => item && item.active !== false && /^\\d{17}$/.test(String(item.steam64 || "").trim()))
+    .filter(item => item && item.active !== false && /^\d{17}$/.test(String(item.steam64 || "").trim()))
     .map(item => ({
       steam64: String(item.steam64).trim(),
       name: String(item.name || "Ismeretlen játékos").slice(0, 64),
