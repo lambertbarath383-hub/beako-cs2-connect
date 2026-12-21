@@ -2535,6 +2535,406 @@
         "megerősít; fokoz"
       ],
       "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261221-01",
+      "word": "accessible",
+      "meanings": [
+        "hozzáférhető; elérhető"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-20261221-02",
+      "word": "browse",
+      "meanings": [
+        "böngészik; átnéz"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261221-03",
+      "word": "convey",
+      "meanings": [
+        "közvetít; kifejez"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261221-04",
+      "word": "engage in",
+      "meanings": [
+        "részt vesz valamiben; foglalkozik valamivel"
+      ],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "vocab-20261221-05",
+      "word": "gather",
+      "meanings": [
+        "összegyűjt; adatot gyűjt"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261221-06",
+      "word": "hesitant",
+      "meanings": [
+        "habozó; bizonytalan"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-20261221-07",
+      "word": "inaccurate",
+      "meanings": [
+        "pontatlan"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-20261221-08",
+      "word": "keep track of",
+      "meanings": [
+        "nyomon követ"
+      ],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "vocab-20261221-09",
+      "word": "moderate",
+      "meanings": [
+        "mérsékel; moderál"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261221-10",
+      "word": "privacy",
+      "meanings": [
+        "magánszféra; adatvédelem"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261221-11",
+      "word": "quote",
+      "meanings": [
+        "idéz; idézet"
+      ],
+      "partOfSpeech": "verb/noun"
+    },
+    {
+      "id": "vocab-20261221-12",
+      "word": "restrict",
+      "meanings": [
+        "korlátoz"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261221-13",
+      "word": "subtle",
+      "meanings": [
+        "finom; alig észrevehető"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-20261221-14",
+      "word": "trigger",
+      "meanings": [
+        "kivált; előidéz"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261221-15",
+      "word": "unbiased",
+      "meanings": [
+        "elfogulatlan"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-20261221-16",
+      "word": "validity",
+      "meanings": [
+        "érvényesség; megalapozottság"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261221-17",
+      "word": "back up",
+      "meanings": [
+        "alátámaszt; biztonsági másolatot készít"
+      ],
+      "partOfSpeech": "phrasal verb"
+    },
+    {
+      "id": "vocab-20261221-18",
+      "word": "distort",
+      "meanings": [
+        "eltorzít"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261221-19",
+      "word": "ethical",
+      "meanings": [
+        "etikai; erkölcsi"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-20261221-20",
+      "word": "feature",
+      "meanings": [
+        "jellemző; funkció"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261221-21",
+      "word": "generate",
+      "meanings": [
+        "létrehoz; előállít"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261221-22",
+      "word": "interpret",
+      "meanings": [
+        "értelmez"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261221-23",
+      "word": "journalism",
+      "meanings": [
+        "újságírás"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261221-24",
+      "word": "knowledge gap",
+      "meanings": [
+        "tudásbeli különbség"
+      ],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "vocab-20261221-25",
+      "word": "label",
+      "meanings": [
+        "címkéz; megjelöl"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261221-26",
+      "word": "misleadingly",
+      "meanings": [
+        "félrevezető módon"
+      ],
+      "partOfSpeech": "adverb"
+    },
+    {
+      "id": "vocab-20261221-27",
+      "word": "neglect",
+      "meanings": [
+        "elhanyagol; figyelmen kívül hagy"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261221-28",
+      "word": "questionable",
+      "meanings": [
+        "kétséges; megkérdőjelezhető"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-20261221-29",
+      "word": "significant",
+      "meanings": [
+        "jelentős"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-20261221-30",
+      "word": "transparency",
+      "meanings": [
+        "átláthatóság"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261221-31",
+      "word": "underlying",
+      "meanings": [
+        "alapul szolgáló; mögöttes"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-20261221-32",
+      "word": "verify",
+      "meanings": [
+        "ellenőriz; igazol"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261221-33",
+      "word": "with regard to",
+      "meanings": [
+        "valamivel kapcsolatban; tekintetében"
+      ],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "vocab-20261221-34",
+      "word": "yet",
+      "meanings": [
+        "mégis; azonban"
+      ],
+      "partOfSpeech": "conjunction/adverb"
+    },
+    {
+      "id": "vocab-20261221-35",
+      "word": "zoom in on",
+      "meanings": [
+        "ráközelít; egy részletre összpontosít"
+      ],
+      "partOfSpeech": "phrasal verb"
+    },
+    {
+      "id": "vocab-20261221-36",
+      "word": "briefly",
+      "meanings": [
+        "röviden"
+      ],
+      "partOfSpeech": "adverb"
+    },
+    {
+      "id": "vocab-20261221-37",
+      "word": "demonstrate",
+      "meanings": [
+        "bemutat; bizonyít"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261221-38",
+      "word": "guideline",
+      "meanings": [
+        "irányelv; útmutató"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261221-39",
+      "word": "influence",
+      "meanings": [
+        "befolyás; befolyásol"
+      ],
+      "partOfSpeech": "noun/verb"
+    },
+    {
+      "id": "vocab-20261221-40",
+      "word": "joint effort",
+      "meanings": [
+        "közös erőfeszítés"
+      ],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "vocab-20261221-41",
+      "word": "legitimate",
+      "meanings": [
+        "jogos; törvényes; hiteles"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-20261221-42",
+      "word": "notable",
+      "meanings": [
+        "figyelemre méltó"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-20261221-43",
+      "word": "precisely",
+      "meanings": [
+        "pontosan"
+      ],
+      "partOfSpeech": "adverb"
+    },
+    {
+      "id": "vocab-20261221-44",
+      "word": "qualitative",
+      "meanings": [
+        "minőségi"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-20261221-45",
+      "word": "sufficiently",
+      "meanings": [
+        "kellőképpen; elegendően"
+      ],
+      "partOfSpeech": "adverb"
+    },
+    {
+      "id": "vocab-20261221-46",
+      "word": "xenophobia",
+      "meanings": [
+        "idegengyűlölet"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261221-47",
+      "word": "yearly",
+      "meanings": [
+        "évente; éves"
+      ],
+      "partOfSpeech": "adverb/adjective"
+    },
+    {
+      "id": "vocab-20261221-48",
+      "word": "zero tolerance",
+      "meanings": [
+        "zéró tolerancia"
+      ],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "vocab-20261221-49",
+      "word": "clarify",
+      "meanings": [
+        "tisztáz; világossá tesz"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261221-50",
+      "word": "derive from",
+      "meanings": [
+        "származik valamiből"
+      ],
+      "partOfSpeech": "phrase"
     }
   ]
 }
