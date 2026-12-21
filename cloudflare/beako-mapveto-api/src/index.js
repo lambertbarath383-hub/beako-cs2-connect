@@ -84,8 +84,10 @@ export class MatchRoom {
         actions: [], sideSelections: [], complete: body.format === "BO1" && body.maps.length === 1,
         resultMaps: body.format === "BO1" && body.maps.length === 1 ? [{ map: body.maps[0], type: "decider", team: null }] : []
       };
-      await this.ctx.storage.put("match", { state, captainAHash: body.captainAHash, captainBHash: body.captainBHash, viewerHash: body.viewerHash, createdAt: Date.now() });
-      if (state.complete) await this.ctx.storage.setAlarm(Date.now() + 24 * 60 * 60 * 1000);
+      const createdAt = Date.now();
+      const expiresAt = state.complete ? createdAt + 24 * 60 * 60 * 1000 : null;
+      await this.ctx.storage.put("match", { state, captainAHash: body.captainAHash, captainBHash: body.captainBHash, viewerHash: body.viewerHash, createdAt, expiresAt });
+      if (expiresAt) await this.ctx.storage.setAlarm(expiresAt);
       return json({ ok: true });
     }
     if (url.pathname !== "/action" || request.method !== "POST") return json({ error: "Not found." }, 404);
@@ -94,7 +96,14 @@ export class MatchRoom {
     const token = request.headers.get("X-Captain-Token") || "";
     const digest = await sha256(token);
     const stored = await this.ctx.storage.get("match");
-    if (!stored || (digest !== stored.captainAHash && digest !== stored.captainBHash && digest !== stored.viewerHash)) return json({ error: "Érvénytelen vagy visszavont meghívólink." }, 401);
+    if (!stored) return json({ error: "Ez a mérkőzéslink lejárt vagy már nem érvényes.", expired: true }, 410);
+    // Enforce expiry on access as well as through the Durable Object alarm.
+    // This makes the link invalid even if the alarm runs late.
+    if (stored.expiresAt && Date.now() >= stored.expiresAt) {
+      await this.ctx.storage.deleteAll();
+      return json({ error: "Ez a mérkőzéslink lejárt vagy már nem érvényes.", expired: true }, 410);
+    }
+    if (digest !== stored.captainAHash && digest !== stored.captainBHash && digest !== stored.viewerHash) return json({ error: "Érvénytelen vagy visszavont meghívólink." }, 401);
     const isViewer = digest === stored.viewerHash;
     const team = digest === stored.captainAHash ? "A" : digest === stored.captainBHash ? "B" : null;
     if (isViewer) {
@@ -124,7 +133,12 @@ export class MatchRoom {
     if (typeof body.map !== "string" || !state.maps.includes(body.map) || state.actions.some(move => move.map === body.map)) return json({ error: "Ez a pálya már nem választható." }, 409);
     state.actions.push({ team, type: next.type, map: body.map, at: new Date().toISOString() });
     const remaining = state.maps.filter(map => !state.actions.some(move => move.map === map));
-    if (remaining.length === 1) { state.complete = true; state.resultMaps = makeResult(state, remaining[0]); await this.ctx.storage.setAlarm(Date.now() + 24 * 60 * 60 * 1000); }
+    if (remaining.length === 1) {
+      state.complete = true;
+      state.resultMaps = makeResult(state, remaining[0]);
+      stored.expiresAt = Date.now() + 24 * 60 * 60 * 1000;
+      await this.ctx.storage.setAlarm(stored.expiresAt);
+    }
     await this.ctx.storage.put("match", stored);
     return json({ match: publicState(state, team) });
     });
