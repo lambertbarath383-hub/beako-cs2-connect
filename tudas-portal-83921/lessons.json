@@ -1292,6 +1292,252 @@
           "why": "A történelmi gondolkodásban világosan el kell különíteni a forrás állítását és a belőle levont következtetést."
         }
       ]
+    },
+    {
+      "id": "angol-20261221",
+      "subject": "angol",
+      "title": "Emelt angol: Digital Media, Misinformation and Critical Thinking",
+      "date": "2026-12-21",
+      "duration": 45,
+      "intro": "B2–C1 szintű, önállóan feldolgozható lecke a digitális média, az álhírek és a kritikus információértékelés témájáról. Ismétli a korábbi érvelési és nyelvtani szerkezeteket, de új médiatudatossági szókinccsel és szövegértési gyakorlattal bővíti azokat. A kérdések saját készítésű érettségi gyakorlófeladatok, nem hivatalos OH-feladatok.",
+      "sections": [
+        {
+          "heading": "1. Digital media and information literacy",
+          "body": "A digital footprint az online tevékenységünk nyoma: ilyenek a közzétett bejegyzések, keresések, hozzászólások és a szolgáltatások által gyűjtött adatok. A személyes adatvédelem (data privacy) azt jelenti, hogy az egyénnek kontrollja van személyes adatainak gyűjtése és felhasználása felett. A platformok algoritmusai (algorithms) rangsorolják a tartalmakat; ezért nem minden felhasználó ugyanazt az információt látja. A filter bubble olyan információs környezet, amelyben a felhasználó főként a korábbi érdeklődéséhez és nézeteihez illő tartalmakkal találkozik. Ez megerősítheti a meglévő véleményeket, miközben csökkentheti az eltérő nézőpontokkal való találkozást.\n\nA misinformation téves vagy pontatlan információ, amelyet nem feltétlenül szándékosan terjesztenek. A disinformation ezzel szemben szándékosan létrehozott vagy terjesztett megtévesztő tartalom. A félrevezető cím (misleading headline) akkor is torzíthat, ha a cikk szövege árnyaltabb. A forráskritika része a szerző, a dátum, a bizonyíték, a hivatkozott szakértők és az eredeti dokumentum ellenőrzése.",
+          "check": {
+            "question": "Mi különbözteti meg leginkább a disinformation fogalmát a misinformationtől?",
+            "options": [
+              "A disinformation mindig képet tartalmaz.",
+              "A disinformation szándékosan megtévesztő, a misinformation lehet jóhiszemű tévedés.",
+              "A misinformation kizárólag videó.",
+              "A két fogalom teljesen azonos."
+            ],
+            "answer": 1,
+            "explanation": "A döntő különbség a szándék: a disinformation tudatos megtévesztés, a misinformation pontatlan információ, amelynek terjesztése nem feltétlenül szándékos."
+          }
+        },
+        {
+          "heading": "2. How to evaluate an online claim",
+          "body": "Egy online állítás ellenőrzésekor először fogalmazd meg pontosan, mit állít a tartalom. Ezután keresd meg az eredeti forrást, ellenőrizd a közzététel dátumát, és nézd meg, hogy más, egymástól független, megbízható források is megerősítik-e. A képkeresés segíthet felismerni, ha egy régi fényképet új esemény bizonyítékaként használnak. A correlation (korreláció) két jelenség együttjárása, de önmagában nem bizonyít ok-okozati kapcsolatot (causation). Például két változó egyidejű növekedése nem bizonyítja, hogy az egyik okozta a másikat.",
+          "check": {
+            "question": "Egy régi fényképet egy friss esemény bizonyítékaként osztanak meg. Mi az egyik legjobb ellenőrzési lépés?",
+            "options": [
+              "A megosztások számának ellenőrzése.",
+              "A kép eredetének és korábbi megjelenéseinek visszakeresése.",
+              "A cím alapján azonnal elfogadni az állítást.",
+              "Csak a kommentek elolvasása."
+            ],
+            "answer": 1,
+            "explanation": "A kép eredeti kontextusának és korábbi megjelenéseinek ellenőrzése segít felismerni a félrevezető újrafelhasználást."
+          }
+        },
+        {
+          "heading": "3. B2–C1 vocabulary",
+          "body": "reliable source – megbízható forrás; misleading – félrevezető; evidence – bizonyíték; claim – állítás; verify – ellenőriz; assess – felmér, értékel; bias – elfogultság; exposure – kitettség; privacy settings – adatvédelmi beállítások; data breach – adatvédelmi incidens/adatszivárgás; user-generated content – felhasználók által létrehozott tartalom; to spread a rumour – pletykát terjeszt; to fact-check a claim – ellenőrizni egy állítás tényszerűségét; to come under scrutiny – vizsgálat alá kerül; to distinguish between – különbséget tenni két dolog között.\n\nHasznos kollokációk: provide evidence for a claim; raise serious concerns; access reliable information; protect personal data; make an informed decision. A verify egy állítás ellenőrzésére, az assess pedig egy helyzet vagy kockázat értékelésére használható.",
+          "check": {
+            "question": "Melyik kifejezés jelenti azt, hogy „ellenőrizni egy állítás tényszerűségét”?",
+            "options": [
+              "fact-check a claim",
+              "take a claim for granted",
+              "put a claim aside",
+              "make up a claim"
+            ],
+            "answer": 0,
+            "explanation": "A fact-check azt jelenti, hogy bizonyítékok alapján ellenőrizzük egy állítás igazságtartalmát."
+          }
+        },
+        {
+          "heading": "4. Grammar and argumentation",
+          "body": "Reported speech esetén az igeidő gyakran visszalép, ha a bevezető ige múlt idejű: “The report is inaccurate.” → She said that the report was inaccurate. Általános igazság vagy továbbra is érvényes tény esetén a jelen idő is megmaradhat a kontextustól függően.\n\nÁrnyalt érveléshez használj feltételes és engedményt kifejező szerkezeteket: Were platforms to label manipulated content, users might be less likely to share it. Although social media enables rapid communication, it can also amplify misleading claims. Despite being widely shared, a post is not necessarily reliable. Az although után tagmondat, a despite után főnévi szerkezet vagy -ing alak áll.\n\nA jó érvelésben különítsd el a tényt, a véleményt és a következtetést. Kerüld az abszolút állításokat, ha a bizonyíték csak valószínűséget támaszt alá: may, might, appears to, evidence suggests that.",
+          "check": {
+            "question": "Melyik szerkezet helyes?",
+            "options": [
+              "Despite the article was popular, it was inaccurate.",
+              "Although being popular, the article was inaccurate.",
+              "Despite being popular, the article was inaccurate.",
+              "Although of its popularity, the article was inaccurate."
+            ],
+            "answer": 2,
+            "explanation": "A despite után főnévi szerkezet vagy -ing alak következik. Az although után teljes tagmondat áll."
+          }
+        },
+        {
+          "heading": "5. Reading strategy and exam response",
+          "body": "Szövegértésnél először olvasd el a címet és a feladatutasítást, majd keresd a kulcsszavakat és azok parafrázisait. Ne csak az azonos szavakat keresd: a szöveg gyakran szinonimával vagy körülírással adja meg a választ. A szerző álláspontját a hangnem, az értékelő szavak és az engedményt jelző kötőszavak is mutathatják.\n\nÍráskészségben minden bekezdésnek legyen világos funkciója. Egy állítást magyarázz meg, támassz alá példával, majd kapcsold vissza a fő kérdéshez. A forrásokra hivatkozó mondat legyen pontos: “According to the report…” nem ugyanaz, mint “The report proves…”. Az utóbbi erősebb bizonyítást feltételez.",
+          "check": {
+            "question": "Miért nem bizonyítja önmagában egy bejegyzés nagy megosztásszáma, hogy igaz?",
+            "options": [
+              "Mert a népszerűség nem helyettesíti a bizonyítékot és a forrásellenőrzést.",
+              "Mert minden sokat megosztott tartalom hamis.",
+              "Mert az interneten semmilyen információ nem ellenőrizhető.",
+              "Mert a megosztások mindig automatikusak."
+            ],
+            "answer": 0,
+            "explanation": "A terjedés a tartalom népszerűségét mutatja, nem a pontosságát. Az igazságtartalmat forrásokkal és bizonyítékokkal kell ellenőrizni."
+          }
+        },
+        {
+          "heading": "6. Hivatalos vizsgaforrás és önálló gyakorlás",
+          "body": "A 2026. október 15-i emelt angol írásbeli feladatsor és javítási útmutató a korábbi érettségi feladatok között elérhető. A mostani lecke saját készítésű gyakorlóanyag, nem az eredeti feladatsor átvétele. A hivatalos feladatsorban külön figyeld a szövegértési feladatok parafrázisait, a nyelvhelyességi szerkezeteket és az íráskészség értékelési szempontjait. Forrás: https://www.oktatas.hu/kozneveles/erettsegi/feladatsorok"
+        }
+      ],
+      "questions": [
+        {
+          "q": "Olvasd el: “The article was shared thousands of times, yet none of its central claims could be traced to an original source.” Mit lehet biztosan következtetni?",
+          "type": "mcq",
+          "options": [
+            "A cikk minden állítása hamis.",
+            "A cikk népszerű volt, de állításaihoz nem találtak eredeti forrást.",
+            "A cikket hivatalos szervezet írta.",
+            "A megosztások száma bizonyította az állításokat."
+          ],
+          "answer": 1,
+          "why": "A mondat a nagy terjedést és az eredeti forrás hiányát állítja. Nem bizonyítja, hogy minden állítás hamis, csak azt, hogy nem sikerült azokat eredeti forráshoz kötni."
+        },
+        {
+          "q": "Magyarázd meg saját szavaiddal a misinformation és disinformation közötti különbséget!",
+          "type": "short",
+          "accepted": [
+            "misinformation téves információ szándék nélkül, disinformation szándékosan terjesztett megtévesztő információ",
+            "az első lehet jóhiszemű tévedés, a második tudatos félrevezetés",
+            "a különbség a megtévesztési szándék"
+          ],
+          "why": "A fogalmak közti kulcskülönbség a szándékosság. A teljes pontért mindkét fogalmat helyesen kell elkülöníteni."
+        },
+        {
+          "q": "Jelöld meg azokat a lépéseket, amelyek segítenek ellenőrizni egy online állítást!",
+          "type": "multi",
+          "options": [
+            "Az eredeti forrás megkeresése",
+            "A dátum és a kontextus ellenőrzése",
+            "Független, megbízható források összevetése",
+            "A megosztásszám igazságként kezelése"
+          ],
+          "answer": [
+            0,
+            1,
+            2
+          ],
+          "why": "A forrás, a dátum, a kontextus és a független megerősítés együtt növeli az ellenőrzés megbízhatóságát. A népszerűség nem bizonyíték."
+        },
+        {
+          "q": "Alakítsd át függő beszéddé: “The source is unreliable,” he said.",
+          "type": "short",
+          "accepted": [
+            "he said that the source was unreliable",
+            "he said the source was unreliable"
+          ],
+          "why": "Múlt idejű bevezető ige után a present simple rendszerint past simple alakra lép vissza: is → was."
+        },
+        {
+          "q": "Párosítsd a fogalmakat a meghatározásukkal!",
+          "type": "matching",
+          "pairs": [
+            {
+              "left": "digital footprint",
+              "right": "Az online tevékenységünk digitális nyoma"
+            },
+            {
+              "left": "filter bubble",
+              "right": "Személyre szabott, szűk információs környezet"
+            },
+            {
+              "left": "data breach",
+              "right": "Személyes adatok jogosulatlan hozzáférése vagy kiszivárgása"
+            },
+            {
+              "left": "bias",
+              "right": "Elfogultság, részrehajlás"
+            }
+          ],
+          "answer": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "why": "A fogalmak a digitális médiatudatosság és adatvédelem alapvető szókincséhez tartoznak."
+        },
+        {
+          "q": "Egészítsd ki: “Although the post was widely shared, it was not necessarily ____.”",
+          "type": "short",
+          "accepted": [
+            "reliable",
+            "accurate",
+            "trustworthy"
+          ],
+          "why": "A mondat értelme szerint a széles körű megosztás nem garantálja a megbízhatóságot vagy pontosságot."
+        },
+        {
+          "q": "Igaz vagy hamis? Ha két jelenség együtt változik, az önmagában bizonyítja, hogy az egyik okozza a másikat.",
+          "type": "truefalse",
+          "options": [
+            "Igaz",
+            "Hamis"
+          ],
+          "answer": 1,
+          "why": "A korreláció együttjárás, nem automatikusan ok-okozati kapcsolat. Harmadik tényező is magyarázhatja a kapcsolatot."
+        },
+        {
+          "q": "Írj két kérdést, amelyet egy online hír forrásának ellenőrzésekor feltennél!",
+          "type": "short",
+          "accepted": [
+            "ki írta és mikor jelent meg",
+            "mi az eredeti forrás és milyen bizonyíték támasztja alá",
+            "független források megerősítik-e és mikor készült a tartalom"
+          ],
+          "why": "Értékelés: két releváns, önálló ellenőrzési szempont szükséges, például szerző, dátum, eredeti forrás, bizonyíték vagy független megerősítés."
+        },
+        {
+          "q": "Rendezd logikus sorrendbe az online állítás ellenőrzését!",
+          "type": "ordering",
+          "items": [
+            "Az eredeti forrás megkeresése",
+            "Az állítás pontos megfogalmazása",
+            "Független forrásokkal való összevetés",
+            "A dátum és a kontextus ellenőrzése"
+          ],
+          "answer": [
+            1,
+            0,
+            3,
+            2
+          ],
+          "why": "Először tisztázni kell, pontosan mit ellenőrzünk, majd megkeresni az eredetit, ellenőrizni a kontextust, végül független forrásokkal összevetni."
+        },
+        {
+          "q": "Melyik mondat használja helyesen a despite szerkezetet?",
+          "type": "mcq",
+          "options": [
+            "Despite the claim was repeated, it remained unverified.",
+            "Despite being repeated, the claim remained unverified.",
+            "Despite it was repeated, the claim remained unverified.",
+            "Despite of being repeated, the claim remained unverified."
+          ],
+          "answer": 1,
+          "why": "A despite után főnév vagy -ing alak áll. A teljes tagmondatos szerkezethez although használható."
+        },
+        {
+          "q": "Fordítsd angolra: „A népszerűség nem feltétlenül jelenti azt, hogy egy forrás megbízható.”",
+          "type": "short",
+          "accepted": [
+            "popularity does not necessarily mean that a source is reliable",
+            "being popular does not necessarily mean that a source is trustworthy",
+            "popularity does not automatically make a source reliable"
+          ],
+          "why": "A necessarily vagy automatically megfelelően fejezi ki, hogy a következtetés nem szükségszerű. A reliable és trustworthy is elfogadható."
+        },
+        {
+          "q": "Egy felmérés szerint azok, akik több hírt olvasnak, gyakrabban használnak közösségi médiát. Nevezz meg egy okot, amiért ebből nem következik automatikusan, hogy a hírolvasás okozza a közösségimédia-használatot!",
+          "type": "short",
+          "accepted": [
+            "lehet harmadik változó",
+            "a két jelenség között csak korreláció van, ok-okozat nincs bizonyítva",
+            "más tényező például életkor vagy internethasználati szokás is befolyásolhatja mindkettőt"
+          ],
+          "why": "A teljes pontért fel kell ismerni, hogy az együttjárás nem bizonyít okságot; lehetséges harmadik magyarázó változó."
+        }
+      ]
     }
   ]
 }
