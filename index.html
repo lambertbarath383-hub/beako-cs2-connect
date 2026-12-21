@@ -216,9 +216,9 @@ main.wrap{
 .demo-back{border:1px solid #424c75;background:#20283d;color:#eef0ff;padding:11px 16px;font:700 13px inherit;cursor:pointer;}
 .demo-back:hover{background:#7162e8;border-color:#887cff;}
 .demo-library{margin-top:0;}
-body.demo-open main.wrap{transform:translate3d(-110%,0,0);opacity:0;pointer-events:none;}
-body.demo-open .demo-view{transform:translate3d(0,0,0);opacity:1;visibility:visible;transition-delay:0s;}
-body.demo-open{overflow:hidden;}
+body.demo-open main.wrap,body.banned-open main.wrap{transform:translate3d(-110%,0,0);opacity:0;pointer-events:none;}
+body.demo-open #demos,body.banned-open .banned-view{transform:translate3d(0,0,0);opacity:1;visibility:visible;transition-delay:0s;}
+body.demo-open,body.banned-open{overflow:hidden;}
 @media(prefers-reduced-motion:reduce){
   main.wrap,.demo-view{transition:none;}
 }
@@ -619,13 +619,79 @@ h1{
 }
 </style>
 
+<style id="beako-carbon-matchveto-and-public-bans">
+/* Use the exact restrained carbon weave from the Match Veto page. */
+body{
+  background-color:#080a0e!important;
+  background-image:
+    linear-gradient(145deg,#090b10dd,#090b10dd),
+    repeating-linear-gradient(135deg,#202630 0 2px,#0b0e13 2px 5px),
+    repeating-linear-gradient(45deg,#171d26 0 2px,#080a0e 2px 5px)!important;
+  background-attachment:fixed!important;
+  background-size:auto!important;
+}
+/* Keep snowfall, remove only the top holiday garland. */
+#snowfall-back,#snowfall{display:block!important}
+#christmas-lights{display:none!important}
+
+/* The archive and public ban directory use the same graphite surface as the home cards. */
+.demo-view{
+  background:linear-gradient(145deg,#090b10f2,#090b10f2),
+    repeating-linear-gradient(135deg,#202630 0 2px,#0b0e13 2px 5px),
+    repeating-linear-gradient(45deg,#171d26 0 2px,#080a0e 2px 5px)!important;
+}
+.demo-view-inner{width:min(1120px,100%)}
+.demo-view-top{margin-bottom:18px}
+.demo-back,.demo-tab,.demo-action{
+  border:1px solid #454b50!important;background:#202427!important;color:#e9edf0!important;
+  border-radius:0!important;box-shadow:none!important
+}
+.demo-back:hover,.demo-tab:hover,.demo-action:hover{background:#2b3034!important;border-color:#747d83!important}
+.demo-tab.active,.demo-action.primary{background:#7564bd!important;border-color:#8b7bd0!important;color:#fff!important}
+.demo-library,.banned-library{
+  background:rgba(25,29,31,.96)!important;border:1px solid #454b50!important;
+  border-radius:0!important;box-shadow:0 16px 42px #0007!important;padding:20px!important
+}
+.demo-library .demo-row,.banned-player-row{
+  background:#191e20!important;border:1px solid #3c4448!important;border-radius:0!important;
+  box-shadow:none!important
+}
+.demo-library .demo-row:hover,.banned-player-row:hover{
+  transform:none!important;background:#202628!important;border-color:#697278!important;
+  box-shadow:0 5px 16px #0004!important
+}
+.demo-library .demo-file,.banned-player-name{color:#f0f2f3!important}
+.demo-library .demo-meta,.banned-player-meta{color:#aeb7bb!important}
+.demo-library .demo-error,.banned-reason{color:#c4cbd0!important}
+.demo-library .demo-empty,.banned-empty{background:#191e20!important;border:1px dashed #4a5358!important;color:#aeb7bb!important}
+.demo-view .brand{color:#c6cbd0!important;letter-spacing:.16em}
+.demo-view h2{color:#f3f5f6}
+.banned-subtitle{margin:7px 0 0;color:#aeb7bb;font-size:12px;line-height:1.55}
+.banned-count{border:1px solid #454b50;background:#202427;color:#dfe4e6;padding:9px 12px;font-size:11px;font-weight:800;white-space:nowrap}
+.banned-toolbar{margin:16px 0}
+.banned-toolbar input{width:100%;min-height:43px;padding:0 13px;background:#121719;border:1px solid #454b50;color:#f2f4f5;font:inherit;font-size:13px;outline:none;border-radius:0}
+.banned-toolbar input:focus{border-color:#8b7bd0}
+.banned-list{display:grid;gap:9px}
+.banned-player-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;padding:15px}
+.banned-player-name{font-size:15px;font-weight:850;overflow-wrap:anywhere}
+.banned-player-meta{margin-top:5px;font:11px ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere}
+.banned-reason{margin-top:10px;font-size:12px;line-height:1.55}
+.banned-stamp{display:inline-flex;align-items:center;margin-top:8px;padding:4px 7px;border:1px solid #96535b;color:#ffb1b8;font-size:9px;font-weight:900;letter-spacing:.12em}
+.banned-date{font-size:10px;color:#aeb7bb;text-align:right;white-space:nowrap}
+@media(max-width:650px){
+ .demo-view{padding:18px 11px 30px}
+ .demo-library,.banned-library{padding:14px!important}
+ .banned-player-row{grid-template-columns:1fr;gap:8px}
+ .banned-date{text-align:left}
+}
+</style>
 </head>
 <body>
 <div id="snowfall-back" aria-hidden="true"></div>
 <div id="snowfall" aria-hidden="true"></div>
 <div id="christmas-lights" aria-hidden="true"></div>
 <main class="wrap">
-  <header class="top"><div><div class="brand">BEAKO MANAGER · CS2</div><h1>CS2 szerverek</h1></div><nav class="header-actions" aria-label="Külső hivatkozások"><a class="skin discord-link" href="https://discord.gg/NK3gEzp8Sq" target="_blank" rel="noopener noreferrer" aria-label="Csatlakozás a Discord szerverhez"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M19.7 5.3A18.3 18.3 0 0 0 15.2 4l-.6 1.2a16.8 16.8 0 0 0-5.2 0L8.8 4a18.2 18.2 0 0 0-4.5 1.3C1.5 9.5.7 13.6 1.1 17.6a18.5 18.5 0 0 0 5.5 2.8l1.2-2a11.9 11.9 0 0 1-1.9-.9l.5-.4a13.2 13.2 0 0 0 11.2 0l.5.4a12 12 0 0 1-1.9.9l1.2 2a18.4 18.4 0 0 0 5.5-2.8c.5-4.6-.8-8.7-3.2-12.3ZM8.7 14.9c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm6.6 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></svg>Discord szerver ↗</a><a class="skin" href="mix.html">Játék · MIX</a><a class="skin portal-link" href="https://tournament.szamarszervers.eu/" target="_blank" rel="noopener noreferrer">HMTV · Tournament ↗</a><a class="skin portal-link" href="/bkt-matchroom-6f92c1/" target="_blank" rel="noopener noreferrer">Match Veto ↗</a><a class="skin" href="#demos" id="openDemos">Demos</a><a class="skin" href="https://inventory.cstrike.app/" target="_blank" rel="noopener noreferrer">Skin beállítása ↗</a></nav></header>
+  <header class="top"><div><div class="brand">BEAKO MANAGER · CS2</div><h1>CS2 szerverek</h1></div><nav class="header-actions" aria-label="Külső hivatkozások"><a class="skin discord-link" href="https://discord.gg/NK3gEzp8Sq" target="_blank" rel="noopener noreferrer" aria-label="Csatlakozás a Discord szerverhez"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M19.7 5.3A18.3 18.3 0 0 0 15.2 4l-.6 1.2a16.8 16.8 0 0 0-5.2 0L8.8 4a18.2 18.2 0 0 0-4.5 1.3C1.5 9.5.7 13.6 1.1 17.6a18.5 18.5 0 0 0 5.5 2.8l1.2-2a11.9 11.9 0 0 1-1.9-.9l.5-.4a13.2 13.2 0 0 0 11.2 0l.5.4a12 12 0 0 1-1.9.9l1.2 2a18.4 18.4 0 0 0 5.5-2.8c.5-4.6-.8-8.7-3.2-12.3ZM8.7 14.9c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm6.6 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></svg>Discord szerver ↗</a><a class="skin" href="mix.html">Játék · MIX</a><a class="skin portal-link" href="https://tournament.szamarszervers.eu/" target="_blank" rel="noopener noreferrer">HMTV · Tournament ↗</a><a class="skin portal-link" href="/bkt-matchroom-6f92c1/" target="_blank" rel="noopener noreferrer">Match Veto ↗</a><a class="skin" href="#demos" id="openDemos">Demos</a><a class="skin" href="#banned" id="openBanned">Banned players</a><a class="skin" href="https://inventory.cstrike.app/" target="_blank" rel="noopener noreferrer">Skin beállítása ↗</a></nav></header>
   <div class="servers">
     <section class="server" id="mainCard" aria-labelledby="mainTitle">
       <div class="server-head"><h2 id="mainTitle">Fő szerver</h2><span class="pill">CS2 · FŐ</span></div>
@@ -656,6 +722,17 @@ h1{
   <div class="demo-error" id="demoError" role="status" aria-live="polite"></div>
 
 </section>
+  </div>
+</section>
+<section class="demo-view banned-view" id="banned" aria-labelledby="bannedTitle" aria-hidden="true">
+  <div class="demo-view-inner">
+    <div class="demo-view-top"><button class="demo-back" id="backFromBanned" type="button">← Vissza</button><div class="brand">BEAKO MANAGER · CS2</div></div>
+    <section class="server banned-library">
+      <div class="demo-head"><div><div class="brand">BEAKO COMMUNITY</div><h2 id="bannedTitle">Banned players</h2><p class="banned-subtitle">A Beako CS2 szerverekről kitiltott játékosok és a kitiltások indokai.</p></div><div class="banned-count" id="bannedCount">Betöltés…</div></div>
+      <div class="banned-toolbar"><input id="bannedSearch" type="search" placeholder="Keresés név, Steam64 vagy indok alapján…" aria-label="Kitiltott játékosok keresése"></div>
+      <div id="bannedList" class="banned-list" aria-live="polite"><div class="demo-empty">Kitiltási lista betöltése…</div></div>
+      <div id="bannedError" class="demo-error" role="status" aria-live="polite"></div>
+    </section>
   </div>
 </section>
 <div class="demo-modal" id="demoStatsModal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="demoStatsTitle">
@@ -938,5 +1015,73 @@ h1{
 })();
 </script>
 
+<script id="beako-public-banned-players">
+(() => {
+  'use strict';
+  const API='https://api.tournament.szamarszervers.eu/api/banned-players';
+  const openButton=document.getElementById('openBanned');
+  const backButton=document.getElementById('backFromBanned');
+  const view=document.getElementById('banned');
+  const list=document.getElementById('bannedList');
+  const error=document.getElementById('bannedError');
+  const count=document.getElementById('bannedCount');
+  const search=document.getElementById('bannedSearch');
+  if(!openButton||!view||!list)return;
+  let entries=[];
+  const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const date=value=>{if(!value)return 'Dátum nem érhető el';const d=new Date(value);return Number.isNaN(d.getTime())?'Dátum nem érhető el':d.toLocaleDateString('hu-HU',{year:'numeric',month:'long',day:'numeric'});};
+  function render(){
+    const query=String(search?.value||'').trim().toLocaleLowerCase('hu-HU');
+    const filtered=entries.filter(item=>[item.name,item.steam64,item.reason].some(v=>String(v||'').toLocaleLowerCase('hu-HU').includes(query)));
+    count.textContent=filtered.length+' KITILTÁS';
+    if(!filtered.length){
+      list.innerHTML='<div class="demo-empty banned-empty">'+(entries.length?'Nincs ilyen játékos a listában.':'Jelenleg nincs nyilvánosan megjeleníthető kitiltás.')+'</div>';
+      return;
+    }
+    list.innerHTML=filtered.map(item=>{
+      const name=String(item.name||'Ismeretlen játékos');
+      const reason=String(item.reason||'Az indok nincs megadva.');
+      return '<article class="banned-player-row"><div><div class="banned-player-name">'+esc(name)+'</div><div class="banned-player-meta">STEAM64 · '+esc(item.steam64)+'</div><span class="banned-stamp">BANNED</span><div class="banned-reason"><strong>Indok:</strong> '+esc(reason)+'</div></div><div class="banned-date">'+esc(date(item.createdAt))+'</div></article>';
+    }).join('');
+  }
+  async function load(){
+    error.textContent='';
+    list.innerHTML='<div class="demo-empty">Kitiltási lista betöltése…</div>';
+    try{
+      const response=await fetch(API,{cache:'no-store',credentials:'omit'});
+      if(!response.ok)throw new Error('A kitiltási lista jelenleg nem érhető el (HTTP '+response.status+').');
+      const data=await response.json();
+      entries=(Array.isArray(data.entries)?data.entries:[]).filter(item=>item&&/^\d{17}$/.test(String(item.steam64||''))&&item.active!==false)
+        .sort((a,b)=>String(b.createdAt||'').localeCompare(String(a.createdAt||'')));
+      render();
+    }catch(e){
+      list.innerHTML='<div class="demo-empty">A kitiltási lista jelenleg nem tölthető be.</div>';
+      error.textContent=e.message;
+    }
+  }
+  function open(event){
+    if(event)event.preventDefault();
+    document.body.classList.remove('demo-open');
+    document.body.classList.add('banned-open');
+    view.setAttribute('aria-hidden','false');
+    history.replaceState(null,'','#banned');
+    load();
+  }
+  function close(){
+    document.body.classList.remove('banned-open');
+    view.setAttribute('aria-hidden','true');
+    history.replaceState(null,'',window.location.pathname+window.location.search);
+  }
+  openButton.addEventListener('click',open);
+  backButton?.addEventListener('click',close);
+  search?.addEventListener('input',render);
+  window.addEventListener('keydown',event=>{
+    if(event.key==='Escape'&&document.body.classList.contains('banned-open'))close();
+  });
+  const originalOpenDemos=document.getElementById('openDemos');
+  originalOpenDemos?.addEventListener('click',()=>document.body.classList.remove('banned-open'));
+  if(window.location.hash==='#banned')open();
+})();
+</script>
 </body>
 </html>
