@@ -484,18 +484,17 @@ body{
   color:var(--text);
   background-color:#101214;
   background-image:
-    linear-gradient(135deg,rgba(0,0,0,.20),rgba(8,10,12,.48)),
-    repeating-linear-gradient(45deg,rgba(255,255,255,.055) 0 2px,transparent 2px 14px),
-    repeating-linear-gradient(-45deg,rgba(0,0,0,.34) 0 2px,transparent 2px 14px),
-    linear-gradient(145deg,#292e31 0%,#15191b 48%,#252a2d 100%);
+    linear-gradient(135deg,rgba(0,0,0,.24),rgba(8,10,12,.52)),
+    repeating-linear-gradient(45deg,rgba(255,255,255,.022) 0 2px,transparent 2px 36px),
+    repeating-linear-gradient(-45deg,rgba(0,0,0,.11) 0 2px,transparent 2px 36px),
+    linear-gradient(145deg,#252a2d 0%,#14181a 50%,#22272a 100%);
   background-attachment:fixed;
-  background-size:auto,28px 28px,28px 28px,auto;
+  background-size:auto,72px 72px,72px 72px,auto;
 }
-/* Keep the original snowfall in front of the page, but omit the holiday garland. */
+/* Preserve the existing snowfall and decorative lights above the background. */
 #snowfall-back,#snowfall{display:block!important;position:fixed;inset:0;pointer-events:none}
 #snowfall-back{z-index:0}
 #snowfall{z-index:2}
-#christmas-lights{display:none!important}
 .wrap{
   width:min(1080px,100%);min-height:0;margin:0 auto;
   display:flex;flex-direction:column;justify-content:flex-start;gap:26px;
