@@ -2935,6 +2935,406 @@
         "származik valamiből"
       ],
       "partOfSpeech": "phrase"
+    },
+    {
+      "id": "vocab-20261222-01",
+      "word": "accommodation",
+      "meanings": [
+        "szállás; alkalmazkodás"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261222-02",
+      "word": "altitude",
+      "meanings": [
+        "tengerszint feletti magasság"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261222-03",
+      "word": "anticipate",
+      "meanings": [
+        "előre lát; számít valamire"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261222-04",
+      "word": "appliance",
+      "meanings": [
+        "háztartási készülék"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261222-05",
+      "word": "bargain",
+      "meanings": [
+        "alku; kedvező vétel"
+      ],
+      "partOfSpeech": "noun/verb"
+    },
+    {
+      "id": "vocab-20261222-06",
+      "word": "budgeting",
+      "meanings": [
+        "költségvetés-tervezés"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261222-07",
+      "word": "consent",
+      "meanings": [
+        "beleegyezés; beleegyezik"
+      ],
+      "partOfSpeech": "noun/verb"
+    },
+    {
+      "id": "vocab-20261222-08",
+      "word": "dedicate",
+      "meanings": [
+        "szentel; elkötelez"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261222-09",
+      "word": "dispute",
+      "meanings": [
+        "vita; vitat"
+      ],
+      "partOfSpeech": "noun/verb"
+    },
+    {
+      "id": "vocab-20261222-10",
+      "word": "domestic",
+      "meanings": [
+        "háztartási; belföldi"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-20261222-11",
+      "word": "emission",
+      "meanings": [
+        "kibocsátás"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261222-12",
+      "word": "encounter",
+      "meanings": [
+        "találkozik; találkozás"
+      ],
+      "partOfSpeech": "verb/noun"
+    },
+    {
+      "id": "vocab-20261222-13",
+      "word": "enquiry",
+      "meanings": [
+        "érdeklődés; kérdés"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261222-14",
+      "word": "exposure",
+      "meanings": [
+        "kitettség; bemutatás"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261222-15",
+      "word": "forecast",
+      "meanings": [
+        "előrejelzés; előre jelez"
+      ],
+      "partOfSpeech": "noun/verb"
+    },
+    {
+      "id": "vocab-20261222-16",
+      "word": "grocery",
+      "meanings": [
+        "élelmiszer; élelmiszerbolt"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261222-17",
+      "word": "income inequality",
+      "meanings": [
+        "jövedelmi egyenlőtlenség"
+      ],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "vocab-20261222-18",
+      "word": "insurance",
+      "meanings": [
+        "biztosítás"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261222-19",
+      "word": "leisure",
+      "meanings": [
+        "szabadidő"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261222-20",
+      "word": "maintenance",
+      "meanings": [
+        "karbantartás; fenntartás"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261222-21",
+      "word": "membership",
+      "meanings": [
+        "tagság"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261222-22",
+      "word": "occasionally",
+      "meanings": [
+        "alkalmanként"
+      ],
+      "partOfSpeech": "adverb"
+    },
+    {
+      "id": "vocab-20261222-23",
+      "word": "payment",
+      "meanings": [
+        "fizetés; kifizetés"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261222-24",
+      "word": "purchase",
+      "meanings": [
+        "vásárlás; megvásárol"
+      ],
+      "partOfSpeech": "noun/verb"
+    },
+    {
+      "id": "vocab-20261222-25",
+      "word": "renewable",
+      "meanings": [
+        "megújuló"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-20261222-26",
+      "word": "residents",
+      "meanings": [
+        "lakosok"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261222-27",
+      "word": "retail",
+      "meanings": [
+        "kiskereskedelem"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261222-28",
+      "word": "savings",
+      "meanings": [
+        "megtakarítás"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261222-29",
+      "word": "subscription",
+      "meanings": [
+        "előfizetés"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261222-30",
+      "word": "sustainable development",
+      "meanings": [
+        "fenntartható fejlődés"
+      ],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "vocab-20261222-31",
+      "word": "transportation",
+      "meanings": [
+        "közlekedés; szállítás"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261222-32",
+      "word": "urbanisation",
+      "meanings": [
+        "városiasodás"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261222-33",
+      "word": "workload",
+      "meanings": [
+        "munkaterhelés"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261222-34",
+      "word": "accountability",
+      "meanings": [
+        "elszámoltathatóság"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261222-35",
+      "word": "adverse",
+      "meanings": [
+        "kedvezőtlen; hátrányos"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-20261222-36",
+      "word": "alleviate",
+      "meanings": [
+        "enyhít; mérsékel"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261222-37",
+      "word": "ambiguous",
+      "meanings": [
+        "kétértelmű"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-20261222-38",
+      "word": "appraisal",
+      "meanings": [
+        "értékelés; felmérés"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261222-39",
+      "word": "assert",
+      "meanings": [
+        "állít; kijelent"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261222-40",
+      "word": "attain",
+      "meanings": [
+        "elér; megszerez"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261222-41",
+      "word": "autonomy",
+      "meanings": [
+        "önállóság; autonómia"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261222-42",
+      "word": "cease",
+      "meanings": [
+        "abbahagy; megszűnik"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261222-43",
+      "word": "chronic",
+      "meanings": [
+        "krónikus; tartós"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-20261222-44",
+      "word": "civic engagement",
+      "meanings": [
+        "közéleti részvétel"
+      ],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "vocab-20261222-45",
+      "word": "consecutive",
+      "meanings": [
+        "egymást követő"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-20261222-46",
+      "word": "constraint",
+      "meanings": [
+        "korlát; megszorítás"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261222-47",
+      "word": "deprivation",
+      "meanings": [
+        "nélkülözés; megfosztás"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261222-48",
+      "word": "disposable",
+      "meanings": [
+        "eldobható; egyszer használatos"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-20261222-49",
+      "word": "disruption",
+      "meanings": [
+        "fennakadás; zavar"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261222-50",
+      "word": "excessive",
+      "meanings": [
+        "túlzott"
+      ],
+      "partOfSpeech": "adjective"
     }
   ]
 }
