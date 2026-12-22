@@ -1538,6 +1538,248 @@
           "why": "A teljes pontért fel kell ismerni, hogy az együttjárás nem bizonyít okságot; lehetséges harmadik magyarázó változó."
         }
       ]
+    },
+    {
+      "id": "tortenelem-20261222",
+      "subject": "tortenelem",
+      "title": "Emelt történelem: A reformkor, az áprilisi törvények és a polgári átalakulás",
+      "date": "2026-12-22",
+      "duration": 45,
+      "intro": "Önállóan feldolgozható lecke a reformkor programjairól, 1848-ról, a forráskritikáról és az ok-okozati összefüggésekről. A saját készítésű feladatok az emelt szintű vizsgakompetenciákhoz igazodnak.",
+      "sections": [
+        {
+          "heading": "1. A reformkor kezdete",
+          "body": "A magyar reformkort hagyományosan 1825 és 1848 közé tesszük. Az 1825-ös pozsonyi országgyűlésen Széchenyi István felajánlása lendületet adott a Magyar Tudós Társaság ügyének. A rendi társadalom, az ősiség, a jobbágyrendszer és a nemesség adómentessége akadályozta a tőkés gazdaság kibontakozását.",
+          "check": {
+            "question": "Melyik kezdeményezés kapcsolódik Széchenyi 1825-ös felajánlásához?",
+            "options": [
+              "A Magyar Tudós Társaság támogatása",
+              "A felelős minisztérium felállítása",
+              "A jobbágyfelszabadítás végrehajtása",
+              "A népképviseleti országgyűlés összehívása"
+            ],
+            "answer": 0,
+            "explanation": "Széchenyi birtokainak egyévi jövedelmét ajánlotta fel a magyar tudományos társaság céljára."
+          }
+        },
+        {
+          "heading": "2. Széchenyi és Kossuth",
+          "body": "Széchenyi a fokozatos, felülről kezdeményezett reformokban és a gazdasági modernizációban hitt. A Hitel (1830) az ősiség és a hitelviszonyok problémáját tárgyalta. Kossuth gyorsabb politikai átalakulást, szélesebb mozgósítást és érdekegyesítést sürgetett. Nem a haladás és maradiság egyszerű ellentétéről volt szó.",
+          "check": {
+            "question": "Mi volt Széchenyi és Kossuth vitájának egyik lényeges különbsége?",
+            "options": [
+              "Széchenyi fokozatosabb, Kossuth gyorsabb reformokat sürgetett",
+              "Széchenyi elutasította a modernizációt",
+              "Kossuth a jobbágyrendszer fenntartását támogatta",
+              "Mindketten elutasították a magyar nyelv ügyét"
+            ],
+            "answer": 0,
+            "explanation": "Mindketten modernizációt akartak, de a módszerekről és az ütemről eltérően gondolkodtak."
+          }
+        },
+        {
+          "heading": "3. A reformprogram",
+          "body": "A reformellenzék követelte a közteherviselést, a törvény előtti egyenlőséget, a jobbágyfelszabadítást, a népképviseletet és a felelős kormányzatot. Az érdekegyesítés a nemesség és a jobbágyság érdekeinek összekapcsolásával kívánt támogatást teremteni. A jobbágyfelszabadítás a szabad munkaerő kialakulását is segíthette.",
+          "check": {
+            "question": "Mit jelentett az érdekegyesítés?",
+            "options": [
+              "Különböző társadalmi csoportok érdekeinek összekapcsolását",
+              "A rendi kiváltságok fenntartását",
+              "A politikai önállóság feladását",
+              "A társadalmi csoportok elkülönítését"
+            ],
+            "answer": 0,
+            "explanation": "A reformerek közös nemzeti programot kívántak kialakítani."
+          }
+        },
+        {
+          "heading": "4. 1848 és az áprilisi törvények",
+          "body": "Az 1848. március 15-i pesti forradalom, a pozsonyi országgyűlés reformtörekvései és az európai forradalmi hullám felgyorsította az átalakulást. V. Ferdinánd 1848. április 11-én szentesítette az áprilisi törvényeket. Ezek kimondták a közteherviselést és a jobbágyfelszabadítást, népképviseleti országgyűlést és felelős magyar minisztériumot hoztak létre.",
+          "check": {
+            "question": "Mikor szentesítette az uralkodó az áprilisi törvényeket?",
+            "options": [
+              "1848. március 15-én",
+              "1848. április 11-én",
+              "1849. április 14-én",
+              "1849. augusztus 13-án"
+            ],
+            "answer": 1,
+            "explanation": "Az uralkodói szentesítés 1848. április 11-én történt."
+          }
+        },
+        {
+          "heading": "5. Forráskritika",
+          "body": "Egy reformkori beszéd vagy röpirat elsődleges forrás, de nem semleges leírás. Vizsgáld a szerzőt, politikai helyzetét, címzettjeit, célját és a keletkezés időpontját. A programirat azt mutatja meg, mit kívánt elérni a szerző, nem feltétlenül azt, mit gondolt a társadalom egésze.",
+          "check": {
+            "question": "Egy röpirat a jobbágyfelszabadítást sürgeti. Mi következik ebből biztosan?",
+            "options": [
+              "A szerző mellette érvel",
+              "A teljes társadalom egységesen támogatta",
+              "A felszabadítás már megvalósult",
+              "A röpirat minden állítása tárgyilagos"
+            ],
+            "answer": 0,
+            "explanation": "A forrás közvetlenül a szerző álláspontját bizonyítja."
+          }
+        },
+        {
+          "heading": "6. A polgári átalakulás korlátai",
+          "body": "A Habsburg központi kormányzat és a magyar kormány hatásköre, valamint a nemzetiségi mozgalmak eltérő céljai konfliktusokhoz vezettek. A nemzetiségi kérdés politikai képviseletet, területi autonómiát és állami szuverenitást is érintett. Több tényező együttes hatását kell bemutatni."
+        },
+        {
+          "heading": "7. Vizsgatechnika: kronológia, okság és esszé",
+          "body": "Az emelt szintű válaszban azonosítsd a korszakot és a forrást, emelj ki konkrét információt, kapcsolj hozzá tanult ismeretet, majd magyarázd meg az összefüggést. Oksági lánc: feudális kötöttségek → hitel és beruházás akadályai → reformkövetelések → törvényes polgári átalakulás. A forradalmi hullám a hosszabb reformfolyamatot gyorsította fel."
+        }
+      ],
+      "questions": [
+        {
+          "q": "Melyik évhez kötjük a reformkor kezdetét?",
+          "type": "numeric",
+          "answer": 1825,
+          "why": "Az 1825-ös pozsonyi országgyűlés jelképes korszakhatár."
+        },
+        {
+          "q": "Párosítsd a politikusokat reformstratégiájukkal!",
+          "type": "matching",
+          "pairs": [
+            {
+              "left": "Széchenyi",
+              "right": "Fokozatos reform, gazdasági modernizáció"
+            },
+            {
+              "left": "Kossuth",
+              "right": "Gyorsabb politikai reform és szélesebb mozgósítás"
+            },
+            {
+              "left": "Wesselényi",
+              "right": "Az ellenzéki reformmozgalom meghatározó alakja"
+            }
+          ],
+          "answer": [
+            0,
+            1,
+            2
+          ],
+          "why": "A párosítás a politikusok jellegzetes szerepét mutatja."
+        },
+        {
+          "q": "Nevezz meg két feudális kötöttséget, amely akadályozta a polgári átalakulást!",
+          "type": "short",
+          "accepted": [
+            "ősiség és jobbágyrendszer",
+            "ősiség és rendi kiváltságok",
+            "jobbágyrendszer és közteherviselés hiánya"
+          ],
+          "why": "Az ősiség korlátozta a birtokforgalmat, a jobbágyrendszer a szabad munkaerő kialakulását."
+        },
+        {
+          "q": "Széchenyi és Kossuth minden fontos célban ellentétes álláspontot képviselt.",
+          "type": "truefalse",
+          "options": [
+            "Igaz",
+            "Hamis"
+          ],
+          "answer": 1,
+          "why": "Mindketten modernizációt akartak; főként a módszerekben tértek el."
+        },
+        {
+          "q": "Rendezd időrendbe!",
+          "type": "ordering",
+          "items": [
+            "Az áprilisi törvények szentesítése",
+            "A reformkor kezdete",
+            "A pesti forradalom",
+            "A Tudós Társaság kezdeményezése"
+          ],
+          "answer": [
+            1,
+            3,
+            2,
+            0
+          ],
+          "why": "1825-ben kezdődött a reformkor és a társaság ügye; 1848. március 15. a forradalom, április 11. a szentesítés."
+        },
+        {
+          "q": "Egy röpirat a közös teherviselést sürgeti. Nevezd meg a követelést és gazdasági indokát!",
+          "type": "short",
+          "accepted": [
+            "közteherviselés; a nemesség adómentességének megszüntetése szélesebb és igazságosabb adóalapot teremt",
+            "közteherviselés; a közfeladatok finanszírozása nem hárulhat csak a nem kiváltságosokra"
+          ],
+          "why": "A közteherviselés a kiváltságos rétegek adómentességének felszámolását jelentette."
+        },
+        {
+          "q": "Melyek voltak az áprilisi törvények fontos eredményei?",
+          "type": "multi",
+          "options": [
+            "Felelős magyar minisztérium",
+            "Népképviseleti országgyűlés",
+            "A jobbágyi szolgáltatások jelentős részének eltörlése",
+            "Minden kapcsolat azonnali megszüntetése a Habsburg uralkodóval"
+          ],
+          "answer": [
+            0,
+            1,
+            2
+          ],
+          "why": "A törvények polgári és alkotmányos átalakulást hoztak, nem jelentettek azonnali teljes függetlenséget."
+        },
+        {
+          "q": "Miért volt az 1848-as átalakulás egyszerre forradalmi és törvényes? Válaszolj két mondatban!",
+          "type": "short",
+          "accepted": [
+            "A pesti forradalom nyomást gyakorolt a döntéshozókra, az országgyűlés törvényeket alkotott, amelyeket az uralkodó szentesített.",
+            "A forradalmi események felgyorsították a reformokat, az áprilisi törvények jogi keretet adtak az átalakulásnak."
+          ],
+          "why": "Kapcsold össze a tömegmozgalmat, a törvényalkotást és a szentesítést."
+        },
+        {
+          "q": "Egy táblázat szerint nőtt a vasúthálózat hossza. Melyik következtetés és korlát helyes?",
+          "type": "mcq",
+          "options": [
+            "Biztosan nőtt mindenki jövedelme",
+            "Bővülhettek a piacok, de a vonalhossz nem mutatja a forgalmat",
+            "A vasút bizonyítja a mezőgazdaság megszűnését",
+            "Az adatból semmilyen következtetés nem vonható le"
+          ],
+          "answer": 1,
+          "why": "A vasút segíthette a szállítást, de a hálózat hossza nem azonos a forgalommal vagy jóléttel."
+        },
+        {
+          "q": "Miért kapcsolódott össze az ősiség eltörlése a hitel kérdésével?",
+          "type": "short",
+          "accepted": [
+            "Az ősiség korlátozta a birtok elidegenítését, így a föld nehezebben szolgált hitelfedezetül; ez visszafogta a beruházásokat.",
+            "Az ősiségi kötöttségek akadályozták a szabad birtokforgalmat és hitelfelvételt."
+          ],
+          "why": "A birtokforgalom korlátozása gyengítette a hitelképességet, ami akadályozta a tőkés beruházásokat."
+        },
+        {
+          "q": "Mely tényezők gyorsították fel az 1848-as átalakulást?",
+          "type": "multi",
+          "options": [
+            "Európai forradalmi hullám",
+            "A reformellenzék korábbi programjai",
+            "A pozsonyi országgyűlés munkája",
+            "A 18. századi abszolutizmus változatlan fennmaradása"
+          ],
+          "answer": [
+            0,
+            1,
+            2
+          ],
+          "why": "A fordulatnak hosszabb távú reformelőzményei és közvetlen nemzetközi, belpolitikai tényezői voltak."
+        },
+        {
+          "q": "Mit jelentett a népképviseleti országgyűlés a rendi országgyűléshez képest?",
+          "type": "short",
+          "accepted": [
+            "a képviselet alapja már nem kizárólag a rendi jogállás, hanem választás útján létrejövő képviselet",
+            "a rendi képviselet helyett választott képviselők alkották az országgyűlést, bár a választójog nem vált általánossá"
+          ],
+          "why": "A rendi képviseletet választott képviselők váltották fel, de a választójog korlátozott maradt."
+        }
+      ]
     }
   ]
 }
