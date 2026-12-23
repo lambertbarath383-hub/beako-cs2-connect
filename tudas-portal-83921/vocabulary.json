@@ -3335,6 +3335,406 @@
         "túlzott"
       ],
       "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-20261223-01",
+      "word": "agenda",
+      "meanings": [
+        "napirend; program"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261223-02",
+      "word": "allegation",
+      "meanings": [
+        "állítás; vád"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261223-03",
+      "word": "assumption",
+      "meanings": [
+        "feltételezés"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261223-04",
+      "word": "attend",
+      "meanings": [
+        "részt vesz; látogat"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261223-05",
+      "word": "authorise",
+      "meanings": [
+        "engedélyez; felhatalmaz"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261223-06",
+      "word": "blame",
+      "meanings": [
+        "hibáztat; felelősség"
+      ],
+      "partOfSpeech": "verb/noun"
+    },
+    {
+      "id": "vocab-20261223-07",
+      "word": "capacity",
+      "meanings": [
+        "kapacitás; képesség"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261223-08",
+      "word": "circumstance",
+      "meanings": [
+        "körülmény"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261223-09",
+      "word": "collaborate",
+      "meanings": [
+        "együttműködik"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261223-10",
+      "word": "commitment",
+      "meanings": [
+        "elkötelezettség; vállalás"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261223-11",
+      "word": "competence",
+      "meanings": [
+        "hozzáértés; kompetencia"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261223-12",
+      "word": "comprehensive",
+      "meanings": [
+        "átfogó; teljes körű"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-20261223-13",
+      "word": "consistently",
+      "meanings": [
+        "következetesen"
+      ],
+      "partOfSpeech": "adverb"
+    },
+    {
+      "id": "vocab-20261223-14",
+      "word": "consumer",
+      "meanings": [
+        "fogyasztó"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261223-15",
+      "word": "convince",
+      "meanings": [
+        "meggyőz"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261223-16",
+      "word": "cooperation",
+      "meanings": [
+        "együttműködés"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261223-17",
+      "word": "criteria",
+      "meanings": [
+        "szempontok; kritériumok"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261223-18",
+      "word": "decline",
+      "meanings": [
+        "csökken; visszautasít"
+      ],
+      "partOfSpeech": "verb/noun"
+    },
+    {
+      "id": "vocab-20261223-19",
+      "word": "deduction",
+      "meanings": [
+        "következtetés; levonás"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261223-20",
+      "word": "dependence",
+      "meanings": [
+        "függőség; függés"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261223-21",
+      "word": "determine",
+      "meanings": [
+        "meghatároz; eldönt"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261223-22",
+      "word": "disclose",
+      "meanings": [
+        "nyilvánosságra hoz"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261223-23",
+      "word": "discrimination",
+      "meanings": [
+        "megkülönböztetés; hátrányos megkülönböztetés"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261223-24",
+      "word": "dominant",
+      "meanings": [
+        "uralkodó; meghatározó"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-20261223-25",
+      "word": "earnings",
+      "meanings": [
+        "kereset; jövedelem"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261223-26",
+      "word": "emphasis",
+      "meanings": [
+        "hangsúly"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261223-27",
+      "word": "ensure",
+      "meanings": [
+        "biztosít; gondoskodik róla"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261223-28",
+      "word": "establish",
+      "meanings": [
+        "megalapít; megállapít"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261223-29",
+      "word": "estimate",
+      "meanings": [
+        "becsül; becslés"
+      ],
+      "partOfSpeech": "verb/noun"
+    },
+    {
+      "id": "vocab-20261223-30",
+      "word": "evaluate",
+      "meanings": [
+        "értékel"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261223-31",
+      "word": "expand",
+      "meanings": [
+        "bővít; kiterjeszt"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261223-32",
+      "word": "expertise",
+      "meanings": [
+        "szakértelem"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261223-33",
+      "word": "favourable",
+      "meanings": [
+        "kedvező"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-20261223-34",
+      "word": "finance",
+      "meanings": [
+        "pénzügy; finanszíroz"
+      ],
+      "partOfSpeech": "noun/verb"
+    },
+    {
+      "id": "vocab-20261223-35",
+      "word": "fulfil",
+      "meanings": [
+        "teljesít; megvalósít"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261223-36",
+      "word": "grant",
+      "meanings": [
+        "támogatás; megad"
+      ],
+      "partOfSpeech": "noun/verb"
+    },
+    {
+      "id": "vocab-20261223-37",
+      "word": "imply",
+      "meanings": [
+        "magában foglal; sugall"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261223-38",
+      "word": "indicate",
+      "meanings": [
+        "jelez; utal valamire"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261223-39",
+      "word": "individual",
+      "meanings": [
+        "egyén; egyéni"
+      ],
+      "partOfSpeech": "noun/adjective"
+    },
+    {
+      "id": "vocab-20261223-40",
+      "word": "interpretation",
+      "meanings": [
+        "értelmezés"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261223-41",
+      "word": "invest",
+      "meanings": [
+        "befektet; beruház"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261223-42",
+      "word": "labour",
+      "meanings": [
+        "munka; munkaerő"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261223-43",
+      "word": "majority",
+      "meanings": [
+        "többség"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261223-44",
+      "word": "minority",
+      "meanings": [
+        "kisebbség"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261223-45",
+      "word": "occur",
+      "meanings": [
+        "bekövetkezik; előfordul"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261223-46",
+      "word": "participation",
+      "meanings": [
+        "részvétel"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261223-47",
+      "word": "potential",
+      "meanings": [
+        "lehetséges; potenciál"
+      ],
+      "partOfSpeech": "noun/adjective"
+    },
+    {
+      "id": "vocab-20261223-48",
+      "word": "procedure",
+      "meanings": [
+        "eljárás; folyamat"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261223-49",
+      "word": "proportion",
+      "meanings": [
+        "arány"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261223-50",
+      "word": "recommend",
+      "meanings": [
+        "ajánl; javasol"
+      ],
+      "partOfSpeech": "verb"
     }
   ]
 }
