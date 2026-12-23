@@ -1780,6 +1780,247 @@
           "why": "A rendi képviseletet választott képviselők váltották fel, de a választójog korlátozott maradt."
         }
       ]
+    },
+    {
+      "id": "matematika-20261223",
+      "subject": "matematika",
+      "title": "Középszintű matematika: másodfokú függvények és egyenletek",
+      "date": "2026-12-23",
+      "duration": 40,
+      "intro": "A lecke a másodfokú függvények és egyenletek alapvető módszereit kapcsolja össze. Ismételd át a zérushelyet, a csúcspontot és a diszkriminánst, majd oldd meg a vegyes érettségi feladatokat. A számolásoknál írd le a köztes lépéseket is.",
+      "sections": [
+        {
+          "heading": "1. A másodfokú függvény alakja és grafikonja",
+          "body": "Az f(x)=ax²+bx+c alakú függvény grafikonja parabola, ahol a≠0. Ha a>0, felfelé, ha a<0, lefelé nyílik. A c érték az y tengelymetszet, mert f(0)=c. A zérushelyek azok az x értékek, amelyekre f(x)=0; a grafikonon ezek az x tengellyel való metszéspontok. Nem minden parabolának van két valós zérushelye.",
+          "check": {
+            "question": "Milyen irányba nyílik az y=-2x²+3x+1 parabola?",
+            "options": [
+              "Felfelé",
+              "Lefelé",
+              "Nem parabola",
+              "Nem állapítható meg"
+            ],
+            "answer": 1,
+            "explanation": "A főegyüttható -2, tehát negatív, ezért a parabola lefelé nyílik."
+          }
+        },
+        {
+          "heading": "2. Csúcspont és szimmetriatengely",
+          "body": "A parabola szimmetriatengelye x=-b/(2a). A csúcspont x-koordinátája ez az érték, y-koordinátáját a függvénybe helyettesítéssel kapjuk. Például f(x)=x²-4x+1 esetén x=2, f(2)=-3, tehát a csúcspont (2; -3). Mivel a pozitív, ez minimumhely.",
+          "check": {
+            "question": "Mi az x²-6x+5 függvény szimmetriatengelye?",
+            "options": [
+              "x=2",
+              "x=3",
+              "x=5",
+              "x=-3"
+            ],
+            "answer": 1,
+            "explanation": "x=-b/(2a)=6/2=3."
+          }
+        },
+        {
+          "heading": "3. Másodfokú egyenlet és diszkrimináns",
+          "body": "Az ax²+bx+c=0 egyenlet megoldóképlete x=(-b±√D)/(2a), ahol D=b²-4ac. Ha D>0, két különböző valós gyök van; ha D=0, egy kétszeres valós gyök; ha D<0, nincs valós gyök. Példa: x²-5x+6=0 esetén D=1, így x=2 és x=3.",
+          "check": {
+            "question": "Hány különböző valós gyöke van a 2x²+4x+2=0 egyenletnek?",
+            "options": [
+              "Nincs",
+              "Egy",
+              "Kettő",
+              "Végtelen sok"
+            ],
+            "answer": 1,
+            "explanation": "D=16-16=0, tehát egy kétszeres valós gyök van."
+          }
+        },
+        {
+          "heading": "4. Tényezős alak és gyökök kapcsolata",
+          "body": "Ha a gyökök x₁ és x₂, akkor ax²+bx+c=a(x-x₁)(x-x₂). Például x²-5x+6=(x-2)(x-3). A gyökök összege -b/a, szorzata c/a. Ezek az összefüggések ellenőrzésre is alkalmasak.",
+          "check": {
+            "question": "Melyik tényezős alak tartozik az x²-7x+12 kifejezéshez?",
+            "options": [
+              "(x-3)(x-4)",
+              "(x+3)(x+4)",
+              "(x-2)(x-6)",
+              "(x+3)(x-4)"
+            ],
+            "answer": 0,
+            "explanation": "A 3 és 4 összege 7, szorzata 12."
+          }
+        },
+        {
+          "heading": "5. Szöveges feladatok modellezése",
+          "body": "Először nevezd meg az ismeretlent, majd fordítsd le az adatokat egyenletté. Példa: egy téglalap oldalai x és x+2, területe 48. Ekkor x(x+2)=48, vagyis x²+2x-48=0. A gyökök 6 és -8, de hosszúság nem lehet negatív, ezért x=6, az oldalak 6 és 8.",
+          "check": {
+            "question": "A példában mennyi a rövidebb oldal?",
+            "options": [
+              "-8",
+              "2",
+              "6",
+              "8"
+            ],
+            "answer": 2,
+            "explanation": "A negatív gyököt az értelmezés miatt elvetjük. A rövidebb oldal 6."
+          }
+        },
+        {
+          "heading": "6. Vizsgastratégia és tipikus hibák",
+          "body": "Ellenőrizd a főegyüttható előjelét, a diszkriminánst és a behelyettesítést. Gyakori hiba a mínusz előjel elvesztése, illetve a gyök és a csúcspont összekeverése. A gyök az x tengellyel való metszéshez, a csúcspont a szélsőértékhez kapcsolódik. Szöveges feladatban indokold meg, miért fogadsz el vagy vetsz el egy gyököt."
+        }
+      ],
+      "questions": [
+        {
+          "q": "Oldd meg: x²-9=0. Add meg a két valós gyököt!",
+          "type": "short",
+          "accepted": [
+            "x=-3 és x=3",
+            "-3 és 3",
+            "3 és -3"
+          ],
+          "why": "x²-9=(x-3)(x+3), ezért x=3 vagy x=-3."
+        },
+        {
+          "q": "Melyik állítás igaz az f(x)=-3x²+2x-4 függvény grafikonjára?",
+          "type": "mcq",
+          "options": [
+            "Felfelé nyíló parabola",
+            "Lefelé nyíló parabola",
+            "Egyenes",
+            "Nem metszi az y tengelyt"
+          ],
+          "answer": 1,
+          "why": "A főegyüttható negatív, ezért lefelé nyílik; az y tengelyt -4-nél metszi."
+        },
+        {
+          "q": "Határozd meg az f(x)=x²-6x+8 függvény csúcspontját!",
+          "type": "short",
+          "accepted": [
+            "(3;-1)",
+            "(3, -1)",
+            "x=3 y=-1"
+          ],
+          "why": "A csúcspont x-koordinátája 6/2=3, f(3)=9-18+8=-1."
+        },
+        {
+          "q": "A 3x²-12x+12=0 egyenletnek két különböző valós gyöke van.",
+          "type": "truefalse",
+          "options": [
+            "Igaz",
+            "Hamis"
+          ],
+          "answer": 1,
+          "why": "D=144-144=0, ezért egy kétszeres gyök van."
+        },
+        {
+          "q": "Rendezd a megoldás lépéseit helyes sorrendbe!",
+          "type": "ordering",
+          "items": [
+            "Gyökök kiszámítása",
+            "Az együtthatók azonosítása",
+            "A diszkrimináns kiszámítása",
+            "Ellenőrzés"
+          ],
+          "answer": [
+            1,
+            2,
+            0,
+            3
+          ],
+          "why": "Először az együtthatókat azonosítjuk, majd D-t számolunk, megoldunk és ellenőrzünk."
+        },
+        {
+          "q": "Számítsd ki a 2x²-5x-3=0 egyenlet diszkriminánsát!",
+          "type": "numeric",
+          "answer": 49,
+          "tolerance": 0,
+          "why": "D=(-5)²-4·2·(-3)=25+24=49."
+        },
+        {
+          "q": "Párosítsd a fogalmat a meghatározásával!",
+          "type": "matching",
+          "pairs": [
+            {
+              "left": "Zérushely",
+              "right": "Az f(x)=0 egyenlet megoldása"
+            },
+            {
+              "left": "Csúcspont",
+              "right": "A parabola szélsőértékének helye"
+            },
+            {
+              "left": "Diszkrimináns",
+              "right": "A valós gyökök számáról ad információt"
+            },
+            {
+              "left": "Szimmetriatengely",
+              "right": "A parabola szimmetriájának egyenese"
+            }
+          ],
+          "answer": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "why": "A négy fogalom a parabola metszéseit, szélsőértékét, gyökeit és szimmetriáját írja le."
+        },
+        {
+          "q": "Mely egyenleteknek van két különböző valós gyöke?",
+          "type": "multi",
+          "options": [
+            "x²-5x+6=0",
+            "x²+2x+1=0",
+            "x²+1=0",
+            "2x²-8=0"
+          ],
+          "answer": [
+            0,
+            3
+          ],
+          "why": "Az első és a negyedik diszkriminánsa pozitív. A másodiké nulla, a harmadiké negatív."
+        },
+        {
+          "q": "Egy téglalap oldalai x és x+3, területe 40. Írd fel az egyenletet!",
+          "type": "short",
+          "accepted": [
+            "x(x+3)=40",
+            "x²+3x-40=0",
+            "x²+3x=40"
+          ],
+          "why": "A terület az oldalak szorzata, ezért x(x+3)=40."
+        },
+        {
+          "q": "Melyik a helyes megoldóképlet?",
+          "type": "mcq",
+          "options": [
+            "x=(b±√(b²-4ac))/(2a)",
+            "x=(-b±√(b²-4ac))/(2a)",
+            "x=(-b±√(b²+4ac))/(2a)",
+            "x=(-a±√(b²-4ac))/(2b)"
+          ],
+          "answer": 1,
+          "why": "A számláló -b±√(b²-4ac), a nevező 2a."
+        },
+        {
+          "q": "Határozd meg az x²-4x-5=0 gyökeinek szorzatát!",
+          "type": "numeric",
+          "answer": -5,
+          "tolerance": 0,
+          "why": "A gyökök szorzata c/a=-5/1=-5."
+        },
+        {
+          "q": "Egy másodfokú függvénynek két különböző valós zérushelye van. Mit állíthatsz D-ről?",
+          "type": "short",
+          "accepted": [
+            "pozitív",
+            "D>0",
+            "nagyobb mint nulla",
+            "a diszkrimináns pozitív"
+          ],
+          "why": "Két különböző valós gyök pontosan akkor van, ha a diszkrimináns pozitív."
+        }
+      ]
     }
   ]
 }
