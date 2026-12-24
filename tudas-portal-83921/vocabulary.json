@@ -3735,6 +3735,406 @@
         "ajánl; javasol"
       ],
       "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261224-01",
+      "word": "absenteeism",
+      "meanings": [
+        "hiányzás; igazolatlan távolmaradás"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261224-02",
+      "word": "accountable for",
+      "meanings": [
+        "felelős valamiért; elszámoltatható"
+      ],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "vocab-20261224-03",
+      "word": "accomplishment",
+      "meanings": [
+        "teljesítmény; eredmény"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261224-04",
+      "word": "accumulate",
+      "meanings": [
+        "felhalmoz; összegyűjt"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261224-05",
+      "word": "acquaintance",
+      "meanings": [
+        "ismerős; ismeretség"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261224-06",
+      "word": "adjacent",
+      "meanings": [
+        "szomszédos; közvetlenül mellette lévő"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-20261224-07",
+      "word": "adverse effect",
+      "meanings": [
+        "káros hatás"
+      ],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "vocab-20261224-08",
+      "word": "advocate",
+      "meanings": [
+        "kiáll valami mellett; szószóló"
+      ],
+      "partOfSpeech": "verb/noun"
+    },
+    {
+      "id": "vocab-20261224-09",
+      "word": "affluent",
+      "meanings": [
+        "jómódú; tehetős"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-20261224-10",
+      "word": "allegedly",
+      "meanings": [
+        "állítólag"
+      ],
+      "partOfSpeech": "adverb"
+    },
+    {
+      "id": "vocab-20261224-11",
+      "word": "amend",
+      "meanings": [
+        "módosít; javít"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261224-12",
+      "word": "analytical",
+      "meanings": [
+        "elemző; analitikus"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-20261224-13",
+      "word": "anecdote",
+      "meanings": [
+        "rövid személyes történet; anekdota"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261224-14",
+      "word": "anonymous",
+      "meanings": [
+        "névtelen; ismeretlen szerzőjű"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-20261224-15",
+      "word": "apparently",
+      "meanings": [
+        "látszólag; úgy tűnik"
+      ],
+      "partOfSpeech": "adverb"
+    },
+    {
+      "id": "vocab-20261224-16",
+      "word": "applicant",
+      "meanings": [
+        "jelentkező; pályázó"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261224-17",
+      "word": "appreciation",
+      "meanings": [
+        "megbecsülés; értékelés"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261224-18",
+      "word": "arbitrary",
+      "meanings": [
+        "önkényes; esetleges"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-20261224-19",
+      "word": "assistance",
+      "meanings": [
+        "segítség; támogatás"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261224-20",
+      "word": "attainable",
+      "meanings": [
+        "elérhető; megvalósítható"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-20261224-21",
+      "word": "authenticity",
+      "meanings": [
+        "hitelesség; eredetiség"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261224-22",
+      "word": "autonomous",
+      "meanings": [
+        "önálló; autonóm"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-20261224-23",
+      "word": "backlash",
+      "meanings": [
+        "heves ellenreakció"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261224-24",
+      "word": "beneficiary",
+      "meanings": [
+        "kedvezményezett; haszonélvező"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261224-25",
+      "word": "bias",
+      "meanings": [
+        "elfogultság; torzítás"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261224-26",
+      "word": "breathtaking",
+      "meanings": [
+        "lélegzetelállító"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-20261224-27",
+      "word": "by-product",
+      "meanings": [
+        "melléktermék"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261224-28",
+      "word": "carbon-neutral",
+      "meanings": [
+        "szén-dioxid-semleges"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-20261224-29",
+      "word": "casualty",
+      "meanings": [
+        "áldozat; sérült"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261224-30",
+      "word": "cater for",
+      "meanings": [
+        "kielégít; figyelembe vesz igényeket"
+      ],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "vocab-20261224-31",
+      "word": "chronological",
+      "meanings": [
+        "időrendi"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-20261224-32",
+      "word": "circulate",
+      "meanings": [
+        "kering; terjeszt"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261224-33",
+      "word": "coherent argument",
+      "meanings": [
+        "összefüggő érvelés"
+      ],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "vocab-20261224-34",
+      "word": "compelling reason",
+      "meanings": [
+        "meggyőző indok"
+      ],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "vocab-20261224-35",
+      "word": "conservation",
+      "meanings": [
+        "természetvédelem; megőrzés"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261224-36",
+      "word": "contemporary",
+      "meanings": [
+        "kortárs; mai"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-20261224-37",
+      "word": "contradict",
+      "meanings": [
+        "ellentmond; cáfol"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261224-38",
+      "word": "convenience",
+      "meanings": [
+        "kényelem; előny"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261224-39",
+      "word": "credible source",
+      "meanings": [
+        "hiteles forrás"
+      ],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "vocab-20261224-40",
+      "word": "cumulative",
+      "meanings": [
+        "halmozódó; összesített"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-20261224-41",
+      "word": "decent",
+      "meanings": [
+        "tisztességes; elfogadható"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-20261224-42",
+      "word": "dedicated",
+      "meanings": [
+        "elkötelezett; valamire szánt"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-20261224-43",
+      "word": "deficit",
+      "meanings": [
+        "hiány; költségvetési deficit"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261224-44",
+      "word": "deliberately",
+      "meanings": [
+        "szándékosan; megfontoltan"
+      ],
+      "partOfSpeech": "adverb"
+    },
+    {
+      "id": "vocab-20261224-45",
+      "word": "demographic",
+      "meanings": [
+        "népességi; demográfiai"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-20261224-46",
+      "word": "dependency",
+      "meanings": [
+        "függőség; ráutaltság"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261224-47",
+      "word": "deprive of",
+      "meanings": [
+        "megfoszt valamitől"
+      ],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "vocab-20261224-48",
+      "word": "disability",
+      "meanings": [
+        "fogyatékosság; akadályozottság"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261224-49",
+      "word": "disadvantaged",
+      "meanings": [
+        "hátrányos helyzetű"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-20261224-50",
+      "word": "disapproval",
+      "meanings": [
+        "rosszallás; helytelenítés"
+      ],
+      "partOfSpeech": "noun"
     }
   ]
 }
