@@ -2021,6 +2021,280 @@
           "why": "Két különböző valós gyök pontosan akkor van, ha a diszkrimináns pozitív."
         }
       ]
+    },
+    {
+      "id": "magyar-nyelv-20261224",
+      "subject": "magyar-nyelv",
+      "title": "Középszintű magyar nyelv: összetett mondatok és szövegkohézió",
+      "date": "2026-12-24",
+      "duration": 40,
+      "intro": "A mai lecke a mondat szerkezetétől a szöveg összefüggéséig vezet. Ismételd át a mondatrészek és a tagmondatok felismerését, majd gyakorold az alárendelő és mellérendelő összetett mondatok elemzését. A tananyag önállóan feldolgozható; a blokkellenőrzések után 12, változatos típusú, középszintű gyakorlófeladat következik. A feladatok saját készítésűek, a középszintű érettségi nyelvi elemző feladattípusaihoz igazodnak.",
+      "sections": [
+        {
+          "heading": "1. A mondat és a tagmondat",
+          "body": "Az egyszerű mondat egyetlen tagmondatból áll, az összetett mondat legalább két tagmondatot kapcsol össze. A tagmondatok határát gyakran az állítmányok száma segít felismerni: minden tagmondatnak van saját állítmánya, bár az alany lehet közös vagy hiányozhat. Írásban a tagmondathatárt rendszerint vessző jelöli, de a központozást a mondatszerkezet és a kötőszó típusa alapján kell megállapítani. Elemzéskor először keresd meg az állítmányokat, majd számozd meg a tagmondatokat.",
+          "check": {
+            "question": "Hány tagmondat van ebben a mondatban: „Elindultam, mert késő volt”?",
+            "options": [
+              "Egy",
+              "Kettő",
+              "Három",
+              "Négy"
+            ],
+            "answer": 1,
+            "explanation": "Az „elindultam” és a „volt” két külön állítmány, ezért két tagmondatot különítünk el."
+          }
+        },
+        {
+          "heading": "2. Mellérendelő összetett mondatok",
+          "body": "Mellérendeléskor a tagmondatok azonos mondattani szinten állnak: egyik sem tölti be a másik mondatrészét. Fő típusai: kapcsolatos (és, s, meg), ellentétes (de, azonban, viszont), választó (vagy), következtető (ezért, tehát), magyarázó (ugyanis, hiszen). A viszonyt nem pusztán a kötőszó alakja, hanem a tagmondatok jelentése alapján kell felismerni. Példa: „Sokat gyakorolt, ezért magabiztosabb lett.” A második tagmondat az elsőből következő eredményt fejezi ki.",
+          "check": {
+            "question": "Milyen mellérendelő viszonyt fejez ki az „azonban” kötőszó?",
+            "options": [
+              "Kapcsolatos",
+              "Ellentétes",
+              "Választó",
+              "Következtető"
+            ],
+            "answer": 1,
+            "explanation": "Az „azonban” ellentétet jelez a két tagmondat tartalma között."
+          }
+        },
+        {
+          "heading": "3. Alárendelő összetett mondatok",
+          "body": "Alárendeléskor az egyik tagmondat a másiknak valamely mondatrészét fejti ki. A főmondatban gyakran utalószó áll (az, akkor, úgy, azért, olyan), a mellékmondatban pedig kötőszó vagy vonatkozó névmás (hogy, mert, amikor, aki, ami, ahol). A mellékmondat lehet alanyi, állítmányi, tárgyi, határozói vagy jelzői. Példák: „Azt szeretném, hogy figyelj.” (tárgyi); „Aki kitartó, eredményt ér el.” (alanyi); „Ott találkozunk, ahol megbeszéltük.” (helyhatározói). Az utalószó és a mellékmondat közötti kapcsolat segít a típus meghatározásában.",
+          "check": {
+            "question": "Milyen alárendelésű a mondat: „Azt hallottam, hogy holnap esni fog”?",
+            "options": [
+              "Alanyi",
+              "Tárgyi",
+              "Jelzői",
+              "Helyhatározói"
+            ],
+            "answer": 1,
+            "explanation": "A „mit hallottam?” kérdésre a „hogy holnap esni fog” mellékmondat felel, ezért tárgyi alárendelés."
+          }
+        },
+        {
+          "heading": "4. Mondatábra és elemzési módszer",
+          "body": "Az összetett mondat elemzésének biztos menete: (1) keresd meg az állítmányokat; (2) határold el és számozd a tagmondatokat; (3) keresd meg a kötőszót és az esetleges utalószót; (4) döntsd el, mellérendelés vagy alárendelés kapcsolja-e össze őket; (5) alárendelésnél kérdezz rá, milyen mondatrészi szerepet tölt be a mellékmondat. A „Úgy dolgozott, ahogyan megbeszéltük” mondatban az „úgy” utalószó, az „ahogyan” kötőszó, a mellékmondat módhatározói szerepű.",
+          "check": {
+            "question": "Mi a szerepe az „úgy” szónak ebben a mondatban: „Úgy válaszolt, ahogyan kértem”?",
+            "options": [
+              "Utalószó",
+              "Kötőszó",
+              "Állítmány",
+              "Jelző"
+            ],
+            "answer": 0,
+            "explanation": "Az „úgy” a főmondatban előreutal a mellékmondat tartalmára."
+          }
+        },
+        {
+          "heading": "5. Szövegkohézió: hogyan kapcsolódnak a mondatok?",
+          "body": "A szövegkohézió a szöveg mondatai és részei közötti tartalmi-nyelvi összefüggés. Eszközei többek között az ismétlés, a rokon értelmű szó használata, a névmási visszautalás, a kötőszók, az idő- és térviszonyok jelölése, valamint a logikai kapcsolatok kifejezése. A névmási utalás elkerülheti a fölösleges szóismétlést: „Anna megérkezett. Ő hozta a jegyeket.” A kötőszók jelzik, hogy a gondolatok kapcsolatosak, ellentétesek, ok-okozati viszonyban állnak vagy magyarázzák egymást.",
+          "check": {
+            "question": "Melyik eszköz teremti meg a kapcsolatot az „Anna megérkezett. Ő hozta a jegyeket.” mondatok között?",
+            "options": [
+              "Névmási visszautalás",
+              "Ellentétes kötőszó",
+              "Idézés",
+              "Rím"
+            ],
+            "answer": 0,
+            "explanation": "Az „ő” névmás az előző mondatban megnevezett Annára utal vissza."
+          }
+        },
+        {
+          "heading": "6. Központozás és gyakori hibák",
+          "body": "A tagmondatok közé általában vessző kerül, akkor is, ha a kötőszó nem a második tagmondat elején áll. Figyelj arra, hogy a vesszőt ne automatikusan a kötőszó elé tedd: a tagmondathatárt kell felismerned. A „Nem tudom, mikor érkezik” mondatban a vessző az alárendelt mellékmondat előtt áll. Gyakori hiba, hogy a tanuló a kötőszó alapján dönt a mondattípusáról anélkül, hogy megvizsgálná a jelentést és a mondatrészi szerepet. Az elemzésben mindig indokold meg a választ.",
+          "check": {
+            "question": "Melyik mondat központozása helyes?",
+            "options": [
+              "Tudom hogy igazad van.",
+              "Tudom, hogy igazad van.",
+              "Tudom hogy, igazad van.",
+              "Tudom, hogy, igazad van."
+            ],
+            "answer": 1,
+            "explanation": "A „hogy igazad van” mellékmondat előtt vessző áll."
+          }
+        }
+      ],
+      "questions": [
+        {
+          "q": "Hány tagmondatból áll a következő mondat: „Azt mondta, hogy késni fog, de időben megérkezett”?",
+          "type": "numeric",
+          "answer": 3,
+          "tolerance": 0,
+          "why": "Három állítmány található: „mondta”, „fog”, „megérkezett”, tehát három tagmondat van."
+        },
+        {
+          "q": "Párosítsd a mellérendelés típusát a jellemző kötőszóval!",
+          "type": "matching",
+          "pairs": [
+            {
+              "left": "Kapcsolatos",
+              "right": "és"
+            },
+            {
+              "left": "Ellentétes",
+              "right": "azonban"
+            },
+            {
+              "left": "Választó",
+              "right": "vagy"
+            },
+            {
+              "left": "Következtető",
+              "right": "ezért"
+            },
+            {
+              "left": "Magyarázó",
+              "right": "ugyanis"
+            }
+          ],
+          "answer": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "why": "A kötőszók a tagmondatok közötti logikai viszonyt jelölik: hozzáadás, ellentét, választás, következmény vagy magyarázat."
+        },
+        {
+          "q": "Igaz vagy hamis? Mellérendelő összetett mondatban az egyik tagmondat a másiknak valamely mondatrészi szerepét tölti be.",
+          "type": "truefalse",
+          "options": [
+            "Igaz",
+            "Hamis"
+          ],
+          "answer": 1,
+          "why": "Ez az alárendelés meghatározása. Mellérendeléskor a tagmondatok azonos szinten állnak."
+        },
+        {
+          "q": "Elemezd a mondatot: „Azért maradt otthon, mert beteg volt.” Nevezd meg az utalószót, a kötőszót és az alárendelés típusát!",
+          "type": "short",
+          "accepted": [
+            "azért; mert; okhatározói",
+            "azért, mert, okhatározói alárendelés",
+            "azért az utalószó, mert a kötőszó, okhatározói mellékmondat"
+          ],
+          "why": "Az „azért” utalószó a főmondatban, a „mert” a mellékmondatot bevezető kötőszó. A mellékmondat az okot fejezi ki: miért maradt otthon?"
+        },
+        {
+          "q": "Rendezd helyes elemzési sorrendbe a lépéseket!",
+          "type": "ordering",
+          "items": [
+            "A tagmondatok közötti viszony meghatározása",
+            "Az állítmányok megkeresése",
+            "A tagmondatok elhatárolása és számozása",
+            "A kötőszó és az utalószó megkeresése"
+          ],
+          "answer": [
+            1,
+            2,
+            3,
+            0
+          ],
+          "why": "Először az állítmányok segítenek a tagmondatok számának felismerésében, ezután határolunk, majd megkeressük a kapcsolóelemeket és meghatározzuk a viszonyt."
+        },
+        {
+          "q": "Mely mondatok tartalmaznak alárendelő összetett mondatot?",
+          "type": "multi",
+          "options": [
+            "Azt kérem, hogy pontosan érkezz.",
+            "Süt a nap, és enyhe szél fúj.",
+            "Ott állj meg, ahol a tábla jelzi.",
+            "Elindultunk, de hamar visszafordultunk."
+          ],
+          "answer": [
+            0,
+            2
+          ],
+          "why": "Az elsőben a mellékmondat tárgyi, a harmadikban helyhatározói szerepű. A második kapcsolatos, a negyedik ellentétes mellérendelés."
+        },
+        {
+          "q": "A következő mondatban milyen viszony van a tagmondatok között? „Sietett, mégis lekéste a buszt.”",
+          "type": "mcq",
+          "options": [
+            "Kapcsolatos mellérendelés",
+            "Ellentétes mellérendelés",
+            "Következtető mellérendelés",
+            "Tárgyi alárendelés"
+          ],
+          "answer": 1,
+          "why": "A „mégis” ellentétet fejez ki: a sietség ellenére lekéste a buszt."
+        },
+        {
+          "q": "Egészítsd ki a mondatot a megfelelő kötőszóval: „Nem mentem el, ____ beteg voltam.”",
+          "type": "short",
+          "accepted": [
+            "mert",
+            "hiszen",
+            "ugyanis"
+          ],
+          "why": "A hiányzó elemnek okot kell megadnia. A „mert” és a „hiszen” alárendelő okviszonyt, az „ugyanis” magyarázó kapcsolatot jelölhet; a mondat értelmétől függően az első kettő a legtermészetesebb."
+        },
+        {
+          "q": "Nevezd meg a mellékmondat típusát: „Aki kérdez, az tanul.”",
+          "type": "short",
+          "accepted": [
+            "alanyi",
+            "alanyi alárendelés",
+            "alanyi mellékmondat"
+          ],
+          "why": "A főmondat „az” utalószavához az „aki kérdez” tagmondat kapcsolódik; a mellékmondat a főmondat alanya."
+        },
+        {
+          "q": "Jelöld meg a szövegkohéziót létrehozó eszközöket!",
+          "type": "multi",
+          "options": [
+            "Névmási visszautalás",
+            "Kötőszók és logikai kapcsolóelemek",
+            "A mondatok közötti tartalmi kapcsolat",
+            "A véletlenszerű betűsorrend"
+          ],
+          "answer": [
+            0,
+            1,
+            2
+          ],
+          "why": "A szöveg összefüggését a nyelvi visszautalások, a kapcsolóelemek és a tartalmi-logikai kapcsolatok együtt biztosítják."
+        },
+        {
+          "q": "Helyezd el a vesszőt a mondatban, majd írd le a teljes helyes mondatot: „Nem tudom mikor indul a vonat.”",
+          "type": "short",
+          "accepted": [
+            "nem tudom, mikor indul a vonat.",
+            "Nem tudom, mikor indul a vonat."
+          ],
+          "why": "A „mikor indul a vonat” alárendelt tárgyi mellékmondat, ezért a főmondattól vessző választja el."
+        },
+        {
+          "q": "Olvasd el a mondatot: „A könyvet, amelyet tegnap kölcsönöztem, már elolvastam.” Milyen szerepű a „amelyet tegnap kölcsönöztem” mellékmondat?",
+          "type": "mcq",
+          "options": [
+            "Alanyi",
+            "Tárgyi",
+            "Jelzői",
+            "Okhatározói"
+          ],
+          "answer": 2,
+          "why": "A mellékmondat a „könyvet” főnév tulajdonságát, pontosítását adja meg, ezért jelzői alárendelés."
+        },
+        {
+          "q": "Írj egy saját példát ellentétes mellérendelő összetett mondatra! A válaszban legyen két tagmondat és megfelelő kötőszó.",
+          "type": "short",
+          "accepted": [
+            "Sokat tanultam, de izgultam a vizsgán.",
+            "Esett az eső, mégis elindultunk.",
+            "Fáradt voltam, azonban befejeztem a munkát."
+          ],
+          "why": "Akkor fogadható el, ha két tagmondatot kapcsol össze ellentétet jelölő kötőszó (de, azonban, mégis, viszont), és a mondat jelentése valóban ellentétes viszonyt fejez ki."
+        }
+      ]
     }
   ]
 }
