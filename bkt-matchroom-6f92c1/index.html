@@ -1483,7 +1483,7 @@ renderMaps();refreshServerStatus();$("format").onchange=updateMapCount;
 async function request(payload,token=""){const headers={"Content-Type":"application/json"};if(token)headers.Authorization="Bearer "+token;const body={...payload};if(matchId)body.matchId=matchId;const r=await fetch(API,{method:"POST",headers,body:JSON.stringify(body),cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer"});const d=await r.json().catch(()=>({error:"Érvénytelen szerverválasz."}));if(!r.ok||d.error){const error=new Error(d.error||"HTTP "+r.status);error.status=r.status;error.expired=d.expired===true;throw error}return d}
 $("createMatch").onclick=async()=>{if(loading)return;const a=$("teamA").value.trim(),b=$("teamB").value.trim(),format=$("format").value,min={BO1:1,BO3:5,BO5:7}[format];if(!a||!b||a.toLocaleLowerCase("hu")===b.toLocaleLowerCase("hu")){status("createStatus","Adj meg két különböző csapatnevet.","error");return}if(selected.size<min||selected.size>7){status("createStatus",format+" esetén legalább "+min+" és legfeljebb 7 pálya szükséges.","error");return}loading=true;$("createMatch").disabled=true;try{const d=await request({action:"create",teamA:a,teamB:b,format,maps:[...selected],first:$("first").value,serverId:document.querySelector('input[name="server"]:checked').value});$("inviteATitle").textContent=a+" / KAPITÁNY";$("inviteBTitle").textContent=b+" / KAPITÁNY";$("inviteA").textContent=d.inviteA;$("inviteB").textContent=d.inviteB;const viewerReady=typeof d.viewer==="string"&&d.viewer.startsWith("https://")&&d.viewer.includes("&watch=");$("inviteViewer").textContent=viewerReady?d.viewer:"A nézői linkhez frissíteni kell a Cloudflare Worker verzióját.";const viewerCopy=$("inviteResults").querySelector('[data-copy="inviteViewer"]');viewerCopy.disabled=!viewerReady;viewerCopy.title=viewerReady?"Nézői link másolása":"A Worker frissítése után új mérkőzést kell létrehozni."; $("inviteResults").classList.remove("hidden");status("createStatus",viewerReady?"A mérkőzés elkészült. A kapitányi meghívókat és a külön nézői linket is kimásolhatod.":"A mérkőzés elkészült, de a nézői linket a jelenlegi Worker még nem adta vissza. Deployold a friss Worker-kódot, majd hozz létre új mérkőzést.","good")}catch(e){status("createStatus",e.message,"error")}finally{loading=false;$("createMatch").disabled=false}};
 document.querySelectorAll("[data-copy]").forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText($(b.dataset.copy).textContent);const old=b.textContent;b.textContent="MÁSOLVA";setTimeout(()=>b.textContent=old,1300)}catch{status("createStatus","A másolás nem sikerült, jelöld ki a linket kézzel.","error")}});
-function enterCaptain(token,id,isViewer=false){document.body.classList.add("match-view-active");inviteToken=token;matchId=id;viewerMode=isViewer;$("createView").classList.add("hidden");$("captainView").classList.remove("hidden");$("fatalStatus").classList.add("hidden");document.title=isViewer?"Beako Match Veto · Néző":"Beako Match Veto";const eyebrow=document.querySelector("#captainView .eyebrow");if(eyebrow)eyebrow.textContent=isViewer?"LIVE SPECTATOR":"PRIVATE CAPTAIN ACCESS";history.replaceState({captain:!isViewer,viewer:isViewer},"",location.pathname+"?match="+encodeURIComponent(id)+(isViewer?"&watch=":"&invite=")+encodeURIComponent(token));history.pushState({captain:!isViewer,viewer:isViewer},"",location.href);addEventListener("popstate",()=>history.pushState({captain:!isViewer,viewer:isViewer},"",location.href));lastRenderKey="";loadMatch();poll=setInterval(loadMatch,1000)}
+function enterCaptain(token,id,isViewer=false){document.body.classList.add("match-view-active");inviteToken=token;matchId=id;viewerMode=isViewer;$("createView").classList.add("hidden");$("captainView").classList.remove("hidden");$("fatalStatus").classList.add("hidden");document.title=isViewer?"Beako Match Veto · Néző":"Beako Match Veto";const eyebrow=document.querySelector("#captainView .eyebrow");if(eyebrow)eyebrow.textContent=isViewer?"LIVE SPECTATOR":"PRIVATE CAPTAIN ACCESS";history.replaceState({captain:!isViewer,viewer:isViewer},"",location.pathname+"?match="+encodeURIComponent(id)+(isViewer?"&watch=":"&invite=")+encodeURIComponent(token));history.pushState({captain:!isViewer,viewer:isViewer},"",location.href);addEventListener("popstate",()=>history.pushState({captain:!isViewer,viewer:isViewer},"",location.href));lastRenderKey="";loadMatch();schedulePoll()}
 async function loadMatch(){try{const d=await request({action:viewerMode?"viewer-state":"state"},inviteToken);const m=d.match;const key=JSON.stringify({actions:m.actions,next:m.next,complete:m.complete,resultMaps:m.resultMaps,sideSelections:m.sideSelections,captainTeam:m.captainTeam,sideChoice:m.sideChoice});if(key===lastRenderKey)return;lastRenderKey=key;renderMatch(m);const sideCount=(m.resultMaps||[]).filter(x=>x.type==="pick").length;const sidesDone=(m.sideSelections||[]).length>=sideCount;if(m.complete&&sidesDone&&poll){clearInterval(poll);poll=null}}catch(e){if(e.status===410||e.expired){if(poll){clearInterval(poll);poll=null}$("captainView").classList.add("hidden");$("createView").classList.add("hidden");$("fatalStatus").textContent="Ez a mérkőzéslink lejárt vagy már nem érvényes. A 24 órás megőrzési idő letelt, az oldal véglegesen megszűnt.";$("fatalStatus").classList.remove("hidden");document.title="Érvénytelen mérkőzéslink · Beako";history.replaceState(null,"",location.pathname);return}status("vetoStatus",e.message,"error");if(poll){clearInterval(poll);poll=null}}}
 let lastActionCount=-1,completionAnimated=false;
 function renderMatch(m){
@@ -1796,6 +1796,161 @@ function renderMatch(m){
  });
 }
 
+</script>
+<style id="veto-turbo">
+.vt-logo{display:inline-block;width:1.05em;height:1.05em;object-fit:contain;vertical-align:-.16em;margin:0 .32em}
+.team .vt-logo{width:22px;height:22px;margin:0 8px 0 0;vertical-align:-5px}
+.veto-clock{margin-top:6px;color:#8190ad;font-size:11px;font-weight:700;letter-spacing:.08em;font-variant-numeric:tabular-nums}
+.veto-clock.is-long{color:#ff9d7a}
+#captainView .vt-tools{display:flex;justify-content:center;margin:0 0 6px}
+.vt-sound{border:1px solid #ffffff1f;background:transparent;color:#8190ad;border-radius:999px;padding:5px 12px;font:800 9px/1 inherit;letter-spacing:.16em;cursor:pointer}
+.vt-sound[aria-pressed="true"]{color:#c9bdfc;border-color:#9e8dd866}
+/* finished veto: the maps stand in the order they are played */
+.veto-play-no{display:none}
+.veto-stage.is-complete .veto-map-card{order:var(--play,0)}
+.veto-stage.is-complete .veto-map-card .veto-play-no{display:block;position:absolute;z-index:6;top:10px;left:0;right:0;text-align:center;color:#fff;font-size:10px;font-weight:900;letter-spacing:.14em;text-shadow:0 1px 6px #000c}
+.veto-stage.is-complete .veto-map-card .veto-map-index{visibility:hidden}
+.vt-copy{width:100%;margin-top:10px}
+@media(max-width:760px){.veto-stage.is-complete .veto-map-card .veto-play-no{top:6px;font-size:9px}}
+/* phone: the event list goes under the maps instead of taking half of the screen (the desktop layout is as before) */
+@media(max-width:760px){
+ #captainView .veto-stage{grid-template-columns:minmax(0,1fr)!important;gap:0}
+ #captainView .veto-map-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px;padding:8px 0 10px}
+ #captainView .veto-map-card{height:132px!important;min-height:0!important}
+ #captainView .veto-map-card:last-child:nth-child(odd){grid-column:1/-1}
+ #captainView .veto-map-art img.veto-map-icon{height:54%}
+ #captainView .veto-stage.is-complete .veto-main{overflow:visible!important}
+ #captainView .veto-stage.is-complete .veto-map-grid{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;width:100%!important;gap:8px!important}
+ #captainView .veto-stage.is-complete .veto-map-card{flex:0 0 calc(50% - 4px)!important;width:calc(50% - 4px)!important;min-width:0!important}
+ #captainView .veto-map-card:has(.veto-side-badge) .veto-map-symbol{display:none!important}
+ #captainView .veto-feed{margin-top:4px}
+}
+</style>
+<script id="veto-turbo-script">
+// ---- added on top of the veto: logos and event name, "your turn" alert, thinking time, play order,
+// ---- result to copy, and polling that slows down when nothing can change. The veto rules are untouched.
+let vtState=null,vtChanged=Date.now(),vtLogos=null,vtSkew=0,vtWasMine=false,vtBlink=null,vtAudio=null,vtSound=true;
+try{vtSound=localStorage.getItem("beakoVetoSound")!=="off"}catch{}
+const vtRequest=request;
+request=async function(payload,token){
+  const wants=/state$/.test(payload.action)&&!vtLogos;
+  const data=await vtRequest(wants?{...payload,logos:true}:payload,token);
+  const match=data.match;
+  if(match){
+    if(wants&&"logoA" in match)vtLogos={A:match.logoA,B:match.logoB};
+    if(match.now)vtSkew=Date.parse(match.now)-Date.now();
+  }
+  return data;
+};
+const vtMine=m=>!!m&&!m.viewer&&((!m.complete&&m.next?.canAct===true)||(m.complete&&m.sideChoice?.canAct===true));
+function vtPollDelay(){
+  const idle=Date.now()-vtChanged;
+  if(document.hidden)return viewerMode?20000:3000;      // a captain still hears that it is their turn
+  if(idle>3600000)return 15000;
+  if(idle>600000)return 5000;
+  if(!vtState)return 1000;
+  if(vtMine(vtState))return 4000;                        // nothing changes until this page acts
+  return viewerMode?2000:1100;
+}
+function schedulePoll(){
+  clearTimeout(poll);
+  poll=setTimeout(async function tick(){
+    const mine=poll;
+    await loadMatch();
+    if(poll===mine&&poll!==null)poll=setTimeout(tick,vtPollDelay());
+  },vtPollDelay());
+}
+document.addEventListener("visibilitychange",()=>{
+  if(document.hidden)return;
+  vtStopBlink();
+  if(poll!==null){schedulePoll();loadMatch()}
+});
+// browsers only allow sound after the page has been touched
+addEventListener("pointerdown",()=>{try{vtAudio||=new(window.AudioContext||window.webkitAudioContext)();if(vtAudio.state==="suspended")vtAudio.resume()}catch{}},true);
+function vtBeep(){
+  if(!vtSound||!vtAudio||vtAudio.state!=="running")return;
+  for(const [at,pitch] of [[0,660],[.16,880]]){
+    const tone=vtAudio.createOscillator(),volume=vtAudio.createGain(),start=vtAudio.currentTime+at;
+    tone.frequency.value=pitch;volume.gain.setValueAtTime(.0001,start);volume.gain.exponentialRampToValueAtTime(.12,start+.02);volume.gain.exponentialRampToValueAtTime(.0001,start+.14);
+    tone.connect(volume).connect(vtAudio.destination);tone.start(start);tone.stop(start+.15);
+  }
+}
+function vtStopBlink(){if(!vtBlink)return;clearInterval(vtBlink.timer);document.title=vtBlink.title;vtBlink=null}
+function vtAlert(){
+  vtBeep();
+  try{if(vtSound)navigator.vibrate?.([120,80,120])}catch{}
+  if(!document.hidden||vtBlink)return;
+  vtBlink={title:document.title,timer:0};let on=false;
+  const blink=()=>{on=!on;document.title=on?"● TE JÖSSZ!":vtBlink.title};blink();vtBlink.timer=setInterval(blink,900);
+}
+const vtName=(m,team)=>team==="A"?m.teamA:m.teamB;
+function vtLogo(team){const src=vtLogos?.[team];if(!src)return null;const img=document.createElement("img");img.className="vt-logo";img.alt="";img.src=src;return img}
+function vtResultText(m){
+  const sides=new Map((m.sideSelections||[]).map(x=>[x.map,x]));
+  return [m.teamA+" vs "+m.teamB+" ("+m.format+")"+(m.event?" – "+m.event:""),...(m.resultMaps||[]).map((x,i)=>{
+    const side=sides.get(x.map);
+    return (i+1)+". "+x.map+" – "+(x.type==="decider"?"decider":vtName(m,x.team)+" választása")+(side?" · "+vtName(m,side.team)+": "+side.side:"");
+  })].join("\n");
+}
+function vtClock(){
+  const box=document.querySelector("#vetoSteps .veto-clock");if(!box||!vtState?.updatedAt)return;
+  const seconds=Math.max(0,Math.floor((Date.now()+vtSkew-Date.parse(vtState.updatedAt))/1000));
+  box.textContent="GONDOLKODÁSI IDŐ "+Math.floor(seconds/60)+":"+String(seconds%60).padStart(2,"0");
+  box.classList.toggle("is-long",seconds>=90);
+}
+setInterval(vtClock,1000);
+function vtDecorate(m){
+  if(m.event)$("matchSub").textContent=m.format+" · "+m.event;
+  for(const team of ["A","B"]){
+    const logo=vtLogo(team);if(!logo)continue;
+    if(team==="A")$("matchTitle").prepend(logo);else $("matchTitle").append(logo);
+    $("captain"+team).prepend(vtLogo(team));
+  }
+  const view=$("captainView");
+  if(!m.viewer&&!view.querySelector(".vt-tools")){
+    const tools=document.createElement("div");tools.className="vt-tools";
+    tools.innerHTML='<button type="button" class="vt-sound"></button>';
+    view.querySelector(".hero").after(tools);
+    const button=tools.firstChild,show=()=>{button.textContent="JELZŐHANG: "+(vtSound?"BE":"KI");button.setAttribute("aria-pressed",String(vtSound))};
+    button.onclick=()=>{vtSound=!vtSound;try{localStorage.setItem("beakoVetoSound",vtSound?"on":"off")}catch{}show();if(vtSound)setTimeout(vtBeep,50)};
+    show();
+  }
+  const turn=document.querySelector("#vetoSteps .veto-turn");
+  if(turn&&!m.complete&&m.updatedAt){const clock=document.createElement("div");clock.className="veto-clock";turn.after(clock);vtClock()}
+  const results=m.resultMaps||[];
+  // in a BO1 the finished board kept the old "BAN" button on the map that is left over
+  if(m.complete)for(const last of results.filter(x=>x.type==="decider")){
+    const card=document.querySelector('#vetoSteps .veto-map-card[data-map="'+last.map+'"]');
+    if(!card||card.classList.contains("is-decider"))continue;
+    card.classList.remove("can-ban","can-pick","is-waiting");card.classList.add("is-decider");card.disabled=true;
+    card.querySelector(".veto-map-action").textContent="FINAL MAP";card.querySelector(".veto-map-symbol").textContent="★";
+  }
+  document.querySelectorAll("#vetoSteps .veto-map-card").forEach(card=>{
+    const at=results.findIndex(x=>x.map===card.dataset.map);if(at<0||!m.complete)return;
+    card.style.setProperty("--play",at+1);
+    if(!card.querySelector(".veto-play-no")){const label=document.createElement("span");label.className="veto-play-no";label.textContent=results.length>1?(at+1)+". PÁLYA":"PÁLYA";card.append(label)}
+  });
+  const done=m.complete&&(m.sideSelections||[]).length>=results.filter(x=>x.type==="pick").length;
+  const panel=$("resultPanel");
+  panel.querySelector(".vt-copy")?.remove();
+  if(done){
+    const button=document.createElement("button");button.type="button";button.className="btn secondary vt-copy";button.textContent="EREDMÉNY MÁSOLÁSA";
+    button.onclick=async()=>{try{await navigator.clipboard.writeText(vtResultText(m));button.textContent="MÁSOLVA"}catch{button.textContent="A MÁSOLÁS NEM SIKERÜLT"}};
+    $("resultServer").append(button);
+  }
+}
+const vtRender=renderMatch;
+renderMatch=function(m){
+  const previous=vtState;vtState=m;vtChanged=Date.now();
+  vtRender(m);
+  try{vtDecorate(m)}catch(error){console.warn("Veto extras:",error)}
+  const mine=vtMine(m);
+  if(mine&&!vtWasMine&&previous)vtAlert();
+  if(!mine)vtStopBlink();
+  vtWasMine=mine;
+};
+</script>
+<script>
 const params=new URLSearchParams(location.search);const invite=params.get("invite");const watch=params.get("watch");const match=params.get("match");
 if(invite||watch||match){const token=watch||invite;const validToken=/^[a-f0-9]{64}$/i.test(token||"");const validMatch=/^[0-9a-f-]{36}$/i.test(match||"");if(!validToken||!validMatch||!!(invite&&watch)){status("fatalStatus","Érvénytelen meghívólink.");$("fatalStatus").classList.remove("hidden");$("createView").classList.add("hidden")}else enterCaptain(token,match,!!watch)}
 </script></body></html>
