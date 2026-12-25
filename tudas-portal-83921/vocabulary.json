@@ -4135,6 +4135,406 @@
         "szakmai lektoráláson átesett"
       ],
       "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-20261225-01",
+      "word": "to bring about",
+      "meanings": [
+        "előidéz; megvalósít"
+      ],
+      "partOfSpeech": "phrasal verb"
+    },
+    {
+      "id": "vocab-20261225-02",
+      "word": "to cope with",
+      "meanings": [
+        "megbirkózik valamivel"
+      ],
+      "partOfSpeech": "phrasal verb"
+    },
+    {
+      "id": "vocab-20261225-03",
+      "word": "to undergo",
+      "meanings": [
+        "átél; átesik valamin"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261225-04",
+      "word": "to take into account",
+      "meanings": [
+        "figyelembe vesz"
+      ],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "vocab-20261225-05",
+      "word": "to withdraw",
+      "meanings": [
+        "visszavon; visszalép; pénzt felvesz"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261225-06",
+      "word": "to put forward",
+      "meanings": [
+        "előterjeszt; javasol"
+      ],
+      "partOfSpeech": "phrasal verb"
+    },
+    {
+      "id": "vocab-20261225-07",
+      "word": "efficiently",
+      "meanings": [
+        "hatékonyan"
+      ],
+      "partOfSpeech": "adverb"
+    },
+    {
+      "id": "vocab-20261225-08",
+      "word": "to encounter",
+      "meanings": [
+        "találkozik; szembesül"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261225-09",
+      "word": "to rule out",
+      "meanings": [
+        "kizár; lehetőségként elvet"
+      ],
+      "partOfSpeech": "phrasal verb"
+    },
+    {
+      "id": "vocab-20261225-10",
+      "word": "to account for",
+      "meanings": [
+        "magyaráz; kitesz; felelős valamiért"
+      ],
+      "partOfSpeech": "phrase"
+    },
+    {
+      "id": "vocab-20261225-11",
+      "word": "profound",
+      "meanings": [
+        "mélyreható; jelentős"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-20261225-12",
+      "word": "to settle down",
+      "meanings": [
+        "letelepszik; megnyugszik"
+      ],
+      "partOfSpeech": "phrasal verb"
+    },
+    {
+      "id": "vocab-20261225-13",
+      "word": "to emerge",
+      "meanings": [
+        "megjelenik; kialakul"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261225-14",
+      "word": "to preserve",
+      "meanings": [
+        "megőriz; fenntart"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261225-15",
+      "word": "subsequently",
+      "meanings": [
+        "ezt követően; később"
+      ],
+      "partOfSpeech": "adverb"
+    },
+    {
+      "id": "vocab-20261225-16",
+      "word": "to adapt",
+      "meanings": [
+        "alkalmazkodik; átalakít"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261225-17",
+      "word": "inevitable",
+      "meanings": [
+        "elkerülhetetlen"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-20261225-18",
+      "word": "to outweigh",
+      "meanings": [
+        "nagyobb súlyú; felülmúl"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261225-19",
+      "word": "abruptly",
+      "meanings": [
+        "hirtelen; váratlanul"
+      ],
+      "partOfSpeech": "adverb"
+    },
+    {
+      "id": "vocab-20261225-20",
+      "word": "advocate",
+      "meanings": [
+        "támogat; szószóló"
+      ],
+      "partOfSpeech": "verb/noun"
+    },
+    {
+      "id": "vocab-20261225-21",
+      "word": "aftermath",
+      "meanings": [
+        "utóhatás; következmény"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261225-22",
+      "word": "authentic",
+      "meanings": [
+        "hiteles; eredeti"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-20261225-23",
+      "word": "deliberate",
+      "meanings": [
+        "megfontolt; szándékos"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-20261225-24",
+      "word": "derive",
+      "meanings": [
+        "származik; levezet"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261225-25",
+      "word": "detect",
+      "meanings": [
+        "észlel; felismer"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261225-26",
+      "word": "elaborate",
+      "meanings": [
+        "részletes; kidolgoz"
+      ],
+      "partOfSpeech": "adjective/verb"
+    },
+    {
+      "id": "vocab-20261225-27",
+      "word": "abolish",
+      "meanings": [
+        "eltöröl; megszüntet"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261225-28",
+      "word": "accumulate",
+      "meanings": [
+        "felhalmoz; összegyűjt"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261225-29",
+      "word": "adjacent",
+      "meanings": [
+        "szomszédos; mellette lévő"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-20261225-30",
+      "word": "advantageous",
+      "meanings": [
+        "előnyös; kedvező"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-20261225-31",
+      "word": "albeit",
+      "meanings": [
+        "jóllehet; bár"
+      ],
+      "partOfSpeech": "conjunction"
+    },
+    {
+      "id": "vocab-20261225-32",
+      "word": "compensate",
+      "meanings": [
+        "kárpótol; ellensúlyoz"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261225-33",
+      "word": "equivalent",
+      "meanings": [
+        "egyenértékű; megfelelő"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-20261225-34",
+      "word": "relevant",
+      "meanings": [
+        "releváns; idevágó"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-20261225-35",
+      "word": "resolve",
+      "meanings": [
+        "megold; elhatároz"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "vocab-20261225-36",
+      "word": "strategy",
+      "meanings": [
+        "stratégia; terv"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261225-37",
+      "word": "valid",
+      "meanings": [
+        "érvényes; megalapozott"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-20261225-38",
+      "word": "accidental",
+      "meanings": [
+        "véletlen; nem szándékos"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-20261225-39",
+      "word": "adaptation",
+      "meanings": [
+        "alkalmazkodás; átdolgozás"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261225-40",
+      "word": "admission",
+      "meanings": [
+        "belépés; beismerés"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261225-41",
+      "word": "adolescent",
+      "meanings": [
+        "serdülő; kamasz"
+      ],
+      "partOfSpeech": "noun/adjective"
+    },
+    {
+      "id": "vocab-20261225-42",
+      "word": "agriculture",
+      "meanings": [
+        "mezőgazdaság"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261225-43",
+      "word": "alteration",
+      "meanings": [
+        "változtatás; módosítás"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261225-44",
+      "word": "applicant",
+      "meanings": [
+        "jelentkező; pályázó"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261225-45",
+      "word": "authority",
+      "meanings": [
+        "hatóság; tekintély"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261225-46",
+      "word": "capable",
+      "meanings": [
+        "képes; alkalmas"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "vocab-20261225-47",
+      "word": "challenge",
+      "meanings": [
+        "kihívás; megkérdőjelez"
+      ],
+      "partOfSpeech": "noun/verb"
+    },
+    {
+      "id": "vocab-20261225-48",
+      "word": "comparison",
+      "meanings": [
+        "összehasonlítás"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261225-49",
+      "word": "consideration",
+      "meanings": [
+        "megfontolás; figyelembevétel"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "vocab-20261225-50",
+      "word": "consistent",
+      "meanings": [
+        "következetes; összhangban álló"
+      ],
+      "partOfSpeech": "adjective"
     }
   ]
 }
