@@ -2,326 +2,1095 @@
 <html lang="hu">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101827">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Személyes, bejelentkezés nélküli érettségi felkészülő felület.">
 <title>Érettségi Tudásportál</title>
+<script>
+// A téma még a kirajzolás előtt beáll, hogy ne villanjon.
+try{const t=localStorage.getItem('erettsegi-portal-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}
+</script>
 <style>
-:root{color-scheme:dark;--bg:#0b1220;--panel:#121d2e;--panel2:#172438;--line:#26364d;--muted:#91a1b7;--text:#edf3fb;--accent:#8bd5ca;--blue:#8da9ff;--good:#75d6a5;--bad:#ff9292}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 18% 0%,#1b2b40 0,transparent 36%),var(--bg);color:var(--text);font:15px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
-button{font:inherit;cursor:pointer}button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.shell{max-width:1180px;margin:auto;padding:28px 22px 64px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:36px}.brand{display:flex;align-items:center;gap:13px}.brandmark{width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#8bd5ca,#7895e9);display:grid;place-items:center;color:#0b1722;font-weight:900;font-size:19px;box-shadow:0 8px 26px #6f9fd52b}.brand strong{display:block;font-size:16px;letter-spacing:.02em}.brand small{color:var(--muted);font-size:12px}.local-tag{border:1px solid var(--line);border-radius:999px;padding:7px 12px;color:#b9c8d9;font-size:12px}
-.nav{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:24px}.nav button,.subnav button{border:1px solid transparent;background:transparent;color:var(--muted);border-radius:10px;padding:9px 14px}.nav button.active,.nav button:hover,.subnav button.active{background:#1b2a40;border-color:#30445f;color:var(--text)}
-.hero{padding:30px;border:1px solid #2a3c53;border-radius:22px;background:linear-gradient(120deg,#1b3044 0%,#172337 55%,#18243a 100%);position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:270px;height:270px;border:1px solid #ffffff0d;border-radius:50%;right:-75px;top:-135px;box-shadow:0 0 0 34px #ffffff05,0 0 0 68px #ffffff03;pointer-events:none}.eyebrow{color:var(--accent);font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}.hero h1{font-size:clamp(27px,4vw,40px);line-height:1.15;letter-spacing:-.04em;margin:10px 0}.hero p{color:#bdcada;max-width:660px;margin:0}.hero-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.pill{border:1px solid #ffffff20;background:#ffffff0b;border-radius:999px;padding:6px 11px;color:#d4dfeb;font-size:12px}
-.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:32px 0 15px}.section-head h2{font-size:20px;margin:0;letter-spacing:-.02em}.section-head p{margin:3px 0 0;color:var(--muted);font-size:13px}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.subject-card,.lesson-card,.panel{background:linear-gradient(160deg,#152236,#111b2b);border:1px solid var(--line);border-radius:17px;padding:19px}.subject-card{min-height:170px;display:flex;flex-direction:column;align-items:flex-start;transition:.18s ease}.subject-card:hover{transform:translateY(-2px);border-color:#526b88}.subject-top{display:flex;align-items:center;justify-content:space-between;width:100%;gap:8px}.dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:8px}.level{font-size:11px;color:var(--muted)}.subject-card h3{margin:15px 0 4px;font-size:18px}.subject-card p{color:var(--muted);font-size:13px;margin:0 0 15px}.text-button{border:0;background:none;color:var(--accent);padding:0;font-weight:700;font-size:13px;margin-top:auto}.text-button:hover{text-decoration:underline}
-.daily{display:grid;grid-template-columns:1.4fr .8fr;gap:14px}.daily-main{padding:23px}.daily-main h3{font-size:22px;margin:8px 0}.daily-main p{color:#b6c4d5}.daily-side{display:flex;flex-direction:column;justify-content:space-between;gap:14px}.stat{background:#101a29;border:1px solid var(--line);border-radius:14px;padding:16px}.stat strong{font-size:25px;display:block;letter-spacing:-.04em}.stat span{font-size:12px;color:var(--muted)}
-.primary{background:var(--accent);color:#0b1a21;border:0;border-radius:11px;padding:11px 17px;font-weight:800}.primary:hover{filter:brightness(1.07)}.secondary{background:#1c2b40;color:var(--text);border:1px solid #344760;border-radius:11px;padding:10px 15px;font-weight:650}.secondary:hover{background:#243750}
-.view{display:none}.view.active{display:block}.subnav{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 17px}.lesson-intro{font-size:16px;color:#d2deea;border-left:3px solid var(--accent);padding:4px 0 4px 15px;margin:20px 0}.lesson-section{padding:15px 0;border-bottom:1px solid var(--line)}.lesson-section:last-child{border-bottom:0}.lesson-section h3{font-size:15px;margin:0 0 6px}.lesson-section p{color:#b7c5d6;margin:0;white-space:pre-line;overflow-wrap:anywhere;word-break:break-word}.lesson-section p a{color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;overflow-wrap:anywhere;word-break:break-word}.lesson-section p a:hover{color:#c1fff2}.section-check{margin-top:14px;padding:14px;border:1px solid #344b63;border-radius:13px;background:linear-gradient(145deg,#172b40,#122033)}.section-check-top{display:flex;align-items:center;gap:8px;color:var(--accent);font-size:11px;font-weight:850;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}.section-check h4{font-size:14px;line-height:1.45;margin:0 0 11px}.section-check-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.section-check-option{min-width:0;text-align:left;background:#0e1b2b;color:var(--text);border:1px solid #3a5069;border-radius:10px;padding:10px 12px;font:inherit;font-size:13px;overflow-wrap:anywhere}.section-check-option:not(:disabled):hover{border-color:var(--accent);background:#1b3043}.section-check-option.correct{border-color:var(--good);background:#173629}.section-check-option.wrong{border-color:var(--bad);background:#3a2229}.section-check-option:disabled{opacity:1;cursor:default}.section-check-feedback{margin-top:10px;padding:10px 12px;border-radius:9px;background:#1b2a3d;color:#dce7f3;font-size:13px}.section-check-feedback.good{border:1px solid #397d60}.section-check-feedback.bad{border:1px solid #895057}@media(max-width:540px){.section-check{padding:12px}.section-check-options{grid-template-columns:1fr}}
-.quiz{margin-top:24px;padding:22px;background:#101a29;border:1px solid #30445e;border-radius:17px}.quiz-top{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.progress-track{height:5px;background:#27364a;border-radius:99px;margin:12px 0 22px;overflow:hidden}.progress-fill{height:100%;background:var(--accent);width:0;transition:width .2s}.quiz h3{font-size:19px;margin:0 0 16px}.answers{display:grid;gap:9px}.answer{width:100%;text-align:left;background:#18263a;color:var(--text);border:1px solid #334760;border-radius:11px;padding:12px 14px}.answer:hover:not(:disabled){border-color:#8bd5ca;background:#1c3043}.answer.correct{border-color:var(--good);background:#173629}.answer.wrong{border-color:var(--bad);background:#3a2229}.feedback{margin-top:14px;border-radius:12px;padding:13px 15px;background:#1b2a3d;color:#dce7f3}.feedback.good{border:1px solid #397d60}.feedback.bad{border:1px solid #895057}.quiz-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:17px}.muted{color:var(--muted)}
-.list{display:grid;gap:10px}.lesson-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 17px;background:#142135;border:1px solid var(--line);border-radius:13px}.lesson-row h3{margin:0;font-size:15px}.lesson-row p{margin:3px 0 0;color:var(--muted);font-size:12px}
-.progress-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-bottom:18px}.progress-subject{padding:16px;background:#142135;border:1px solid var(--line);border-radius:14px}.progress-subject strong{display:block}.bar{height:6px;border-radius:20px;background:#29384b;margin-top:10px;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent)}
-.empty{padding:25px;text-align:center;color:var(--muted);border:1px dashed #344760;border-radius:14px}.footer{border-top:1px solid var(--line);margin-top:45px;padding-top:18px;color:#71839b;font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.calendar-panel{background:linear-gradient(160deg,#152236,#111b2b);border:1px solid var(--line);border-radius:17px;padding:18px}.calendar-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:17px}.calendar-toolbar h3{margin:0;font-size:19px;text-transform:capitalize}.calendar-toolbar button{min-width:42px;font-size:22px;line-height:1}.calendar-weekdays,.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}.calendar-weekdays{margin-bottom:7px}.calendar-weekdays span{text-align:center;color:var(--muted);font-size:12px;font-weight:700;padding:5px}.calendar-day{min-height:88px;border:1px solid #293b53;background:#101a29;color:var(--text);border-radius:11px;padding:8px;text-align:left;display:flex;flex-direction:column;gap:5px;min-width:0}.calendar-day.outside{opacity:.42}.calendar-day.today{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}.calendar-day.selected{background:#1b3043;border-color:#7895e9}.calendar-day-number{font-size:13px;font-weight:800}.calendar-day-title{font-size:10px;line-height:1.25;color:#b9c9dc;overflow-wrap:anywhere}.calendar-day.has-lesson .calendar-day-number:after{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-left:6px;vertical-align:middle}.calendar-legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:15px;color:var(--muted);font-size:12px}.calendar-legend span{display:flex;align-items:center;gap:7px}.calendar-dot,.calendar-today-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);display:inline-block}.calendar-today-dot{background:var(--blue)}.calendar-detail{margin-top:14px}.calendar-detail h3{font-size:16px;margin:0 0 9px}.calendar-detail .lesson-row{margin-bottom:8px}.translation{margin-top:12px;border:1px solid #344760;border-radius:12px;background:#111e30;overflow:hidden}.translation summary{cursor:pointer;padding:11px 14px;color:var(--accent);font-weight:750;font-size:13px}.translation p{padding:0 14px 14px;margin:0;color:#d2deea;white-space:pre-line;line-height:1.75}.translation-note{font-size:12px;color:var(--muted);margin:7px 0 0}
-@media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.daily{grid-template-columns:1fr}.progress-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:540px){.calendar-panel{padding:10px}.calendar-weekdays,.calendar-grid{gap:3px}.calendar-day{min-height:66px;padding:5px;border-radius:8px}.calendar-day-title{font-size:9px}.calendar-weekdays span{font-size:10px;padding:3px}.shell{padding:18px 14px 45px}.topbar{margin-bottom:25px}.local-tag{font-size:10px}.hero{padding:22px}.grid{grid-template-columns:1fr}.progress-grid{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.lesson-row{align-items:flex-start;flex-direction:column}.quiz{padding:17px}.nav{gap:3px}.nav button{padding:8px 10px;font-size:13px}}
+:root{
+  color-scheme:light;
+  --bg:#f4f3ef;--surface:#fff;--surface2:#f8f7f3;--line:#e5e2d9;--line2:#d5d1c5;
+  --text:#1c2130;--muted:#656c80;--faint:#9096a8;
+  --accent:#4a55d4;--accent-ink:#fff;--accent-soft:#eceefd;
+  --good:#17804f;--good-soft:#e4f5ec;--bad:#c23a41;--bad-soft:#fcebeb;--warm:#d9731f;--warm-soft:#fdf0e2;
+  --shadow:0 1px 2px rgba(28,33,48,.05),0 8px 24px rgba(28,33,48,.06);
+  --side:236px;
+}
+:root[data-theme=dark]{
+  color-scheme:dark;
+  --bg:#0e1016;--surface:#171a22;--surface2:#1c202a;--line:#282d39;--line2:#374050;
+  --text:#eceef4;--muted:#9aa2b5;--faint:#6d7488;
+  --accent:#929bff;--accent-ink:#12152b;--accent-soft:#232747;
+  --good:#5ad19a;--good-soft:#132e22;--bad:#ff8b90;--bad-soft:#361c20;--warm:#ffab5c;--warm-soft:#35261a;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.25);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme=light]){
+    color-scheme:dark;
+    --bg:#0e1016;--surface:#171a22;--surface2:#1c202a;--line:#282d39;--line2:#374050;
+    --text:#eceef4;--muted:#9aa2b5;--faint:#6d7488;
+    --accent:#929bff;--accent-ink:#12152b;--accent-soft:#232747;
+    --good:#5ad19a;--good-soft:#132e22;--bad:#ff8b90;--bad-soft:#361c20;--warm:#ffab5c;--warm-soft:#35261a;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.25);
+  }
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font:16px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;padding-left:var(--side)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;text-align:inherit}
+button:disabled{cursor:default}
+a{color:var(--accent)}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+h1,h2,h3{line-height:1.25;letter-spacing:-.015em;overflow-wrap:break-word}
+h1{font-size:clamp(24px,3.4vw,32px);font-weight:800}
+h2{font-size:19px;font-weight:750}
+h3{font-size:16px;font-weight:700}
+svg.i{width:20px;height:20px;flex:0 0 20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 
-.type-hint{margin:0 0 10px;font-size:13px}.choice-label{display:flex;align-items:center;gap:10px;cursor:pointer}.choice-label input{accent-color:var(--accent);width:17px;height:17px;flex:0 0 auto}.response-input,.structured-row select{width:100%;background:#0d1726;color:var(--text);border:1px solid #40536d;border-radius:10px;padding:12px 13px;font:inherit}.response-input:focus,.structured-row select:focus{outline:2px solid var(--accent);outline-offset:2px}.structured-list{display:grid;gap:9px}.structured-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(125px,.8fr);align-items:center;gap:12px;background:#18263a;border:1px solid #334760;border-radius:11px;padding:10px 12px}.structured-row span{font-size:14px}.answer.selected{border-color:var(--accent);background:#20364a}.quiz-actions #submit-answer{margin-left:auto}.quiz-actions #next-question{margin-left:0}@media(max-width:540px){.structured-row{grid-template-columns:1fr}.quiz-actions{flex-wrap:wrap}.quiz-actions #submit-answer{margin-left:0}}
+/* keret */
+.side{position:fixed;inset:0 auto 0 0;width:var(--side);background:var(--surface);border-right:1px solid var(--line);display:flex;flex-direction:column;gap:22px;padding:22px 14px}
+.brand{display:flex;align-items:center;gap:11px;padding:0 8px;text-decoration:none;color:var(--text)}
+.mark{width:36px;height:36px;border-radius:11px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:900;font-size:18px;flex:0 0 36px}
+.brand b{display:block;font-size:14px;line-height:1.2}
+.brand small{display:block;color:var(--muted);font-size:12px}
+.nav{display:flex;flex-direction:column;gap:3px}
+.nav a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;color:var(--muted);text-decoration:none;font-weight:600;font-size:15px}
+.nav a:hover{background:var(--surface2);color:var(--text)}
+.nav a.on{background:var(--accent-soft);color:var(--accent)}
+.nav .badge{margin-left:auto;background:var(--bad);color:#fff;border-radius:20px;font-size:11px;font-weight:800;min-width:20px;text-align:center;padding:0 6px}
+.theme{margin-top:auto;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;color:var(--muted);font-size:14px;font-weight:600}
+.theme:hover{background:var(--surface2)}
+.topbar,.tabbar{display:none}
+main{max-width:1080px;margin:0 auto;padding:30px 28px 70px}
 
-.vocab-toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0}
-.vocab-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
-.vocab-card.vocab-scene{max-width:720px;margin:25px auto 18px;padding:0;min-height:330px;perspective:1400px;background:transparent;border:0;overflow:visible}
-.vocab-flipper{position:relative;width:100%;min-height:330px;transform-style:preserve-3d;transition:transform .72s cubic-bezier(.2,.75,.2,1);animation:vocab-arrive .55s cubic-bezier(.2,.8,.2,1) both}
-.vocab-flipper.is-flipped{transform:rotateY(180deg)}
-.vocab-face{position:absolute;inset:0;min-height:330px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:clamp(25px,5vw,48px);border-radius:25px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid rgba(151,190,224,.34);box-shadow:0 24px 60px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.09)}
-.vocab-face:before,.vocab-face:after{content:"";position:absolute;pointer-events:none;border-radius:50%;border:1px solid rgba(151,213,218,.12)}
-.vocab-face:before{width:290px;height:290px;right:-145px;top:-155px;box-shadow:0 0 0 22px rgba(151,213,218,.025),0 0 0 46px rgba(151,213,218,.02)}
-.vocab-face:after{width:190px;height:190px;left:-100px;bottom:-110px;box-shadow:0 0 0 18px rgba(151,213,218,.025)}
-.vocab-front{background:radial-gradient(ellipse at 50% 0%,rgba(91,151,183,.27),transparent 58%),linear-gradient(145deg,#203b55 0%,#14263b 52%,#101b2c 100%)}
-.vocab-back{transform:rotateY(180deg);background:radial-gradient(ellipse at 50% 0%,rgba(112,211,186,.22),transparent 58%),linear-gradient(145deg,#1b4549 0%,#17343e 55%,#102631 100%)}
-.vocab-card-top{position:absolute;top:20px;left:22px;right:22px;display:flex;justify-content:space-between;align-items:center;gap:10px;color:#a8c9d8;font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
-.vocab-card-index{border:1px solid rgba(180,211,229,.2);background:rgba(5,15,28,.2);padding:6px 10px;border-radius:30px;letter-spacing:.05em}
-.vocab-card-icon{width:46px;height:46px;display:grid;place-items:center;border-radius:15px;background:linear-gradient(145deg,rgba(145,223,215,.22),rgba(99,151,202,.13));border:1px solid rgba(170,224,225,.25);color:#b4eee1;font-size:20px;box-shadow:0 8px 25px rgba(0,0,0,.16)}
-.vocab-word{position:relative;z-index:1;font-size:clamp(34px,6vw,54px);font-weight:850;letter-spacing:-.045em;margin:17px 0 10px;text-shadow:0 5px 25px rgba(0,0,0,.25)}
-.vocab-hint{position:relative;z-index:1;color:#a9bbce;font-size:13px}
-.vocab-input{position:relative;z-index:1;display:block;width:100%;max-width:520px;margin:20px auto 0;background:rgba(7,18,31,.65);color:var(--text);border:1px solid rgba(163,194,220,.34);border-radius:13px;padding:15px 16px;font:inherit;box-shadow:inset 0 2px 8px rgba(0,0,0,.18);transition:border-color .2s,box-shadow .2s,transform .2s}
-.vocab-input:focus{outline:none;border-color:#8ad9ce;box-shadow:0 0 0 4px rgba(138,217,206,.13);transform:translateY(-2px)}
-.vocab-meaning{position:relative;z-index:1;font-size:clamp(22px,4vw,30px);font-weight:800;color:#a5f0d9;margin:17px 0 6px}
-.vocab-back .vocab-hint{color:#b7d6d1}
-.vocab-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:18px}
-.vocab-actions button{transition:transform .2s,box-shadow .2s}
-.vocab-actions button:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(0,0,0,.2)}
-.vocab-feedback{max-width:650px;margin:14px auto 0;padding:13px;border-radius:12px;background:rgba(7,22,32,.32);border:1px solid rgba(179,231,217,.2);text-align:center;color:#d4eee7}
-.vocab-scene.is-empty{min-height:270px;border:1px dashed rgba(151,190,224,.28);border-radius:25px;background:rgba(20,37,57,.35);display:flex;align-items:center;justify-content:center;padding:25px}
-@keyframes vocab-arrive{0%{opacity:0;transform:translateY(22px) rotateX(8deg) scale(.96)}100%{opacity:1;transform:translateY(0) rotateX(0) scale(1)}}
-@keyframes vocab-glow{0%,100%{box-shadow:0 24px 60px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.09)}50%{box-shadow:0 28px 68px rgba(0,0,0,.32),0 0 35px rgba(113,211,197,.08),inset 0 1px 0 rgba(255,255,255,.12)}}
-.vocab-front{animation:vocab-glow 5s ease-in-out infinite}
-@media(max-width:540px){.vocab-stats{grid-template-columns:1fr}.vocab-card.vocab-scene,.vocab-flipper,.vocab-face{min-height:310px}.vocab-face{padding:55px 20px 28px}.vocab-card-top{top:15px;left:16px;right:16px}}
-@media(prefers-reduced-motion:reduce){.vocab-flipper,.vocab-front,.vocab-actions button,.vocab-input{animation:none!important;transition:none!important}}
+/* alapelemek */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow)}
+.stack{display:flex;flex-direction:column;gap:14px}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.between{justify-content:space-between}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.label{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:8px 18px;border-radius:11px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:15px;text-decoration:none;text-align:center}
+.btn:hover:not(:disabled){filter:brightness(1.08)}
+.btn:disabled{opacity:.45}
+.btn.ghost{background:var(--surface);border-color:var(--line2);color:var(--text)}
+.btn.big{min-height:50px;padding:10px 24px;font-size:16px}
+.btn.sm{min-height:34px;padding:4px 12px;font-size:13px;border-radius:9px}
+.btn.danger{background:var(--surface);border-color:var(--line2);color:var(--bad)}
+.link{color:var(--accent);font-weight:700;font-size:14px;text-decoration:none}
+.link:hover{text-decoration:underline}
+.chips{display:flex;gap:7px;flex-wrap:wrap}
+.chip{border:1px solid var(--line2);background:var(--surface);border-radius:999px;padding:6px 13px;font-size:13px;font-weight:650;color:var(--muted);text-decoration:none}
+.chip.on{background:var(--text);border-color:var(--text);color:var(--surface)}
+.subj{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:750;background:color-mix(in srgb,var(--c) 22%,var(--surface));color:color-mix(in srgb,var(--c) 38%,var(--text))}
+.seg{display:inline-flex;padding:3px;background:var(--surface2);border:1px solid var(--line);border-radius:12px;gap:3px;max-width:100%}
+.seg a,.seg button{padding:6px 15px;border-radius:9px;font-size:14px;font-weight:700;color:var(--muted);text-decoration:none;white-space:nowrap}
+.seg .on{background:var(--surface);color:var(--text);box-shadow:var(--shadow)}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--c,var(--accent))}
+.page-head{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:20px}
+.page-head p{color:var(--muted);margin-top:4px}
+.section{margin-top:28px}
+.section>h2{margin-bottom:12px}
+.empty{padding:26px;text-align:center;color:var(--muted);border:1px dashed var(--line2);border-radius:14px}
 
-.vocab-result-card{animation:vocab-result-in .48s cubic-bezier(.2,.8,.2,1) both}
-.vocab-result-face{position:relative;min-height:330px;transform:none!important;animation:none!important}
-.vocab-result-word{font-size:clamp(22px,4vw,30px)!important;letter-spacing:0!important}
-.vocab-result-face .vocab-feedback{position:relative;z-index:2;margin-top:18px}
-@keyframes vocab-result-in{0%{opacity:0;transform:rotateY(-35deg) translateY(12px) scale(.96)}100%{opacity:1;transform:rotateY(0) translateY(0) scale(1)}}
+/* ma */
+.home{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:16px;align-items:start}
+.today{border-top:5px solid var(--c,var(--accent))}
+.today h2{font-size:23px;margin:12px 0 8px}
+.today p{color:var(--muted);margin-bottom:16px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.goal{display:grid;grid-template-columns:28px 1fr auto;gap:12px;align-items:center}
+.goal+.goal{margin-top:14px}
+.tick{width:28px;height:28px;border-radius:50%;border:2px solid var(--line2);display:grid;place-items:center;font-size:15px;font-weight:900;color:transparent}
+.tick.done{background:var(--good);border-color:var(--good);color:#fff}
+.count{display:flex;align-items:baseline;gap:8px;margin:8px 0 2px}
+.count b{font-size:54px;font-weight:850;letter-spacing:-.04em;line-height:1;color:var(--accent);font-variant-numeric:tabular-nums}
+.exam-row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:14px}
+.exam-row b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.flame{display:flex;align-items:center;gap:12px}
+.flame svg{width:40px;height:40px;fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.6}
+.flame b{font-size:34px;line-height:1;font-weight:850}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:14px;text-align:center;font-size:11px;font-weight:700;color:var(--muted)}
+.week i{display:block;height:26px;border-radius:8px;background:var(--surface2);border:1px solid var(--line);margin-bottom:4px}
+.week i.on{background:var(--warm);border-color:var(--warm)}
+.week i.rest{background:repeating-linear-gradient(45deg,transparent 0 4px,var(--line) 4px 6px)}
+.week i.today{outline:2px solid var(--text);outline-offset:1px}
 
-.vocab-meaning{position:relative;z-index:1;margin:14px 0 6px;font-size:clamp(20px,3vw,27px);font-weight:750;color:#b9f0df;line-height:1.45}
-#vocab-mode-toggle{border-color:rgba(143,216,205,.38);background:rgba(84,157,150,.13)}
-#learn-known{min-width:150px}
-.word-library-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:12px 0 20px;align-items:stretch}.word-tile{padding:12px;min-width:0;min-height:84px;display:flex;flex-direction:column;justify-content:space-between;gap:8px}.word-tile strong{font-size:15px;overflow-wrap:anywhere}.word-pos{font-size:11px;margin-top:3px}.word-meaning{color:var(--muted);font-size:12px;overflow-wrap:anywhere}#word-library-panel[hidden]{display:none}#word-library-panel.is-open~#vocab-stage,#word-library-panel.is-open~#vocab-actions,#word-library-panel.is-open~.translation-note{display:none!important}.word-library-pagination{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0 26px}.word-library-pagination span{color:var(--muted);font-size:13px;min-width:110px;text-align:center}@media(max-width:1100px){.word-library-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:760px){.word-library-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:420px){.word-library-grid{grid-template-columns:1fr}}
+/* lecke lista */
+.list{display:flex;flex-direction:column;gap:9px}
+.item{display:flex;align-items:center;gap:14px;background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--c,var(--accent));border-radius:13px;padding:13px 16px;text-decoration:none;color:var(--text)}
+.item:hover{border-color:var(--line2);border-left-color:var(--c,var(--accent));box-shadow:var(--shadow)}
+.item>div{min-width:0;flex:1}
+.item b{display:block;font-size:15px;line-height:1.35}
+.item small{color:var(--muted);font-size:13px}
+.state{font-size:12px;font-weight:800;white-space:nowrap;border-radius:99px;padding:3px 10px;background:var(--surface2);color:var(--muted)}
+.state.done{background:var(--good-soft);color:var(--good)}
+.state.part{background:var(--warm-soft);color:var(--warm)}
+.cal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.cal>span{text-align:center;font-size:11px;font-weight:800;color:var(--muted);padding-bottom:3px}
+.cal button{min-height:78px;border:1px solid var(--line);background:var(--surface2);border-radius:10px;padding:6px;display:flex;flex-direction:column;gap:3px;min-width:0}
+.cal button.out{opacity:.4}
+.cal button.today{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.cal button.sel{background:var(--accent-soft)}
+.cal button b{font-size:13px}
+.cal button em{font-style:normal;font-size:10px;line-height:1.25;border-left:3px solid var(--c);padding-left:4px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;color:var(--muted);overflow-wrap:anywhere}
 
-.vocab-choice-list{position:relative;z-index:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;width:100%;max-width:560px;margin:22px auto 0}
-.vocab-choice{display:flex;align-items:center;gap:10px;min-height:54px;padding:11px 13px;text-align:left;background:rgba(7,18,31,.62);color:var(--text);border:1px solid rgba(163,194,220,.3);border-radius:12px;font:inherit;transition:border-color .15s,background .15s}
-.vocab-choice:not(:disabled):hover{border-color:var(--accent);background:#20364a}
-.vocab-choice:disabled{cursor:default;opacity:1}
-.vocab-choice.correct{border-color:var(--good);background:#173629}
-.vocab-choice.wrong{border-color:var(--bad);background:#3a2229}
-.vocab-choice-letter{display:grid;place-items:center;flex:0 0 27px;height:27px;border-radius:8px;background:#ffffff12;color:#b9d8e6;font-size:12px;font-weight:800}
-@media(max-width:540px){.vocab-choice-list{grid-template-columns:1fr;gap:8px}.vocab-choice{min-height:49px}}
+/* lecke olvasó */
+.reader{max-width:740px;margin:0 auto}
+.reader .intro{font-size:17px;color:var(--muted);margin:14px 0 8px}
+.sec{padding:24px 0;border-bottom:1px solid var(--line)}
+.sec h2{margin-bottom:10px}
+.sec .body{white-space:pre-line;overflow-wrap:anywhere;line-height:1.75}
+details.tr{margin-top:12px;border:1px solid var(--line);border-radius:12px;background:var(--surface2)}
+details.tr summary{cursor:pointer;padding:10px 14px;font-weight:700;font-size:14px;color:var(--accent)}
+details.tr p{padding:0 14px 14px;white-space:pre-line;line-height:1.75}
+.check{margin-top:16px}
+.check h3{margin:6px 0 12px}
 
+/* feladatok */
+.dots{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:16px}
+.dots button{width:30px;height:30px;border-radius:9px;border:1px solid var(--line2);font-size:12px;font-weight:800;color:var(--muted);text-align:center;background:var(--surface)}
+.dots button.done{background:var(--accent-soft);border-color:var(--accent-soft);color:var(--accent)}
+.dots button.good{background:var(--good-soft);border-color:var(--good-soft);color:var(--good)}
+.dots button.bad{background:var(--bad-soft);border-color:var(--bad-soft);color:var(--bad)}
+.dots button.cur{outline:2px solid var(--text);outline-offset:1px}
+.question h3{font-size:19px;margin:6px 0 14px}
+.hint{font-size:13px;color:var(--muted);margin:-6px 0 12px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;align-items:flex-start;gap:12px;width:100%;padding:12px 14px;border:1.5px solid var(--line2);border-radius:12px;background:var(--surface);text-align:left;overflow-wrap:anywhere}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt .k{flex:0 0 26px;height:26px;border-radius:8px;background:var(--surface2);border:1px solid var(--line);display:grid;place-items:center;font-size:12px;font-weight:800;color:var(--muted)}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.sel .k{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.opt.good{border-color:var(--good);background:var(--good-soft)}
+.opt.good .k{background:var(--good);border-color:var(--good);color:#fff}
+.opt.bad{border-color:var(--bad);background:var(--bad-soft)}
+.opt.bad .k{background:var(--bad);border-color:var(--bad);color:#fff}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:12px;align-items:center;padding:10px 12px;border:1.5px solid var(--line2);border-radius:12px;background:var(--surface)}
+.pair select,.text{width:100%;min-width:0;background:var(--surface2);border:1.5px solid var(--line2);border-radius:10px;padding:10px 12px}
+.pair.good{border-color:var(--good);background:var(--good-soft)}
+.pair.bad{border-color:var(--bad);background:var(--bad-soft)}
+.text{padding:13px 14px}
+.feedback{margin-top:14px;border-radius:12px;padding:14px 16px;background:var(--surface2);border:1px solid var(--line)}
+.feedback.good{background:var(--good-soft);border-color:var(--good)}
+.feedback.bad{background:var(--bad-soft);border-color:var(--bad)}
+.feedback p{margin-top:5px}
+.feedback ul,.feedback ol{margin:6px 0 0 20px}
+.q-actions{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:18px}
+.q-actions .right{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap}
+.score{text-align:center;padding:30px 20px}
+.ring{--p:0;width:148px;height:148px;border-radius:50%;margin:8px auto 16px;background:conic-gradient(var(--accent) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center}
+.ring>div{width:120px;height:120px;border-radius:50%;background:var(--surface);display:grid;place-items:center;align-content:center}
+.ring b{font-size:32px;line-height:1.1}
+
+/* szavak */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:13px 16px}
+.stat b{display:block;font-size:26px;line-height:1.15;font-variant-numeric:tabular-nums}
+.stat span{font-size:12px;color:var(--muted)}
+.flash{max-width:640px;margin:18px auto 0;text-align:center;padding:28px 24px;min-height:300px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;animation:in .25s ease both}
+.flash.good{border-color:var(--good)}
+.flash.bad{border-color:var(--bad)}
+.flash .word{font-size:clamp(32px,6vw,48px);font-weight:850;letter-spacing:-.03em;line-height:1.1;overflow-wrap:anywhere}
+.flash .meaning{font-size:clamp(20px,3.4vw,26px);font-weight:700;color:var(--accent)}
+.flash .text{max-width:420px;text-align:center;font-size:18px}
+.flash .opts{width:100%;max-width:520px;margin-top:8px}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.under{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:14px}
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:9px}
+.wordtile{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:11px 13px;min-width:0}
+.wordtile b{display:block;overflow-wrap:anywhere}
+.wordtile i{font-size:11px;color:var(--faint);font-style:normal}
+.wordtile p{font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+
+/* gyakorlás, haladás */
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.choice{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+.choice button{border:1.5px solid var(--line2);border-radius:12px;padding:10px 12px;background:var(--surface)}
+.choice button b{display:block;font-size:14px}
+.choice button small{color:var(--muted);font-size:12px}
+.choice button.on{border-color:var(--accent);background:var(--accent-soft)}
+.timer{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--bg);padding:10px 0;margin-bottom:8px;border-bottom:1px solid var(--line)}
+.timer b{font-size:24px;font-variant-numeric:tabular-nums}
+.timer b.low{color:var(--bad)}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.medal{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+.medal .ic{width:50px;height:50px;margin:0 auto 8px;border-radius:50%;display:grid;place-items:center;font-size:23px;background:var(--warm-soft);border:2px solid var(--warm)}
+.medal b{display:block;font-size:14px;line-height:1.3}
+.medal small{color:var(--muted);font-size:12px}
+.medal.locked .ic{background:var(--surface2);border-color:var(--line2);filter:grayscale(1);opacity:.5}
+.medal.locked b{color:var(--muted)}
+.medal .bar{margin-top:8px;height:5px}
+.heat{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,14px);grid-auto-columns:14px;gap:4px;overflow-x:auto;padding-bottom:4px}
+.heat i{border-radius:4px;background:var(--line)}
+.heat i.l1{background:color-mix(in srgb,var(--accent) 35%,var(--surface))}
+.heat i.l2{background:color-mix(in srgb,var(--accent) 65%,var(--surface))}
+.heat i.l3{background:var(--accent)}
+.heat i.future{opacity:0}
+.toast{position:fixed;right:18px;bottom:18px;z-index:40;background:var(--text);color:var(--surface);border-radius:14px;padding:13px 18px;box-shadow:var(--shadow);font-weight:700;max-width:calc(100vw - 36px);animation:in .3s ease both}
+
+@media (max-width:920px){
+  .home,.two{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:760px){
+  body{padding-left:0;padding-bottom:calc(66px + env(safe-area-inset-bottom))}
+  .side{display:none}
+  .topbar{display:flex;justify-content:space-between;align-items:center;padding:12px 14px 0}
+  .topbar .theme{margin:0;padding:8px}
+  .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;inset:auto 0 0 0;z-index:20;background:var(--surface);border-top:1px solid var(--line);padding:5px 4px calc(5px + env(safe-area-inset-bottom))}
+  .tabbar a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;border-radius:10px;color:var(--muted);font-size:11px;font-weight:700;text-decoration:none;position:relative}
+  .tabbar a.on{color:var(--accent);background:var(--accent-soft)}
+  .tabbar .badge{position:absolute;top:3px;left:calc(50% + 6px);background:var(--bad);color:#fff;border-radius:20px;font-size:10px;min-width:16px;text-align:center;padding:0 4px}
+  main{padding:18px 14px 40px}
+  .card{padding:16px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pair{grid-template-columns:minmax(0,1fr)}
+  .cal{gap:3px}
+  .cal button{min-height:52px;padding:4px;align-items:center}
+  .cal button em{width:8px;height:8px;border:0;border-radius:50%;background:var(--c);padding:0;font-size:0;flex:0 0 8px}
+  .toast{bottom:80px}
+  .q-actions .right{margin-left:0;width:100%}
+  .q-actions .right .btn{flex:1}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="shell">
+<aside class="side">
+  <a class="brand" href="#/ma"><span class="mark">É</span><span><b>Érettségi Tudásportál</b><small>Lépésről lépésre</small></span></a>
+  <nav class="nav" id="sidenav" aria-label="Fő navigáció"></nav>
+  <button type="button" class="theme" data-act="theme"></button>
+</aside>
 <header class="topbar">
-  <div class="brand"><div class="brandmark">É</div><div><strong>Érettségi Tudásportál</strong><small>Felkészülés, lépésről lépésre</small></div></div>
-  <div class="local-tag">Bejelentkezés nélkül · Helyi mentés</div>
+  <a class="brand" href="#/ma"><span class="mark">É</span><span><b>Érettségi Tudásportál</b></span></a>
+  <button type="button" class="theme" data-act="theme" aria-label="Világos vagy sötét mód"></button>
 </header>
-<nav class="nav" aria-label="Fő navigáció">
-  <button class="active" data-view="home">Áttekintés</button><button data-view="subjects">Tantárgyak</button><button data-view="calendar">Naptár</button><button data-view="vocabulary">Szókártyák</button><button data-view="archive">Tananyagok</button><button data-view="progress">Haladásom</button>
-</nav>
-<main>
-<section id="home" class="view active">
-  <div class="hero"><div class="eyebrow" id="today-label">Napi felkészülés</div><h1>Építs biztos tudást,<br>egy nap egyszerre.</h1><p>Rövid, követhető tanulási blokkok, érettségi típusú gyakorlás és azonnali visszajelzés. A haladásod ezen az eszközön, a böngésződben mentjük.</p><div class="hero-meta"><span class="pill">30–45 perc / nap</span><span class="pill">5 tantárgy</span><span class="pill">Fokozatos nehézség</span></div></div>
-  <div class="section-head"><div><h2>Mai tanulási terv</h2><p id="today-subtitle">A heti beosztásod szerint</p></div></div>
-  <div id="daily-content" class="daily"></div>
-  <div class="section-head"><div><h2>Tantárgyaid</h2><p>Válassz egy területet, és folytasd a felkészülést.</p></div><button class="text-button" data-go="subjects">Mind az öt tantárgy →</button></div>
-  <div id="home-subjects" class="grid"></div>
-</section>
-<section id="subjects" class="view">
-  <div class="section-head"><div><h2>Tantárgyak</h2><p>A heti beosztásodhoz igazítva.</p></div></div>
-  <div id="subject-grid" class="grid"></div>
-</section>
-<section id="calendar" class="view"><div class="section-head"><div><h2>Tanulási naptár</h2><p>A feltöltött leckék dátumai és a heti tanulási beosztásod.</p></div></div><div class="calendar-panel"><div class="calendar-toolbar"><button class="secondary" id="calendar-prev" aria-label="Előző hónap">‹</button><h3 id="calendar-month"></h3><button class="secondary" id="calendar-next" aria-label="Következő hónap">›</button></div><div class="calendar-weekdays"><span>H</span><span>K</span><span>Sze</span><span>Cs</span><span>P</span><span>Szo</span><span>V</span></div><div id="calendar-grid" class="calendar-grid"></div><div class="calendar-legend"><span><i class="calendar-dot"></i> Feltöltött lecke</span><span><i class="calendar-today-dot"></i> Mai nap</span></div></div><div id="calendar-day-detail" class="calendar-detail"></div></section>
-<section id="lesson" class="view">
-  <div class="subnav"><button data-go="subjects">← Tantárgyak</button><button data-go="archive">Tananyagarchívum</button></div>
-  <div id="lesson-content"></div>
-</section>
-<section id="archive" class="view">
-  <div class="section-head"><div><h2>Tananyagarchívum</h2><p>Az elérhető leckék bármikor újra átvehetők.</p></div></div>
-  <div class="subnav" id="archive-filters"></div><div id="archive-list" class="list"></div>
-</section>
-<section id="vocabulary" class="view">
-  <div class="section-head"><div><h2>Angol szókártyák</h2><p>Napi 50 új szóval bővülő pakli. Egy körön belül nincs ismétlés.</p></div></div>
-  <div class="vocab-stats">
-    <div class="stat"><strong id="vocab-total">0</strong><span>Összes szó a pakliban</span></div>
-    <div class="stat"><strong id="vocab-remaining">0</strong><span>Hátralévő szó ebben a körben</span></div>
-    <div class="stat"><strong id="vocab-seen">0</strong><span>Megnézett kártya ebben a körben</span></div>
-  </div>
-  <div class="vocab-toolbar"><span class="pill" id="vocab-date">Napi szókincs</span><span class="pill" id="vocab-counter">Kártya 0 / 0</span><button class="secondary" id="vocab-mode-toggle">Tanuló mód</button><button class="secondary" id="word-library-toggle" aria-expanded="false">Szógyűjtemény</button><button class="secondary" id="vocab-shuffle">Pakli megkeverése</button></div>
-  <div id="word-library-panel" hidden><div class="panel" style="padding:18px;margin:16px 0"><div class="section-head" style="margin:0 0 10px"><div><h2 style="font-size:17px">Teljes szógyűjtemény</h2><p>Az összes eddig hozzáadott szó kereshető listája.</p></div><span class="pill" id="word-library-count">0 szó</span></div><input id="word-search" class="vocab-input" type="search" placeholder="Keress angol szóra vagy magyar jelentésre..." aria-label="Keresés a teljes szógyűjteményben"><div class="subnav" id="word-pos-filters" style="margin-top:12px"></div></div><div id="word-library-list" class="word-library-grid"></div><div class="word-library-pagination" id="word-library-pagination"></div></div>
-  <div id="vocab-stage" class="vocab-card"><div class="vocab-hint">A szókártyák betöltése…</div></div>
-  <div class="vocab-actions" id="vocab-actions"></div>
-  <p class="translation-note" style="text-align:center">A válaszaid és a pakli állapota ezen a böngészőn mentődik. A keverés az összes eddig hozzáadott szót visszateszi a pakliba.</p>
-</section>
+<main id="main" tabindex="-1"><div class="empty">A tananyag betöltése…</div></main>
+<nav class="tabbar" id="tabbar" aria-label="Fő navigáció"></nav>
+<div id="toast" aria-live="polite"></div>
+<input type="file" id="import-file" accept="application/json,.json" hidden>
 
-<section id="progress" class="view">
-  <div class="section-head"><div><h2>Haladásom</h2><p>A válaszaid alapján számolt, ezen a böngészőn tárolt eredmények.</p></div><button class="secondary" id="reset-progress">Haladás törlése</button></div>
-  <div id="progress-summary" class="progress-grid"></div><div id="progress-details" class="panel"></div>
-</section>
-</main>
-<footer class="footer"><span>Érettségi Tudásportál · Tanulj a saját tempódban.</span><span>Az eredmények csak ebben a böngészőben tárolódnak.</span></footer>
-</div>
 <script>
-const STORAGE_KEY='erettsegi-portal-progress-v1';
-let data=null, activeLesson=null, questionIndex=0, selectedAnswer=null, filterSubject='all';
-let progress=loadProgress();
-const VOCAB_STORAGE_KEY='erettsegi-portal-vocab-v1';
-let vocabData=null,vocabState=loadVocabState();
-function loadProgress(){try{return JSON.parse(localStorage.getItem(STORAGE_KEY))||{answers:{},completed:{}}}catch(e){return {answers:{},completed:{}}}}
-function saveProgress(){localStorage.setItem(STORAGE_KEY,JSON.stringify(progress))}
-function answerKey(lesson,index){return lesson.id+(lesson.quizVersion?':v'+lesson.quizVersion:'')+':'+index}
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function todayISO(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
-function weekday(){return new Date().getDay()}
-function subjectById(id){return data.subjects.find(s=>s.id===id)||(id==='ismetles'?{id:'ismetles',name:'Vegyes ismétlés',level:'Ismétlés',color:'#b9a2f5',description:'Korábbi témakörök vegyes gyakorlása.'}:null)}
-function lessonForSubject(id){const list=data.lessons.filter(l=>l.subject===id).sort((a,b)=>a.date.localeCompare(b.date));const eligible=list.filter(l=>l.date<=todayISO());return eligible.at(-1)||list[0]||null}
-function currentLesson(){const day=weekday(),id=data.schedule[String(day)];if(id==='piheno')return null;if(id==='ismetles')return data.lessons.slice().sort((a,b)=>b.date.localeCompare(a.date))[0]||null;return lessonForSubject(id)}
-function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('.nav [data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===id));if(id==='calendar')renderCalendar();if(id==='vocabulary')renderVocabulary();window.scrollTo({top:0,behavior:'smooth'})}
-function subjectCard(s){const done=data.lessons.filter(l=>l.subject===s.id&&progress.completed[l.id]).length;const total=data.lessons.filter(l=>l.subject===s.id).length;return '<article class="subject-card"><div class="subject-top"><span><i class="dot" style="background:'+s.color+'"></i><span class="level">'+esc(s.level)+'</span></span><span class="level">'+done+'/'+total+' lecke</span></div><h3>'+esc(s.name)+'</h3><p>'+esc(s.description)+'</p><button class="text-button" data-subject="'+s.id+'">Tantárgy megnyitása →</button></article>'}
-function renderHome(){const now=new Date();document.getElementById('today-label').textContent=now.toLocaleDateString('hu-HU',{year:'numeric',month:'long',day:'numeric',weekday:'long'}).toUpperCase();const day=weekday(),id=data.schedule[String(day)],daily=document.getElementById('daily-content');if(id==='piheno'){document.getElementById('today-subtitle').textContent='Vasárnap: pihenőnap';daily.innerHTML='<div class="panel daily-main"><span class="eyebrow">Pihenőnap</span><h3>Ma töltsd fel a tartalékaidat.</h3><p>A rendszeres felkészülés része a pihenés is. Ha mégis tanulnál, bármelyik korábbi leckét megnyithatod az archívumból.</p><button class="secondary" data-go="archive">Korábbi leckék megnyitása</button></div><div class="daily-side"><div class="stat"><strong>'+Object.keys(progress.completed).length+'</strong><span>Befejezett lecke</span></div><div class="stat"><strong>'+Object.keys(progress.answers).length+'</strong><span>Megválaszolt kérdés</span></div></div>';}else{const l=id==='ismetles'?currentLesson():lessonForSubject(id),s=subjectById(id);document.getElementById('today-subtitle').textContent=id==='ismetles'?'Szombati vegyes ismétlés':s.name+' · '+s.level;if(!l){daily.innerHTML='<div class="panel">Ehhez a naphoz még nem készült lecke. Nézz körül az archívumban!</div>';}else{daily.innerHTML='<div class="panel daily-main"><span class="eyebrow">'+esc(id==='ismetles'?'Ismétlés':s.name)+' · '+l.duration+' perc</span><h3>'+esc(l.title)+'</h3><p>'+esc(l.intro)+'</p><button class="primary" data-lesson="'+l.id+'">Tanulás indítása</button></div><div class="daily-side"><div class="stat"><strong>'+Object.keys(progress.completed).length+'</strong><span>Befejezett lecke</span></div><div class="stat"><strong>'+Object.keys(progress.answers).length+'</strong><span>Megválaszolt kérdés</span></div></div>'}}document.getElementById('home-subjects').innerHTML=data.subjects.map(subjectCard).join('')}
-function renderSubjects(){document.getElementById('subject-grid').innerHTML=data.subjects.map(subjectCard).join('')}
-function openLesson(id){const l=data.lessons.find(x=>x.id===id);if(!l)return;activeLesson=l;questionIndex=0;selectedAnswer=null;renderLesson();showView('lesson')}
-function linkifyUrls(value){return String(value??'').split(/(https?:\/\/[^\s]+)/g).map(part=>{if(!/^https?:\/\//i.test(part))return esc(part);let url=part,tail='';while(/[.,;:!?)}\]]$/.test(url)){tail=url.slice(-1)+tail;url=url.slice(0,-1)}return '<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(url)+'</a>'+esc(tail)}).join('')}
-function renderSectionCheck(check,sectionIndex){if(!check)return '';return '<div class="section-check" data-section-check="'+sectionIndex+'"><div class="section-check-top">✦ Gyors önellenőrzés</div><h4>'+esc(check.question)+'</h4><div class="section-check-options">'+check.options.map((option,i)=>'<button type="button" class="section-check-option" data-section-choice="'+i+'">'+String.fromCharCode(65+i)+'. '+esc(option)+'</button>').join('')+'</div><div class="section-check-feedback" hidden></div></div>'}
-function renderLesson(){const l=activeLesson,s=subjectById(l.subject),root=document.getElementById('lesson-content');root.innerHTML='<div class="hero"><div class="eyebrow">'+esc(s.name)+' · '+esc(s.level)+'</div><h1>'+esc(l.title)+'</h1><p>'+esc(l.duration)+' perces tanulási blokk</p></div><p class="lesson-intro">'+esc(l.intro)+'</p>'+l.sections.map((x,i)=>'<article class="lesson-section"><h3>'+esc(x.heading)+'</h3><p class="lesson-body">'+linkifyUrls(x.body)+'</p>'+(x.translation?'<details class="translation"><summary>Magyar fordítás megjelenítése</summary><p>'+esc(x.translation)+'</p></details>':'')+renderSectionCheck(x.check,i)+'</article>').join('')+'<div class="quiz" id="quiz"></div>';root.onclick=function(event){const button=event.target.closest('[data-section-choice]');if(!button||!root.contains(button))return;const panel=button.closest('[data-section-check]');if(!panel||panel.dataset.answered==='true')return;const section=activeLesson.sections[Number(panel.dataset.sectionCheck)],check=section&&section.check;if(!check)return;const selected=Number(button.dataset.sectionChoice),correct=selected===check.answer;panel.dataset.answered='true';panel.querySelectorAll('[data-section-choice]').forEach((choice,index)=>{choice.disabled=true;if(index===check.answer)choice.classList.add('correct');else if(index===selected)choice.classList.add('wrong')});const feedback=panel.querySelector('.section-check-feedback');feedback.hidden=false;feedback.className='section-check-feedback '+(correct?'good':'bad');feedback.innerHTML=(correct?'Helyes válasz! ':'Most nem talált. A helyes válasz: <strong>'+esc(check.options[check.answer])+'</strong>. ')+esc(check.explanation)};renderQuestion()}
-function renderQuestion(){
-const q=activeLesson.questions[questionIndex],root=document.getElementById('quiz'),saved=progress.answers[answerKey(activeLesson,questionIndex)],type=q.type||'mcq';
-const pct=Math.round((questionIndex/activeLesson.questions.length)*100);
-let body='';
-if(type==='truefalse'||type==='mcq'){const opts=type==='truefalse'?(q.options||['Igaz','Hamis']):q.options;body='<div class="answers">'+opts.map((o,i)=>'<button class="answer '+(saved?(isCorrect(q,saved.choice)?(i===Number(q.answer)?'correct':''):(i===saved.choice?'wrong':'')):'')+'" data-answer="'+i+'" '+(saved?'disabled':'')+'>'+String.fromCharCode(65+i)+'. '+esc(o)+'</button>').join('')+'</div>'}
-else if(type==='multi'){body='<p class="muted type-hint">Több válasz is helyes. Jelöld meg az összes megfelelőt!</p><div class="answers">'+q.options.map((o,i)=>'<label class="answer choice-label"><input type="checkbox" data-multi="'+i+'" '+(saved&&saved.choice.includes(i)?'checked':'')+' '+(saved?'disabled':'')+'> '+esc(o)+'</label>').join('')+'</div>'}
-else if(type==='short'||type==='numeric'){body='<p class="muted type-hint">'+(type==='numeric'?'Írd be a számítás eredményét.':'Fogalmazd meg a választ saját szavaiddal.')+'</p><input class="response-input" id="written-answer" type="text" autocomplete="off" placeholder="'+(type==='numeric'?'Például: 36':'Írd ide a válaszodat')+'" value="'+esc(saved?saved.choice:'')+'" '+(saved?'disabled':'')+'>'}
-else if(type==='ordering'){body='<p class="muted type-hint">Rendeld hozzá az egyes elemekhez a megfelelő sorszámot!</p><div class="structured-list">'+q.items.map((v,i)=>'<label class="structured-row"><span>'+esc(v)+'</span><select data-order="'+i+'" '+(saved?'disabled':'')+'><option value="">Sorrend…</option>'+q.items.map((_,n)=>'<option value="'+n+'" '+(saved&&Number(saved.choice[i])===n?'selected':'')+'>'+(n+1)+'.</option>').join('')+'</select></label>').join('')+'</div>'}
-else if(type==='matching'){body='<p class="muted type-hint">Párosítsd össze a bal oldali fogalmakat a megfelelő meghatározással!</p><div class="structured-list">'+q.pairs.map((p,i)=>'<label class="structured-row"><span>'+esc(p.left)+'</span><select data-match="'+i+'" '+(saved?'disabled':'')+'><option value="">Válassz párt…</option>'+q.pairs.map((x,n)=>'<option value="'+n+'" '+(saved&&Number(saved.choice[i])===n?'selected':'')+'>'+esc(x.right)+'</option>').join('')+'</select></label>').join('')+'</div>'}
-else{body='<div class="empty">Ez a feladattípus jelenleg nem támogatott.</div>'}
-const savedFeedback=saved?feedbackHTML(q,saved.choice,saved.correct):'';
-root.innerHTML='<div class="eyebrow" style="margin-bottom:8px">'+esc(q.task||typeLabel(type))+'</div><div class="quiz-top"><span>Feladat '+(questionIndex+1)+' / '+activeLesson.questions.length+'</span><span>'+pct+'% kész</span></div><div class="progress-track"><div class="progress-fill" style="width:'+pct+'%"></div></div><h3>'+esc(q.q)+'</h3>'+body+'<div id="feedback-slot">'+savedFeedback+'</div><div class="quiz-actions"><span class="muted">'+(saved?'Válasz rögzítve':'A válaszod után azonnal értékelünk.')+'</span><button class="primary" id="submit-answer" '+(saved?'disabled':'')+'>Válasz ellenőrzése</button><button class="primary" id="next-question" '+(!saved?'disabled':'')+'>'+(questionIndex===activeLesson.questions.length-1?'Eredmény megtekintése':'Következő kérdés')+'</button></div>';
-const submit=root.querySelector('#submit-answer');if(submit)submit.addEventListener('click',()=>{let response;if(type==='mcq'||type==='truefalse'){const picked=root.querySelector('[data-answer].selected');if(!picked){const first=root.querySelector('[data-answer]');if(first)first.focus();return}response=Number(picked.dataset.answer)}else if(type==='multi'){response=[...root.querySelectorAll('[data-multi]:checked')].map(x=>Number(x.dataset.multi))}else if(type==='short'||type==='numeric'){response=root.querySelector('#written-answer').value.trim();if(!response)return}else if(type==='ordering'){response=q.items.map((_,i)=>root.querySelector('[data-order="'+i+'"]').value);if(response.some(x=>x===''))return;response=response.map(Number)}else if(type==='matching'){response=q.pairs.map((_,i)=>root.querySelector('[data-match="'+i+'"]').value);if(response.some(x=>x===''))return;response=response.map(Number)}answerQuestion(response)});
-if(type==='mcq'||type==='truefalse'){root.querySelectorAll('[data-answer]').forEach(b=>b.addEventListener('click',()=>{if(progress.answers[answerKey(activeLesson,questionIndex)])return;root.querySelectorAll('[data-answer]').forEach(x=>x.classList.remove('selected'));b.classList.add('selected')}))}
-const next=root.querySelector('#next-question');next.addEventListener('click',()=>{if(questionIndex<activeLesson.questions.length-1){questionIndex++;renderQuestion()}else finishLesson()})
+'use strict';
+// ============================================================ alapok
+const PROGRESS_KEY='erettsegi-portal-progress-v1';
+const VOCAB_KEY='erettsegi-portal-vocab-v1';
+const THEME_KEY='erettsegi-portal-theme';
+const MOCK_KEY='erettsegi-portal-mock-v1';
+const WORD_GOAL=20;
+// 2027. május–júniusi vizsgaidőszak, a 2026/2027. tanév rendjéről szóló 1/2026. (VII. 31.) OGYM rendelet szerint.
+const EXAMS=[
+  {name:'Magyar nyelv és irodalom',subject:'irodalom',date:'2027-05-03',time:'9:00'},
+  {name:'Matematika',subject:'matematika',date:'2027-05-04',time:'9:00'},
+  {name:'Történelem',subject:'tortenelem',date:'2027-05-05',time:'9:00'},
+  {name:'Angol nyelv',subject:'angol',date:'2027-05-06',time:'9:00'},
+];
+const SIGNUP_DEADLINE='2027-02-15';
+const MOCK_SIZES=[{id:'rovid',name:'Rövid',count:10,minutes:15},{id:'kozepes',name:'Közepes',count:20,minutes:30},{id:'hosszu',name:'Hosszú',count:40,minutes:60}];
+const REVIEW={id:'ismetles',name:'Vegyes ismétlés',level:'Ismétlés',color:'#b9a2f5',description:'Korábbi témakörök vegyes gyakorlása.'};
+
+const $=(sel,root=document)=>root.querySelector(sel);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const todayISO=()=>iso(new Date());
+const fromISO=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d,12)};
+const addDays=(s,n)=>{const d=fromISO(s);d.setDate(d.getDate()+n);return iso(d)};
+const daysUntil=s=>Math.round((fromISO(s)-fromISO(todayISO()))/86400000);
+const longDate=s=>fromISO(s).toLocaleDateString('hu-HU',{year:'numeric',month:'long',day:'numeric',weekday:'long'});
+const shortDate=s=>fromISO(s).toLocaleDateString('hu-HU',{month:'short',day:'numeric'});
+const shuffle=a=>{const x=a.slice();for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x};
+const norm=v=>String(v??'').toLocaleLowerCase('hu-HU').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[„”"'’()[\]]/g,'').replace(/[.!?]+$/g,'').replace(/\s*([,;:])\s*/g,'$1 ').replace(/\s+/g,' ').trim();
+
+const ICONS={
+  home:'<path d="M3 11l9-8 9 8M5 9.5V21h5v-6h4v6h5V9.5"/>',
+  book:'<path d="M12 6c-2-1.5-4.5-2-8-2v14c3.500 0 6 .5 8 2 2-1.500 4.500-2 8-2V4c-3.500 0-6 .5-8 2zM12 6v14"/>',
+  cards:'<rect x="3" y="7" width="13" height="14" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v12"/>',
+  target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+  chart:'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.500 1.500M17.500 17.500L19 19M19 5l-1.500 1.500M6.500 17.500L5 19"/>',
+  moon:'<path d="M20 14.500A8 8 0 0 1 9.500 4a8 8 0 1 0 10.500 10.500z"/>',
+  flame:'<path d="M12 2.500c.5 4 6 6 6 11.500a6 6 0 0 1-12 0c0-2.500 1.200-4 2.500-5 0 2 1 3 2 3.200C10 9 10.500 5 12 2.500z"/>',
+};
+const icon=n=>'<svg class="i" viewBox="0 0 24 24" aria-hidden="true">'+ICONS[n]+'</svg>';
+
+// ============================================================ tárolás
+function read(key){try{return JSON.parse(localStorage.getItem(key))}catch(e){return null}}
+function write(key,value){try{if(value===null)localStorage.removeItem(key);else localStorage.setItem(key,JSON.stringify(value));return true}catch(e){return false}}
+const isObj=v=>v&&typeof v==='object'&&!Array.isArray(v);
+const num=v=>Number(v)||0;
+const mapValues=(o,fn)=>Object.fromEntries(Object.entries(isObj(o)?o:{}).filter(([k,v])=>isObj(v)).map(([k,v])=>[k,fn(v)]));
+const indexList=v=>Array.isArray(v)&&v.every(Number.isInteger)?v:null;
+/** A mentett (vagy fájlból betöltött) adat rendbetétele: a megjelenített értékek biztosan számok. */
+function cleanProgress(p){
+  p=isObj(p)?p:{};
+  return {...p,answers:isObj(p.answers)?p.answers:{},completed:mapValues(p.completed,c=>({...c,correct:num(c.correct),total:num(c.total)})),mistakes:isObj(p.mistakes)?p.mistakes:{},
+    activity:mapValues(p.activity,d=>({q:num(d.q),w:num(d.w),l:num(d.l)})),
+    mocks:(Array.isArray(p.mocks)?p.mocks:[]).filter(m=>isObj(m)&&Array.isArray(m.items)).map(m=>({...m,total:num(m.total),correct:num(m.correct),seconds:num(m.seconds),items:m.items.filter(isObj).map(i=>({...i,order:indexList(i.order)}))})),
+    fixed:num(p.fixed),badgesSeen:Array.isArray(p.badgesSeen)?p.badgesSeen:null,v:p.v||1};
 }
-function typeLabel(type){return ({mcq:'Feleletválasztós',truefalse:'Igaz vagy hamis',multi:'Több helyes válasz',short:'Önálló válasz',numeric:'Számolási feladat',matching:'Párosítás',ordering:'Sorrendbe rendezés'})[type]||'Gyakorlás'}
-function normalizeAnswer(v){return String(v??'').trim().toLocaleLowerCase('hu-HU').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ')}
-function isCorrect(q,response){const type=q.type||'mcq';if(type==='short'){const accepted=q.accepted||[q.answer];return accepted.some(a=>normalizeAnswer(a)===normalizeAnswer(response))}if(type==='numeric'){const n=Number(String(response).replace(',','.'));return Number.isFinite(n)&&Math.abs(n-Number(q.answer))<=Number(q.tolerance??0.01)}if(type==='multi')return JSON.stringify([...response].sort((a,b)=>a-b))===JSON.stringify([...q.answer].sort((a,b)=>a-b));if(type==='matching'||type==='ordering')return JSON.stringify(response.map(Number))===JSON.stringify(q.answer.map(Number));return Number(response)===Number(q.answer)}
-function feedbackHTML(q,choice,knownCorrect){const good=knownCorrect??isCorrect(q,choice);let correctText='';const type=q.type||'mcq';if(type==='short')correctText='Elfogadható válasz: '+(q.accepted||[q.answer]).join(' / ');else if(type==='numeric')correctText='Helyes eredmény: '+q.answer;else if(type==='multi')correctText='Helyes válaszok: '+q.answer.map(i=>q.options[i]).join(', ');else if(type==='matching')correctText='Helyes párok: '+q.pairs.map((p,i)=>p.left+' → '+q.pairs[q.answer[i]].right).join('; ');else if(type==='ordering')correctText='Helyes sorrend: '+q.answer.map(i=>q.items[i]).join(' → ');else correctText='Helyes válasz: '+(type==='truefalse'?(q.options||['Igaz','Hamis'])[q.answer]:q.options[q.answer]);return '<div class="feedback '+(good?'good':'bad')+'"><strong>'+(good?'Helyes válasz.':'Ez most nem teljesen sikerült.')+'</strong><div style="margin-top:5px">'+esc(q.why)+'</div>'+(correctText?'<div style="margin-top:7px"><strong>'+esc(correctText)+'</strong></div>':'')+'</div>'}
-function answerQuestion(response){const key=answerKey(activeLesson,questionIndex);if(progress.answers[key])return;const q=activeLesson.questions[questionIndex],correct=isCorrect(q,response);progress.answers[key]={choice:response,correct};saveProgress();renderQuestion()}
-function finishLesson(){const total=activeLesson.questions.length;let correct=0;activeLesson.questions.forEach((q,i)=>{if(progress.answers[answerKey(activeLesson,i)]?.correct)correct++});progress.completed[activeLesson.id]={correct,total,date:todayISO()};saveProgress();const root=document.getElementById('lesson-content');root.innerHTML='<div class="panel" style="text-align:center;padding:35px 20px"><div class="eyebrow">Lecke befejezve</div><h1 style="font-size:38px;margin:8px 0">'+correct+' / '+total+'</h1><h2>Szép munka, a lecke végére értél.</h2><p class="muted">Eredmény: '+Math.round(correct/total*100)+'%. A válaszaidat elmentettük ezen az eszközön.</p><button class="primary" data-go="progress">Haladásom megtekintése</button> <button class="secondary" data-go="archive">Másik lecke</button></div>'}
-function renderArchive(){const filters=document.getElementById('archive-filters');filters.innerHTML='<button class="'+(filterSubject==='all'?'active':'')+'" data-filter="all">Mind</button>'+data.subjects.map(s=>'<button class="'+(filterSubject===s.id?'active':'')+'" data-filter="'+s.id+'">'+esc(s.name)+'</button>').join('')+'<button class="'+(filterSubject==='ismetles'?'active':'')+'" data-filter="ismetles">Vegyes ismétlés</button>';filters.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{filterSubject=b.dataset.filter;renderArchive()}));const list=data.lessons.filter(l=>filterSubject==='all'||l.subject===filterSubject).slice().sort((a,b)=>b.date.localeCompare(a.date));document.getElementById('archive-list').innerHTML=list.length?list.map(l=>'<article class="lesson-row"><div><h3>'+esc(l.title)+'</h3><p>'+esc(subjectById(l.subject).name)+' · '+l.date+' · '+l.duration+' perc'+(progress.completed[l.id]?' · Befejezve':'')+'</p></div><button class="secondary" data-lesson="'+l.id+'">Megnyitás</button></article>').join(''):'<div class="empty">Ehhez a tantárgyhoz még nincs feltöltött lecke.</div>'}
-
-let calendarCursor=new Date(new Date().getFullYear(),new Date().getMonth(),1),calendarSelected=todayISO();
-function dateKey(y,m,d){return y+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0')}
-function renderCalendar(){
- const monthLabel=document.getElementById('calendar-month'),grid=document.getElementById('calendar-grid'),detail=document.getElementById('calendar-day-detail');
- if(!monthLabel||!grid||!detail)return;
- const y=calendarCursor.getFullYear(),m=calendarCursor.getMonth();
- monthLabel.textContent=calendarCursor.toLocaleDateString('hu-HU',{year:'numeric',month:'long'});
- const first=new Date(y,m,1),start=(first.getDay()+6)%7,days=new Date(y,m+1,0).getDate(),prevDays=new Date(y,m,0).getDate();
- const lessonsByDate={};data.lessons.forEach(l=>(lessonsByDate[l.date]??=[]).push(l));
- let cells='';
- for(let i=0;i<42;i++){
-  const raw=i-start+1,inside=raw>=1&&raw<=days,day=inside?raw:raw<1?prevDays+raw:raw-days,cm=raw<1?m-1:raw>days?m+1:m,cy=cm<0?y-1:cm>11?y+1:y,nm=(cm+12)%12,key=dateKey(cy,nm,day),items=lessonsByDate[key]||[];
-  cells+='<button class="calendar-day '+(!inside?'outside ':'')+(key===todayISO()?'today ':'')+(key===calendarSelected?'selected ':'')+(items.length?'has-lesson':'')+'" data-calendar-date="'+key+'"><span class="calendar-day-number">'+day+'</span>'+items.slice(0,2).map(l=>'<span class="calendar-day-title">'+esc(l.title)+'</span>').join('')+(items.length>2?'<span class="calendar-day-title">+'+(items.length-2)+' további</span>':'')+'</button>';
- }
- grid.innerHTML=cells;
- const chosen=new Date(calendarSelected+'T12:00:00');
- detail.innerHTML='<h3>'+chosen.toLocaleDateString('hu-HU',{year:'numeric',month:'long',day:'numeric',weekday:'long'})+'</h3>';
- const dayLessons=lessonsByDate[calendarSelected]||[];
- if(dayLessons.length)detail.innerHTML+=dayLessons.map(l=>'<article class="lesson-row"><div><h3>'+esc(l.title)+'</h3><p>'+esc(subjectById(l.subject)?.name||'Vegyes ismétlés')+' · '+l.duration+' perc</p></div><button class="primary" data-calendar-lesson="'+esc(l.id)+'">Lecke megnyitása</button></article>').join('');
- else detail.innerHTML+='<div class="empty">Erre a napra még nincs külön feltöltött lecke. A heti beosztásod szerint tanulhatsz az archívumból is.</div>';
+function cleanVocab(s){
+  s=isObj(s)?s:{};
+  const stats=isObj(s.stats)?s.stats:{},turns=s.turns||0;
+  Object.values(stats).forEach(st=>{if(st.failCount===undefined)st.failCount=(st.wrong||0)+(st.unknown||0)});
+  const retryQueue=(s.retryQueue||[]).map(item=>{if(typeof item==='string')return item;const st=stats[item.id]||{},interval=Math.min(30,3*Math.pow(2,Math.max(0,(st.failCount||1)-1)));return {...item,dueAt:Math.max(item.dueAt||0,turns+interval),interval}});
+  return {...s,remaining:s.remaining||[],seen:s.seen||[],current:s.current||null,revealed:!!s.revealed,attempts:s.attempts||0,correct:s.correct||0,stats,mastered:s.mastered||s.seen||[],retryQueue,turns,
+    currentOutcome:s.currentOutcome??null,lastInput:s.lastInput||'',lastFeedback:s.lastFeedback||'',studyMode:!!s.studyMode,learnOrder:s.learnOrder||[],learnIndex:s.learnIndex||0,studyKnown:s.studyKnown||[],learnQuiz:s.learnQuiz||null};
 }
-document.getElementById('calendar-prev').addEventListener('click',()=>{calendarCursor=new Date(calendarCursor.getFullYear(),calendarCursor.getMonth()-1,1);renderCalendar()});
-document.getElementById('calendar-next').addEventListener('click',()=>{calendarCursor=new Date(calendarCursor.getFullYear(),calendarCursor.getMonth()+1,1);renderCalendar()});
+let progress=cleanProgress(read(PROGRESS_KEY));
+let vocab=cleanVocab(read(VOCAB_KEY));
+let data=null,words=null,wordById=new Map(),questionIndex=new Map();
 
+function saveProgress(){if(!write(PROGRESS_KEY,progress))toast('A böngésző nem engedi a mentést. Privát ablakban nem marad meg a haladás.');checkBadges()}
+function saveVocab(){write(VOCAB_KEY,vocab);checkBadges()}
+function bump(kind,n=1){const day=progress.activity[todayISO()]||(progress.activity[todayISO()]={q:0,w:0,l:0});day[kind]=(day[kind]||0)+n}
 
-function loadVocabState(){try{const s=JSON.parse(localStorage.getItem(VOCAB_STORAGE_KEY))||{},stats=s.stats||{},turns=s.turns||0;Object.values(stats).forEach(st=>{if(st.failCount===undefined)st.failCount=(st.wrong||0)+(st.unknown||0)});const retryQueue=(s.retryQueue||[]).map(item=>{if(typeof item==='string')return item;const st=stats[item.id]||{},interval=Math.min(30,3*Math.pow(2,Math.max(0,(st.failCount||1)-1)));return {...item,dueAt:Math.max(item.dueAt||0,turns+interval),interval}});return {remaining:s.remaining||[],seen:s.seen||[],current:s.current||null,revealed:!!s.revealed,attempts:s.attempts||0,correct:s.correct||0,stats,mastered:s.mastered||s.seen||[],retryQueue,turns,currentOutcome:s.currentOutcome??null,lastInput:s.lastInput||'',lastFeedback:s.lastFeedback||'',studyMode:!!s.studyMode,learnOrder:s.learnOrder||[],learnIndex:s.learnIndex||0,studyKnown:s.studyKnown||[],learnQuiz:s.learnQuiz||null}}catch(e){return {remaining:[],seen:[],current:null,revealed:false,attempts:0,correct:0,stats:{},mastered:[],retryQueue:[],turns:0,currentOutcome:null,lastInput:'',lastFeedback:''}}}
-function saveVocabState(){localStorage.setItem(VOCAB_STORAGE_KEY,JSON.stringify(vocabState))}
-function shuffleArray(a){const x=a.slice();for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x}
-function weightedVocabShuffle(words){return words.map(w=>{const st=vocabState.stats[w.id]||{};const weight=Math.max(.65,1+(st.wrong||0)*1.8+(st.unknown||0)*2.5-(st.correctStreak||0)*.35);return {id:w.id,key:-Math.log(Math.max(Math.random(),1e-9))/weight}}).sort((a,b)=>a.key-b.key).map(x=>x.id)}
-function vocabWord(id){return vocabData?.words.find(w=>w.id===id)}
-function syncVocabDeck(){if(!vocabData)return;if(!Array.isArray(vocabState.mastered))vocabState.mastered=[];if(!Array.isArray(vocabState.retryQueue))vocabState.retryQueue=[];const retryIds=vocabState.retryQueue.map(x=>typeof x==='string'?x:x.id);const known=new Set([...vocabState.remaining,...vocabState.seen,...vocabState.mastered,...retryIds,...(vocabState.current?[vocabState.current]:[])]);const added=vocabData.words.map(w=>w.id).filter(id=>!known.has(id));if(!vocabState.current&&!vocabState.remaining.length&&!vocabState.seen.length&&!vocabState.mastered.length&&!vocabState.retryQueue.length)vocabState.remaining=weightedVocabShuffle(vocabData.words);else if(added.length)vocabState.remaining.push(...weightedVocabShuffle(added.map(id=>vocabWord(id))));if(!vocabState.current&&(vocabState.remaining.length||vocabState.retryQueue.length))drawVocabCard();saveVocabState()}
-function drawVocabCard(){let retryIndex=vocabState.retryQueue.findIndex(x=>(typeof x==='string'?0:x.dueAt||0)<=vocabState.turns);if(retryIndex>=0){const item=vocabState.retryQueue.splice(retryIndex,1)[0];vocabState.current=typeof item==='string'?item:item.id}else if(vocabState.remaining.length){vocabState.current=vocabState.remaining.shift()}else{vocabState.current=null;vocabState.revealed=false;vocabState.currentOutcome=null;saveVocabState();return}vocabState.revealed=false;vocabState.currentOutcome=null;vocabState.lastInput='';vocabState.lastFeedback='';saveVocabState()}
-function renderVocabulary(){
- if(!vocabData)return;
- const total=vocabData.words.length,remaining=vocabState.remaining.length+vocabState.retryQueue.length,seen=new Set([...vocabState.seen,...(vocabState.current?[vocabState.current]:[])]).size;
- document.getElementById('vocab-total').textContent=total;
- document.getElementById('vocab-remaining').textContent=remaining+(vocabState.current?1:0);
- document.getElementById('vocab-seen').textContent=seen;
- document.getElementById('vocab-date').textContent='Napi bővítés: +50 szó';
- const modeBtn=document.getElementById('vocab-mode-toggle');
- if(modeBtn)modeBtn.textContent=vocabState.studyMode?'Vissza a szókártyákhoz':'Tanuló mód';
- if(vocabState.studyMode){
-  const validIds=new Set(vocabData.words.map(w=>w.id));
-  const savedOrder=Array.isArray(vocabState.learnOrder)?vocabState.learnOrder.filter(id=>validIds.has(id)):[];
-  const uniqueOrder=[...new Set(savedOrder)];
-  const missingIds=vocabData.words.map(w=>w.id).filter(id=>!uniqueOrder.includes(id));
-  const words=uniqueOrder.length?[...uniqueOrder,...missingIds]:shuffleArray(vocabData.words.map(w=>w.id));
-  vocabState.learnOrder=words;
-  vocabState.learnIndex=Math.min(vocabState.learnIndex||0,words.length-1);
-  const index=vocabState.learnIndex||0,w=vocabWord(words[index]),meanings=(w.meanings||[w.meaning]).filter(Boolean);
-  if(!vocabState.learnQuiz||vocabState.learnQuiz.id!==w.id){
-   const correct=meanings[0]||'';
-   const distractors=shuffleArray([...new Set(vocabData.words.filter(x=>x.id!==w.id).flatMap(x=>(x.meanings||[x.meaning]).filter(Boolean)).filter(x=>x!==correct))]).slice(0,3);
-   const choices=shuffleArray([correct,...distractors]);
-   vocabState.learnQuiz={id:w.id,choices,answer:choices.indexOf(correct),selected:null,answered:false};
-   saveVocabState();
+// ============================================================ tananyag
+const subjectById=id=>data.subjects.find(s=>s.id===id)||(id==='ismetles'?REVIEW:{id,name:id,level:'',color:'#9aa2b5',description:''});
+const answerKey=(lesson,i)=>lesson.id+(lesson.quizVersion?':v'+lesson.quizVersion:'')+':'+i;
+const subjectTag=id=>{const s=subjectById(id);return '<span class="subj" style="--c:'+esc(s.color)+'">'+esc(s.name)+'</span>'};
+const lessonById=id=>data.lessons.find(l=>l.id===id);
+const byDateDesc=(a,b)=>b.date.localeCompare(a.date);
+
+function lessonForSubject(id){const list=data.lessons.filter(l=>l.subject===id).sort((a,b)=>a.date.localeCompare(b.date));const ready=list.filter(l=>l.date<=todayISO());return ready[ready.length-1]||list[0]||null}
+function todaysPlan(){
+  const id=data.schedule[String(new Date().getDay())];
+  if(id==='piheno')return {rest:true};
+  if(id==='ismetles'){const own=data.lessons.filter(l=>l.subject==='ismetles'&&l.date<=todayISO()).sort(byDateDesc)[0];return {subject:subjectById('ismetles'),lesson:own||data.lessons.slice().sort(byDateDesc)[0]||null}}
+  return {subject:subjectById(id),lesson:lessonForSubject(id)};
+}
+function lessonState(l){
+  const total=l.questions.length,answered=l.questions.filter((q,i)=>progress.answers[answerKey(l,i)]).length,done=progress.completed[l.id];
+  const right=l.questions.filter((q,i)=>progress.answers[answerKey(l,i)]?.correct).length;
+  return {total,answered,right,done};
+}
+
+// ============================================================ értékelés
+const typeOf=q=>q.type||'mcq';
+const TYPE_NAMES={mcq:'Feleletválasztós',truefalse:'Igaz vagy hamis',multi:'Több helyes válasz',short:'Rövid válasz',numeric:'Számolás',matching:'Párosítás',ordering:'Sorrendbe rendezés'};
+const optionsOf=q=>typeOf(q)==='truefalse'?(q.options||['Igaz','Hamis']):q.options||[];
+function parseNumber(text){
+  const t=String(text).replace(/\s/g,'').replace(/^[a-z]=/i,'').replace(/,/g,'.').replace(/−/g,'-');
+  const m=t.match(/^(-?\d+(?:\.\d+)?)(?:\/(\d+(?:\.\d+)?))?[^0-9]{0,8}$/);
+  return m?Number(m[1])/(m[2]?Number(m[2]):1):NaN;
+}
+/** true / false; null = szabad szöveges válasz, amit nem lehet gépiesen eldönteni. */
+function grade(q,r){
+  const type=typeOf(q);
+  if(r===null||r===undefined||r==='')return false;
+  if(type==='short'){const ok=(q.accepted||[q.answer]).some(a=>norm(a)===norm(r));return ok?true:null}
+  if(type==='numeric'){const n=parseNumber(r);return Number.isFinite(n)&&Math.abs(n-Number(q.answer))<=Number(q.tolerance??0.01)+1e-9}
+  if(type==='multi')return Array.isArray(r)&&r.length===q.answer.length&&q.answer.every(i=>r.includes(Number(i)));
+  if(type==='matching')return Array.isArray(r)&&q.pairs.every((p,i)=>r[i]!==''&&r[i]!==undefined&&q.pairs[Number(r[i])]?.right===q.pairs[Number(q.answer[i])]?.right);
+  // Sorrend: a válasz az elemek sorszáma a helyes sorrendben (a "why" és a megoldás is így értendő).
+  if(type==='ordering')return Array.isArray(r)&&r.length===q.answer.length&&q.answer.every((item,pos)=>q.items[r[pos]]===q.items[Number(item)]);
+  return Number(r)===Number(q.answer);
+}
+function complete(q,draft){
+  const type=typeOf(q);
+  if(type==='multi')return Array.isArray(draft)&&draft.length>0;
+  if(type==='matching')return Array.isArray(draft)&&q.pairs.every((p,i)=>draft[i]!==undefined&&draft[i]!=='');
+  if(type==='ordering')return Array.isArray(draft)&&draft.length===q.items.length;
+  if(type==='short'||type==='numeric')return String(draft??'').trim()!=='';
+  return draft!==undefined&&draft!==null;
+}
+/** A korábbi oldal a sorrendes feladatokat fordítva értékelte: a mentett válaszokat átszámoljuk. */
+function migrate(){
+  const first=progress.v<2;
+  questionIndex.forEach(({lesson,i,q},key)=>{
+    const saved=progress.answers[key];
+    if(!saved||saved.v===2)return;
+    if(typeOf(q)==='ordering'&&Array.isArray(saved.choice)&&saved.choice.length===q.items.length){
+      const order=[];saved.choice.forEach((pos,item)=>{order[Number(pos)]=item});
+      if(order.filter(x=>x!==undefined).length===q.items.length){saved.choice=order;saved.correct=grade(q,order)===true}
+    }
+    saved.v=2;
+    if(saved.correct===false&&!progress.mistakes[key])progress.mistakes[key]={streak:0,n:1};
+  });
+  if(first){
+    Object.entries(progress.completed).forEach(([id,c])=>{
+      if(c.date){const day=progress.activity[c.date]||(progress.activity[c.date]={q:0,w:0,l:0});day.l+=1}
+      const l=lessonById(id);if(l){const st=lessonState(l);if(st.answered===st.total){c.correct=st.right;c.total=st.total}}
+    });
+    progress.v=2;
   }
-  const quiz=vocabState.learnQuiz;
-  document.getElementById('vocab-counter').textContent='Tanulás '+(index+1)+' / '+words.length;
-  const stage=document.getElementById('vocab-stage'),actions=document.getElementById('vocab-actions');
-  stage.className='vocab-card vocab-scene';
-  stage.innerHTML='<div class="vocab-flipper vocab-result-card"><div class="vocab-face vocab-front vocab-result-face"><div class="vocab-card-top"><span>Tanuló mód · Válaszd ki a jelentést</span><span class="vocab-card-index">'+(index+1)+' / '+words.length+'</span></div><div class="eyebrow">Mit jelent magyarul?</div><div class="vocab-word">'+esc(w.word)+'</div><div class="vocab-hint">'+(w.partOfSpeech?esc(w.partOfSpeech):'')+'</div><div class="vocab-choice-list">'+quiz.choices.map((choice,i)=>'<button type="button" class="vocab-choice'+(quiz.answered&&i===quiz.answer?' correct':'')+(quiz.answered&&i===quiz.selected&&i!==quiz.answer?' wrong':'')+'" data-learn-choice="'+i+'" '+(quiz.answered?'disabled':'')+'><span class="vocab-choice-letter">'+String.fromCharCode(65+i)+'</span><span>'+esc(choice)+'</span></button>').join('')+'</div>'+(quiz.answered?'<div class="vocab-feedback '+(quiz.selected===quiz.answer?'good':'bad')+'">'+(quiz.selected===quiz.answer?'Helyes válasz!':'Nem ez a helyes válasz. A helyes jelentés: <strong>'+esc(quiz.choices[quiz.answer])+'</strong>.')+(meanings.length>1?' További jelentés: '+esc(meanings.slice(1).join(', '))+'.':'')+'</div>':'<div class="vocab-hint">Válassz a négy lehetőség közül!</div>')+'</div></div>';
-  actions.innerHTML='<button class="secondary" id="learn-prev" '+(index===0?'disabled':'')+'>Előző</button><button class="secondary" id="learn-unknown" '+(quiz.answered?'disabled':'')+'>Nem tudom</button><button class="primary" id="learn-next" '+(!quiz.answered?'disabled':'')+'>'+(index===words.length-1?'Befejezés':'Következő szó')+'</button>';
-  function finishLearnAnswer(known,selected){if(vocabState.learnQuiz?.answered)return;vocabState.learnQuiz.selected=selected;vocabState.learnQuiz.answered=true;vocabState.learnQuiz.known=known;const st=vocabState.stats[w.id]||(vocabState.stats[w.id]={correct:0,wrong:0,unknown:0,correctStreak:0,failCount:0});if(known){st.correct=(st.correct||0)+1;st.correctStreak=(st.correctStreak||0)+1;st.failCount=0;if(!vocabState.studyKnown.includes(w.id))vocabState.studyKnown.push(w.id)}else{st.wrong=(st.wrong||0)+1;st.correctStreak=0;st.failCount=(st.failCount||0)+1;const order=vocabState.learnOrder;const currentIndex=order.indexOf(w.id,index);if(currentIndex>=0&&currentIndex<order.length-1){order.splice(currentIndex,1);const retryIndex=Math.min(order.length,currentIndex+3);order.splice(retryIndex,0,w.id);vocabState.learnIndex=retryIndex}}saveVocabState();renderVocabulary()}
-  document.querySelectorAll('[data-learn-choice]').forEach(btn=>{btn.onclick=()=>finishLearnAnswer(Number(btn.dataset.learnChoice)===quiz.answer,Number(btn.dataset.learnChoice))});
-  document.getElementById('learn-unknown').onclick=()=>finishLearnAnswer(false,null);
-  document.getElementById('learn-prev').onclick=()=>{vocabState.learnIndex=Math.max(0,index-1);vocabState.learnQuiz=null;saveVocabState();renderVocabulary()};
-  document.getElementById('learn-next').onclick=()=>{if(!quiz.answered)return;if(index>=vocabState.learnOrder.length-1){vocabState.studyMode=false;vocabState.learnQuiz=null}else{vocabState.learnIndex=index+1;vocabState.learnQuiz=null}saveVocabState();renderVocabulary()};
-  return;
- }
- document.getElementById('vocab-counter').textContent=vocabState.current?'Kártya '+seen+' / '+total:'A kör végére értél';
- const stage=document.getElementById('vocab-stage'),actions=document.getElementById('vocab-actions');
- stage.className='vocab-card vocab-scene';
- if(!vocabState.current){stage.classList.add('is-empty');stage.innerHTML='<div><div class="eyebrow">Pakli kiürült</div><div class="vocab-word">Minden kártyán végigmentél.</div><p class="vocab-hint">Keverd meg a paklit, ha újra szeretnéd gyakorolni a teljes szógyűjteményt.</p></div>';actions.innerHTML='<button class="primary" id="vocab-shuffle-bottom">Teljes pakli megkeverése</button>';document.getElementById('vocab-shuffle-bottom').onclick=shuffleVocab;return}
- const w=vocabWord(vocabState.current);if(!w)return;
- const meanings=(w.meanings||[w.meaning]).filter(Boolean);
- const header='<div class="vocab-card-top"><span>Érettségi szókincs</span><span class="vocab-card-index">'+seen+' / '+total+'</span></div>';
- if(vocabState.revealed){
-   stage.innerHTML='<div class="vocab-flipper vocab-result-card"><div class="vocab-face vocab-back vocab-result-face">'+header+'<div class="vocab-card-icon">✓</div><div class="eyebrow">Magyar jelentés</div><div class="vocab-word vocab-result-word">'+esc(w.word)+'</div><div class="vocab-meaning">'+esc(meanings.join(' · '))+'</div>'+(w.example?'<p class="vocab-hint">'+esc(w.example)+'</p>':'')+'<div class="vocab-feedback">'+esc(vocabState.lastFeedback||'Jegyezd meg a jelentést, majd lépj tovább!')+'</div></div></div>';
-   actions.innerHTML='<button class="primary" id="vocab-next">Következő kártya</button>';
-   document.getElementById('vocab-next').onclick=nextVocab;
-   return;
- }
- stage.innerHTML='<div class="vocab-flipper vocab-question-card"><div class="vocab-face vocab-front">'+header+'<div class="vocab-card-icon">A</div><div class="eyebrow">Angol szó</div><div class="vocab-word">'+esc(w.word)+'</div><div class="vocab-hint">'+(w.partOfSpeech?esc(w.partOfSpeech)+' · ':'')+'Írd be magyarul a jelentését!</div><input class="vocab-input" id="vocab-answer" type="text" autocomplete="off" placeholder="Magyar jelentés…"></div></div>';
- const input=document.getElementById('vocab-answer');
- if(input){input.value=vocabState.lastInput||'';input.addEventListener('keydown',e=>{if(e.key==='Enter')checkVocabAnswer()})}
- actions.innerHTML='<button class="secondary" id="vocab-dontknow">Nem tudom</button><button class="primary" id="vocab-check">Ellenőrzés</button>';
- document.getElementById('vocab-check').onclick=checkVocabAnswer;
- document.getElementById('vocab-dontknow').onclick=()=>{recordVocabResult(false,'unknown');vocabState.lastFeedback='Nem tudtad. Ezt a szót néhány kártya múlva újra megkapod.';vocabState.lastInput='';revealVocab()};
+  if(progress.badgesSeen===null)progress.badgesSeen=badges().filter(b=>b.done).map(b=>b.id);
+  write(PROGRESS_KEY,progress);
 }
-function revealVocab(){if(!vocabState.current)return;vocabState.revealed=true;saveVocabState();renderVocabulary()}
-function checkVocabAnswer(){
- const input=document.getElementById('vocab-answer');if(!input)return;
- const raw=input.value.trim(),value=normalizeAnswer(raw);
- if(!value){input.focus();return}
- const w=vocabWord(vocabState.current),answers=(w.meanings||[w.meaning]).filter(Boolean).map(normalizeAnswer);
- const tokens=x=>normalizeAnswer(x).split(/[^a-z0-9]+/).filter(t=>t.length>2);
- const good=answers.some(a=>{
-   if(a===value||value.includes(a)||a.includes(value))return true;
-   const at=tokens(a),vt=tokens(value);if(!at.length||!vt.length)return false;
-   const overlap=vt.filter(t=>at.includes(t)).length;
-   return overlap/Math.max(at.length,vt.length)>=0.66;
- });
- recordVocabResult(good,good?'correct':'wrong');
- vocabState.lastInput=raw;
- vocabState.lastFeedback=good?'Helyes! A keverésig nem kerül elő újra.':'Nem egészen. A helyes jelentés(ek): '+(w.meanings||[w.meaning]).join(' / ')+' Később újra megkapod.';
- revealVocab();
+/** A hibás kérdés addig marad a „Hibáim” között, amíg kétszer egymás után jó nem lesz. */
+function note(key,correct){
+  if(correct===false)progress.mistakes[key]={streak:0,n:(progress.mistakes[key]?.n||0)+1};
+  else if(correct===true&&progress.mistakes[key]){progress.mistakes[key].streak++;if(progress.mistakes[key].streak>=2){delete progress.mistakes[key];progress.fixed++}}
 }
-function recordVocabResult(good,kind){if(!vocabState.current||vocabState.currentOutcome!==null)return;const id=vocabState.current,st=vocabState.stats[id]||(vocabState.stats[id]={correct:0,wrong:0,unknown:0,correctStreak:0,failCount:0});vocabState.attempts=(vocabState.attempts||0)+1;if(good){vocabState.correct=(vocabState.correct||0)+1;st.correct++;st.correctStreak=(st.correctStreak||0)+1;st.failCount=0;vocabState.currentOutcome=true}else{if(kind==='unknown')st.unknown++;else st.wrong++;st.correctStreak=0;st.failCount=(st.failCount||0)+1;vocabState.currentOutcome=false}saveVocabState()}
-function nextVocab(){if(!vocabState.current)return;const id=vocabState.current;vocabState.seen.push(id);vocabState.turns=(vocabState.turns||0)+1;if(vocabState.currentOutcome===true){if(!vocabState.mastered.includes(id))vocabState.mastered.push(id)}else{const already=vocabState.retryQueue.some(x=>(typeof x==='string'?x:x.id)===id);if(!already)vocabState.retryQueue.push({id,dueAt:vocabState.turns+3})}drawVocabCard();renderVocabulary()}
-function shuffleVocab(){if(!vocabData)return;vocabState.remaining=shuffleArray(vocabData.words.map(w=>w.id));vocabState.seen=[];vocabState.mastered=[];vocabState.retryQueue=[];vocabState.turns=0;vocabState.current=null;vocabState.revealed=false;vocabState.currentOutcome=null;vocabState.lastInput='';vocabState.lastFeedback='';drawVocabCard();saveVocabState();renderVocabulary()}
+const mistakeKeys=()=>Object.keys(progress.mistakes).filter(k=>questionIndex.has(k));
 
-let wordLibraryFilter='all',wordLibraryQuery='',wordLibraryPage=0;
-function wordLibraryPageSize(){return window.innerWidth>=1100?250:window.innerWidth>=761?200:window.innerWidth>=421?100:50}
-function renderWordLibrary(){
- if(!vocabData)return;
- const words=vocabData.words||[],q=wordLibraryQuery.trim().toLocaleLowerCase('hu');
- const positions=[...new Set(words.map(w=>w.partOfSpeech||'Egyéb'))].sort((a,b)=>a.localeCompare(b));
- const filters=document.getElementById('word-pos-filters');
- filters.innerHTML='<button class="'+(wordLibraryFilter==='all'?'active':'')+'" data-word-pos="all">Mind ('+words.length+')</button>'+positions.map(p=>'<button class="'+(wordLibraryFilter===p?'active':'')+'" data-word-pos="'+esc(p)+'">'+esc(p)+' ('+words.filter(w=>(w.partOfSpeech||'Egyéb')===p).length+')</button>').join('');
- const shown=words.filter(w=>(wordLibraryFilter==='all'||(w.partOfSpeech||'Egyéb')===wordLibraryFilter)&&(!q||w.word.toLocaleLowerCase('hu').includes(q)||(w.meanings||[w.meaning]).some(m=>(m||'').toLocaleLowerCase('hu').includes(q))));
- const pageSize=wordLibraryPageSize(),pages=Math.max(1,Math.ceil(shown.length/pageSize));
- wordLibraryPage=Math.min(wordLibraryPage,pages-1);
- const pageWords=shown.slice(wordLibraryPage*pageSize,(wordLibraryPage+1)*pageSize);
- document.getElementById('word-library-count').textContent=words.length+' szó · '+shown.length+' találat';
- document.getElementById('word-library-list').innerHTML=pageWords.length?pageWords.map(w=>'<article class="panel word-tile"><div><strong>'+esc(w.word)+'</strong><div class="muted word-pos">'+esc(w.partOfSpeech||'')+'</div></div><div class="word-meaning">'+esc((w.meanings||[w.meaning]).filter(Boolean).join(' · '))+'</div></article>').join(''):'<div class="empty"><p>Nincs ilyen szó a gyűjteményben. Próbálj más keresést!</p></div>';
- const pager=document.getElementById('word-library-pagination');
- pager.innerHTML=pages>1?'<button class="secondary" id="word-page-prev" '+(wordLibraryPage===0?'disabled':'')+'>← Előző</button><span>'+ (wordLibraryPage+1)+' / '+pages+' oldal · '+pageWords.length+' / '+shown.length+' szó</span><button class="secondary" id="word-page-next" '+(wordLibraryPage>=pages-1?'disabled':'')+'>Következő →</button>':'<span>'+shown.length+' szó · '+pageSize+' szó / oldal</span>';
- const prev=document.getElementById('word-page-prev'),next=document.getElementById('word-page-next');
- if(prev)prev.onclick=()=>{wordLibraryPage--;renderWordLibrary()};
- if(next)next.onclick=()=>{wordLibraryPage++;renderWordLibrary()};
+// ============================================================ kérdés kirajzolása
+const orders=new Map();
+/** Kevert, de a nézet alatt állandó sorrend; a helyes megoldás sosem látszik a sorrendből. */
+function orderFor(key,q){
+  const type=typeOf(q),n=type==='matching'?q.pairs.length:type==='ordering'?q.items.length:optionsOf(q).length;
+  const cached=orders.get(key);if(cached&&cached.length===n)return cached;
+  let list=[...Array(n).keys()];
+  if(type!=='truefalse'&&n>1){
+    const giveaway=type==='ordering'?q.answer.map(Number):type==='matching'?[...Array(n).keys()]:null;
+    for(let t=0;t<12;t++){list=shuffle(list);if(!giveaway||list.join()!==giveaway.join())break}
+  }
+  orders.set(key,list);return list;
 }
-function renderProgress(){let answered=Object.values(progress.answers),correct=answered.filter(a=>a.correct).length;document.getElementById('progress-summary').innerHTML='<div class="stat"><strong>'+Object.keys(progress.completed).length+'</strong><span>Befejezett lecke</span></div><div class="stat"><strong>'+answered.length+'</strong><span>Megválaszolt kérdés</span></div><div class="stat"><strong>'+(answered.length?Math.round(correct/answered.length*100):0)+'%</strong><span>Összesített pontosság</span></div>';document.getElementById('progress-details').innerHTML='<h3 style="margin-top:0">Tantárgyankénti eredmények</h3>'+data.subjects.map(s=>{const ls=data.lessons.filter(l=>l.subject===s.id),done=ls.filter(l=>progress.completed[l.id]).length,qs=ls.flatMap(l=>l.questions.map((q,i)=>progress.answers[answerKey(l,i)])).filter(Boolean),right=qs.filter(x=>x.correct).length,rate=qs.length?Math.round(right/qs.length*100):0;return '<div style="margin:17px 0"><div style="display:flex;justify-content:space-between;gap:10px"><strong>'+esc(s.name)+'</strong><span class="muted">'+done+'/'+ls.length+' lecke · '+rate+'% helyes ('+qs.length+' kérdés)</span></div><div class="bar"><i style="width:'+rate+'%;background:'+s.color+'"></i></div></div>'}).join('')+'<p class="muted" style="font-size:12px;margin-bottom:0">A statisztika ezen a böngészőn tárolt válaszokból készül. A tananyagok bővülésével a kimutatás is részletesebb lesz.</p>'}
-document.addEventListener('click',e=>{const calLesson=e.target.closest('[data-calendar-lesson]');if(calLesson){openLesson(calLesson.dataset.calendarLesson);return}const calDay=e.target.closest('[data-calendar-date]');if(calDay){calendarSelected=calDay.dataset.calendarDate;const picked=new Date(calendarSelected+'T12:00:00');calendarCursor=new Date(picked.getFullYear(),picked.getMonth(),1);renderCalendar()}const view=e.target.closest('[data-view]');if(view)showView(view.dataset.view);const go=e.target.closest('[data-go]');if(go)showView(go.dataset.go);const lesson=e.target.closest('[data-lesson]');if(lesson)openLesson(lesson.dataset.lesson);const subj=e.target.closest('[data-subject]');if(subj){filterSubject=subj.dataset.subject;renderArchive();showView('archive')}})
-document.getElementById('vocab-shuffle').addEventListener('click',()=>{if(vocabState.studyMode){vocabState.learnOrder=shuffleArray(vocabData.words.map(w=>w.id));vocabState.learnIndex=0;vocabState.learnQuiz=null;vocabState.studyKnown=[];saveVocabState();renderVocabulary()}else{shuffleVocab()}});
-document.getElementById('word-search').addEventListener('input',e=>{wordLibraryQuery=e.target.value;wordLibraryPage=0;renderWordLibrary()});
-document.getElementById('word-library-toggle').addEventListener('click',()=>{const panel=document.getElementById('word-library-panel'),btn=document.getElementById('word-library-toggle'),open=panel.hidden;panel.hidden=!open;panel.classList.toggle('is-open',open);btn.setAttribute('aria-expanded',String(open));if(open){vocabState.studyMode=false;saveVocabState();renderWordLibrary()}else renderVocabulary()});
-document.getElementById('word-pos-filters').addEventListener('click',e=>{const b=e.target.closest('[data-word-pos]');if(!b)return;wordLibraryFilter=b.dataset.wordPos;wordLibraryPage=0;renderWordLibrary()});
+function correctText(q){
+  const type=typeOf(q);
+  if(type==='short')return '<p><b>Mintaválasz:</b></p><ul>'+(q.accepted||[q.answer]).map(a=>'<li>'+esc(a)+'</li>').join('')+'</ul>';
+  if(type==='numeric')return '<p><b>Helyes eredmény:</b> '+esc(q.answer)+'</p>';
+  if(type==='multi')return '<p><b>Helyes válaszok:</b></p><ul>'+q.answer.map(i=>'<li>'+esc(q.options[i])+'</li>').join('')+'</ul>';
+  if(type==='matching')return '<p><b>Helyes párok:</b></p><ul>'+q.pairs.map((p,i)=>'<li>'+esc(p.left)+' → '+esc(q.pairs[q.answer[i]].right)+'</li>').join('')+'</ul>';
+  if(type==='ordering')return '<p><b>Helyes sorrend:</b></p><ol>'+q.answer.map(i=>'<li>'+esc(q.items[i])+'</li>').join('')+'</ol>';
+  return '<p><b>Helyes válasz:</b> '+esc(optionsOf(q)[q.answer])+'</p>';
+}
+/**
+ * @param view {id, key, q, value, result: {correct}|null}  id: a megjelenített kérdés azonosítója (eseményekhez)
+ */
+function questionBody(view){
+  const {id,key,q,value,result}=view,type=typeOf(q),locked=!!result,dis=locked?' disabled':'';
+  const order=['short','numeric'].includes(type)?[]:orderFor(key,q);
+  if(type==='mcq'||type==='truefalse'||type==='multi'){
+    const opts=optionsOf(q),right=type==='multi'?q.answer.map(Number):[Number(q.answer)];
+    const picked=type==='multi'?(value||[]):value===undefined||value===null?[]:[value];
+    return (type==='multi'?'<p class="hint">Több válasz is helyes: jelöld meg az összeset.</p>':'')+'<div class="opts">'+order.map((i,pos)=>{
+      let cls=picked.includes(i)?' sel':'';
+      if(locked)cls=right.includes(i)?' good':picked.includes(i)?' bad':'';
+      return '<button type="button" class="opt'+cls+'" data-act="pick" data-q="'+esc(id)+'" data-i="'+i+'"'+dis+' aria-pressed="'+picked.includes(i)+'"><span class="k">'+String.fromCharCode(65+pos)+'</span><span>'+esc(opts[i])+'</span></button>';
+    }).join('')+'</div>';
+  }
+  if(type==='matching'){
+    const v=value||[];
+    return '<p class="hint">Válaszd ki mindegyikhez a párját.</p><div class="opts">'+q.pairs.map((p,i)=>{
+      const ok=locked&&q.pairs[Number(v[i])]?.right===q.pairs[Number(q.answer[i])].right;
+      return '<label class="pair'+(locked?(ok?' good':' bad'):'')+'"><span>'+esc(p.left)+'</span><select data-act="match" data-q="'+esc(id)+'" data-i="'+i+'"'+dis+'><option value="">Válassz…</option>'+order.map(n=>'<option value="'+n+'"'+(v[i]!==undefined&&v[i]!==''&&Number(v[i])===n?' selected':'')+'>'+esc(q.pairs[n].right)+'</option>').join('')+'</select></label>';
+    }).join('')+'</div>';
+  }
+  if(type==='ordering'){
+    const v=value||[];
+    return '<p class="hint">Koppints az elemekre a helyes sorrendben. Újabb koppintás visszaveszi.</p><div class="opts">'+order.map(i=>{
+      const pos=v.indexOf(i);
+      let cls=pos>=0?' sel':'';
+      if(locked)cls=pos>=0&&q.items[i]===q.items[q.answer[pos]]?' good':' bad';
+      return '<button type="button" class="opt'+cls+'" data-act="order" data-q="'+esc(id)+'" data-i="'+i+'"'+dis+'><span class="k">'+(pos>=0?pos+1:'·')+'</span><span>'+esc(q.items[i])+'</span></button>';
+    }).join('')+'</div>';
+  }
+  return '<p class="hint">'+(type==='numeric'?'Írd be az eredményt.':'Fogalmazd meg a saját szavaiddal.')+'</p><input class="text" type="text" autocomplete="off" data-act="text" data-q="'+esc(id)+'" value="'+esc(value??'')+'" placeholder="'+(type==='numeric'?'Például: 36':'A válaszod')+'"'+dis+'>';
+}
+function feedbackBox(view){
+  const {id,q,result}=view;
+  if(!result)return '';
+  if(result.correct===null)return '<div class="feedback"><b>Hasonlítsd össze a mintaválasszal</b><p>'+esc(q.why||'')+'</p>'+correctText(q)+'<p>A tiéd tartalmilag jó volt?</p><div class="row" style="margin-top:8px"><button type="button" class="btn sm" data-act="self" data-q="'+esc(id)+'" data-ok="1">Igen, jó volt</button><button type="button" class="btn sm ghost" data-act="self" data-q="'+esc(id)+'" data-ok="0">Nem volt jó</button></div></div>';
+  return '<div class="feedback '+(result.correct?'good':'bad')+'"><b>'+(result.correct?'Helyes!':'Ez most nem sikerült.')+'</b><p>'+esc(q.why||'')+'</p>'+(result.correct&&!['short'].includes(typeOf(q))?'':correctText(q))+'</div>';
+}
+function questionHtml(view,extra=''){
+  return '<div class="question"><span class="label">'+esc(view.q.task||TYPE_NAMES[typeOf(view.q)]||'Gyakorlás')+'</span>'+extra+'<h3>'+esc(view.q.q)+'</h3>'+questionBody(view)+feedbackBox(view)+'</div>';
+}
 
-document.getElementById('vocab-mode-toggle').addEventListener('click',()=>{vocabState.studyMode=!vocabState.studyMode;if(vocabState.studyMode&&!vocabState.learnOrder.length){vocabState.learnOrder=shuffleArray(vocabData.words.map(w=>w.id));vocabState.learnIndex=0;vocabState.learnQuiz=null}saveVocabState();renderVocabulary()});
-document.getElementById('reset-progress').addEventListener('click',()=>{if(confirm('Biztosan törlöd az ezen a böngészőn mentett összes eredményedet?')){progress={answers:{},completed:{}};saveProgress();renderProgress();renderHome()}})
-fetch('./vocabulary.json?v='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('A szókártyák nem érhetők el.');return r.json()}).then(v=>{vocabData=v;syncVocabDeck();renderWordLibrary()}).catch(()=>{vocabData={words:[]};});
-fetch('./lessons.json?v='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('A tananyagfájl nem érhető el.');return r.json()}).then(json=>{data=json;renderHome();renderSubjects();renderArchive();renderProgress();if(vocabData){renderVocabulary();renderWordLibrary()}}).catch(err=>{document.querySelector('main').innerHTML='<div class="empty"><h2>A tananyag most nem tölthető be.</h2><p>'+esc(err.message)+' Frissítsd az oldalt később.</p></div>'})
+// ============================================================ útvonalak
+let route={page:'ma',arg:''};
+let ui={lesson:null,qi:0,draft:{},checks:{},finished:false,filter:'all',calMonth:null,calDay:null,dictQuery:'',dictPos:'all',dictPage:0,mockSubject:'all',mockSize:'rovid',practice:null,hard:null,review:null};
+const NAV=[['ma','Ma','home'],['leckek','Leckék','book'],['szavak','Szavak','cards'],['gyakorlas','Gyakorlás','target'],['haladas','Haladás','chart']];
+const SECTION={ma:'ma',leckek:'leckek',naptar:'leckek',lecke:'leckek',szavak:'szavak',kviz:'szavak',szotar:'szavak',gyakorlas:'gyakorlas',proba:'gyakorlas',eredmeny:'gyakorlas',hibak:'gyakorlas',nehez:'gyakorlas',haladas:'haladas'};
+function parseRoute(){const parts=location.hash.replace(/^#\/?/,'').split('/');return {page:SECTION[parts[0]]?parts[0]:'ma',arg:decodeURIComponent(parts[1]||'')}}
+function go(hash){if(location.hash===hash)render();else location.hash=hash}
+function renderNav(){
+  const on=SECTION[route.page],count=data?mistakeKeys().length:0;
+  const html=NAV.map(([id,name,ic])=>'<a href="#/'+id+'" class="'+(on===id?'on':'')+'"'+(on===id?' aria-current="page"':'')+'>'+icon(ic)+'<span>'+name+'</span>'+(id==='gyakorlas'&&count?'<span class="badge">'+(count>99?'99+':count)+'</span>':'')+'</a>').join('');
+  $('#sidenav').innerHTML=html;$('#tabbar').innerHTML=html;
+}
+function renderTheme(){
+  const dark=document.documentElement.dataset.theme?document.documentElement.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;
+  document.querySelectorAll('[data-act=theme]').forEach(b=>{b.innerHTML=icon(dark?'sun':'moon')+(b.closest('.side')?'<span>'+(dark?'Világos mód':'Sötét mód')+'</span>':'')});
+}
+function render(){
+  renderTheme();
+  if(!data)return;
+  renderNav();
+  const pages={ma:pageHome,leckek:pageLessons,naptar:pageCalendar,lecke:pageLesson,szavak:pageCards,kviz:pageWordQuiz,szotar:pageDictionary,gyakorlas:pagePractice,proba:pageMock,eredmeny:pageResult,hibak:pageMistakes,nehez:pageHardWords,haladas:pageProgress};
+  pages[route.page]();
+}
+
+// ============================================================ Ma
+function streakInfo(){
+  const active=d=>{const a=progress.activity[d];return !!a&&(a.q>0||a.w>0||a.l>0)};
+  const rest=d=>data.schedule[String(fromISO(d).getDay())]==='piheno';
+  let day=todayISO(),current=0;
+  if(!active(day))day=addDays(day,-1);
+  for(let i=0;i<1000;i++){if(active(day))current++;else if(!rest(day))break;day=addDays(day,-1)}
+  // Leghosszabb sorozat: a pihenőnap nem szakítja meg.
+  const days=Object.keys(progress.activity).filter(active).sort();
+  let best=0,run=0,last=null;
+  for(const d of days){
+    let joined=false;
+    if(last){let x=addDays(last,1);while(x<d&&rest(x))x=addDays(x,1);joined=x===d}
+    run=joined?run+1:1;best=Math.max(best,run);last=d;
+  }
+  return {current,best:Math.max(best,current),today:active(todayISO()),active,rest};
+}
+function weekStrip(s){
+  const monday=addDays(todayISO(),-((new Date().getDay()+6)%7));
+  return '<div class="week">'+['H','K','Sze','Cs','P','Szo','V'].map((n,i)=>{const d=addDays(monday,i);return '<div><i class="'+(s.active(d)?'on':s.rest(d)?'rest':'')+(d===todayISO()?' today':'')+'" title="'+esc(longDate(d))+'"></i>'+n+'</div>'}).join('')+'</div>';
+}
+function countdownCard(){
+  const coming=EXAMS.filter(e=>daysUntil(e.date)>=0),next=coming[0];
+  if(!next)return '<div class="card"><span class="label">Érettségi 2027</span><p style="margin-top:8px">A májusi írásbelik lezajlottak. Gratulálunk!</p></div>';
+  const left=daysUntil(next.date),signup=daysUntil(SIGNUP_DEADLINE);
+  return '<div class="card"><span class="label">Az első írásbelig</span><div class="count"><b>'+left+'</b><span class="muted">nap</span></div><p class="small muted" style="margin-bottom:12px">'+esc(next.name)+' · '+esc(longDate(next.date))+', '+next.time+'</p>'+
+    EXAMS.map(e=>{const d=daysUntil(e.date),level=subjectById(e.subject).level.toLocaleLowerCase('hu').replace('szint','');return '<div class="exam-row"><span>'+esc(e.name)+' <span class="muted small">'+esc(level)+'</span></span><b>'+(d>0?d+' nap':d===0?'ma!':'kész')+'</b></div>'}).join('')+
+    (signup>=0?'<div class="exam-row" style="color:var(--warm)"><span>Jelentkezési határidő: febr. 15.</span><b>'+(signup===0?'ma!':signup+' nap')+'</b></div>':'')+
+    '<p class="small muted" style="margin-top:8px">Szóbeli: emelt jún. 2–9., közép jún. 14–30.</p></div>';
+}
+function lessonItem(l){
+  const s=subjectById(l.subject),st=lessonState(l);
+  const shown=st.done&&st.answered<st.total?[st.done.correct,st.done.total]:[st.right,st.total];
+  const state=st.done?'<span class="state done">✓ '+shown[0]+'/'+shown[1]+'</span>':st.answered?'<span class="state part">'+st.answered+'/'+st.total+'</span>':'<span class="state">'+st.total+' feladat</span>';
+  return '<a class="item" style="--c:'+esc(s.color)+'" href="#/lecke/'+encodeURIComponent(l.id)+'"><div><b>'+esc(l.title)+'</b><small>'+esc(s.name)+' · '+esc(shortDate(l.date))+' · '+esc(l.duration)+' perc</small></div>'+state+'</a>';
+}
+function pageHome(){
+  const plan=todaysPlan(),s=streakInfo(),day=progress.activity[todayISO()]||{q:0,w:0,l:0},count=mistakeKeys().length;
+  let today;
+  if(plan.rest)today='<div class="card today"><span class="label">Pihenőnap</span><h2>Ma tölts fel.</h2><p>A pihenés is a felkészülés része, a sorozatod ma nem szakad meg. Ha mégis tanulnál, válassz egy korábbi leckét.</p><a class="btn ghost" href="#/leckek">Leckék megnyitása</a></div>';
+  else if(!plan.lesson)today='<div class="card today"><span class="label">Mai terv</span><h2>'+esc(plan.subject.name)+'</h2><p>Ehhez a naphoz még nincs lecke.</p><a class="btn ghost" href="#/leckek">Leckék megnyitása</a></div>';
+  else{
+    const l=plan.lesson,st=lessonState(l);
+    today='<div class="card today" style="--c:'+esc(plan.subject.color)+'"><div class="row between">'+subjectTag(plan.subject.id)+'<span class="small muted">'+esc(l.duration)+' perc · '+st.total+' feladat</span></div><h2>'+esc(l.title)+'</h2><p>'+esc(l.intro)+'</p><a class="btn big" href="#/lecke/'+encodeURIComponent(l.id)+'">'+(st.answered&&st.answered<st.total?'Folytatás ('+st.answered+'/'+st.total+')':st.done?'Lecke átnézése':'Tanulás indítása')+'</a></div>';
+  }
+  const open=data.lessons.filter(l=>l.date<=todayISO()&&!progress.completed[l.id]&&l.id!==plan.lesson?.id).sort(byDateDesc);
+  const lessonDone=day.l>0,wordsDone=day.w>=WORD_GOAL;
+  const goalLesson=plan.lesson&&!progress.completed[plan.lesson.id]?plan.lesson:open[0];
+  const goal=(done,title,sub,pct,href,label)=>'<div class="goal"><span class="tick'+(done?' done':'')+'">✓</span><div><b>'+title+'</b><div class="small muted">'+sub+'</div><div class="bar" style="margin-top:6px"><i style="width:'+pct+'%;'+(done?'background:var(--good)':'')+'"></i></div></div><a class="btn sm ghost" href="'+href+'">'+label+'</a></div>';
+  $('#main').innerHTML='<div class="page-head"><div><span class="label">'+esc(longDate(todayISO()))+'</span><h1>'+(lessonDone&&wordsDone?'A mai cél megvan. Szép munka!':'Mai tanulás')+'</h1></div></div>'+
+  '<div class="home"><div class="stack">'+today+
+    '<div class="card"><h2 style="margin-bottom:14px">Napi cél</h2>'+
+      goal(lessonDone,'Egy lecke',lessonDone?'Kész':'Még nincs befejezett lecke ma',lessonDone?100:0,goalLesson?'#/lecke/'+encodeURIComponent(goalLesson.id):'#/leckek','Lecke')+
+      goal(wordsDone,WORD_GOAL+' angol szó',Math.min(day.w,WORD_GOAL)+' / '+WORD_GOAL,Math.min(100,day.w/WORD_GOAL*100),'#/szavak','Szavak')+'</div>'+
+    (open.length?'<div><div class="row between" style="margin-bottom:10px"><h2>Még hátravan</h2><a class="link" href="#/leckek">Mind a '+open.length+' →</a></div><div class="list">'+open.slice(0,3).map(lessonItem).join('')+'</div></div>':'')+
+  '</div><div class="stack">'+countdownCard()+
+    '<div class="card"><div class="flame"><svg viewBox="0 0 24 24" aria-hidden="true">'+ICONS.flame+'</svg><div><b>'+s.current+'</b> <span class="muted">napos sorozat</span><div class="small muted">'+(s.today?'Mára megvan.':s.current?'Tanulj ma is, hogy ne szakadjon meg.':'Egy feladattal elindul.')+'</div></div></div>'+weekStrip(s)+'</div>'+
+    '<div class="card"><div class="row between"><div><h3>Hibáim</h3><p class="small muted">'+(count?count+' kérdés vár ismétlésre':'Nincs ismétlendő kérdés')+'</p></div>'+(count?'<a class="btn sm" href="#/hibak">Gyakorlom</a>':'')+'</div></div>'+
+  '</div></div>';
+}
+
+// ============================================================ Leckék és naptár
+const lessonTabs=on=>'<div class="seg"><a href="#/leckek" class="'+(on==='list'?'on':'')+'">Lista</a><a href="#/naptar" class="'+(on==='cal'?'on':'')+'">Naptár</a></div>';
+function pageLessons(){
+  const chips=[['all','Mind'],...data.subjects.map(s=>[s.id,s.name]),['ismetles','Ismétlés']];
+  const list=data.lessons.filter(l=>ui.filter==='all'||l.subject===ui.filter).sort(byDateDesc);
+  const done=list.filter(l=>progress.completed[l.id]).length;
+  $('#main').innerHTML='<div class="page-head"><div><h1>Leckék</h1><p>'+done+' / '+list.length+' befejezve</p></div>'+lessonTabs('list')+'</div>'+
+    '<div class="chips" style="margin-bottom:16px">'+chips.map(([id,name])=>'<button type="button" class="chip'+(ui.filter===id?' on':'')+'" data-act="filter" data-id="'+esc(id)+'">'+esc(name)+'</button>').join('')+'</div>'+
+    '<div class="list">'+(list.map(lessonItem).join('')||'<div class="empty">Ehhez a tantárgyhoz még nincs lecke.</div>')+'</div>';
+}
+function pageCalendar(){
+  const month=ui.calMonth||(ui.calMonth=todayISO().slice(0,7)),selected=ui.calDay||(ui.calDay=todayISO());
+  const [y,m]=month.split('-').map(Number),first=iso(new Date(y,m-1,1,12)),start=addDays(first,-((fromISO(first).getDay()+6)%7));
+  const byDate={};data.lessons.forEach(l=>(byDate[l.date]||(byDate[l.date]=[])).push(l));
+  let cells=['H','K','Sze','Cs','P','Szo','V'].map(n=>'<span>'+n+'</span>').join('');
+  for(let i=0;i<42;i++){
+    const d=addDays(start,i),items=byDate[d]||[];
+    cells+='<button type="button" class="'+(d.slice(0,7)!==month?'out ':'')+(d===todayISO()?'today ':'')+(d===selected?'sel':'')+'" data-act="day" data-id="'+d+'" aria-label="'+esc(longDate(d))+(items.length?', '+items.length+' lecke':'')+'"><b>'+Number(d.slice(8))+'</b>'+items.slice(0,2).map(l=>'<em style="--c:'+esc(subjectById(l.subject).color)+'">'+esc(l.title)+'</em>').join('')+'</button>';
+  }
+  const picked=byDate[selected]||[];
+  $('#main').innerHTML='<div class="page-head"><div><h1>Naptár</h1><p>A feltöltött leckék napjai</p></div>'+lessonTabs('cal')+'</div>'+
+    '<div class="card"><div class="cal-head"><button type="button" class="btn sm ghost" data-act="month" data-d="-1" aria-label="Előző hónap">‹</button><h2>'+esc(new Date(y,m-1,1).toLocaleDateString('hu-HU',{year:'numeric',month:'long'}))+'</h2><button type="button" class="btn sm ghost" data-act="month" data-d="1" aria-label="Következő hónap">›</button></div><div class="cal">'+cells+'</div></div>'+
+    '<div class="section"><h2>'+esc(longDate(selected))+'</h2><div class="list">'+(picked.map(lessonItem).join('')||'<div class="empty">Erre a napra nincs feltöltött lecke.</div>')+'</div></div>';
+}
+
+// ============================================================ Lecke
+function linkify(value){return String(value??'').split(/(https?:\/\/[^\s]+)/g).map(part=>{if(!/^https?:\/\//i.test(part))return esc(part);let url=part,tail='';while(/[.,;:!?)}\]]$/.test(url)){tail=url.slice(-1)+tail;url=url.slice(0,-1)}return '<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(url)+'</a>'+esc(tail)}).join('')}
+function openLessonState(l){
+  if(ui.lesson===l.id)return;
+  ui.lesson=l.id;ui.draft={};ui.checks={};
+  const next=l.questions.findIndex((q,i)=>!progress.answers[answerKey(l,i)]);
+  ui.qi=next<0?0:next;ui.finished=next<0&&!!progress.completed[l.id];
+}
+function checkHtml(l,s,i){
+  if(!s.check)return '';
+  const q={type:'mcq',q:s.check.question,options:s.check.options,answer:s.check.answer,why:s.check.explanation};
+  const picked=ui.checks[i];
+  const view={id:'c'+i,key:'chk:'+l.id+':'+i,q,value:picked,result:picked===undefined?null:{correct:picked===Number(q.answer)}};
+  return '<div class="card check" id="check-'+i+'"><span class="label">Gyors önellenőrzés</span><h3>'+esc(q.q)+'</h3>'+questionBody(view)+feedbackBox(view)+'</div>';
+}
+function lessonView(l){
+  const key=answerKey(l,ui.qi),q=l.questions[ui.qi],saved=progress.answers[key];
+  const value=saved?saved.choice:ui.draft[key];
+  return {id:'l',key,q,value,result:saved?{correct:saved.pending?null:saved.correct}:null};
+}
+function quizHtml(l){
+  if(ui.finished)return finishedHtml(l);
+  const view=lessonView(l),saved=progress.answers[view.key],last=ui.qi===l.questions.length-1;
+  const dots='<div class="dots">'+l.questions.map((q,i)=>{const a=progress.answers[answerKey(l,i)];return '<button type="button" class="'+(a?(a.pending?'done':a.correct?'good':'bad'):'')+(i===ui.qi?' cur':'')+'" data-act="goto" data-i="'+i+'" aria-label="'+(i+1)+'. feladat">'+(i+1)+'</button>'}).join('')+'</div>';
+  const unanswered=l.questions.findIndex((x,i)=>!progress.answers[answerKey(l,i)]);
+  let actions='';
+  if(!saved)actions='<span></span><div class="right"><button type="button" class="btn" data-act="answer" id="answer-btn"'+(complete(view.q,view.value)?'':' disabled')+'>Ellenőrzés</button></div>';
+  else if(!saved.pending)actions='<span></span><div class="right">'+(unanswered<0?'<button type="button" class="btn" data-act="finish">Eredmény</button>':'')+(!last?'<button type="button" class="btn'+(unanswered<0?' ghost':'')+'" data-act="goto" data-i="'+(ui.qi+1)+'">Következő</button>':unanswered>=0?'<button type="button" class="btn" data-act="goto" data-i="'+unanswered+'">Kihagyott feladat</button>':'')+'</div>';
+  return dots+questionHtml(view)+'<div class="q-actions">'+actions+'</div>';
+}
+function finishedHtml(l){
+  const st=lessonState(l),pct=st.total?Math.round(st.right/st.total*100):0;
+  const wrong=l.questions.map((q,i)=>({q,i,a:progress.answers[answerKey(l,i)]})).filter(x=>x.a&&x.a.correct===false);
+  return '<div class="score"><span class="label">Lecke befejezve</span><div class="ring" style="--p:'+pct+'"><div><b>'+st.right+'/'+st.total+'</b><span class="small muted">'+pct+'%</span></div></div><h2>'+(pct>=90?'Kiváló!':pct>=70?'Szép munka!':pct>=50?'Jó úton vagy.':'Érdemes még egyszer átnézni.')+'</h2>'+
+    (wrong.length?'<p class="muted" style="margin:8px 0">'+wrong.length+' feladat bekerült a Hibáim közé.</p><div class="dots" style="justify-content:center">'+wrong.map(x=>'<button type="button" class="bad" data-act="review" data-i="'+x.i+'">'+(x.i+1)+'</button>').join('')+'</div>':'<p class="muted" style="margin:8px 0">Minden feladat hibátlan.</p>')+
+    '<div class="row" style="justify-content:center;margin-top:16px">'+(wrong.length?'<a class="btn" href="#/hibak">Hibáim gyakorlása</a>':'')+'<button type="button" class="btn ghost" data-act="redo">Lecke újraoldása</button><a class="btn ghost" href="#/leckek">Másik lecke</a></div></div>';
+}
+function pageLesson(){
+  const l=lessonById(route.arg);
+  if(!l){$('#main').innerHTML='<div class="empty">Ez a lecke nem található. <a href="#/leckek">Vissza a leckékhez</a></div>';return}
+  openLessonState(l);
+  $('#main').innerHTML='<div class="reader"><a class="link" href="#/leckek">← Leckék</a><div class="row" style="margin:16px 0 10px">'+subjectTag(l.subject)+'<span class="small muted">'+esc(longDate(l.date))+' · '+esc(l.duration)+' perc</span></div><h1>'+esc(l.title)+'</h1><p class="intro">'+esc(l.intro)+'</p><button type="button" class="btn sm ghost" data-act="toquiz">Ugrás a feladatokhoz ↓</button>'+
+    l.sections.map((s,i)=>'<section class="sec"><h2>'+esc(s.heading)+'</h2><div class="body">'+linkify(s.body)+'</div>'+(s.translation?'<details class="tr"><summary>Magyar fordítás</summary><p>'+esc(s.translation)+'</p></details>':'')+checkHtml(l,s,i)+'</section>').join('')+
+    '<div class="section"><h2>Feladatok</h2><div class="card" id="quiz">'+quizHtml(l)+'</div></div></div>';
+}
+function refreshQuiz(){const l=lessonById(route.arg);if(l&&$('#quiz'))$('#quiz').innerHTML=quizHtml(l);renderNav()}
+function recordCompletion(l){
+  const st=lessonState(l),before=progress.completed[l.id];
+  progress.completed[l.id]={correct:st.right,total:st.total,date:todayISO()};
+  if(!before||before.date!==todayISO())bump('l');
+}
+/** Ha minden feladat kész (és nincs önértékelésre váró), a lecke befejezett. */
+function completeIfDone(l){if(l.questions.length&&l.questions.every((q,i)=>{const a=progress.answers[answerKey(l,i)];return a&&!a.pending}))recordCompletion(l)}
+function finishLesson(l){recordCompletion(l);ui.finished=true;saveProgress();refreshQuiz()}
+
+// ============================================================ Szavak
+const meaningsOf=w=>(w.meanings||[w.meaning]).filter(Boolean);
+const wordTabs=on=>'<div class="seg"><a href="#/szavak" class="'+(on==='cards'?'on':'')+'">Kártyák</a><a href="#/kviz" class="'+(on==='quiz'?'on':'')+'">Kvíz</a><a href="#/szotar" class="'+(on==='dict'?'on':'')+'">Szótár</a></div>';
+const knownCount=()=>new Set([...vocab.mastered,...vocab.studyKnown].filter(id=>wordById.has(id))).size;
+function weightedShuffle(list){return list.map(w=>{const st=vocab.stats[w.id]||{};const weight=Math.max(.65,1+(st.wrong||0)*1.8+(st.unknown||0)*2.5-(st.correctStreak||0)*.35);return {id:w.id,key:-Math.log(Math.max(Math.random(),1e-9))/weight}}).sort((a,b)=>a.key-b.key).map(x=>x.id)}
+function syncDeck(){
+  const retry=vocab.retryQueue.map(x=>typeof x==='string'?x:x.id);
+  const known=new Set([...vocab.remaining,...vocab.seen,...vocab.mastered,...retry,...(vocab.current?[vocab.current]:[])]);
+  const added=words.filter(w=>!known.has(w.id));
+  if(!vocab.current&&!vocab.remaining.length&&!vocab.seen.length&&!vocab.mastered.length&&!vocab.retryQueue.length)vocab.remaining=weightedShuffle(words);
+  else if(added.length)vocab.remaining.push(...weightedShuffle(added));
+  if(vocab.current&&!wordById.has(vocab.current))vocab.current=null;
+  if(!vocab.current&&(vocab.remaining.length||vocab.retryQueue.length))drawCard();
+  write(VOCAB_KEY,vocab);
+}
+function drawCard(){
+  vocab.current=null;
+  while(!vocab.current){
+    const due=vocab.retryQueue.findIndex(x=>(typeof x==='string'?0:x.dueAt||0)<=vocab.turns);
+    let id=null;
+    if(due>=0){const item=vocab.retryQueue.splice(due,1)[0];id=typeof item==='string'?item:item.id}
+    else if(vocab.remaining.length)id=vocab.remaining.shift();
+    else if(vocab.retryQueue.length){const item=vocab.retryQueue.shift();id=typeof item==='string'?item:item.id}
+    else break;
+    if(wordById.has(id))vocab.current=id;
+  }
+  vocab.revealed=false;vocab.currentOutcome=null;vocab.lastInput='';vocab.lastFeedback='';
+}
+function wordStat(id){return vocab.stats[id]||(vocab.stats[id]={correct:0,wrong:0,unknown:0,correctStreak:0,failCount:0})}
+function scoreWord(id,good,kind){
+  const st=wordStat(id);vocab.attempts++;
+  if(good){vocab.correct++;st.correct=(st.correct||0)+1;st.correctStreak=(st.correctStreak||0)+1;if(st.correctStreak>=2)st.failCount=0}
+  else{st[kind]=(st[kind]||0)+1;st.correctStreak=0;st.failCount=(st.failCount||0)+1}
+  bump('w');write(PROGRESS_KEY,progress);
+}
+/** Elírás: legfeljebb egy betű eltérés. */
+function near(a,b){
+  if(Math.abs(a.length-b.length)>1)return false;
+  let i=0,j=0,diff=0;
+  while(i<a.length&&j<b.length){
+    if(a[i]===b[j]){i++;j++;continue}
+    if(++diff>1)return false;
+    if(a.length>b.length)i++;else if(a.length<b.length)j++;else{i++;j++}
+  }
+  return diff+(a.length-i)+(b.length-j)<=1;
+}
+function wordMatches(raw,meanings){
+  const inputs=raw.split(/[,;\/]/).map(norm).filter(Boolean);
+  const answers=meanings.flatMap(m=>[m,m.replace(/\(.*?\)/g,''),...m.replace(/\(.*?\)/g,'').split(/[,;\/]/)]).map(norm).filter(Boolean);
+  return inputs.some(v=>answers.some(a=>a===v||(a.length>=5&&v.length>=a.length-2&&v.length>=4&&a.startsWith(v))||(a.length>=5&&near(a,v))));
+}
+function checkCard(unknown){
+  const w=wordById.get(vocab.current);if(!w||vocab.revealed)return;
+  const input=$('#word-answer'),raw=unknown?'':(input?.value||'').trim();
+  if(!unknown&&!raw){input?.focus();return}
+  const good=!unknown&&wordMatches(raw,meaningsOf(w));
+  vocab.lastInput=raw;vocab.currentOutcome=good;vocab.revealed=true;
+  vocab.lastFeedback=unknown?'unknown':good?'good':'wrong';
+  scoreWord(w.id,good,unknown?'unknown':'wrong');saveVocab();render();
+  $('#word-next')?.focus();
+}
+function nextCard(){
+  const id=vocab.current;if(!id)return;
+  vocab.seen.push(id);vocab.turns++;
+  if(vocab.currentOutcome===true){if(!vocab.mastered.includes(id))vocab.mastered.push(id)}
+  else if(!vocab.retryQueue.some(x=>(typeof x==='string'?x:x.id)===id))vocab.retryQueue.push({id,dueAt:vocab.turns+3});
+  drawCard();saveVocab();render();
+  $('#word-answer')?.focus();
+}
+function overrideCard(){
+  const id=vocab.current;if(!id||!vocab.revealed||vocab.currentOutcome===true)return;
+  const st=wordStat(id);
+  if(st.wrong>0)st.wrong--;st.failCount=0;st.correct=(st.correct||0)+1;st.correctStreak=(st.correctStreak||0)+1;vocab.correct++;
+  vocab.currentOutcome=true;vocab.lastFeedback='good';saveVocab();render();$('#word-next')?.focus();
+}
+function reshuffle(){Object.assign(vocab,{remaining:shuffle(words.map(w=>w.id)),seen:[],mastered:[],retryQueue:[],turns:0,current:null});drawCard();saveVocab();render()}
+function wordStats(){
+  const left=vocab.remaining.length+vocab.retryQueue.length+(vocab.current?1:0),today=(progress.activity[todayISO()]||{}).w||0;
+  return '<div class="stats"><div class="stat"><b>'+words.length+'</b><span>szó a pakliban</span></div><div class="stat"><b>'+knownCount()+'</b><span>már tudod</span></div><div class="stat"><b>'+left+'</b><span>hátra ebben a körben</span></div><div class="stat"><b>'+today+'</b><span>ma átvett szó</span></div></div>';
+}
+const noWords=()=>'<div class="empty">A szókártyák most nem tölthetők be. Frissítsd az oldalt később.</div>';
+function pageCards(){
+  const head='<div class="page-head"><div><h1>Angol szavak</h1><p>Naponta bővülő pakli</p></div>'+wordTabs('cards')+'</div>';
+  if(!words.length){$('#main').innerHTML=head+noWords();return}
+  const w=wordById.get(vocab.current);
+  let card,under='';
+  if(!w)card='<div class="card flash"><span class="label">A kör végére értél</span><div class="word">Kész!</div><p class="muted">Minden kártyán végigmentél. Keverd meg a paklit egy új körhöz.</p><button type="button" class="btn big" data-act="reshuffle">Pakli megkeverése</button></div>';
+  else if(!vocab.revealed){
+    card='<div class="card flash"><span class="label">Mit jelent magyarul?</span><div class="word">'+esc(w.word)+'</div><span class="muted small">'+esc(w.partOfSpeech||'')+'</span><input class="text" id="word-answer" type="text" autocomplete="off" autocapitalize="off" placeholder="Magyar jelentés" aria-label="Magyar jelentés"></div>';
+    under='<button type="button" class="btn big ghost" data-act="word-unknown">Nem tudom</button><button type="button" class="btn big" data-act="word-check">Ellenőrzés</button>';
+  }else{
+    const good=vocab.currentOutcome===true;
+    card='<div class="card flash '+(good?'good':'bad')+'"><span class="label">'+(good?'Helyes!':vocab.lastFeedback==='unknown'?'Most megtanulod':'Nem egészen')+'</span><div class="word">'+esc(w.word)+'</div><div class="meaning">'+esc(meaningsOf(w).join(' · '))+'</div>'+(w.example?'<p class="muted">'+esc(w.example)+'</p>':'')+(vocab.lastInput?'<p class="small muted">A válaszod: '+esc(vocab.lastInput)+'</p>':'')+(good?'':'<p class="small muted">Néhány kártya múlva újra előjön.</p>')+'</div>';
+    under=(vocab.lastFeedback==='wrong'&&!good?'<button type="button" class="btn big ghost" data-act="word-override">Mégis jó volt</button>':'')+'<button type="button" class="btn big" id="word-next" data-act="word-next">Következő</button>';
+  }
+  $('#main').innerHTML=head+wordStats()+card+'<div class="under">'+under+'</div>'+(w?'<p class="under"><button type="button" class="link" data-act="reshuffle-ask">Pakli megkeverése</button></p>':'');
+}
+function pageWordQuiz(){
+  const head='<div class="page-head"><div><h1>Szókvíz</h1><p>Válaszd ki a jelentést</p></div>'+wordTabs('quiz')+'</div>';
+  if(!words.length){$('#main').innerHTML=head+noWords();return}
+  const ids=words.map(w=>w.id),kept=[...new Set(vocab.learnOrder.filter(id=>wordById.has(id)))],inKept=new Set(kept);
+  vocab.learnOrder=kept.length?[...kept,...ids.filter(id=>!inKept.has(id))]:shuffle(ids);
+  vocab.learnIndex=Math.max(0,Math.min(vocab.learnIndex||0,vocab.learnOrder.length-1));
+  const index=vocab.learnIndex,w=wordById.get(vocab.learnOrder[index]),meanings=meaningsOf(w);
+  if(!vocab.learnQuiz||vocab.learnQuiz.id!==w.id){
+    const right=meanings[0]||'';
+    const others=shuffle([...new Set(words.filter(x=>x.id!==w.id&&x.partOfSpeech===w.partOfSpeech).map(x=>meaningsOf(x)[0]).filter(x=>x&&!meanings.includes(x)))]).slice(0,3);
+    while(others.length<3&&words.length>4){const x=meaningsOf(words[Math.floor(Math.random()*words.length)])[0];if(x&&!meanings.includes(x)&&!others.includes(x))others.push(x)}
+    const choices=shuffle([right,...others]);
+    vocab.learnQuiz={id:w.id,choices,answer:choices.indexOf(right),selected:null,answered:false};
+  }
+  write(VOCAB_KEY,vocab);
+  const z=vocab.learnQuiz,good=z.answered&&z.selected===z.answer;
+  $('#main').innerHTML=head+'<div class="card flash'+(z.answered?(good?' good':' bad'):'')+'"><span class="label">'+(index+1)+' / '+vocab.learnOrder.length+'</span><div class="word">'+esc(w.word)+'</div><span class="muted small">'+esc(w.partOfSpeech||'')+'</span><div class="opts">'+
+    z.choices.map((c,i)=>'<button type="button" class="opt'+(z.answered&&i===z.answer?' good':'')+(z.answered&&i===z.selected&&i!==z.answer?' bad':'')+'" data-act="quiz-pick" data-i="'+i+'"'+(z.answered?' disabled':'')+'><span class="k">'+(i+1)+'</span><span>'+esc(c)+'</span></button>').join('')+'</div>'+
+    (z.answered&&meanings.length>1?'<p class="small muted">Minden jelentése: '+esc(meanings.join(', '))+'</p>':'')+'</div>'+
+    '<div class="under"><button type="button" class="btn ghost" data-act="quiz-prev"'+(index===0?' disabled':'')+'>Előző</button>'+(z.answered?'<button type="button" class="btn" id="quiz-next" data-act="quiz-next">Következő</button>':'<button type="button" class="btn ghost" data-act="quiz-pick" data-i="-1">Nem tudom</button>')+'</div><p class="under"><button type="button" class="link" data-act="quiz-shuffle">Sorrend megkeverése</button></p>';
+}
+function quizPick(i){
+  const z=vocab.learnQuiz;if(!z||z.answered)return;
+  z.selected=i<0?null:i;z.answered=true;
+  const good=i===z.answer;
+  scoreWord(z.id,good,i<0?'unknown':'wrong');
+  if(good&&!vocab.studyKnown.includes(z.id))vocab.studyKnown.push(z.id);
+  saveVocab();pageWordQuiz();$('#quiz-next')?.focus();
+}
+function quizStep(d){
+  const z=vocab.learnQuiz,at=vocab.learnIndex;
+  if(d>0&&z?.answered&&z.selected!==z.answer){ // a rontott szó 3 hellyel hátrébb kerül, a helyére a következő lép
+    const [id]=vocab.learnOrder.splice(at,1);vocab.learnOrder.splice(Math.min(vocab.learnOrder.length,at+3),0,id);
+  }else vocab.learnIndex+=d;
+  if(vocab.learnIndex>=vocab.learnOrder.length){vocab.learnIndex=0;vocab.learnOrder=shuffle(words.map(w=>w.id))}
+  vocab.learnIndex=Math.max(0,vocab.learnIndex);vocab.learnQuiz=null;write(VOCAB_KEY,vocab);pageWordQuiz();
+}
+function dictResults(){
+  const q=norm(ui.dictQuery);
+  const shown=words.filter(w=>(ui.dictPos==='all'||(w.partOfSpeech||'egyéb')===ui.dictPos)&&(!q||norm(w.word).includes(q)||meaningsOf(w).some(m=>norm(m).includes(q))));
+  const size=60,pages=Math.max(1,Math.ceil(shown.length/size));
+  ui.dictPage=Math.max(0,Math.min(ui.dictPage,pages-1));
+  return '<p class="small muted" style="margin-bottom:10px">'+shown.length+' szó</p><div class="words">'+shown.slice(ui.dictPage*size,(ui.dictPage+1)*size).map(w=>'<div class="wordtile"><b>'+esc(w.word)+'</b><i>'+esc(w.partOfSpeech||'')+'</i><p>'+esc(meaningsOf(w).join(' · '))+'</p></div>').join('')+'</div>'+(shown.length?'':'<div class="empty">Nincs ilyen szó.</div>')+
+    (pages>1?'<div class="under"><button type="button" class="btn sm ghost" data-act="page" data-d="-1"'+(ui.dictPage===0?' disabled':'')+'>← Előző</button><span class="small muted" style="align-self:center">'+(ui.dictPage+1)+' / '+pages+'</span><button type="button" class="btn sm ghost" data-act="page" data-d="1"'+(ui.dictPage>=pages-1?' disabled':'')+'>Következő →</button></div>':'');
+}
+function pageDictionary(){
+  const head='<div class="page-head"><div><h1>Szótár</h1><p>Az összes eddigi szó</p></div>'+wordTabs('dict')+'</div>';
+  if(!words.length){$('#main').innerHTML=head+noWords();return}
+  const positions=[...new Set(words.map(w=>w.partOfSpeech||'egyéb'))].sort((a,b)=>a.localeCompare(b,'hu'));
+  $('#main').innerHTML=head+'<input class="text" id="dict-search" type="search" placeholder="Keresés angolul vagy magyarul" aria-label="Keresés a szótárban" value="'+esc(ui.dictQuery)+'"><div class="chips" style="margin:12px 0 16px">'+['all',...positions].map(p=>'<button type="button" class="chip'+(ui.dictPos===p?' on':'')+'" data-act="pos" data-id="'+esc(p)+'">'+esc(p==='all'?'Mind':p)+'</button>').join('')+'</div><div id="dict">'+dictResults()+'</div>';
+}
+
+// ============================================================ Gyakorlás
+const hardWords=()=>words.filter(w=>{const st=vocab.stats[w.id];return st&&st.failCount>0&&(st.correctStreak||0)<2});
+function mockPool(subject){return [...questionIndex.entries()].filter(([k,v])=>v.lesson.date<=todayISO()&&(subject==='all'||v.lesson.subject===subject)).map(([k])=>k)}
+function pagePractice(){
+  const keys=mistakeKeys(),mock=read(MOCK_KEY),subjects=[['all','Vegyes'],...data.subjects.map(s=>[s.id,s.name])];
+  const pool=mockPool(ui.mockSubject).length;
+  const perSubject=data.subjects.concat(REVIEW).map(s=>({s,n:keys.filter(k=>questionIndex.get(k).lesson.subject===s.id).length})).filter(x=>x.n);
+  const hard=hardWords().length;
+  $('#main').innerHTML='<div class="page-head"><div><h1>Gyakorlás</h1><p>Próbavizsga és a hibáid átvétele</p></div></div>'+
+  (mock&&!mock.done?'<div class="card" style="margin-bottom:16px;border-color:var(--warm)"><div class="row between"><div><h3>Félbehagyott próbavizsga</h3><p class="small muted">Az idő közben is telik.</p></div><a class="btn" href="#/proba">Folytatás</a></div></div>':'')+
+  '<div class="two"><div class="card stack"><h2>Próbavizsga</h2><p class="small muted">Időre, vegyesen a leckék feladataiból. A megoldásokat a beadás után látod. (Nem hivatalos érettségi feladatsor.)</p>'+
+    '<div class="chips">'+subjects.map(([id,name])=>'<button type="button" class="chip'+(ui.mockSubject===id?' on':'')+'" data-act="mock-subject" data-id="'+esc(id)+'">'+esc(name)+'</button>').join('')+'</div>'+
+    '<div class="choice">'+MOCK_SIZES.map(s=>'<button type="button" class="'+(ui.mockSize===s.id?'on':'')+'" data-act="mock-size" data-id="'+s.id+'"><b>'+s.name+'</b><small>'+Math.min(s.count,pool)+' feladat · '+s.minutes+' perc</small></button>').join('')+'</div>'+
+    '<button type="button" class="btn big" data-act="mock-start"'+(pool?'':' disabled')+'>'+(pool?'Próbavizsga indítása':'Ehhez még nincs feladat')+'</button></div>'+
+  '<div class="stack"><div class="card stack"><div class="row between"><h2>Hibáim</h2><b style="font-size:24px">'+keys.length+'</b></div>'+
+    (keys.length?'<div class="chips">'+perSubject.map(x=>'<span class="subj" style="--c:'+esc(x.s.color)+'">'+esc(x.s.name)+': '+x.n+'</span>').join('')+'</div><p class="small muted">Egy kérdés akkor kerül le, ha kétszer egymás után jól válaszolsz rá.</p><a class="btn" href="#/hibak">Gyakorlás indítása</a>':'<p class="small muted">Itt gyűlnek a rosszul megválaszolt kérdések.</p>')+'</div>'+
+    '<div class="card stack"><div class="row between"><h2>Nehéz szavak</h2><b style="font-size:24px">'+hard+'</b></div>'+(hard?'<a class="btn ghost" href="#/nehez">Átveszem őket</a>':'<p class="small muted">Azok az angol szavak, amiket elrontottál.</p>')+'</div></div></div>'+
+  (progress.mocks.length?'<div class="section"><h2>Korábbi próbavizsgák</h2><div class="list">'+progress.mocks.map((m,i)=>{const pct=m.total?Math.round(m.correct/m.total*100):0,s=m.subject==='all'?{name:'Vegyes',color:'#b9a2f5'}:subjectById(m.subject);return '<a class="item" style="--c:'+esc(s.color)+'" href="#/eredmeny/'+i+'"><div><b>'+esc(s.name)+' · '+pct+'%</b><small>'+esc(new Date(m.at).toLocaleString('hu-HU',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}))+' · '+Math.round(m.seconds/60)+' perc</small></div><span class="state'+(pct>=70?' done':'')+'">'+m.correct+'/'+m.total+'</span></a>'}).join('')+'</div></div>':'');
+}
+let mock=null,mockTimer=null;
+function startMock(){
+  const size=MOCK_SIZES.find(s=>s.id===ui.mockSize),keys=shuffle(mockPool(ui.mockSubject)).slice(0,size.count);
+  if(!keys.length)return;
+  const running=read(MOCK_KEY);
+  if(running&&!running.done&&!confirm('Van egy félbehagyott próbavizsgád. Eldobod, és újat kezdesz?'))return;
+  mock={subject:ui.mockSubject,keys,drafts:{},orders:{},i:0,startedAt:Date.now(),endsAt:Date.now()+size.minutes*60000,done:false};
+  keys.forEach(k=>{mock.orders[k]=['short','numeric'].includes(typeOf(questionIndex.get(k).q))?null:orderFor('m'+mock.startedAt+k,questionIndex.get(k).q)});
+  write(MOCK_KEY,mock);go('#/proba');
+}
+function loadMock(){
+  if(!mock){
+    mock=read(MOCK_KEY);
+    if(mock){mock.keys=(mock.keys||[]).filter(k=>questionIndex.has(k));if(!mock.keys.length)mock=null}
+    if(mock)mock.keys.forEach(k=>{if(mock.orders?.[k])orders.set('m'+mock.startedAt+k,mock.orders[k])});
+  }
+  return mock&&!mock.done?mock:null;
+}
+const clock=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+function mockView(){const key=mock.keys[mock.i],q=questionIndex.get(key).q;return {id:'m',key:'m'+mock.startedAt+key,q,value:mock.drafts[key],result:null}}
+function mockBody(){
+  const key=mock.keys[mock.i],entry=questionIndex.get(key),last=mock.i===mock.keys.length-1;
+  return '<div class="dots">'+mock.keys.map((k,i)=>'<button type="button" class="'+(complete(questionIndex.get(k).q,mock.drafts[k])?'done':'')+(i===mock.i?' cur':'')+'" data-act="mock-goto" data-i="'+i+'">'+(i+1)+'</button>').join('')+'</div>'+
+    '<div class="card">'+questionHtml(mockView(),' '+subjectTag(entry.lesson.subject))+'<div class="q-actions"><button type="button" class="btn ghost" data-act="mock-goto" data-i="'+(mock.i-1)+'"'+(mock.i===0?' disabled':'')+'>← Előző</button><div class="right">'+(last?'<button type="button" class="btn" data-act="mock-submit">Beadás</button>':'<button type="button" class="btn" data-act="mock-goto" data-i="'+(mock.i+1)+'">Következő →</button>')+'</div></div></div>';
+}
+function pageMock(){
+  if(!loadMock()){go('#/gyakorlas');return}
+  if(Date.now()>=mock.endsAt){submitMock();return}
+  $('#main').innerHTML='<div class="reader"><div class="timer"><div><span class="label">Próbavizsga</span><div class="small muted">'+mock.keys.length+' feladat</div></div><b id="mock-clock">'+clock(mock.endsAt-Date.now())+'</b><button type="button" class="btn sm ghost" data-act="mock-submit">Beadás</button></div><div id="mock-body">'+mockBody()+'</div></div>';
+}
+function tick(){
+  if(!mock||mock.done)return;
+  const left=mock.endsAt-Date.now(),node=$('#mock-clock');
+  if(node){node.textContent=clock(left);node.classList.toggle('low',left<60000)}
+  if(left<=0){const there=route.page==='proba';toast(there?'Lejárt az idő, beadtam a feladatsort.':'Lejárt a próbavizsga ideje. Az eredmény a Gyakorlás oldalon van.');submitMock(there)}
+}
+function submitMock(show=true){
+  if(!mock||mock.done)return;
+  mock.done=true;
+  const items=mock.keys.map(key=>{const q=questionIndex.get(key).q,choice=mock.drafts[key]??null;const has=complete(q,choice);return {key,choice:has?choice:null,correct:has?grade(q,choice):false,order:mock.orders[key]||null}});
+  items.forEach(it=>{note(it.key,it.correct);if(it.choice!==null)bump('q')});
+  progress.mocks.unshift({at:new Date().toISOString(),subject:mock.subject,total:items.length,correct:items.filter(i=>i.correct===true).length,seconds:Math.round((Math.min(Date.now(),mock.endsAt)-mock.startedAt)/1000),items});
+  progress.mocks=progress.mocks.slice(0,20);
+  write(MOCK_KEY,null);mock=null;saveProgress();
+  if(show)go('#/eredmeny/0');else renderNav();
+}
+function pageResult(){
+  const m=progress.mocks[Number(route.arg)||0];
+  if(!m){go('#/gyakorlas');return}
+  const pct=m.total?Math.round(m.correct/m.total*100):0,pending=m.items.filter(i=>i.correct===null).length;
+  $('#main').innerHTML='<div class="reader"><a class="link" href="#/gyakorlas">← Gyakorlás</a><div class="card score" style="margin:14px 0"><span class="label">Próbavizsga eredménye</span><div class="ring" style="--p:'+pct+'"><div><b>'+pct+'%</b><span class="small muted">'+m.correct+'/'+m.total+'</span></div></div><p class="muted">'+Math.round(m.seconds/60)+' perc alatt</p>'+(pending?'<p style="margin-top:8px;color:var(--warm)">'+pending+' szöveges választ még neked kell értékelned, lent.</p>':'')+'</div><div class="stack">'+
+    m.items.map((it,n)=>{const entry=questionIndex.get(it.key);if(!entry)return '';const key='r'+m.at+it.key;if(it.order)orders.set(key,it.order);const view={id:'r'+n,key,q:entry.q,value:it.choice===null?undefined:it.choice,result:{correct:it.correct}};return '<div class="card">'+questionHtml(view,' <span class="small muted">'+(n+1)+'. feladat'+(it.choice===null?' · nem válaszoltál':'')+'</span>')+'</div>'}).join('')+'</div></div>';
+}
+function session(keys){return {queue:keys,i:0,draft:undefined,result:null,right:0,done:0,total:keys.length}}
+function pageMistakes(){
+  if(!ui.practice)ui.practice=session(shuffle(mistakeKeys()));
+  const p=ui.practice;
+  if(!p.total){$('#main').innerHTML='<div class="reader"><div class="card score"><h2>Nincs ismétlendő kérdés</h2><p class="muted" style="margin:8px 0 16px">Oldj meg leckéket vagy próbavizsgát; a hibák ide kerülnek.</p><a class="btn" href="#/leckek">Leckék</a></div></div>';return}
+  if(p.i>=p.queue.length){$('#main').innerHTML='<div class="reader"><div class="card score"><span class="label">Kör vége</span><div class="ring" style="--p:'+Math.round(p.right/Math.max(1,p.done)*100)+'"><div><b>'+p.right+'/'+p.done+'</b></div></div><p class="muted">'+mistakeKeys().length+' kérdés maradt a listán.</p><div class="row" style="justify-content:center;margin-top:16px">'+(mistakeKeys().length?'<button type="button" class="btn" data-act="practice-again">Még egy kör</button>':'')+'<a class="btn ghost" href="#/gyakorlas">Vissza</a></div></div></div>';return}
+  const key=p.queue[p.i],entry=questionIndex.get(key);
+  const view={id:'p',key:'p'+key+':'+p.i,q:entry.q,value:p.draft,result:p.result};
+  $('#main').innerHTML='<div class="reader"><div class="row between" style="margin-bottom:12px"><a class="link" href="#/gyakorlas">← Gyakorlás</a><span class="small muted">'+(p.i+1)+' / '+p.queue.length+'</span></div><div class="bar" style="margin-bottom:16px"><i style="width:'+(p.i/p.queue.length*100)+'%"></i></div><div class="card">'+questionHtml(view,' '+subjectTag(entry.lesson.subject))+
+    '<div class="q-actions"><a class="link" style="align-self:center" href="#/lecke/'+encodeURIComponent(entry.lesson.id)+'">Lecke megnyitása</a><div class="right">'+(!p.result?'<button type="button" class="btn" data-act="practice-check" id="answer-btn"'+(complete(entry.q,p.draft)?'':' disabled')+'>Ellenőrzés</button>':p.result.correct!==null?'<button type="button" class="btn" data-act="practice-next">Következő</button>':'')+'</div></div></div></div>';
+}
+function practiceResult(correct){
+  const p=ui.practice,key=p.queue[p.i];
+  note(key,correct);p.done++;if(correct)p.right++;
+  p.result={correct};saveProgress();pageMistakes();renderNav();
+}
+function pageHardWords(){
+  if(!ui.hard)ui.hard={queue:shuffle(hardWords().map(w=>w.id)).slice(0,20),i:0,choices:null,selected:null,right:0};
+  const h=ui.hard,w=wordById.get(h.queue[h.i]);
+  if(!w){$('#main').innerHTML='<div class="reader"><div class="card score"><h2>'+(h.queue.length?h.right+' / '+h.queue.length+' talált':'Nincs nehéz szó')+'</h2><div class="row" style="justify-content:center;margin-top:16px">'+(hardWords().length?'<button type="button" class="btn" data-act="hard-again">Még egy kör</button>':'')+'<a class="btn ghost" href="#/gyakorlas">Vissza</a></div></div></div>';return}
+  if(!h.choices){
+    const right=meaningsOf(w)[0],others=shuffle([...new Set(words.filter(x=>x.id!==w.id).map(x=>meaningsOf(x)[0]).filter(x=>x&&!meaningsOf(w).includes(x)))]).slice(0,3);
+    h.choices=shuffle([right,...others]);h.selected=null;
+  }
+  const done=h.selected!==null,right=meaningsOf(w)[0];
+  $('#main').innerHTML='<div class="reader"><div class="row between"><a class="link" href="#/gyakorlas">← Gyakorlás</a><span class="small muted">'+(h.i+1)+' / '+h.queue.length+'</span></div><div class="card flash"><span class="label">Nehéz szó</span><div class="word">'+esc(w.word)+'</div><div class="opts">'+h.choices.map((c,i)=>'<button type="button" class="opt'+(done&&c===right?' good':'')+(done&&i===h.selected&&c!==right?' bad':'')+'" data-act="hard-pick" data-i="'+i+'"'+(done?' disabled':'')+'><span class="k">'+(i+1)+'</span><span>'+esc(c)+'</span></button>').join('')+'</div></div><div class="under">'+(done?'<button type="button" class="btn big" id="hard-next" data-act="hard-next">Következő</button>':'')+'</div></div>';
+}
+
+// ============================================================ Haladás és jelvények
+function totals(){
+  const answers=Object.entries(progress.answers).filter(([k,a])=>!a.pending);
+  const activityQ=Object.values(progress.activity).reduce((n,d)=>n+(d.q||0),0);
+  return {lessons:Object.keys(progress.completed).length,questions:Math.max(answers.length,activityQ),
+    accuracy:answers.length?Math.round(answers.filter(([k,a])=>a.correct).length/answers.length*100):0};
+}
+function badges(){
+  if(!data)return [];
+  const t=totals(),s=streakInfo(),known=words?knownCount():0,done=Object.entries(progress.completed);
+  const perfect=done.filter(([id,c])=>c.total&&c.correct===c.total).length;
+  const covered=new Set(done.map(([id])=>lessonById(id)?.subject).filter(x=>data.subjects.some(y=>y.id===x))).size;
+  const bestMock=Math.max(0,...progress.mocks.map(m=>m.total>=10?Math.round(m.correct/m.total*100):0));
+  const b=(id,ic,name,sub,value,goal)=>({id,ic,name,sub,value:Math.min(value,goal),goal,done:value>=goal});
+  return [
+    b('lecke1','🌱','Első lépés','1 befejezett lecke',t.lessons,1),b('lecke10','📚','Szorgalmas','10 befejezett lecke',t.lessons,10),b('lecke30','🏛️','Könyvtáros','30 befejezett lecke',t.lessons,30),
+    b('mind5','🧭','Mindenben otthon','Lecke mind az öt tantárgyból',covered,data.subjects.length),
+    b('kerdes100','✏️','Százas','100 megválaszolt feladat',t.questions,100),b('kerdes500','🖋️','Ötszázas','500 megválaszolt feladat',t.questions,500),
+    b('sorozat3','🔥','Belelendültél','3 napos sorozat',s.best,3),b('sorozat7','⚡','Egy teljes hét','7 napos sorozat',s.best,7),b('sorozat30','☄️','Megállíthatatlan','30 napos sorozat',s.best,30),
+    b('szo100','🔤','Szógyűjtő','100 ismert szó',known,100),b('szo300','🗣️','Beszélő','300 ismert szó',known,300),b('szo1000','🌍','Anyanyelvi szint','1000 ismert szó',known,1000),
+    b('hibatlan','💎','Hibátlan','Egy lecke 100%-ra',perfect,1),b('proba1','⏱️','Próba szerencse','Első próbavizsga',progress.mocks.length,1),b('proba80','🏆','Vizsgaérett','80% legalább 10 feladatos próbán',bestMock,80),
+    b('javitas20','🛠️','Hibavadász','20 kijavított hiba',progress.fixed,20),
+  ];
+}
+function checkBadges(){
+  if(!data||!words||progress.badgesSeen===null)return;
+  const fresh=badges().filter(b=>b.done&&!progress.badgesSeen.includes(b.id));
+  if(!fresh.length)return;
+  progress.badgesSeen.push(...fresh.map(b=>b.id));write(PROGRESS_KEY,progress);
+  toast(fresh[0].ic+' Új jelvény: '+fresh[0].name+(fresh.length>1?' (+'+(fresh.length-1)+')':''));
+}
+function heatmap(){
+  const monday=addDays(todayISO(),-((new Date().getDay()+6)%7)),start=addDays(monday,-7*17);
+  let cells='';
+  for(let i=0;i<18*7;i++){
+    const d=addDays(start,i),a=progress.activity[d]||{},points=(a.q||0)+(a.w||0)/2+(a.l||0)*5;
+    cells+='<i class="'+(d>todayISO()?'future':points>25?'l3':points>10?'l2':points>0?'l1':'')+'" title="'+esc(shortDate(d))+': '+(a.q||0)+' feladat, '+(a.w||0)+' szó"></i>';
+  }
+  return '<div class="heat">'+cells+'</div>';
+}
+function pageProgress(){
+  const t=totals(),s=streakInfo(),list=badges();
+  $('#main').innerHTML='<div class="page-head"><div><h1>Haladás</h1><p>Csak ebben a böngészőben tárolódik. Mentsd fájlba, ha másik eszközön folytatnád.</p></div></div>'+
+    '<div class="stats"><div class="stat"><b>'+t.lessons+'</b><span>befejezett lecke</span></div><div class="stat"><b>'+t.questions+'</b><span>megválaszolt feladat</span></div><div class="stat"><b>'+t.accuracy+'%</b><span>pontosság a leckékben</span></div><div class="stat"><b>'+s.best+'</b><span>leghosszabb sorozat (nap)</span></div></div>'+
+    '<div class="section two"><div class="card"><h2 style="margin-bottom:6px">Tantárgyak</h2>'+data.subjects.map(sub=>{const ls=data.lessons.filter(l=>l.subject===sub.id),done=ls.filter(l=>progress.completed[l.id]).length,as=ls.flatMap(l=>l.questions.map((q,i)=>progress.answers[answerKey(l,i)])).filter(a=>a&&!a.pending),rate=as.length?Math.round(as.filter(a=>a.correct).length/as.length*100):0;return '<div style="margin-top:16px"><div class="row between"><b>'+esc(sub.name)+'</b><span class="small muted">'+done+'/'+ls.length+' lecke · '+rate+'% helyes</span></div><div class="bar" style="margin-top:6px;--c:'+esc(sub.color)+'"><i style="width:'+rate+'%"></i></div></div>'}).join('')+'</div>'+
+    '<div class="card"><h2 style="margin-bottom:14px">Az elmúlt 18 hét</h2>'+heatmap()+'<p class="small muted" style="margin-top:12px">Minél sötétebb egy nap, annál többet tanultál.</p></div></div>'+
+    '<div class="section"><h2>Jelvények <span class="muted small">'+list.filter(b=>b.done).length+' / '+list.length+'</span></h2><div class="badges">'+list.map(b=>'<div class="medal'+(b.done?'':' locked')+'"><div class="ic">'+b.ic+'</div><b>'+esc(b.name)+'</b><small>'+esc(b.sub)+'</small>'+(b.done?'':'<div class="bar"><i style="width:'+Math.round(b.value/b.goal*100)+'%"></i></div>')+'</div>').join('')+'</div></div>'+
+    '<div class="section"><div class="card stack"><h2>Mentés és átvitel</h2><p class="small muted">A mentésfájlban benne van a leckék haladása, a hibáid, a próbavizsgák és a szókártyák állása. Töltsd be a másik eszközön ugyanitt.</p><div class="row"><button type="button" class="btn" data-act="export">Mentés letöltése</button><button type="button" class="btn ghost" data-act="import">Mentés betöltése</button></div><div><button type="button" class="btn sm danger" data-act="reset">Leckék haladásának törlése</button></div></div></div>';
+}
+function exportSave(){
+  const blob=new Blob([JSON.stringify({app:'erettsegi-portal',format:1,exportedAt:new Date().toISOString(),progress,vocab},null,1)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='tudasportal-mentes-'+todayISO()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+  toast('A mentés letöltve.');
+}
+function importSave(text){
+  let file;
+  try{file=JSON.parse(text)}catch(e){file=null}
+  if(!file||file.app!=='erettsegi-portal'||!isObj(file.progress)||!isObj(file.progress.answers)){toast('Ez nem a Tudásportál mentésfájlja.');return}
+  const when=file.exportedAt?new Date(file.exportedAt).toLocaleString('hu-HU'):'ismeretlen időpont';
+  if(!confirm('A mentés ideje: '+when+'\nBefejezett leckék: '+Object.keys(file.progress.completed||{}).length+'\n\nBetöltöd? Az itteni haladást felülírja.'))return;
+  progress=cleanProgress(file.progress);vocab=cleanVocab(file.vocab);mock=null;ui.lesson=null;ui.practice=null;ui.hard=null;
+  write(MOCK_KEY,null);migrate();write(PROGRESS_KEY,progress);if(words.length)syncDeck();write(VOCAB_KEY,vocab);render();toast('A mentés betöltve.');
+}
+
+// ============================================================ események
+let toastTimer=null;
+function toast(text){$('#toast').innerHTML='<div class="toast">'+esc(text)+'</div>';clearTimeout(toastTimer);toastTimer=setTimeout(()=>{$('#toast').innerHTML=''},4200)}
+/** Melyik megjelenített kérdéshez tartozik az esemény, és hova kerül a választása. */
+function target(id){
+  if(id==='l'){const view=lessonView(lessonById(route.arg));return {view,set:v=>{ui.draft[view.key]=v},redraw:refreshQuiz}}
+  if(id==='m'){const view=mockView(),key=mock.keys[mock.i];return {view,set:v=>{mock.drafts[key]=v;write(MOCK_KEY,mock)},redraw:()=>{$('#mock-body').innerHTML=mockBody()}}}
+  if(id==='p'){const p=ui.practice;return {view:{q:questionIndex.get(p.queue[p.i]).q,value:p.draft,result:p.result},set:v=>{p.draft=v},redraw:pageMistakes}}
+  return null;
+}
+const markDot=done=>document.querySelectorAll('.dots button')[mock.i]?.classList.toggle('done',done);
+const actions={
+  theme(){const root=document.documentElement,dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;root.dataset.theme=dark?'light':'dark';try{localStorage.setItem(THEME_KEY,root.dataset.theme)}catch(e){}renderTheme()},
+  filter(el){ui.filter=el.dataset.id;pageLessons()},
+  day(el){ui.calDay=el.dataset.id;ui.calMonth=el.dataset.id.slice(0,7);pageCalendar()},
+  month(el){const[y,m]=ui.calMonth.split('-').map(Number);ui.calMonth=iso(new Date(y,m-1+Number(el.dataset.d),1,12)).slice(0,7);pageCalendar()},
+  pick(el){
+    const id=el.dataset.q,i=Number(el.dataset.i);
+    if(id.startsWith('c')){const n=Number(id.slice(1));if(ui.checks[n]!==undefined)return;ui.checks[n]=i;const l=lessonById(route.arg);bump('q');saveProgress();$('#check-'+n).outerHTML=checkHtml(l,l.sections[n],n);return}
+    const t=target(id);if(!t||t.view.result)return;
+    if(typeOf(t.view.q)==='multi'){const v=new Set(t.view.value||[]);v.has(i)?v.delete(i):v.add(i);t.set([...v])}else t.set(i);
+    t.redraw();
+  },
+  order(el){const t=target(el.dataset.q);if(!t||t.view.result)return;const i=Number(el.dataset.i),v=(t.view.value||[]).slice(),at=v.indexOf(i);if(at>=0)v.splice(at,1);else v.push(i);t.set(v);t.redraw()},
+  answer(){
+    const l=lessonById(route.arg),view=lessonView(l);
+    if(progress.answers[view.key]||!complete(view.q,view.value))return;
+    const correct=grade(view.q,view.value);
+    progress.answers[view.key]={choice:view.value,correct:correct===true,v:2,...(correct===null?{pending:true}:{})};
+    note(view.key,correct);bump('q');completeIfDone(l);saveProgress();refreshQuiz();
+  },
+  self(el){
+    const id=el.dataset.q,ok=el.dataset.ok==='1';
+    if(id==='l'){const view=lessonView(lessonById(route.arg)),a=progress.answers[view.key];if(!a?.pending)return;delete a.pending;a.correct=ok;a.self=true;note(view.key,ok);completeIfDone(lessonById(route.arg));saveProgress();refreshQuiz()}
+    else if(id==='p'){const p=ui.practice;if(p.result?.correct!==null)return;practiceResult(ok)}
+    else if(id.startsWith('r')){const m=progress.mocks[Number(route.arg)||0],it=m?.items[Number(id.slice(1))];if(!it||it.correct!==null)return;it.correct=ok;m.correct=m.items.filter(x=>x.correct===true).length;note(it.key,ok);saveProgress();const y=window.scrollY;pageResult();window.scrollTo(0,y);renderNav()}
+  },
+  goto(el){ui.qi=Number(el.dataset.i);ui.finished=false;refreshQuiz()},
+  review(el){ui.qi=Number(el.dataset.i);ui.finished=false;refreshQuiz()},
+  finish(){finishLesson(lessonById(route.arg))},
+  redo(){
+    const l=lessonById(route.arg);
+    if(!confirm('Törlöd a lecke eddigi válaszait, és újraoldod?'))return;
+    l.questions.forEach((q,i)=>{const k=answerKey(l,i);delete progress.answers[k];orders.delete(k)});
+    ui.draft={};ui.qi=0;ui.finished=false;saveProgress();refreshQuiz();
+  },
+  toquiz(){$('#quiz').scrollIntoView({behavior:'smooth',block:'start'})},
+  'word-check'(){checkCard(false)},'word-unknown'(){checkCard(true)},'word-next'(){nextCard()},'word-override'(){overrideCard()},
+  reshuffle(){reshuffle()},'reshuffle-ask'(){if(confirm('Megkevered a paklit? Minden szó visszakerül bele.'))reshuffle()},
+  'quiz-pick'(el){quizPick(Number(el.dataset.i))},'quiz-next'(){quizStep(1)},'quiz-prev'(){quizStep(-1)},
+  'quiz-shuffle'(){vocab.learnOrder=shuffle(words.map(w=>w.id));vocab.learnIndex=0;vocab.learnQuiz=null;saveVocab();pageWordQuiz()},
+  pos(el){ui.dictPos=el.dataset.id;ui.dictPage=0;pageDictionary()},
+  page(el){ui.dictPage+=Number(el.dataset.d);$('#dict').innerHTML=dictResults();window.scrollTo(0,0)},
+  'mock-subject'(el){ui.mockSubject=el.dataset.id;pagePractice()},
+  'mock-size'(el){ui.mockSize=el.dataset.id;pagePractice()},
+  'mock-start'(){startMock()},
+  'mock-goto'(el){if(!mock||mock.done)return;const i=Number(el.dataset.i);if(i<0||i>=mock.keys.length)return;mock.i=i;write(MOCK_KEY,mock);$('#mock-body').innerHTML=mockBody()},
+  'mock-submit'(){if(!mock||mock.done)return;const open=mock.keys.filter(k=>!complete(questionIndex.get(k).q,mock.drafts[k])).length;if(confirm(open?open+' feladatra még nem válaszoltál. Biztosan beadod?':'Beadod a feladatsort?'))submitMock()},
+  'practice-check'(){const p=ui.practice,q=questionIndex.get(p.queue[p.i]).q;if(p.result||!complete(q,p.draft))return;const correct=grade(q,p.draft);bump('q');if(correct===null){p.result={correct:null};write(PROGRESS_KEY,progress);pageMistakes()}else practiceResult(correct)},
+  'practice-next'(){const p=ui.practice;p.i++;p.draft=undefined;p.result=null;pageMistakes();window.scrollTo(0,0)},
+  'practice-again'(){ui.practice=null;pageMistakes()},
+  'hard-pick'(el){
+    const h=ui.hard,w=wordById.get(h.queue[h.i]);if(h.selected!==null)return;
+    h.selected=Number(el.dataset.i);const good=h.choices[h.selected]===meaningsOf(w)[0];if(good)h.right++;
+    scoreWord(w.id,good,'wrong');saveVocab();pageHardWords();$('#hard-next')?.focus();
+  },
+  'hard-next'(){ui.hard.i++;ui.hard.choices=null;ui.hard.selected=null;pageHardWords()},
+  'hard-again'(){ui.hard=null;pageHardWords()},
+  export(){exportSave()},
+  import(){$('#import-file').value='';$('#import-file').click()},
+  reset(){
+    if(!confirm('Biztosan törlöd a leckék haladását, a hibáidat, a próbavizsgákat és a sorozatot? A szókártyák állása megmarad.'))return;
+    progress=cleanProgress({v:2,badgesSeen:[]});mock=null;write(MOCK_KEY,null);ui.lesson=null;ui.practice=null;saveProgress();render();
+  },
+};
+document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el||el.tagName==='SELECT'||el.tagName==='INPUT'||el.disabled)return;actions[el.dataset.act]?.(el)});
+document.addEventListener('change',e=>{
+  const el=e.target;
+  if(el.dataset.act==='match'){const t=target(el.dataset.q);if(!t)return;const v=(t.view.value||[]).slice();v[Number(el.dataset.i)]=el.value===''?'':Number(el.value);t.set(v);const b=$('#answer-btn');if(b)b.disabled=!complete(t.view.q,v);if(el.dataset.q==='m')markDot(complete(t.view.q,v))}
+  if(el.id==='import-file'&&el.files[0])el.files[0].text().then(importSave);
+});
+document.addEventListener('input',e=>{
+  const el=e.target;
+  if(el.dataset.act==='text'){const t=target(el.dataset.q);if(!t)return;t.set(el.value);const b=$('#answer-btn');if(b)b.disabled=!el.value.trim();if(el.dataset.q==='m')markDot(!!el.value.trim())}
+  if(el.id==='dict-search'){ui.dictQuery=el.value;ui.dictPage=0;$('#dict').innerHTML=dictResults()}
+});
+document.addEventListener('keydown',e=>{
+  const el=e.target;
+  if(e.key==='Enter'){
+    if(el.id==='word-answer'){e.preventDefault();checkCard(false)}
+    else if(el.dataset?.act==='text'){e.preventDefault();$('#answer-btn')?.click()}
+  }
+  if(/^[1-4]$/.test(e.key)&&!['INPUT','SELECT'].includes(el.tagName)&&!e.ctrlKey&&!e.metaKey&&['kviz','nehez'].includes(route.page)){
+    document.querySelectorAll('.opts .opt')[Number(e.key)-1]?.click();
+  }
+});
+window.addEventListener('hashchange',()=>{
+  const next=parseRoute();
+  if(next.page!=='hibak')ui.practice=null;
+  if(next.page!=='nehez')ui.hard=null;
+  if(next.page!=='lecke')ui.lesson=null;
+  route=next;render();window.scrollTo(0,0);
+});
+matchMedia('(prefers-color-scheme:dark)').addEventListener?.('change',renderTheme);
+
+// ============================================================ indulás
+const load=(file)=>fetch('./'+file+'?v='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(file);return r.json()});
+renderTheme();
+Promise.all([load('lessons.json'),load('vocabulary.json').catch(()=>({words:[]}))]).then(([lessons,dictionary])=>{
+  data={schedule:lessons.schedule||{},subjects:lessons.subjects||[],lessons:(lessons.lessons||[]).map(l=>({...l,sections:l.sections||[],questions:l.questions||[]}))};
+  words=(dictionary.words||[]).filter(w=>w.id&&w.word);
+  wordById=new Map(words.map(w=>[w.id,w]));
+  data.lessons.forEach(lesson=>lesson.questions.forEach((q,i)=>questionIndex.set(answerKey(lesson,i),{lesson,i,q})));
+  migrate();
+  if(words.length)syncDeck();
+  route=parseRoute();render();checkBadges();
+  setInterval(tick,500);
+}).catch(()=>{$('#main').innerHTML='<div class="empty"><h2>A tananyag most nem tölthető be.</h2><p>Frissítsd az oldalt később.</p></div>'});
 </script>
 </body>
 </html>
