@@ -1623,7 +1623,7 @@ function renderMatch(m){
    const serverStatusUrl="https://raw.githubusercontent.com/lambertbarath383-hub/beako-cs2-connect/live-status/status.json";
    $("resultServer").innerHTML='<section class="result-server-card" aria-label="CS2 szerver"><div class="result-server-head"><div><h3>'+esc(connectServer.name)+'</h3><div class="result-server-address">'+esc(address)+'</div></div><span class="result-server-pill">'+esc(connectServer.label)+'</span></div><div class="result-server-stats"><div class="result-server-stat"><small>ÁLLAPOT</small><strong><i class="result-server-dot" id="resultServerDot"></i><span id="resultServerState">Ellenőrzés...</span></strong></div><div class="result-server-stat"><small>JÁTÉKOSOK</small><strong id="resultServerPlayers">-- / 16</strong></div></div><div class="result-server-map"><img id="resultServerMapImage" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/radars/de_mirage_radar_psd.png" alt="A szerver aktuális pályájának radarképe"><div class="result-server-mapfoot"><b id="resultServerMapName">'+esc(fallbackMap)+'</b><span>AKTUÁLIS PÁLYA</span></div></div><div class="result-server-actions"><a class="result-server-join" href="steam://connect/'+address+'/'+encodeURIComponent(password)+'">CS2 CSATLAKOZÁS</a><button type="button" id="copyServerCommand">CSATLAKOZÁSI PARANCS MÁSOLÁSA</button><a class="result-server-skin" href="https://inventory.cstrike.app/" target="_blank" rel="noopener noreferrer">SKIN BEÁLLÍTÁSA ↗</a></div></section>';
    const refreshResultServer=async()=>{try{const response=await fetch(serverStatusUrl+"?v="+Date.now(),{cache:"no-store"});if(!response.ok)throw new Error("status");const data=await response.json();const s=data&&data[serverKey]||{};const online=s.online===true,busy=s.busy===true,count=Number(s.players),max=Number(s.maxPlayers);$("resultServerState").textContent=busy?"Foglalt":online?"Online":s.online===false?"Offline":"Ismeretlen";$("resultServerDot").className="result-server-dot "+(busy||s.online===false?"offline":online?"online":"");$("resultServerPlayers").textContent=Number.isFinite(count)&&count>=0?Math.floor(count)+" / "+(Number.isFinite(max)&&max>0?Math.floor(max):16):"-- / "+(Number.isFinite(max)&&max>0?Math.floor(max):16);const raw=String(s.map||"").trim().toLowerCase();const radarMap=/^[a-z0-9_]+$/.test(raw)?(raw.startsWith("de_")?raw:"de_"+raw):"";if(radarMap){$("resultServerMapName").textContent=radarMap.slice(3).replace(/_/g," ").replace(/\b\w/g,x=>x.toUpperCase());$("resultServerMapImage").src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/radars/"+radarMap+"_radar_psd.png";$("resultServerMapImage").onerror=()=>{$("resultServerMapImage").onerror=null;$("resultServerMapImage").src=mapImg(fallbackMap)}}}catch{$("resultServerState").textContent="Nem elérhető";$("resultServerDot").className="result-server-dot offline";$("resultServerPlayers").textContent="-- / 16"}};
-   refreshResultServer();if(window.resultServerStatusTimer)clearInterval(window.resultServerStatusTimer);window.resultServerStatusTimer=setInterval(refreshResultServer,15000);
+   refreshResultServer();if(window.resultServerStatusTimer)clearInterval(window.resultServerStatusTimer);window.resultServerStatusTimer=setInterval(()=>{if(!document.hidden)refreshResultServer()},60000);
    const copy=async()=>{const b=$("copyServerCommand");try{await navigator.clipboard.writeText(command);b.textContent="MÁSOLVA";}catch{b.textContent="MÁSOLÁS NEM SIKERÜLT"}};$("copyServerCommand").onclick=copy;
    if(!completionAnimated){
      completionAnimated=true;
@@ -1845,12 +1845,13 @@ request=async function(payload,token){
 const vtMine=m=>!!m&&!m.viewer&&((!m.complete&&m.next?.canAct===true)||(m.complete&&m.sideChoice?.canAct===true));
 function vtPollDelay(){
   const idle=Date.now()-vtChanged;
-  if(document.hidden)return viewerMode?20000:3000;      // a captain still hears that it is their turn
-  if(idle>3600000)return 15000;
-  if(idle>600000)return 5000;
-  if(!vtState)return 1000;
-  if(vtMine(vtState))return 4000;                        // nothing changes until this page acts
-  return viewerMode?2000:1100;
+  if(document.hidden)return viewerMode?30000:idle<600000?4000:20000;   // a captain still hears that it is their turn
+  if(idle>3600000)return 60000;
+  if(idle>600000)return 15000;
+  if(!vtState)return 1500;
+  if(vtMine(vtState))return 8000;                        // nothing changes until this page acts
+  if(idle>120000)return viewerMode?10000:5000;
+  return viewerMode?3000:2000;
 }
 function schedulePoll(){
   clearTimeout(poll);
@@ -1947,7 +1948,9 @@ renderMatch=function(m){
   const mine=vtMine(m);
   if(mine&&!vtWasMine&&previous)vtAlert();
   if(!mine)vtStopBlink();
+  const acted=vtWasMine&&!mine;
   vtWasMine=mine;
+  if(acted&&poll!==null)schedulePoll();   // a saját lépés után azonnal újra a sűrű figyelés
 };
 </script>
 <script>
