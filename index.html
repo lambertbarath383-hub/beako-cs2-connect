@@ -685,6 +685,14 @@ body{
  .banned-date{text-align:left}
 }
 </style>
+<style id="beako-third-server">
+@media (min-width: 1001px) {
+  main.wrap { width: min(1180px, 100%); }
+  main.wrap .servers { width: 100%; max-width: 1160px; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .single-server main.wrap .servers { max-width: 760px; grid-template-columns: minmax(0, 1fr); }
+}
+.server[hidden] { display: none !important; }
+</style>
 </head>
 <body>
 <div id="snowfall-back" aria-hidden="true"></div>
@@ -707,6 +715,13 @@ body{
       <div class="map"><img id="secondaryMapImage" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/radars/de_nuke_radar_psd.png" alt="Másodlagos szerver pályatérképe"><div class="mapfoot"><strong class="mapname" id="secondaryMapName">Pályaadatra vár</strong><span class="maplabel">AKTUÁLIS PÁLYA</span></div></div>
       <div class="actions"><a class="btn join" id="secondaryConnect" href="steam://connect/212.73.137.40:27381">Csatlakozás</a><button class="btn copy" id="secondaryCopy" type="button">Csatlakozási parancs másolása</button></div>
     </section>
+    <section class="server" id="thirdCard" aria-labelledby="thirdTitle">
+      <div class="server-head"><h2 id="thirdTitle">Harmadik szerver</h2><span class="pill">CS2 · 3. SZERVER</span></div>
+      <p class="address" id="thirdAddress">212.73.137.40:27291</p>
+      <div class="stats"><div class="stat"><div class="label">Állapot</div><div class="state-line"><span class="dot" id="thirdDot"></span><strong class="value" id="thirdState">Betöltés…</strong></div></div><div class="stat"><div class="label">Játékosok</div><strong class="value" id="thirdPlayers">— / 16</strong></div></div>
+      <div class="map"><img id="thirdMapImage" src="https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/radars/de_nuke_radar_psd.png" alt="Harmadik szerver pályatérképe"><div class="mapfoot"><strong class="mapname" id="thirdMapName">Pályaadatra vár</strong><span class="maplabel">AKTUÁLIS PÁLYA</span></div></div>
+      <div class="actions"><a class="btn join" id="thirdConnect" href="steam://connect/212.73.137.40:27291">Csatlakozás</a><button class="btn copy" id="thirdCopy" type="button">Csatlakozási parancs másolása</button></div>
+    </section>
   </div>
 
 
@@ -717,7 +732,7 @@ body{
   <div class="demo-view-inner">
     <div class="demo-view-top"><button class="demo-back" id="backFromDemos" type="button">← Vissza</button><div class="brand">BEAKO MANAGER · CS2</div></div>
     <section class="server demo-library">
-  <div class="demo-head"><div><div class="brand">BEAKO MATCH ARCHIVE</div><h2 id="demoTitle">Match demos</h2></div><div class="demo-tabs"><button class="demo-tab active" data-demo-server="all" type="button">All servers</button><button class="demo-tab" data-demo-server="main" type="button">Main server</button><button class="demo-tab" data-demo-server="secondary" type="button">Secondary server</button></div></div>
+  <div class="demo-head"><div><div class="brand">BEAKO MATCH ARCHIVE</div><h2 id="demoTitle">Match demos</h2></div><div class="demo-tabs"><button class="demo-tab active" data-demo-server="all" type="button">All servers</button><button class="demo-tab" data-demo-server="main" type="button">Main server</button><button class="demo-tab" data-demo-server="secondary" type="button">Secondary server</button><button class="demo-tab" data-demo-server="third" type="button">Third server</button></div></div>
   <div class="demo-list" id="demoList"><div class="demo-empty">Loading demos…</div></div>
   <div class="demo-error" id="demoError" role="status" aria-live="polite"></div>
 
@@ -752,16 +767,19 @@ body{
     document.body.classList.add('single-server');
     const mainCard = document.getElementById('mainCard');
     if (mainCard) mainCard.hidden = true;
+    document.getElementById('thirdCard').hidden = true;
   } else if (route === '/foszerver') {
     document.body.classList.add('single-server');
     const secondaryCard = document.getElementById('secondaryCard');
     if (secondaryCard) secondaryCard.hidden = true;
+    document.getElementById('thirdCard').hidden = true;
   }
 
   const STATUS_URL = 'https://raw.githubusercontent.com/lambertbarath383-hub/beako-cs2-connect/live-status/status.json';
   const SERVERS = {
     main: { ip: '212.73.137.7', port: '27914', password: 'kurvaanyatokrandomok', fallbackMap: 'de_mirage' },
-    secondary: { ip: '212.73.137.40', port: '27381', password: 'asdfddsahgf', fallbackMap: 'de_nuke' }
+    secondary: { ip: '212.73.137.40', port: '27381', password: 'asdfddsahgf', fallbackMap: 'de_nuke' },
+    third: { ip: '212.73.137.40', port: '27291', password: 'szamartevagyalegjobb', fallbackMap: 'de_dust2' }
   };
   const MAPS = new Set(['de_mirage','de_nuke','de_dust2','de_inferno','de_ancient','de_anubis','de_overpass','de_vertigo','de_train','de_cache','de_cobblestone','de_mills','de_office','de_italy']);
   const byId = id => document.getElementById(id);
@@ -843,6 +861,7 @@ body{
       if (!status || typeof status !== 'object' || (!status.main && !status.secondary)) throw new Error('Hibás státuszfájl');
       renderServer('main', status.main || null);
       renderServer('secondary', status.secondary || null);
+      renderServer('third', status.third || null);
       error.textContent = '';
     } catch (_) {
       error.textContent = 'Az élő státusz átmenetileg nem érhető el.';
@@ -943,13 +962,14 @@ body{
   const list=document.getElementById('demoList'), error=document.getElementById('demoError');
   const statsModal=document.getElementById('demoStatsModal'), statsContent=document.getElementById('demoStatsContent');
   if(!list||!statsModal||!statsContent)return;
-  let datasets={main:[],secondary:[]},filter='all';
+  let datasets={main:[],secondary:[],third:[]},filter='all';
+  const serverTitle=key=>key==='third'?'THIRD SERVER':key==='secondary'?'SECONDARY SERVER':'MAIN SERVER';
   const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const date=v=>{if(!v)return 'Date unavailable';const d=new Date(v);return Number.isNaN(d.getTime())?String(v):d.toLocaleString('hu-HU');};
   const size=v=>{const n=Number(v)||0;if(!n)return '—';const units=['B','KiB','MiB','GiB'];let x=n,i=0;while(x>=1024&&i<units.length-1){x/=1024;i++;}return `${x.toFixed(i?1:0)} ${units[i]}`;};
   const api=(path)=>`${DEMO_API_BASE.replace(/\/$/,'')}${path}`;
-  function render(){const rows=(filter==='all'?[...datasets.main,...datasets.secondary]:datasets[filter]||[]).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));if(!rows.length){list.innerHTML='<div class="demo-empty">No demos found.</div>';return;}list.innerHTML=rows.map(d=>`<article class="demo-row ${d.special?'special-demo':''}"><div>${d.special?'<div class="demo-special-tag"><span class="star">✦</span> ELITE MATCH <span class="star">✦</span></div>':''}<div class="demo-server-label">${d.server==='secondary'?'SECONDARY SERVER':'MAIN SERVER'}</div><div class="demo-file">${esc(d.filename)}</div><div class="demo-meta">${esc(d.teams||'Teams unavailable')}</div></div><div><strong>${esc((d.map||'').replace(/^de_/,'').replace(/_/g,' ').toUpperCase()||'MAP UNKNOWN')}</strong><div class="demo-meta">${esc(date(d.date||d.modifiedAt))}</div></div><div><strong>${esc(size(d.size))}</strong><div class="demo-meta">${d.hasStats?'Statistics available':'No stats file'}</div></div><div class="demo-actions"><button class="demo-action" data-stats="${esc(d.server)}:${esc(d.id)}" ${d.hasStats?'':'disabled'}>View stats</button><a class="demo-action primary" href="${esc(api('/api/demos/download?server='+encodeURIComponent(d.server)+'&file='+encodeURIComponent(d.filename)))}">Download</a></div></article>`).join('');}
-  async function load(){error.textContent='';list.innerHTML='<div class="demo-empty">Loading demos…</div>';try{if(!DEMO_API_BASE)throw new Error('The demo API address is not configured yet.');const r=await fetch(api('/api/demos'),{cache:'no-store'});if(!r.ok)throw new Error(`Demo API error: HTTP ${r.status}`);const data=await r.json();datasets={main:data.main||[],secondary:data.secondary||[]};const problems=[data.errors?.main&&`Main server: ${data.errors.main}`,data.errors?.secondary&&`Secondary server: ${data.errors.secondary}`].filter(Boolean);error.textContent=problems.join(' · ');render();}catch(e){list.innerHTML='<div class="demo-empty">Demo archive is temporarily unavailable.</div>';error.textContent=e.message;}}
+  function render(){const rows=(filter==='all'?[...datasets.main,...datasets.secondary,...datasets.third]:datasets[filter]||[]).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));if(!rows.length){list.innerHTML='<div class="demo-empty">No demos found.</div>';return;}list.innerHTML=rows.map(d=>`<article class="demo-row ${d.special?'special-demo':''}"><div>${d.special?'<div class="demo-special-tag"><span class="star">✦</span> ELITE MATCH <span class="star">✦</span></div>':''}<div class="demo-server-label">${serverTitle(d.server)}</div><div class="demo-file">${esc(d.filename)}</div><div class="demo-meta">${esc(d.teams||'Teams unavailable')}</div></div><div><strong>${esc((d.map||'').replace(/^de_/,'').replace(/_/g,' ').toUpperCase()||'MAP UNKNOWN')}</strong><div class="demo-meta">${esc(date(d.date||d.modifiedAt))}</div></div><div><strong>${esc(size(d.size))}</strong><div class="demo-meta">${d.hasStats?'Statistics available':'No stats file'}</div></div><div class="demo-actions"><button class="demo-action" data-stats="${esc(d.server)}:${esc(d.id)}" ${d.hasStats?'':'disabled'}>View stats</button><a class="demo-action primary" href="${esc(api('/api/demos/download?server='+encodeURIComponent(d.server)+'&file='+encodeURIComponent(d.filename)))}">Download</a></div></article>`).join('');}
+  async function load(){error.textContent='';list.innerHTML='<div class="demo-empty">Loading demos…</div>';try{if(!DEMO_API_BASE)throw new Error('The demo API address is not configured yet.');const r=await fetch(api('/api/demos'),{cache:'no-store'});if(!r.ok)throw new Error(`Demo API error: HTTP ${r.status}`);const data=await r.json();datasets={main:data.main||[],secondary:data.secondary||[],third:data.third||[]};const problems=[data.errors?.main&&`Main server: ${data.errors.main}`,data.errors?.secondary&&`Secondary server: ${data.errors.secondary}`,data.errors?.third&&`Third server: ${data.errors.third}`].filter(Boolean);error.textContent=problems.join(' · ');render();}catch(e){list.innerHTML='<div class="demo-empty">Demo archive is temporarily unavailable.</div>';error.textContent=e.message;}}
   function playerTable(players, podium){
     return `<div class="demo-table-wrap"><table class="demo-table"><thead><tr><th>PLAYER</th><th>K</th><th>D</th><th>A</th><th>K/D</th><th>DMG</th><th>HS KILLS</th><th>UTILITY DMG</th></tr></thead><tbody>${players.map(p=>`<tr class="${podium.get(p)||''}"><td>${esc(p.name||'Unknown')}</td><td>${Number(p.kills)||0}</td><td>${Number(p.deaths)||0}</td><td>${Number(p.assists)||0}</td><td>${((Number(p.kills)||0)/Math.max(1,Number(p.deaths)||0)).toFixed(2)}</td><td>${Number(p.damage)||0}</td><td>${Number(p.headshotKills)||0}</td><td>${Number(p.utilityDamage)||0}</td></tr>`).join('')}</tbody></table></div>`;
   }
@@ -960,7 +980,7 @@ body{
     document.getElementById('demoStatsTitle').textContent=`Match #${id} · Player statistics`;
     document.getElementById('demoStatsSubtitle').textContent='Loading match details…';
     document.getElementById('demoStatsMap').textContent=mapName;
-    document.getElementById('demoStatsServer').textContent=server==='secondary'?'SECONDARY SERVER':'MAIN SERVER';
+    document.getElementById('demoStatsServer').textContent=serverTitle(server);
     const download=document.getElementById('demoStatsDownload');
     download.href=selected?.filename?api('/api/demos/download?server='+encodeURIComponent(server)+'&file='+encodeURIComponent(selected.filename)):'#';
     download.style.opacity=selected?.filename?'1':'.45';
