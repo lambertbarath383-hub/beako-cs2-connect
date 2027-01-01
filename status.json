@@ -1,0 +1,30 @@
+{
+  "updatedAt": "2027-01-01T19:53:28.177Z",
+  "main": {
+    "online": true,
+    "busy": false,
+    "players": 0,
+    "maxPlayers": 16,
+    "map": "de_dust2",
+    "updatedAt": "2027-01-01T19:53:28.117Z",
+    "playerEventAt": "2027-01-01T19:38:45.862Z"
+  },
+  "secondary": {
+    "online": true,
+    "busy": false,
+    "players": 0,
+    "maxPlayers": 16,
+    "map": "de_anubis",
+    "updatedAt": "2027-01-01T19:53:28.177Z",
+    "playerEventAt": "2027-01-01T18:45:08.462Z"
+  },
+  "third": {
+    "online": true,
+    "busy": false,
+    "players": 11,
+    "maxPlayers": 16,
+    "map": "de_mirage",
+    "updatedAt": "2027-01-01T19:53:28.174Z",
+    "playerEventAt": "2027-01-01T19:42:54.230Z"
+  }
+}
