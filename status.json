@@ -1,0 +1,30 @@
+{
+  "updatedAt": "2027-01-02T21:26:41.816Z",
+  "main": {
+    "online": true,
+    "busy": false,
+    "players": 0,
+    "maxPlayers": 16,
+    "map": "de_inferno",
+    "updatedAt": "2027-01-02T21:26:41.796Z",
+    "playerEventAt": "2027-01-02T20:30:29.998Z"
+  },
+  "secondary": {
+    "online": true,
+    "busy": false,
+    "players": 1,
+    "maxPlayers": 16,
+    "map": "de_inferno",
+    "updatedAt": "2027-01-02T21:26:41.745Z",
+    "playerEventAt": "2027-01-02T20:44:32.029Z"
+  },
+  "third": {
+    "online": true,
+    "busy": false,
+    "players": 0,
+    "maxPlayers": 16,
+    "map": "de_dust2",
+    "updatedAt": "2027-01-02T21:26:41.816Z",
+    "playerEventAt": "2027-01-02T20:22:14.704Z"
+  }
+}
